@@ -2,6 +2,8 @@
 
 ## Design studies after 0.4
 
+- [Operating the farm office](farm-office.md) connects programmable harvest equipment, evidence, forms, insurance and warehouse finance.
+
 - [Spot, futures, margin, default and insurance](clearing-design.md) compares financial risk transfer to physical delivery and tests a round-trip price manipulation.
 - [Production and physical constraints](physical-roadmap.md) follows inputs from procurement to fields, weather, autonomous equipment, cold storage and animals.
 - [Scale, checkpoints and migrations](scale-design.md) includes a [reproducible profiler](../scripts/profile.ts) and release gates for larger worlds.
