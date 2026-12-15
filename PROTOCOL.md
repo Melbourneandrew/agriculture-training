@@ -22,11 +22,29 @@ Use [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/b
 | `observe` | `{}` | Own cash, debt, pending settlement, stock, busy facilities, visible cargo and public market |
 | `submit_plan` | `{tick, actions}` | One immutable plan for the open tick, up to 24 actions |
 | `history` | `{after, limit}` | Last committed frames in ascending order after an exclusive tick cursor, up to 50 |
-| `office_open` | `{page?}` | Private desk, current form, revision, document list, pending flag and latest filing feedback |
-| `office_document` | `{id}` | One issued Markdown document for this seat |
-| `office_submit` | `{tick, revision, signed:true, form, alongside?}` | Submit an office action first, followed by up to 23 other actions, as the immutable plan |
+| `office_open` | `{app?, page?}` | Private desk, current form, revision, document list, pending flag and latest filing feedback |
+| `office_document` | `{app?, id}` | A current report or issued Markdown document for this seat |
+| `office_submit` | `{app?, tick, revision, signed:true, form, alongside?}` | Compile a form into a game action first, followed by up to 23 other actions, as the immutable plan |
 
-The [Farm Office](worlds/farm-office.md) requires `setup.office`. Its screen is also returned as structured content. The embedded application uses the same authenticated calls through its host. A changed document count invalidates the revision. The Worker rejects a stale first filing before committing a new plan. Identical retries still succeed. At execution each filing checks the revision at that point in action order. Semantic failures appear in the private receipts and consume the plan. Private `officeDocument` events identify new records. `history` preserves each filing result beyond the desk's one-frame feedback window.
+### Business applications
+
+Use `catalog.applications` or the `applications` list from `office_open({})` for discovery. Pass the selected `app` ID on reads and writes. Omission selects `insurance` in worlds with `setup.office`, otherwise `erp`. `office_open` returns structured content and the same JSON as text. The opaque world `scope`, seat, app and page identify the workspace. Select a listed page, read the field keys, input kinds, labels and choices, then send its values under `form` including `form.page`. The embedded MCP App uses the same calls. Its signature is a simulated confirmation.
+
+| Application | Forms beyond `desk` | Records and revisions |
+|---|---|---|
+| `erp` | `purchase`, `sale`, `work`, `service` | Stock, receivables, work in progress, equipment, quotes and fills. Report revision equals the observed tick. |
+| `dispatch` | `shipment`, `move`, `fuel`, `repair`, `tariff` | Fleet, routes, station costs, custody and freight offers. Report revision equals the observed tick. |
+| `insurance` | `enrollment`, `monitor`, `planting`, `notice`, `tickets`, `inspection`, `claim` | [Issued records](worlds/farm-office.md) persist. Revision counts the seat's issued records. |
+
+Example sale for the grower in [Harvest](worlds/harvest.yaml), using `office_submit` after `office_open({"app":"erp","page":"sale"})`.
+
+```json
+{"app":"erp","tick":0,"revision":0,"signed":true,"form":{"page":"sale","site":"farm","good":"grain","quantity":12,"limit":184}}
+```
+
+Report IDs expire on advance. A claim document remains readable. A document ID grants no access to another seat or application. A new plan with a stale first filing is refused before admission. Each filing also checks the revision at its place in execution order. Private `officeDocument` events identify newly issued records. Use `history` to recover individual decisions, including order rejections, after the one-frame feedback window. [Application architecture](architecture/business-software.md) describes how all forms share the same plan slot and replay semantics.
+
+### Native plan example
 
 The initial tick is 0. First call `catalog` and `observe`. For example, submit the following batch for an otherwise uncommitted seat at tick 0 in the classic scenario. For a custom world, first check its sites, routes, facilities and inventory.
 

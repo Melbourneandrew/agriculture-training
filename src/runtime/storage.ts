@@ -2,7 +2,9 @@ import { DurableObject } from "cloudflare:workers"
 import { Effect, Result } from "effect"
 import {
   advance,
-  type Page,
+  type OfficeRequest,
+  prepareForm,
+  staleApplicationPlan,
   officeScreen,
   officeDocument,
   createWorld,
@@ -154,34 +156,38 @@ export class WorldStore extends DurableObject<Env> {
     return observe(this.#world(), seat)
   }
 
-  office(seat: number, page: Page) {
+  office(seat: number, page: string, app?: string) {
     if (this.#locked()) return undefined
     const w = this.#world()
     const pending =
       this.#db.exec("SELECT 1 FROM plans WHERE seat=? AND tick=?", seat, w.tick).toArray().length > 0
-    return officeScreen(w, seat, page, pending)
+    return officeScreen(w, seat, page, pending, app)
   }
-  document(seat: number, id: string) {
+  document(seat: number, id: string, app?: string) {
     if (this.#locked()) return undefined
-    return officeDocument(this.#world(), seat, id)
+    return officeDocument(this.#world(), seat, id, app)
   }
 
-  #stale(plan: Plan) {
-    const filing = plan.actions.find((a) => a.type === "office")
-    return filing && filing.revision !== this.#world().offices[plan.seat]?.documents.length
+  submit(seat: number, tick: number, actions: unknown) {
+    return this.#commit(seat, tick, () => parsePlan({ seat, tick, actions }))
+  }
+  submitOffice(seat: number, input: OfficeRequest) {
+    return this.#commit(seat, input.tick, (read) => prepareForm(read().initial.setup, seat, input))
   }
 
-  submit(
+  #commit(
     seat: number,
     tick: number,
-    actions: unknown,
+    decode: (read: () => World) => ReturnType<typeof parsePlan>,
   ): Reply<{ acceptedTick: number; duplicate: boolean }> {
     return this.ctx.storage.transactionSync(() => {
       const header = this.#header()
       if (!header) return reject(-1, "Unknown district")
       if (!hasSeat(header, seat)) return reject(header.tick, "Invalid seat")
       if (this.#locked()) return reject(header.tick, "Read-only legacy version")
-      const parsed = Effect.runSync(Effect.result(parsePlan({ seat, tick, actions })))
+      let snapshot: World | undefined
+      const read = () => (snapshot ??= this.#world())
+      const parsed = Effect.runSync(Effect.result(decode(read)))
       if (Result.isFailure(parsed)) return reject(header.tick, ruleMessage(parsed.failure))
       const plan = canonical(parsed.success)
       const existing = this.#db
@@ -190,7 +196,8 @@ export class WorldStore extends DurableObject<Env> {
       if (existing && existing.plan !== plan) return reject(header.tick, "Plan already submitted")
       if (!existing) {
         if (tick !== header.tick) return reject(header.tick, "Expected current tick")
-        if (this.#stale(parsed.success)) return reject(header.tick, "Reopen the latest office revision")
+        if (staleApplicationPlan(read, parsed.success))
+          return reject(header.tick, "Reopen the latest office revision")
         this.#db.exec("INSERT INTO plans VALUES (?, ?, ?)", tick, seat, plan)
       }
       return { ok: true, tick: header.tick, acceptedTick: tick, duplicate: Boolean(existing) }

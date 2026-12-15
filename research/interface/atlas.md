@@ -109,4 +109,6 @@ The images below show the Acreworld client using only synthetic records from [Cl
 2. [Filing a claim](office-claim.png) shows a corrected ticket ID, bin survey and the monitor's two measurements. The participant supplied the total.
 3. [Checking the payment](office-paid.png) shows the receipt and bank balance at tick 460.
 
+The same renderer now also supports [Farm ERP](office-erp.png) and [Dispatch](office-dispatch.png) with a shared switcher and table reader. See the [application guide](../../architecture/business-software.md) for the verification trace.
+
 The [case walkthrough](../../worlds/farm-office.md) records the calls, timings and alternate outcomes. The [local Worker check](../../scripts/smoke.ts) exercises the underlying tool sequence and replay without depending on a particular desktop host.

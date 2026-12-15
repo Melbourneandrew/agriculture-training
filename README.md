@@ -6,6 +6,8 @@ A persistent agricultural economy for people, programs and learning agents. The 
 
 ## Operate the farm office
 
+Use `office_open` on the main MCP connection. [Farm ERP](research/interface/office-erp.png) and [Dispatch](research/interface/office-dispatch.png) work in every current world. For example, open [Harvest](worlds/harvest.yaml) to sell grain through ERP, verify the receivable and dispatch remaining stock. The apps share the participant's inventory, cash and single plan per tick. [Adding business software](architecture/business-software.md) includes a worked extension. The [opportunity map](research/business-software.md) compares 37 workflows.
+
 Open [Claim](worlds/claim.yaml) with `npm run open -- worlds/claim.yaml` after [starting the local Worker](#run-mcp-locally). Call `office_open` through the same MCP connection used for planting and trade. Review the terms, calibrate and program a yield monitor, buy cover, report a loss, correct a scale ticket and reconcile production. The office provides an embedded form in MCP Apps hosts and structured fields plus Markdown records in text clients.
 
 To compare three filing histories without a server, run `npm ci` and `npm run office`. The [walkthrough](worlds/farm-office.md) explains how an identical harvest leads to three different bank balances. See the [equipment and insurance research](research/harvest-instruments.md) and [interface atlas](research/interface/atlas.md) for sources and design decisions.

@@ -16,7 +16,7 @@ An example prompt for a participant is “Open the farm office and examine the t
 
 ## What the participant operates
 
-The embedded application and a program use a single set of forms. Opening a page has no effect on the clock or the firm. The form and the records drawer stay next to each other on wide screens. The app holds unsent values locally while the operator checks an attachment. A review screen shows every submitted field. Changing drafts invalidates the signature. A signature is an explicit simulated attestation by the authenticated seat.
+This guide uses the `insurance` application, selected by default in this world. Supply `app: "insurance"` explicitly when switching from [ERP or Dispatch](../architecture/business-software.md). The embedded application and a program use a single set of forms. Opening a page has no effect on the clock or the firm. The form and the records drawer stay next to each other on wide screens. The app holds unsent values locally while the operator checks an attachment. A review screen shows every submitted field. Changing drafts invalidates the signature. A signature is an explicit simulated attestation by the authenticated seat.
 
 | Call | Returned to the participant |
 |---|---|
@@ -44,7 +44,7 @@ For seat zero in this fresh world, the first two records are the terms and the m
 
 The graphical form uses one whole plan. A program may include up to 23 `alongside` actions in execution order after the filing. The same action is available in `submit_plan` as `{type:"office",revision,signed:true,form}`. The two routes share one plan slot. An identical retry is safe. If a request times out, check for a pending plan and read the receipts before submitting anything else. A stale first revision is refused before admission. A syntactically correct filing with inadequate evidence can be returned at execution and costs a turn.
 
-The inbox revision counts issued records. Corrections append a replacement, retain the original and identify what it supersedes. Private events advertise new IDs as the world advances. A form references a record ID. The issuer controls the content, so pasting a self-authored statement into a form cannot create a scale ticket. The office displays Markdown as literal text. It never executes a document. No participant needs a PDF parser, OCR or a separate login.
+The inbox revision counts issued records. Corrections append a replacement, retain the original and identify what it supersedes. Private events advertise new IDs as the world advances. A form references a record ID. The issuer controls the content, so pasting a self-authored statement into a form cannot create a scale ticket. The office safely renders simple Markdown tables and offers a plain-text view. It never executes a document. No participant needs a PDF parser, OCR or a separate login.
 
 ## Follow one season
 

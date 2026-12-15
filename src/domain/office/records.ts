@@ -1,3 +1,4 @@
+import { document } from "../documents.ts"
 import type { Office, Terms } from "./types.ts"
 
 export const ref = (o: Office, name: string) => "s" + String(o.seat) + "-" + name
@@ -11,8 +12,7 @@ export function issue(
 ) {
   const id = ref(o, name)
   if (o.documents.some((d) => d.id === id)) throw new Error("Duplicate filing")
-  const heading = ["# " + title, issuer + " · " + id + " · Tick " + String(tick)].join("\n\n")
-  o.documents.push({ id, title, issuer, tick, markdown: heading + "\n\n" + body })
+  o.documents.push(document(id, title, issuer, tick, body))
 }
 
 export function openOffice(t: Terms, seat: number): Office {

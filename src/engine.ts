@@ -14,5 +14,13 @@ export { publicCatalog } from "./domain/reference.ts"
 export { rulesVersion, scenarioSchema, type Scenario, type Action, type Plan } from "./domain/catalog.ts"
 export type { World } from "./domain/world.ts"
 export { replay } from "./domain/replay.ts"
-export { officeScreen, officeDocument, pages } from "./domain/office/screens.ts"
+export { pages } from "./domain/office/screens.ts"
+export {
+  officeScreen,
+  officeDocument,
+  staleApplicationPlan,
+  applications,
+  prepareForm,
+} from "./domain/software/registry.ts"
+export type { Request as OfficeRequest } from "./domain/software/contract.ts"
 export type { Page } from "./domain/office/types.ts"

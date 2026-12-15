@@ -354,6 +354,7 @@ async function marketReplay() {
     await Promise.all([connect(grower, root, tokens[0]), connect(mill, root, tokens[1])])
     const catalog = await call(grower, "catalog")
     assert(catalog && catalog.fertilizerSource === "inventory" && !("indices" in catalog))
+    const purchase = await submitPurchase(grower, mill)
     let w = materialize(spec)
     for (let tick = 0; tick < 8; tick++) {
       const batch = harvestPlans(tick)
@@ -364,6 +365,8 @@ async function marketReplay() {
       assert.deepEqual(await call(grower, "observe"), observe(w, 0))
       assert.deepEqual(await call(mill, "observe"), observe(w, 1))
     }
+    assert.equal((await call(grower, "office_submit", purchase))?.duplicate, true)
+    await call(grower, "office_document", { app: "erp", id: "s0-erp-0-stock" }, true)
     assert.equal(w.firms[0]?.cash, 11890)
     assert.deepEqual(Effect.runSync(replayWorld(await admin(root + "/log"))), w)
   } finally {
@@ -383,7 +386,8 @@ async function officeReplay() {
     assert.equal(screen.cashCents, 15500)
     const replayed = Effect.runSync(replayWorld(await admin(root + "/log")))
     assert.deepEqual(await call(grower, "observe"), observe(replayed, 0))
-    assert.deepEqual(screen, officeScreen(replayed, 0, "desk", false))
+    assert.equal(screen.scope, id)
+    assert.deepEqual(screen, { ...officeScreen(replayed, 0, "desk", false), scope: id })
     console.log("Local farm office, private records and settlement replay passed at tick 460.")
   } finally {
     await grower.close()
@@ -432,4 +436,26 @@ async function fileSeason(grower: Client, root: string) {
     if (tick === 8) await call(grower, "submit_plan", { tick, actions: [plant] })
     await step(root, tick)
   }
+}
+
+async function submitPurchase(grower: Client, mill: Client) {
+  const app = "erp"
+  const page = "purchase"
+  const desk = await call(grower, "office_open", { app, page })
+  assert.equal(desk?.app, app)
+  await call(grower, "office_open", { app: "insurance" }, true)
+  const id = "s0-erp-0-stock"
+  await call(mill, "office_document", { app, id }, true)
+  await call(grower, "office_document", { app: "dispatch", id }, true)
+  const [purchase, ...alongside] = harvestPlans(0)[0]?.actions ?? []
+  assert(purchase?.type === "buy")
+  const { site, good, quantity, limit } = purchase
+  const form = { page, site, good, quantity, limit }
+  const input = { app, tick: 0, revision: 0, signed: true, form, alongside }
+  await call(grower, "office_submit", { ...input, form: { ...form, type: "sell" } }, true)
+  await call(grower, "office_submit", { ...input, app: "dispatch" }, true)
+  await call(grower, "office_submit", input)
+  assert.equal((await call(grower, "office_open", { app: "dispatch" }))?.pending, true)
+  await call(grower, "submit_plan", { tick: 0, actions: [] }, true)
+  return input
 }

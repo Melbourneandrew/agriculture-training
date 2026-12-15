@@ -1,3 +1,4 @@
+import { applications } from "./software/registry.ts"
 import { unitGrams, boundaryGrams } from "./materials.ts"
 import { fleetRules } from "./fleet-rules.ts"
 import { equipmentRules } from "./equipment.ts"
@@ -39,9 +40,9 @@ export function publicCatalog(setup: Setup) {
   return structuredClone({
     ...catalog,
     financeRules,
-    farmOffice: setup.office
-      ? "Use office_open to inspect coverage, equipment and filing forms. Read records using office_document. office_submit queues a signed plan for this tick."
-      : "disabled",
+    applications: applications(setup),
+    farmOffice:
+      "Call office_open with an application ID in app. Use office_document for Markdown and office_submit for a signed command. All apps share the seat's plan.",
     fertilizerSource: setup.fertilizerSource ?? "direct",
     fertilizer:
       "One 400 g inventory unit contains 100 g N. In inventory worlds fertilize must consume whole units at the plot depot. In direct worlds it costs 2 cents per g N.",

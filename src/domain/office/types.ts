@@ -1,3 +1,4 @@
+import type { Document } from "../documents.ts"
 import { Schema } from "effect"
 
 const integer = (minimum: number, maximum: number) =>
@@ -77,13 +78,6 @@ export const filing = Schema.Struct({
 })
 export type Filing = typeof filing.Type
 export type Page = Filing["form"]["page"] | "desk"
-export interface Paper {
-  id: string
-  title: string
-  tick: number
-  issuer: string
-  markdown: string
-}
 export interface Cover {
   site: string
   slot: number
@@ -101,7 +95,7 @@ export interface Cover {
 }
 export interface Office {
   seat: number
-  documents: Paper[]
+  documents: Document[]
   device: Monitor | null
   cover: Cover | null
 }

@@ -25,7 +25,7 @@
       body, h1, h2, p, pre, ul, dl, dd, fieldset { margin: 0 }
       body { background: var(--paper); overflow-wrap: anywhere }
       [hidden] { display: none !important }
-      button, input { font: inherit; color: inherit }
+      button, input, select { font: inherit; color: inherit }
       button { padding: 9px 13px; min-height: 39px; border: 1px solid #b9c9bc; border-radius: 7px; background: var(--white); color: var(--green); font-size: 14px; font-weight: 620; cursor: pointer }
       button:enabled:hover { background: var(--pale); border-color: var(--green) }
       button:disabled { opacity: .58; cursor: default }
@@ -43,6 +43,12 @@
       #refresh { background: var(--deep); color: white; border-color: #99b5a7 }
       #refresh:enabled:hover { background: #28614c; border-color: white }
       #refresh:focus-visible { outline-color: #ffdc8c }
+      #apps { display: flex; align-items: stretch; gap: 5px; background: var(--deep); padding: 0 14px 0; overflow-x: auto; scrollbar-width: thin }
+      #apps button { display: flex; align-items: center; gap: 8px; color: #d6e8da; white-space: nowrap; border: none; border-radius: 8px 8px 0 0; background: transparent; padding: 10px 15px; font-weight: 500 }
+      #apps button:hover { background: #265e4f }
+      #apps button[aria-current] { background: #edf0e5; color: var(--green); font-weight: 700 }
+      #apps button[aria-current]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green) }
+      #apps button:focus-visible { outline: 2px solid #ebba68; outline-offset: -3px }
       #summary { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.7fr) minmax(0,1.4fr); background: #edf0e5; padding: 12px 8px; border-bottom: 1px solid var(--rule) }
       #summary div { padding: 0 14px }
       #summary div+div { border-left: 1px solid #cbd5c8 }
@@ -71,8 +77,8 @@
       form { margin-top: 18px }
       fieldset { padding: 0; border: none; min-inline-size: 0 }
       .field { display: block; font-size: 14px; font-weight: 600; margin-bottom: 12px }
-      .field input { margin-top: 5px; display: block; width: 100%; border: 1px solid #aab9ae; padding: 10px; border-radius: 6px; font: 15px var(--mono); background: white; color: var(--ink) }
-      .field input:disabled { background: #eff2ec }
+      .field :is(input,select) { margin-top: 5px; display: block; width: 100%; border: 1px solid #aab9ae; padding: 10px; border-radius: 6px; font: 15px var(--mono); background: white; color: var(--ink) }
+      .field :is(input,select):disabled { background: #eff2ec }
       form .row { margin-top: 15px }
       #review { width: 100% }
       #answers { border: 1px solid var(--rule); border-radius: 7px; margin-bottom: 12px; padding: 0 10px; background: var(--paper) }
@@ -86,6 +92,23 @@
       #records small { color: var(--muted); display: block; margin-top: 4px; font-weight: 460; font-size: 13px }
       #records code { display: block; margin-top: 5px; font: 12px var(--mono); color: var(--muted) }
       #document { padding: 12px; margin-top: 10px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; max-height: 420px; overflow: auto; font: 14px/1.6 var(--mono); white-space: pre-wrap; user-select: text }
+      #document:not(.source) { font: 14px/1.48 system-ui, sans-serif; padding: 15px; white-space: normal }
+      #document h3 { margin: 0; font: 21px/1.25 Georgia, serif }
+      #document p { white-space: pre-wrap }
+      #document > * + * { margin-top: 13px }
+      #document h3 + p { font: 12px/1.55 var(--mono); color: var(--muted); margin-top: 5px; padding-bottom: 12px; border-bottom: 1px solid var(--rule) }
+      #source { font-size: 13px; min-height: 35px; padding: 7px 10px; background: transparent; border-color: var(--rule) }
+      #source:hover { background: var(--pale) }
+      .report-grid { overflow-x: auto; border-radius: 6px; background: var(--white); border: 1px solid var(--rule) }
+      .report-grid table { width: 100%; border-spacing: 0; white-space: nowrap; text-align: left; font-size: 13px }
+      .report-grid th, .report-grid td { padding: 8px 9px }
+      .report-grid th { font-size: 12px; color: var(--deep); background: #dfeade; font-weight: 650 }
+      .report-grid td { font: 13px/1.45 var(--mono); background: var(--white) }
+      .report-grid tr:nth-child(even) td { background: #f0f4ee }
+      .report-grid tbody tr:hover td { background: #ecf3db }
+      .report-grid .numeric { text-align: right }
+      .report-grid :is(td,th):first-child { position: sticky; left: 0; border-right: 1px solid var(--rule); white-space: normal; min-width: 5em; max-width: 9em }
+      .report-grid thead th:first-child { white-space: nowrap }
       #reader .row { margin: 14px 0 8px }
       #return { display: none }
       footer { font-size: 12px; color: var(--muted); text-align: center; padding: 2px 15px 16px }
@@ -110,7 +133,7 @@
     <header class="row">
       <div>
         <div class="kicker">Acreworld</div>
-        <h1>Farm office</h1>
+        <h1 id="heading">Farm office</h1>
       </div>
       <svg viewBox="0 0 380 100" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
         <circle cx="157" cy="48" r="22" fill="#ebba68" />
@@ -129,6 +152,7 @@
       </svg>
       <button id="refresh" type="button" disabled>Refresh</button>
     </header>
+    <nav id="apps" aria-label="Business applications" hidden></nav>
     <dl id="summary" hidden>
       <div>
         <dt>Seat</dt>
@@ -143,7 +167,7 @@
         <dd id="cash"></dd>
       </div>
       <div>
-        <dt>Coverage</dt>
+        <dt>Status</dt>
         <dd id="status"></dd>
       </div>
     </dl>
@@ -171,17 +195,17 @@
               <p class="fine" id="terms"></p>
               <label class="consent"
                 ><input type="checkbox" id="signed" />I reviewed these values and sign this simulated
-                filing.</label
+                action.</label
               >
               <div class="row">
                 <button type="button" id="back">Edit</button>
-                <button type="button" class="primary" id="submit" disabled>Queue filing</button>
+                <button type="button" class="primary" id="submit" disabled>Queue action</button>
               </div>
             </div>
             <div id="edit">
-              <p class="fine">One plan per tick. This filing uses the seat’s entire turn.</p>
+              <p class="fine">One plan per tick. This action uses the seat’s entire turn.</p>
               <div class="row">
-                <button class="primary" type="button" id="review">Review filing</button>
+                <button class="primary" type="button" id="review">Review action</button>
               </div>
             </div>
           </form>
@@ -193,16 +217,19 @@
           </div>
           <div id="reader" hidden>
             <div class="row">
-              <button type="button" id="all">All records</button><span class="kicker">Markdown</span>
+              <button type="button" id="all">All records</button
+              ><button type="button" id="source" aria-controls="document" aria-pressed="false">
+                View Markdown
+              </button>
             </div>
-            <pre id="document" tabindex="0" aria-label="Record content"></pre>
+            <article id="document" tabindex="0" aria-label="Record content"></article>
           </div>
           <div id="records"></div>
           <button id="return" type="button">↑ Return to workspace</button>
         </aside>
       </div>
     </main>
-    <footer>Simulation only · Drafts stay in this view until it closes.</footer>
+    <footer>Simulation only · Switching applications or closing this view clears unsent drafts.</footer>
     <!--SCRIPT-->
   </body>
 </html>

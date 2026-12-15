@@ -8,6 +8,7 @@ Use the [architecture decisions](architecture/README.md) for ownership questions
 
 - `src/core/` owns reusable clock, randomness, transition and accounting primitives. It has no dependency on agriculture or the hosting platform.
 - `src/domain/` owns rules, state, receipts and participant projections. Keep one authoritative implementation of each rule.
+- For in-game business software, read the [extension guide](architecture/business-software.md). Register a typed page module under `src/domain/software/`. Preserve canonical plans, private projections and one clock. Keep the renderer free of business rules.
 - `src/runtime/` owns Worker, MCP, authentication and Durable Object persistence. Derive the acting seat from its credential.
 - `scripts/` holds operator tools and example clients. Keep Node-only imports out of the Worker graph.
 
