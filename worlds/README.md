@@ -1,10 +1,10 @@
 # Authoring a world
 
-Copy [Commons](commons.yaml) for a tiny two-party market or [Estuary](estuary.yaml) for a supply chain already in motion. The first line in each file points editors at the generated [JSON Schema](world.schema.json). All numbers are illustrative model units. Seat order is the order of the firms list, starting at zero.
+Copy [Commons](commons.yaml) for a tiny two-party market, [Creamery](creamery.yaml) for a cash and refrigeration problem, or [Estuary](estuary.yaml) for a supply chain already in motion. The first line in each file points editors at the generated [JSON Schema](world.schema.json). All numbers are illustrative model units. Seat order is the order of the firms list, starting at zero.
 
 ```sh
 npm ci
-npm run world -- worlds/commons.yaml worlds/estuary.yaml
+npm run world -- worlds/commons.yaml worlds/creamery.yaml worlds/estuary.yaml
 # With the local Worker running and .dev.vars already configured
 npm run open -- worlds/estuary.yaml
 npm run clock -- 4 1000
@@ -81,7 +81,20 @@ A truck is currently an origin-based service slot that locks through arrival. Go
 
 The release limits are 1–32 sites, 0–256 routes, 1–12 firms, 64 KiB of YAML and 64 KiB of compiled JSON. These are input limits. Maximum sustained load needs separate testing. The [decoder](../src/setup.ts) checks reference integrity beyond the editor schema. Run `npm run world -- --schema` after editing those types. YAML 1.2 with a single document, string keys and plain data only. Reject unknown keys, duplicate keys, aliases, anchors, explicit tags and excessive nesting.
 
-## Three experiments using the same engine
+## Worked example · what changes if a payment is six hours late?
+
+[Creamery](creamery.yaml) starts during a one-tick power failure. The milk supplier has a chiller, zero cash, no credit and 24 units with two ambient ticks of life left. A different firm owns the processing equipment. The only external buyer buys cheese. No firm is required to trade.
+
+Run two ticks without submitting plans. Copy the YAML, change only `dueTick` in the supplier’s opening receivable and open a fresh world. These are measured 0.2.0 outcomes at the end of tick 2.
+
+| Payment of 2,000 cents arrives | Cash in cents | Milk units | Remaining life in quarter-ticks |
+|---|---:|---:|---:|
+| Tick 1 | 1,935 | 24 | 3 |
+| Tick 2 | 2,000 | 0 | Expired |
+
+During the outage the milk uses four of its eight quarter-ticks. The next cooling decision happens before the second payment would settle. With cash on hand the equipment consumes 65 cents and the milk ages one quarter-tick. Otherwise the milk ages four and expires. The accounting rule and the equipment rule jointly produce the result. Changing the order of these operations is a rules change. Nothing in the YAML declares a preferred outcome.
+
+## Three more experiments using the same engine
 
 1. **Harvest logistics.** In Estuary, seat 0 owns 10 fruit units with four ambient ticks left. The direct road to port takes five ticks. Sending the fruit there without temperature control loses the lot. The alternative is one tick to junction and two to port with a second booking. Heat can consume the margin. The port's outside buyer exists only for the specified finished products and fruit.
 2. **A liquidity interruption.** Move the first firm's externally funded claim from tick 4 to tick 20. Leave weather, stock and debt fixed. A cash constraint can now bind during dispatch without changing total contractual receipts. Compare histories at ticks 4 and 20.

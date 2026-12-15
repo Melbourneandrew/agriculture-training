@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=./world.schema.json
+# Synthetic starting conditions. Move the receipt from tick 1 to tick 2.
+version: 1
+ruleset: acreworld/0.2.0
+seed: 29
+setup:
+  climate:
+    startDay: 176
+    startQuarter: 3
+    initialOutageTicks: 1
+    outageBps: 0
+    heatBps: 0
+  water: {initial: 20, capacity: 100}
+  sites:
+    - id: cooperative
+      buildable: []
+      market: {priceBps: 10000, buys: 25, sells: 0, goods: [cheese]}
+  routes: []
+  firms:
+    - cashCents: 0
+      creditLimitCents: 0
+      receivables: [{dueTick: 1, cents: 2000}]
+      depots:
+        - site: cooperative
+          assets: [{asset: chiller, count: 1}]
+          cooling: true
+          stock: [{good: milk, quantity: 24, remainingTicks: 2}]
+    - cashCents: 9000
+      depots:
+        - site: cooperative
+          assets: [{asset: dairy, count: 1}]
