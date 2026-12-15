@@ -2,6 +2,9 @@ import { DurableObject } from "cloudflare:workers"
 import { Effect, Result } from "effect"
 import {
   advance,
+  type Page,
+  officeScreen,
+  officeDocument,
   createWorld,
   observe,
   parsePlan,
@@ -151,6 +154,23 @@ export class WorldStore extends DurableObject<Env> {
     return observe(this.#world(), seat)
   }
 
+  office(seat: number, page: Page) {
+    if (this.#locked()) return undefined
+    const w = this.#world()
+    const pending =
+      this.#db.exec("SELECT 1 FROM plans WHERE seat=? AND tick=?", seat, w.tick).toArray().length > 0
+    return officeScreen(w, seat, page, pending)
+  }
+  document(seat: number, id: string) {
+    if (this.#locked()) return undefined
+    return officeDocument(this.#world(), seat, id)
+  }
+
+  #stale(plan: Plan) {
+    const filing = plan.actions.find((a) => a.type === "office")
+    return filing && filing.revision !== this.#world().offices[plan.seat]?.documents.length
+  }
+
   submit(
     seat: number,
     tick: number,
@@ -170,6 +190,7 @@ export class WorldStore extends DurableObject<Env> {
       if (existing && existing.plan !== plan) return reject(header.tick, "Plan already submitted")
       if (!existing) {
         if (tick !== header.tick) return reject(header.tick, "Expected current tick")
+        if (this.#stale(parsed.success)) return reject(header.tick, "Reopen the latest office revision")
         this.#db.exec("INSERT INTO plans VALUES (?, ?, ?)", tick, seat, plan)
       }
       return { ok: true, tick: header.tick, acceptedTick: tick, duplicate: Boolean(existing) }

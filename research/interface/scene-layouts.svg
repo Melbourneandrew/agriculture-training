@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1370" height="1108" viewBox="0 0 1370 1108">
+<title id="title">Scene and workspace comparison</title><desc id="desc">Two observed desktop arrangements. In Live mode the center of the scene stays free. In Split mode, a company panel occupies the right side. Overlays show their approximate bounds.</desc>
+<rect x="0" y="0" width="1370" height="1108" rx="0" fill="#f7f6f0" stroke="none"/>
+<text x="38" y="42" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#066a62" text-anchor="start">02    /    REFERENCE     +     SCREEN REGIONS</text>
+<text x="38" y="80" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#182b37" text-anchor="start">Two ways to keep the world in view</text>
+<text x="1330" y="78" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="end">Observed at 1280 × 720   /   approximate bounds</text>
+<rect x="37" y="98" width="857.6" height="482.40000000000003" rx="7" fill="#eaf1f0" stroke="#d7dcd8"/>
+<path d="M144.2 98 L144.2 580.4000000000001" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M251.4 98 L251.4 580.4000000000001" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M358.6 98 L358.6 580.4000000000001" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M465.8 98 L465.8 580.4000000000001" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M573 98 L573 580.4000000000001" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M680.2 98 L680.2 580.4000000000001" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M787.4000000000001 98 L787.4000000000001 580.4000000000001" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M37 178.4 L894.6 178.4" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M37 258.8 L894.6 258.8" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M37 339.20000000000005 L894.6 339.20000000000005" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M37 419.6 L894.6 419.6" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M37 500 L894.6 500" stroke="#d6e6e2" stroke-width="1"/>
+<rect x="276.19000000000005" y="106.71000000000001" width="379.22" height="28.810000000000002" rx="5" fill="#182b37" stroke="none"/>
+<text x="465.80000000000007" y="126.11500000000001" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="white" text-anchor="middle">LIVE    /    Global modes and clock</text>
+<rect x="49" y="148" width="303" height="29" rx="5" fill="white" stroke="#d7dcd8"/>
+<text x="200.5" y="167.5" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#214f76" text-anchor="middle">Camera and tracking controls</text>
+<rect x="563" y="149" width="286" height="29" rx="5" fill="white" stroke="#d7dcd8"/>
+<text x="706" y="168.5" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#214f76" text-anchor="middle">Ground and survey modes</text>
+<rect x="46" y="183" width="217" height="352" rx="6" fill="white" stroke="#d7dcd8"/>
+<text x="59" y="210" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#182b37" text-anchor="start">Standings</text>
+<rect x="58" y="222" width="193" height="29" rx="5" fill="#f7f6f0" stroke="#d7dcd8"/>
+<text x="154.5" y="241.5" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#475d69" text-anchor="middle">Search</text>
+<text x="58" y="275" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#214f76" text-anchor="start">All     Active     Top 25</text>
+<path d="M58 290 L250 290" stroke="#d7dcd8" stroke-width="1"/>
+<path d="M61 310 L111 310" stroke="#9cb3ba" stroke-width="5"/>
+<path d="M192 310 L244 310" stroke="#62928c" stroke-width="5"/>
+<path d="M58 328 L250 328" stroke="#d7dcd8" stroke-width="1"/>
+<path d="M61 348 L118 348" stroke="#9cb3ba" stroke-width="5"/>
+<path d="M192 348 L244 348" stroke="#62928c" stroke-width="5"/>
+<path d="M58 366 L250 366" stroke="#d7dcd8" stroke-width="1"/>
+<path d="M61 386 L125 386" stroke="#9cb3ba" stroke-width="5"/>
+<path d="M192 386 L244 386" stroke="#62928c" stroke-width="5"/>
+<path d="M58 404 L250 404" stroke="#d7dcd8" stroke-width="1"/>
+<path d="M61 424 L132 424" stroke="#9cb3ba" stroke-width="5"/>
+<path d="M192 424 L244 424" stroke="#62928c" stroke-width="5"/>
+<path d="M58 442 L250 442" stroke="#d7dcd8" stroke-width="1"/>
+<path d="M61 462 L139 462" stroke="#9cb3ba" stroke-width="5"/>
+<path d="M192 462 L244 462" stroke="#62928c" stroke-width="5"/>
+<path d="M58 480 L250 480" stroke="#d7dcd8" stroke-width="1"/>
+<path d="M61 500 L146 500" stroke="#9cb3ba" stroke-width="5"/>
+<path d="M192 500 L244 500" stroke="#62928c" stroke-width="5"/>
+<text x="405" y="333" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#475d69" text-anchor="start">OPEN SCENE</text>
+<rect x="857" y="166" width="28" height="349" rx="5" fill="#214f76" stroke="none"/>
+<rect x="865" y="175" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="199" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="223" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="247" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="271" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="295" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="319" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="343" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="367" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="391" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="415" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="439" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="463" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="865" y="487" width="11" height="11" rx="3" fill="white" stroke="none"/>
+<rect x="48" y="543" width="181" height="29" rx="5" fill="white" stroke="#d7dcd8"/>
+<text x="138.5" y="562.5" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#214f76" text-anchor="middle">Fleet count</text>
+<rect x="302" y="543" width="321" height="29" rx="5" fill="white" stroke="#d7dcd8"/>
+<text x="462.5" y="562.5" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#214f76" text-anchor="middle">Nine scene shortcuts</text>
+<rect x="765" y="543" width="119" height="29" rx="5" fill="white" stroke="#d7dcd8"/>
+<text x="824.5" y="562.5" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#214f76" text-anchor="middle">Scale</text>
+<circle cx="936" cy="143" r="14" fill="#066a62"/>
+<text x="936" y="148" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">A</text>
+<text x="963" y="149" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#182b37" text-anchor="start">Live world</text>
+<text x="963" y="177" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">The scene fills the display. Controls</text>
+<text x="963" y="198" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">occupy its perimeter at several depths.</text>
+<circle cx="936" cy="265" r="14" fill="#066a62"/>
+<text x="936" y="270" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">B</text>
+<text x="963" y="271" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#182b37" text-anchor="start">Target list</text>
+<text x="963" y="299" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">Search and scope the ranking, then</text>
+<text x="963" y="320" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">see detail on the highlighted row.</text>
+<circle cx="936" cy="388" r="14" fill="#066a62"/>
+<text x="936" y="393" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">C</text>
+<text x="963" y="394" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#182b37" text-anchor="start">Context tools</text>
+<text x="963" y="422" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">A tall strip of icon controls lives along</text>
+<text x="963" y="443" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">the opposite edge of the display.</text>
+<text x="924" y="510" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#066a62" text-anchor="start">PROPOSED FARM ANALOGUE</text>
+<text x="924" y="539" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">Keep field boundaries visible while filtering</text>
+<text x="924" y="560" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">machine alerts or selecting a storage site.</text>
+<rect x="37" y="601" width="857.6" height="482.40000000000003" rx="7" fill="#eaf1f0" stroke="#d7dcd8"/>
+<path d="M144.2 601 L144.2 1083.4" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M251.4 601 L251.4 1083.4" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M358.6 601 L358.6 1083.4" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M465.8 601 L465.8 1083.4" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M573 601 L573 1083.4" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M680.2 601 L680.2 1083.4" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M787.4000000000001 601 L787.4000000000001 1083.4" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M37 681.4 L894.6 681.4" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M37 761.8 L894.6 761.8" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M37 842.2 L894.6 842.2" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M37 922.6 L894.6 922.6" stroke="#d6e6e2" stroke-width="1"/>
+<path d="M37 1003 L894.6 1003" stroke="#d6e6e2" stroke-width="1"/>
+<rect x="276.19000000000005" y="609.71" width="379.22" height="28.810000000000002" rx="5" fill="#182b37" stroke="none"/>
+<text x="465.80000000000007" y="629.115" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="white" text-anchor="middle">SPLIT    /    Global modes and clock</text>
+<rect x="489" y="647" width="395" height="425" rx="7" fill="white" stroke="#d7dcd8"/>
+<rect x="499" y="656" width="374" height="110" rx="3" fill="#f7f6f0" stroke="none"/>
+<text x="511" y="678" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#182b37" text-anchor="start">Company and view controls</text>
+<text x="512" y="705" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#475d69" text-anchor="start">Site and time</text>
+<text x="512" y="735" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#475d69" text-anchor="start">Connection controls</text>
+<rect x="499" y="771" width="88" height="28" rx="5" fill="#eaf1f0" stroke="none"/>
+<text x="543" y="790" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#214f76" text-anchor="middle">Wealth</text>
+<rect x="594" y="771" width="88" height="28" rx="5" fill="#eaf1f0" stroke="none"/>
+<text x="638" y="790" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#214f76" text-anchor="middle">Fleet</text>
+<rect x="689" y="771" width="88" height="28" rx="5" fill="#eaf1f0" stroke="none"/>
+<text x="733" y="790" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#214f76" text-anchor="middle">Links</text>
+<rect x="784" y="771" width="88" height="28" rx="5" fill="#eaf1f0" stroke="none"/>
+<text x="828" y="790" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#214f76" text-anchor="middle">Stream</text>
+<rect x="499" y="804" width="374" height="25" rx="5" fill="#214f76" stroke="none"/>
+<text x="686" y="821.5" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="white" text-anchor="middle">Seven local workspace tabs</text>
+<text x="512" y="863" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#182b37" text-anchor="start">Scrollable workspace</text>
+<text x="512" y="892" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">Search and filters</text>
+<rect x="511" y="909" width="332" height="40" rx="5" fill="white" stroke="#d7dcd8"/>
+<path d="M525 929 L607 929" stroke="#9cb3ba" stroke-width="6"/>
+<path d="M768 929 L827 929" stroke="#62928c" stroke-width="6"/>
+<rect x="511" y="957" width="332" height="40" rx="5" fill="white" stroke="#d7dcd8"/>
+<path d="M525 977 L626 977" stroke="#9cb3ba" stroke-width="6"/>
+<path d="M768 977 L827 977" stroke="#62928c" stroke-width="6"/>
+<rect x="511" y="1005" width="332" height="40" rx="5" fill="white" stroke="#d7dcd8"/>
+<path d="M525 1025 L645 1025" stroke="#9cb3ba" stroke-width="6"/>
+<path d="M768 1025 L827 1025" stroke="#62928c" stroke-width="6"/>
+<path d="M862 847 L862 1056" stroke="#d7dcd8" stroke-width="5"/>
+<path d="M862 847 L862 904" stroke="#475d69" stroke-width="5"/>
+<text x="172" y="836" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#475d69" text-anchor="start">VISIBLE SCENE</text>
+<rect x="48" y="1042" width="419" height="29" rx="5" fill="white" stroke="#d7dcd8"/>
+<text x="257.5" y="1061.5" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#214f76" text-anchor="middle">Current target, launch site and camera controls</text>
+<circle cx="936" cy="659" r="14" fill="#066a62"/>
+<text x="936" y="664" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">D</text>
+<text x="963" y="665" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#182b37" text-anchor="start">Split console</text>
+<text x="963" y="693" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">The right panel covers about 46% of</text>
+<text x="963" y="714" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">the screen width. The scene is still</text>
+<text x="963" y="735" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">visible on the left.</text>
+<circle cx="936" cy="798" r="14" fill="#066a62"/>
+<text x="936" y="803" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">E</text>
+<text x="963" y="804" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#182b37" text-anchor="start">Pinned header</text>
+<text x="963" y="832" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">Identity, four summaries and tabs take</text>
+<text x="963" y="853" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">about 40% of the panel height here.</text>
+<text x="963" y="874" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">The selected surface scrolls below.</text>
+<text x="924" y="951" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#066a62" text-anchor="start">PROPOSED FARM ANALOGUE</text>
+<text x="924" y="978" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">Pair a map with a claim. Select a load</text>
+<text x="924" y="999" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">to locate its field and receiving depot.</text>
+<text x="924" y="1020" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#475d69" text-anchor="start">Collapse the header on smaller screens.</text>
+</svg>

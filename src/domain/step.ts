@@ -1,5 +1,7 @@
 import { Effect, Schema } from "effect"
 import { planSchema, rulesVersion, type Plan } from "./catalog.ts"
+import { advanceOffices } from "./office/season.ts"
+import { verifyOffices } from "./office/audit.ts"
 import { clearFutures, markFutures, type FutureIntent } from "./futures.ts"
 import { verifyClearing } from "./clearing-audit.ts"
 import { publishedIndices } from "./pricing.ts"
@@ -70,6 +72,10 @@ function currentRules(version: string, initial: string) {
   return version === rulesVersion && initial === rulesVersion
 }
 
+function balanced(before: World, after: World) {
+  return validate(after) && money(after) === money(before)
+}
+
 const admit = Effect.fn("World.admit")(function* (w: World, inputs: readonly Plan[]) {
   if (!currentRules(w.version, w.initial.ruleset))
     return yield* new RuleError({ message: "Unknown ruleset" })
@@ -93,6 +99,7 @@ export const advance = transition<World, readonly Plan[], Plan[], RuleError>({
   admit,
   execute(w, plans) {
     w.events = []
+    const revisions = w.offices.map((o) => o.documents.length)
     openInterval(w)
     weather(w)
     const { intents, futures } = dispatch(w, plans)
@@ -100,6 +107,7 @@ export const advance = transition<World, readonly Plan[], Plan[], RuleError>({
     clearFutures(w, futures)
     elapse(w)
     markFutures(w)
+    advanceOffices(w, revisions)
     if (w.initial.setup.indices?.length)
       w.events.push({
         kind: "indices",
@@ -110,8 +118,9 @@ export const advance = transition<World, readonly Plan[], Plan[], RuleError>({
   },
   verify(world, w) {
     const invalid = (name: string) => Effect.fail(new RuleError({ message: "Inconsistent " + name }))
-    if (!validate(w) || money(w) !== money(world)) return invalid("inventory or cash ledger")
+    if (!balanced(world, w)) return invalid("inventory or cash ledger")
     if (!verifyClearing(world, w)) return invalid("futures clearing")
+    if (!verifyOffices(world, w)) return invalid("insurance and evidence")
     if (!verifyFinance(world, w)) return invalid("financial postings")
     if (!verifyPlots(world, w)) return invalid("plot history or nitrogen balance")
     if (!verifyWater(world, w)) return invalid("water budget")

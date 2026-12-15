@@ -14,7 +14,7 @@ codex mcp add acreworld --url "${BASE_URL:-http://127.0.0.1:8787}/worlds/$id/mcp
 
 Launch the client from an environment that retains that variable. Use distinct client configurations for different participants. The configuration command above is optional and changes that client's settings. The [SDK integration test](scripts/smoke.ts) provides an alternative without changing any client settings.
 
-Use [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) with an Authorization bearer header on every request. The Worker serves stateless JSON POSTs, rejects browser Origin headers and does not require an SSE stream. No browser UI or inbound webhook is required. Tool results carry serialized JSON in the text block. Check the protocol error flag and the operation status.
+Use [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) with an Authorization bearer header on every request. The Worker serves stateless JSON POSTs, rejects browser Origin headers and does not require an SSE stream. No browser UI or inbound webhook is required. Tool results carry serialized JSON in the text block except for Markdown documents and plain error messages. Check the protocol error flag and the operation status.
 
 | Tool | Input | Meaning |
 |---|---|---|
@@ -22,6 +22,11 @@ Use [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/b
 | `observe` | `{}` | Own cash, debt, pending settlement, stock, busy facilities, visible cargo and public market |
 | `submit_plan` | `{tick, actions}` | One immutable plan for the open tick, up to 24 actions |
 | `history` | `{after, limit}` | Last committed frames in ascending order after an exclusive tick cursor, up to 50 |
+| `office_open` | `{page?}` | Private desk, current form, revision, document list, pending flag and latest filing feedback |
+| `office_document` | `{id}` | One issued Markdown document for this seat |
+| `office_submit` | `{tick, revision, signed:true, form, alongside?}` | Submit an office action first, followed by up to 23 other actions, as the immutable plan |
+
+The [Farm Office](worlds/farm-office.md) requires `setup.office`. Its screen is also returned as structured content. The embedded application uses the same authenticated calls through its host. A changed document count invalidates the revision. The Worker rejects a stale first filing before committing a new plan. Identical retries still succeed. At execution each filing checks the revision at that point in action order. Semantic failures appear in the private receipts and consume the plan. Private `officeDocument` events identify new records. `history` preserves each filing result beyond the desk's one-frame feedback window.
 
 The initial tick is 0. First call `catalog` and `observe`. For example, submit the following batch for an otherwise uncommitted seat at tick 0 in the classic scenario. For a custom world, first check its sites, routes, facilities and inventory.
 
@@ -39,7 +44,7 @@ After two advances the eight flour units should be in that depot. A client sleep
 
 ## Clock and replay
 
-The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.5.0`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
+The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.6.0`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
 
 ```json
 {
@@ -65,7 +70,7 @@ import { replay } from "./src/engine.ts"
 const state = Effect.runSync(replay(log))
 ```
 
-**Compatibility.** Earlier worlds are read-only under 0.5.0. History and privileged log export remain available. To continue or exactly replay them, use `f1e3cd7` for 0.4.0, `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
+**Compatibility.** Earlier worlds are read-only under 0.6.0. History and privileged log export remain available. To continue or exactly replay them, use `e4318c6` for 0.5.0, `f1e3cd7` for 0.4.0, `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
 
 ## Order within a boundary
 
@@ -76,7 +81,7 @@ const state = Effect.runSync(replay(log))
 5. Take buyer cash and hold seller proceeds until the configured settlement tick (default t+2). External parties have a separate offsetting account. There is no spending against an uncollected receivable. Freight service pays at dispatch. For `ship`, specify the origin in `site` and the destination in `to`. A sole outgoing route can be inferred. A truck leaves the origin and is busy for the route duration plus one tick under a road delay. It parks at the destination. The classic routes take two ticks before delays. Cargo moves one edge and keeps its remaining shelf life. Each additional leg needs its own dispatch.
 6. Clear each futures series in declaration order using available cash after spot debits. A completed offset can release funds for the next series.
 7. Charge powered cooling and age stored lots, accrue interest and release mature claims. Age goods in transit before delivery. Apply crop uptake and heat exposure, finish jobs and release capacity. Fresh output enters after aging.
-8. Mark futures on daily boundaries, release expiring collateral once and publish the next reference values. Advance the clock and commit the snapshot and events together.
+8. Mark futures on daily boundaries, release expiring collateral once and process office notices, inspections and expirations, then publish the next reference values. Advance the clock and commit the snapshot and events together.
 
 ## Markets and clearing
 
@@ -135,6 +140,6 @@ The [catalog](src/domain/catalog.ts) defines goods, recipes and facilities. In t
 - **Water.** Outdoor crops use a synthetic bucket. Of each withdrawal 85 percent reaches the plot, with overflow counted as runoff. A seasonally varying rain draw replenishes the store. Demand uses a sinusoidal canopy factor and heat multiplier. Limited storage reduces uptake. Saleable output depends on cumulative uptake relative to demand. The response form draws on [FAO 56, chapter 8](https://www.fao.org/4/x0490e/x0490e0e.htm). The coefficient 1.25 is a pilot choice for these processes and has no general orchard interpretation. A paid inspection returns an observation with error up to 5 percent of capacity, timestamped before that interval's growth. Repeating the same probe at the same time shares its noise.
 - **Storage.** Lot lifetime is expressed in quarter-ticks. Ambient time consumes four units each tick, heat consumes six and active refrigeration consumes one. Fertilizer ages at ambient rate without refrigeration or heat acceleration. Each chiller protects 40 eligible units in order of earliest expiry and costs 65 cents per powered tick when enabled and funded. Refrigeration is a simplified state transition, not a food safety model.
 - **Exchange.** External depth is finite per tick. Each site's product pressure responds to net outside fills and recovers over time. Peer transfers preserve local ownership totals and never move the outside reference. Physical settlement, hedging and input consumption follow the [market rules](worlds/markets.md).
-- **Finance.** Borrowing creates cash and an equal debt obligation. Interest accrues at a configurable nominal annual rate (default 10 percent) over 1,460 ticks. Fractional cents carry forward. Interest can take debt above the firm’s borrowing limit (default 120,000 cents). Repayment requires available funds and cannot exceed debt. The computational ceiling is 10¹⁵ cents of debt per firm. Any excess interest is waived and reported privately as `interestLimit`. There is no forced liquidation, insurance or insolvency administrator.
+- **Finance.** Borrowing creates cash and an equal debt obligation. Interest accrues at a configurable nominal annual rate (default 10 percent) over 1,460 ticks. Fractional cents carry forward. Interest can take debt above the firm’s borrowing limit (default 120,000 cents). Repayment requires available funds and cannot exceed debt. The computational ceiling is 10¹⁵ cents of debt per firm. Any excess interest is waived and reported privately as `interestLimit`. There is no forced liquidation or insolvency administrator. Optional cereal cover pays only on an approved filing.
 
 The pilot has no built-in definition of success. The ledger guards free cash, restricted collateral, pending settlement and the outside account together. Checking this identity does not validate prices, investor behavior or the physical response of a real farm.

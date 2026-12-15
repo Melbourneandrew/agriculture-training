@@ -129,13 +129,9 @@ function fill(book: Book, seat: number, e: Event) {
 }
 
 function expense(e: Event): unknown {
+  if (["officeFee", "soilSample", "fertilizer", "refuel", "repair", "maintenance"].includes(e.kind))
+    return e.cents
   switch (e.kind) {
-    case "soilSample":
-    case "fertilizer":
-    case "refuel":
-    case "repair":
-    case "maintenance":
-      return e.cents
     case "pump":
     case "measurement":
     case "cooling":
@@ -147,7 +143,14 @@ function expense(e: Event): unknown {
   }
 }
 
+function postAward(book: Book, seat: number, e: Event) {
+  if (!amount(e.cents) || e.due !== book.next + 2) return false
+  book.residual.post("outside", -e.cents)
+  book.residual.post(claim(seat, book.next + 2), e.cents)
+  return true
+}
 function sales(book: Book, seat: number, e: Event) {
+  if (e.kind === "indemnity") return postAward(book, seat, e)
   if (e.kind === "fill") return fill(book, seat, e)
   if (e.kind === "settlement") {
     if (e.due !== book.next || !amount(e.cents)) return false
@@ -186,7 +189,7 @@ function post(book: Book, e: Event) {
   if (book.principal[seat] === undefined) return false
   const b = book.residual
   if (["futureFill", "futureMark"].includes(e.kind)) return postClearing(b, e, seat)
-  if (["freight", "fill", "settlement"].includes(e.kind)) return sales(book, seat, e)
+  if (["freight", "fill", "settlement", "indemnity"].includes(e.kind)) return sales(book, seat, e)
   switch (e.kind) {
     case "executed":
       return executed(book, seat, e)

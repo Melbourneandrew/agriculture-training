@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "acreworld",
+  "build": { "command": "npm run bundle", "watch_dir": "ui" },
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
   "main": "src/runtime/worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],

@@ -1,3 +1,4 @@
+import { filing } from "./office/types.ts"
 import { Schema } from "effect"
 
 export const goods = [
@@ -189,6 +190,7 @@ export type Offer = typeof traded.Type
 const truck = positive(1_000_000_000)
 const plotAddress = { site, asset: Schema.Literals(["field", "orchard"]), slot: index(3) }
 const actionSchema = Schema.Union([
+  filing,
   Schema.Struct({
     type: Schema.Literal("irrigate"),
     job: positive(1_000_000_000),
@@ -244,7 +246,7 @@ export const planSchema = Schema.Struct({
 })
 export type Action = typeof actionSchema.Type
 export type Plan = typeof planSchema.Type
-export const rulesVersion = "acreworld/0.5.0"
+export const rulesVersion = "acreworld/0.6.0"
 export const catalog = {
   rulesVersion,
   goods,

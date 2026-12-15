@@ -2,7 +2,13 @@
 
 A persistent agricultural economy for people, programs and learning agents. The clock runs even when nobody acts. Each tick changes the world and produces receipts. The experimenter supplies any objective, reward or stopping rule.
 
-**Start with [the combined design](research/synthesis.md)** or run the three-firm example below. This is a headless research prototype using Effect TypeScript, Cloudflare Workers, a SQLite-backed Durable Object per world and MCP over HTTP. All economic and physical coefficients in the pilot are synthetic. The historical studies inform design and scenarios. No model has been fit to those data.
+**Start with [the combined design](research/synthesis.md)** or run the three-firm example below. The headless engine and embedded Farm Office are research prototypes using Effect TypeScript, Cloudflare Workers, a SQLite-backed Durable Object per world and MCP over HTTP. All economic and physical coefficients in the pilot are synthetic. The historical studies inform design and scenarios. No model has been fit to those data.
+
+## Operate the farm office
+
+Open [Claim](worlds/claim.yaml) with `npm run open -- worlds/claim.yaml` after [starting the local Worker](#run-mcp-locally). Call `office_open` through the same MCP connection used for planting and trade. Review the terms, calibrate and program a yield monitor, buy cover, report a loss, correct a scale ticket and reconcile production. The office provides an embedded form in MCP Apps hosts and structured fields plus Markdown records in text clients.
+
+To compare three filing histories without a server, run `npm ci` and `npm run office`. The [walkthrough](worlds/farm-office.md) explains how an identical harvest leads to three different bank balances. See the [equipment and insurance research](research/harvest-instruments.md) and [interface atlas](research/interface/atlas.md) for sources and design decisions.
 
 ## Run a market experiment
 
@@ -64,7 +70,7 @@ In the second terminal, create three seats with seed 73. The helper returns an M
 npm run open -- 3 73
 ```
 
-Alternatively, use `npm run open -- worlds/estuary.yaml` to create a world from a file. Each invocation selects a fresh world. Existing worlds on rulesets 0.1.0, 0.2.0, 0.3.0 and 0.4.0 remain pinned to their original engines. See [replay and compatibility](PROTOCOL.md#clock-and-replay).
+Alternatively, use `npm run open -- worlds/estuary.yaml` to create a world from a file. Each invocation selects a fresh world. Existing worlds on rulesets 0.1.0, 0.2.0, 0.3.0, 0.4.0 and 0.5.0 remain pinned to their original engines. See [replay and compatibility](PROTOCOL.md#clock-and-replay).
 
 Supply the printed URL and one seat's token to a Streamable HTTP MCP client. Keep the admin credential out of agents. [Connection instructions, actions and tick order](PROTOCOL.md) include a Codex example. Use `catalog`, `observe`, `submit_plan` and `history`. After submitting a plan, run one step or a sequence of 96 steps spaced 2,500 milliseconds apart.
 
@@ -131,5 +137,5 @@ The Worker uses the [binding and migration](wrangler.jsonc) for a fresh SQLite-b
 
 ### Scope of the prototype
 
-Each world has 1–12 businesses, 1–32 locations, up to 256 directed routes, eleven goods, up to 24 cash-settled futures series, ten asset types and ten production recipes. Goods carry remaining life. Facilities, trucks, shared water, delayed settlement, noisy paid readings, spoilage, outside demand and interest can constrain operations. A mill, merchant or hauler can operate without growing anything. More detailed research proposals such as leases, crop-specific phenology, household labor, insurance, default cascades, bilateral forward contracts and calibrated infrastructure networks remain outside this version. Real farm decisions need independent evidence at the appropriate scale.
+Each world has 1–12 businesses, 1–32 locations, up to 256 directed routes, eleven goods, up to 24 cash-settled futures series, ten asset types and ten production recipes. Goods carry remaining life. Facilities, trucks, shared water, delayed settlement, noisy paid readings, spoilage, outside demand and interest can constrain operations. A mill, merchant or hauler can operate without growing anything. More detailed research proposals such as leases, crop-specific phenology, household labor, multi-season insurance, default cascades, bilateral forward contracts and calibrated infrastructure networks remain outside this version. Real farm decisions need independent evidence at the appropriate scale.
 

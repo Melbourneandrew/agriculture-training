@@ -1,6 +1,6 @@
 {
   "name": "acreworld",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "type": "module",
   "private": true,
   "engines": {
@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "wrangler dev --local",
     "build": "wrangler deploy --dry-run --outdir dist",
-    "check": "npm run typecheck && npm run lint && npm run check:effect && npm run check:boundaries && npm run check:skills && npm run format:check",
+    "bundle": "node scripts/bundle-office.ts",
+    "check": "npm run bundle && npm run typecheck && npm run lint && npm run check:effect && npm run check:boundaries && npm run check:skills && npm run format:check",
     "test": "node --test test/*.test.ts",
     "smoke": "node --env-file-if-exists=.dev.vars scripts/smoke.ts",
     "simulate": "node scripts/simulate.ts",
@@ -17,15 +18,16 @@
     "clock": "node --env-file=.dev.vars scripts/operator.ts clock",
     "research": "uv run ruff check studies && uv run mypy studies",
     "world": "node scripts/world.ts",
-    "format:check": "prettier --check src scripts test eslint.config.mjs .dependency-cruiser.cjs",
-    "lint": "eslint src scripts test --max-warnings=0",
-    "typecheck": "tsc --noEmit",
+    "format:check": "prettier --check src scripts test ui eslint.config.mjs .dependency-cruiser.cjs",
+    "lint": "eslint src scripts test ui --max-warnings=0",
+    "typecheck": "tsc --noEmit && tsc -p ui",
     "check:effect": "effect-language-service diagnostics --project tsconfig.json --strict --severity error,warning",
-    "check:boundaries": "depcruise src scripts test --config .dependency-cruiser.cjs",
+    "check:boundaries": "depcruise src scripts test ui --config .dependency-cruiser.cjs",
     "check:skills": "skills-lint --profile spec .agents/skills",
     "rotation": "node scripts/rotation.ts",
     "harvest": "node scripts/harvest.ts",
-    "profile": "node scripts/profile.ts"
+    "profile": "node scripts/profile.ts",
+    "office": "node scripts/office.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
@@ -38,8 +40,10 @@
     "@effect/language-service": "0.87.5",
     "@eslint/js": "10.0.1",
     "@melbourneandrew/skills-lint": "1.4.0",
+    "@modelcontextprotocol/ext-apps": "1.7.5",
     "@types/node": "24.19.5",
     "dependency-cruiser": "18.9.1",
+    "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",

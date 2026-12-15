@@ -1,5 +1,6 @@
 // Exercise the public HTTP and MCP boundaries of one disposable local world.
 import { plans as harvestPlans } from "./harvest-plan.ts"
+import { forms, plant } from "./office-plan.ts"
 import { trace } from "./roundtrip-plan.ts"
 import { readWorld } from "./definition.ts"
 import assert from "node:assert/strict"
@@ -11,6 +12,7 @@ import {
   advance,
   initialize,
   observe,
+  officeScreen,
   materialize,
   replay as replayWorld,
   type Plan,
@@ -368,6 +370,26 @@ async function marketReplay() {
     await Promise.all([grower.close(), mill.close()])
   }
 }
+async function officeReplay() {
+  const { id, tokens } = created.parse(await admin("/worlds", readWorld("worlds/claim.yaml"), 201))
+  const root = "/worlds/" + id
+  const grower = new Client({ name: "grower", version: "1" })
+  try {
+    await connect(grower, root, tokens[0])
+    await verifyOffice(grower)
+    await fileSeason(grower, root)
+    const screen = await call(grower, "office_open")
+    assert.equal(screen?.status, "paid")
+    assert.equal(screen.cashCents, 15500)
+    const replayed = Effect.runSync(replayWorld(await admin(root + "/log")))
+    assert.deepEqual(await call(grower, "observe"), observe(replayed, 0))
+    assert.deepEqual(screen, officeScreen(replayed, 0, "desk", false))
+    console.log("Local farm office, private records and settlement replay passed at tick 460.")
+  } finally {
+    await grower.close()
+  }
+}
+await officeReplay()
 await marketReplay()
 await rotationReplay()
 await physicalReplay()
@@ -381,4 +403,33 @@ try {
   )
 } finally {
   await Promise.all([first.close(), second.close()])
+}
+
+async function verifyOffice(grower: Client) {
+  const uri = "ui://acreworld/farm-office-v1.html"
+  const meta = (await grower.listTools()).tools.find((tool) => tool.name === "office_open")?._meta
+  assert.equal(meta?.["ui/resourceUri"], uri)
+  const resource = (await grower.readResource({ uri })).contents[0]
+  assert.equal(resource?.mimeType, "text/html;profile=mcp-app")
+  assert("text" in resource && resource.text.includes("<script>"))
+  const doc = await grower.callTool({ name: "office_document", arguments: { id: "s0-terms" } })
+  assert.match(textBlock.parse(doc.content)[0].text, /^# Cereal yield cover/)
+  await call(grower, "office_document", { id: "s1-terms" }, true)
+}
+async function fileSeason(grower: Client, root: string) {
+  const schedule = forms("logger")
+  for (let tick = 0; tick < 460; tick++) {
+    const form = schedule.get(tick)
+    if (form) {
+      const screen = await call(grower, "office_open", { page: form.page })
+      assert(screen && screen.page === form.page && screen.tick === tick && screen.pending === false)
+      const input = { form, tick, revision: screen.revision, signed: true }
+      await call(grower, "office_submit", { ...input, revision: 0 }, true)
+      await call(grower, "office_submit", input)
+      assert.equal((await call(grower, "office_submit", input))?.duplicate, true)
+      assert.equal((await call(grower, "office_open"))?.pending, true)
+    }
+    if (tick === 8) await call(grower, "submit_plan", { tick, actions: [plant] })
+    await step(root, tick)
+  }
 }

@@ -71,14 +71,14 @@ export function feedCrop(w: World, j: Job) {
   nutrition(p.soil, j, crop, w.tick)
 }
 
-export function harvest(w: World, j: Job, potential: number) {
+export function harvest(w: World, j: Job, potential: number, retained = 1) {
   const crop = cropName(j)
   if (!crop) return Math.floor(potential)
   const p = plotFor(w, j)
   if (!p) throw new Error("Missing harvest plot")
   const n = p.soil.cropNGrams / soilRules.crops[crop].demand
   const bearing = p.orchard ? orchardFactor(p.orchard) : 1
-  const quantity = Math.floor(Math.min(potential, n * recipe(crop).yield) * bearing)
+  const quantity = Math.floor(Math.min(potential, n * recipe(crop).yield) * bearing * retained)
   returnResidue(p.soil, crop, quantity)
   if (p.orchard) harvestOrchard(p.orchard, j.demand > 0 ? j.actual / j.demand : 0)
   p.history.push({ tick: w.tick + 1, crop, quantity })

@@ -1,5 +1,7 @@
 # Architecture decision record · an open simulation with a small core
 
+See the [0.6 Farm Office](../worlds/farm-office.md) for the implementation, the [equipment study](../research/harvest-instruments.md) for primary sources and the [interface atlas](../research/interface/atlas.md) for interaction design.
+
 ## Design studies after 0.4
 
 - [Operating the farm office](farm-office.md) connects programmable harvest equipment, evidence, forms, insurance and warehouse finance.

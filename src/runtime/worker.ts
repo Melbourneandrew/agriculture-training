@@ -5,6 +5,7 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js"
 import { Effect, Schema } from "effect"
 import { z } from "zod"
+import { registerOffice } from "./office.ts"
 import { exportLog } from "./export.ts"
 import { decodeStart, rulesVersion } from "../engine.ts"
 import type { Env, WorldStore } from "./storage.ts"
@@ -141,6 +142,7 @@ function tools(world: World, seat: number): McpServer {
     },
     ({ tick, actions }) => invoke(() => world.submit(seat, tick, actions)),
   )
+  registerOffice(server, world, seat)
   return server
 }
 

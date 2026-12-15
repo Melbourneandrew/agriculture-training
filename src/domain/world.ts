@@ -1,3 +1,4 @@
+import type { Office } from "./office/types.ts"
 import { pool } from "./margin.ts"
 import type { Plot } from "./plot-state.ts"
 import type { WaterBudget } from "./hydrology.ts"
@@ -6,6 +7,7 @@ import type { Machine } from "./equipment.ts"
 import type { Manifest } from "./setup.ts"
 import { goods, life, type Asset, type Good, type Recipe, type Site } from "./catalog.ts"
 export interface Lot {
+  originJob?: number
   good: Good
   quantity: number
   remaining: number
@@ -59,6 +61,7 @@ export interface World {
   seed: number
   tick: number
   firms: Firm[]
+  offices: Office[]
   events: Event[]
   plots: Plot[]
   jobs: Job[]

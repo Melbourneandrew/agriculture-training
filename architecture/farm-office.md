@@ -1,6 +1,6 @@
 # Operating the farm office
 
-Design proposal against [Acreworld 0.5](https://github.com/Melbourneandrew/acreworld/tree/e4318c6). The example uses a fictional insurer and synthetic terms. No new commands, browser service or policy are live in this revision.
+Design proposal against [Acreworld 0.5](https://github.com/Melbourneandrew/acreworld/tree/e4318c6). The example uses a fictional insurer and synthetic terms. The [0.6 implementation](../worlds/farm-office.md) now provides one connected workflow in an embedded MCP App. The broader proposal below remains a design study. The executable case has one external insurer, one policy per seat, two measurements and no second title transfer. Its terms and timing take precedence over examples below.
 
 ## What the participant has to build
 

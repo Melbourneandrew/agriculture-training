@@ -1,8 +1,18 @@
 import { Effect, Schema } from "effect"
+import { officeTerms, termsIssue } from "./office/types.ts"
 import { fleetRules } from "./fleet-rules.ts"
 import { orchardRules } from "./orchard.ts"
 import { definition } from "../core/kernel.ts"
-import { assets, goods, life, rulesVersion, scenarioSchema, site, type Scenario } from "./catalog.ts"
+import {
+  recipe,
+  assets,
+  goods,
+  life,
+  rulesVersion,
+  scenarioSchema,
+  site,
+  type Scenario,
+} from "./catalog.ts"
 
 const range = (min: number, max: number) =>
   Schema.Int.check(Schema.isBetween({ minimum: min, maximum: max }))
@@ -146,6 +156,7 @@ export const worldSchema = definition(
   rulesVersion,
   Schema.Struct({
     climate: Schema.optionalKey(climate),
+    office: Schema.optionalKey(officeTerms),
     indices: Schema.optionalKey(Schema.Array(priceIndex).check(Schema.isMaxLength(goods.length))),
     futures: Schema.optionalKey(Schema.Array(future).check(Schema.isMaxLength(24))),
     fertilizerSource: Schema.optionalKey(Schema.Literals(["direct", "inventory"])),
@@ -173,7 +184,12 @@ function problem(s: Setup): string | undefined {
   const ids = s.sites.map((x) => x.id)
   if (ids.includes("constructor")) return "Reserved site name"
   if (s.water.initial > s.water.capacity) return "Initial water exceeds capacity"
-  return checkMarkets(s) ?? checkSites(s, ids) ?? checkFirms(s, ids)
+  return (
+    (s.office && termsIssue(s.office, recipe("cereal").ticks)) ??
+    checkMarkets(s) ??
+    checkSites(s, ids) ??
+    checkFirms(s, ids)
+  )
 }
 function checkMarkets(s: Setup) {
   if (

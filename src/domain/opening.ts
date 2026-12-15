@@ -1,3 +1,4 @@
+import { openOffice } from "./office/records.ts"
 import { Effect } from "effect"
 import { createPlots } from "./plot-state.ts"
 import { emptyWaterBudget } from "./hydrology.ts"
@@ -69,6 +70,7 @@ function fromDefinition(validated: Manifest): World {
   const w: World = {
     initial,
     plots: createPlots(setup),
+    offices: setup.firms.flatMap((_, seat) => (setup.office ? [openOffice(setup.office, seat)] : [])),
     trucks: [],
     waterBudget: emptyWaterBudget(),
     version: rulesVersion,

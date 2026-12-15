@@ -12,11 +12,15 @@ npm run clock -- 4 1000
 
 The validator materializes a world in memory, prints the compiled JSON digest and exits. No Worker or key is required for validation. Opening sends validated JSON to the authenticated Worker. The server revalidates it and creates new seat credentials. Editing YAML later cannot mutate a running instance. Never commit a participant secret, private deal or a hidden intervention to a repository visible to the participants in that experiment.
 
+### Equipment, paperwork and losses
+
+[Claim](claim.yaml) enables `setup.office`. Its [walkthrough and configuration](farm-office.md) cover one regional hail event, a programmable recorder, private documents and a single-season policy per firm. Omit the block to disable this case.
+
 ## Smallest useful definition
 
 ```yaml
 version: 1
-ruleset: acreworld/0.5.0
+ruleset: acreworld/0.6.0
 seed: 17
 setup:
   water: {initial: 20, capacity: 40}
@@ -143,7 +147,7 @@ These are proposed inputs. The current loader deliberately rejects them until th
 | Machinery | Opening odometer, maintenance interval, part inventory, owner-installed program | Reconcile custody, exclusive use and service obligations |
 | Trade | Order queues, contract positions, basis references, bid validity, export windows | Reserve offered cash or stock and preserve price-time priority |
 | Freight | Trucks already in transit, driver hours, route progress, cargo title, remaining cooling | One physical cargo, one custodian, one origin and one possible arrival |
-| Finance | Security interests, maturity ladder, credit covenants, guarantees, insurance | Validate every claim against its counterparty and priority before opening |
+| Finance | Security interests, maturity ladder, credit covenants, guarantees, multi-season insurance | Validate every claim against its counterparty and priority before opening |
 | People | Labor calendars, crew qualifications, households, cash needs, cooperative membership | No double-booked people or implicit free labor |
 | Information | Sensor location, calibration drift, failure history, observation rights, private reports | No seed or future data exposed through catalog, replay or diagnostics |
 | Circular flows | Saleable co-products, recoverable fractions, waste and disposal obligations | Balance conserved mass or energy through every cycle |

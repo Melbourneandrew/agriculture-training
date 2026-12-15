@@ -11,7 +11,7 @@
     "ruleset": {
       "type": "string",
       "enum": [
-        "acreworld/0.5.0"
+        "acreworld/0.6.0"
       ]
     },
     "seed": {
@@ -76,6 +76,78 @@
               "maximum": 1460
             }
           },
+          "additionalProperties": false
+        },
+        "office": {
+          "type": "object",
+          "properties": {
+            "enrollThrough": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "plantThrough": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "hailTick": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 10500
+            },
+            "hailLossBps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "premiumCents": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "inspectionCents": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "priceCents": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "guaranteeKg": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 140
+            },
+            "noticeTicks": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "claimTicks": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 240
+            },
+            "ticketCorrection": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enrollThrough",
+            "plantThrough",
+            "hailTick",
+            "hailLossBps",
+            "premiumCents",
+            "inspectionCents",
+            "priceCents",
+            "guaranteeKg",
+            "noticeTicks",
+            "claimTicks",
+            "ticketCorrection"
+          ],
           "additionalProperties": false
         },
         "indices": {

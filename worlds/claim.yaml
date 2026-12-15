@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=./world.schema.json
+# Synthetic shortfall after regional hail. Two identical, independently insured fields.
+version: 1
+ruleset: acreworld/0.6.0
+seed: 82
+setup:
+  office:
+    enrollThrough: 7
+    plantThrough: 12
+    hailTick: 300
+    hailLossBps: 5000
+    premiumCents: 900
+    inspectionCents: 350
+    priceCents: 180
+    guaranteeKg: 100
+    noticeTicks: 4
+    claimTicks: 9
+    ticketCorrection: true
+  climate: {rainBps: 10000, heatBps: 0, outageBps: 0}
+  water: {initial: 120, capacity: 120}
+  sites: [{id: north}]
+  routes: []
+  firms:
+    - cashCents: 24000
+      depots:
+        - site: north
+          assets: [{asset: field, count: 1}]
+    - cashCents: 24000
+      depots:
+        - site: north
+          assets: [{asset: field, count: 1}]

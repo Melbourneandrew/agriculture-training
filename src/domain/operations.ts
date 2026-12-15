@@ -1,3 +1,5 @@
+import { file } from "./office/case.ts"
+import { damageFactor, planting, weigh } from "./office/season.ts"
 import { fleetAction, moveTrucks, addTruck } from "./fleet.ts"
 import { ready, newPlot } from "./plot-state.ts"
 import { manage, progressPlots, feedCrop, harvest } from "./plots.ts"
@@ -34,6 +36,10 @@ function selectSlot(w: World, f: Firm, a: Command<"start">) {
   const eligible = r.asset === "orchard" ? (slot: number) => ready(w, f.seat, a.site, slot) : undefined
   return reserveSlot(w, f, a.site, r.asset, r.ticks, a.slot, eligible)
 }
+function justBound(w: World, seat: number, a: Command<"start">, slot: number) {
+  const c = w.offices[seat]?.cover
+  return a.recipe === "cereal" && c?.bound === w.tick && a.site === c.site && slot === c.slot
+}
 function start(w: World, f: Firm, a: Command<"start">): Outcome {
   const depot = at(f, a.site),
     r = recipe(a.recipe)
@@ -41,6 +47,7 @@ function start(w: World, f: Firm, a: Command<"start">): Outcome {
   if (issue) return issue
   const slot = selectSlot(w, f, a)
   if (slot === undefined) return "no eligible slot, check availability, condition and maturity"
+  if (justBound(w, f.seat, a, slot)) return "Plant on a later tick after binding"
   if (f.cash < r.cents) return "working capital"
   const withdrawal = a.water ?? r.water
   if (w.water < withdrawal) return "water unavailable"
@@ -64,6 +71,7 @@ function start(w: World, f: Firm, a: Command<"start">): Outcome {
   startWater(w, job, withdrawal)
   recordInput(w, job)
   w.jobs.push(job)
+  planting(w, job)
   return undefined
 }
 
@@ -99,6 +107,7 @@ function isFleetAction(a: Direct) {
   return a.type === "ship" || a.type === "reposition" || a.type === "refuel" || a.type === "repair"
 }
 export function operate(w: World, f: Firm, a: Direct): Outcome {
+  if (a.type === "office") return file(w, f, a)
   if (a.type === "sample_soil" || a.type === "fertilize") return manage(w, f, a)
   if (a.type === "inspect" || a.type === "irrigate") return tend(w, f, a)
   if (a.type === "service") return service(w, f, a)
@@ -173,9 +182,15 @@ function process(w: World, next: number): void {
     if (j.due > next) return true
     finishWater(w, j)
     const factor = j.demand ? Math.max(0, 1 - 1.25 * (1 - j.actual / j.demand)) : 1
-    const amount = harvest(w, j, r.yield * factor * (1 - (0.45 * j.stress) / r.ticks))
+    const amount = harvest(
+      w,
+      j,
+      r.yield * factor * (1 - (0.45 * j.stress) / r.ticks),
+      damageFactor(w, j),
+    )
     recordOutput(w, j, amount)
-    if (amount) at(firm(w, j.owner), j.site).stock.push(lot(r.good, amount))
+    if (amount) at(firm(w, j.owner), j.site).stock.push({ ...lot(r.good, amount), originJob: j.id })
+    weigh(w, j, amount)
     w.events.push({
       seat: j.owner,
       kind: "output",
