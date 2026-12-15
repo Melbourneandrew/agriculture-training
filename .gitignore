@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+dist/
+tmp/
+.DS_Store
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.agent-sources/
