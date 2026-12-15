@@ -1,0 +1,228 @@
+import { recipe } from "./catalog.ts"
+import { plotFor, type Plot } from "./plot-state.ts"
+import type { Job, World } from "./world.ts"
+
+// Private flows over the most recent interval, in synthetic water units.
+// Basin storage and withdrawals are integer-valued. Root stores are continuous.
+export function emptyWaterBudget() {
+  return {
+    inflow: 0,
+    overflow: 0,
+    planting: 0,
+    irrigation: 0,
+    processUse: 0,
+    conveyanceLoss: 0,
+    irrigationRunoff: 0,
+    fieldRain: 0,
+    rainRunoff: 0,
+    evapotranspiration: 0,
+    idleEvaporation: 0,
+  }
+}
+export type WaterBudget = ReturnType<typeof emptyWaterBudget>
+
+export function fillBasin(w: World, rain: number, dry: boolean): number {
+  const { capacity, catchment = 1 } = w.initial.setup.water
+  w.waterBudget = emptyWaterBudget()
+  const b = w.waterBudget
+  b.inflow = (rain + Number(!dry)) * catchment
+  b.overflow = Math.max(0, w.water + b.inflow - capacity)
+  const added = b.inflow - b.overflow
+  w.water += added
+  return added
+}
+
+export function outdoor(j: Job): boolean {
+  const asset = recipe(j.recipe).asset
+  return asset === "field" || asset === "orchard"
+}
+
+function capacity(p: Plot) {
+  return recipe(p.asset === "field" ? "cereal" : "picking").water
+}
+
+// Job and plot never both hold the same water. A probe has to resolve custody.
+export function soilMoisture(w: World, p: Plot): number {
+  const active = w.jobs.find(
+    (j) =>
+      j.owner === p.owner &&
+      j.site === p.site &&
+      j.slot === p.slot &&
+      recipe(j.recipe).asset === p.asset,
+  )
+  return active?.moisture ?? p.moisture
+}
+
+function plotOf(w: World, j: Job): Plot {
+  const p = plotFor(w, j)
+  if (!p) throw new Error("Missing outdoor plot")
+  return p
+}
+
+function applyWater(w: World, j: Job, n: number) {
+  const applied = n * 0.85
+  const retained = Math.min(applied, recipe(j.recipe).water - j.moisture)
+  j.moisture += retained
+  w.waterBudget.conveyanceLoss += n - applied
+  w.waterBudget.irrigationRunoff += applied - retained
+}
+
+// The caller debits the basin. Existing moisture is available before a top-up.
+// Indoor water is consumed at the process boundary, without an implied return.
+export function startWater(w: World, j: Job, withdrawal = recipe(j.recipe).water): void {
+  if (!outdoor(j)) {
+    w.waterBudget.processUse += withdrawal
+    j.moisture = 0
+    return
+  }
+  const p = plotOf(w, j)
+  j.moisture = p.moisture
+  p.moisture = 0
+  w.waterBudget.planting += withdrawal
+  applyWater(w, j, withdrawal)
+}
+
+export function irrigate(w: World, j: Job, n: number): void {
+  w.water -= n
+  w.waterBudget.irrigation += n
+  applyWater(w, j, n)
+}
+
+// Precipitation over a plot and inflow over the catchment are independent inputs.
+function wet(w: World, moisture: number, cap: number) {
+  const rain = w.climate.rain * cap * 0.004
+  const total = moisture + rain
+  w.waterBudget.fieldRain += rain
+  w.waterBudget.rainRunoff += Math.max(0, total - cap)
+  return Math.min(cap, total)
+}
+
+export function rainOnField(w: World, j: Job): number {
+  return wet(w, j.moisture, recipe(j.recipe).water)
+}
+
+function evaporationLimit(w: World, cap: number) {
+  return cap * (w.climate.heat ? 0.002 : 0.001)
+}
+
+// Call before harvest. Occupied plots receive rain only through crop growth.
+export function idleWater(w: World): void {
+  const occupied = new Set(w.jobs.filter(outdoor).map((j) => plotOf(w, j)))
+  for (const p of w.plots) {
+    if (occupied.has(p)) continue
+    const cap = capacity(p)
+    const available = wet(w, p.moisture, cap)
+    const evaporated = Math.min(available, evaporationLimit(w, cap))
+    w.waterBudget.idleEvaporation += evaporated
+    p.moisture = available - evaporated
+  }
+}
+
+export function finishWater(w: World, j: Job): void {
+  if (!outdoor(j)) return
+  plotOf(w, j).moisture = j.moisture
+  j.moisture = 0
+}
+
+function basinReceipts(w: World, cut: number): boolean {
+  const b = w.waterBudget
+  let removed = 0
+  let pumped = 0
+  let added = 0
+  for (const e of w.events) {
+    if (e.kind === "waterCut") removed += Number(e.removed)
+    if (e.kind === "pump") pumped += Number(e.withdrawn)
+    if (e.kind === "weather") added += Number(e.waterAdded)
+  }
+  return removed === cut && pumped === b.irrigation && added === b.inflow - b.overflow
+}
+
+function basinBalances(before: World, after: World): boolean {
+  const { inflow, overflow, processUse, planting, irrigation } = after.waterBudget
+  const { capacity } = before.initial.setup.water
+  const full = before.water + inflow
+  if (overflow !== Math.max(0, full - capacity)) return false
+  let available = full - overflow
+  for (const e of before.initial.setup.interventions ?? []) {
+    if (e.type === "waterCut" && e.tick === before.tick) {
+      available -= Math.floor((available * e.percent) / 100)
+    }
+  }
+  return (
+    basinReceipts(after, full - overflow - available) &&
+    Number.isSafeInteger(after.water) &&
+    after.water >= 0 &&
+    after.water === available - processUse - planting - irrigation
+  )
+}
+
+function stored(w: World): number {
+  const idle = w.plots.reduce((sum, p) => sum + p.moisture, 0)
+  return w.jobs.reduce((sum, j) => sum + j.moisture, idle)
+}
+
+function uptake(w: World): number {
+  return w.jobs.reduce((sum, j) => sum + j.actual, 0)
+}
+
+function close(a: number, b: number): boolean {
+  // Allow round-off across thousands of concurrent jobs. No tolerance on basin debits.
+  return Math.abs(a - b) <= 1e-8 + 1e-12 * Math.max(Math.abs(a), Math.abs(b))
+}
+
+function validStores(w: World) {
+  if (!w.plots.every((p) => p.moisture >= 0 && p.moisture <= capacity(p))) return false
+  const occupied = new Set<Plot>()
+  for (const j of w.jobs) {
+    const cap = outdoor(j) ? recipe(j.recipe).water : 0
+    if (!(j.moisture >= 0 && j.moisture <= cap)) return false
+    if (!outdoor(j)) continue
+    const p = plotFor(w, j)
+    if (!p || p.moisture !== 0 || occupied.has(p)) return false
+    occupied.add(p)
+  }
+  return true
+}
+
+function address(p: Plot): string {
+  return [p.owner, p.site, p.asset, p.slot].join("/")
+}
+
+// A global balance alone would accept equal and opposite errors on fallow plots.
+// Exclude slots active on either side, including those just harvested.
+function idleBalances(before: World, after: World) {
+  const active = new Set<string>()
+  for (const j of [...before.jobs, ...after.jobs]) {
+    if (outdoor(j)) active.add([j.owner, j.site, recipe(j.recipe).asset, j.slot].join("/"))
+  }
+  const prior = new Map(before.plots.map((p) => [address(p), p.moisture]))
+  let loss = 0
+  for (const p of after.plots) {
+    const key = address(p)
+    if (active.has(key)) continue
+    const cap = capacity(p)
+    const wet = Math.min(cap, (prior.get(key) ?? 0) + after.climate.rain * cap * 0.004)
+    const expected = Math.max(0, wet - evaporationLimit(after, cap))
+    if (!close(p.moisture, expected)) return false
+    loss += wet - expected
+  }
+  return close(loss, after.waterBudget.idleEvaporation)
+}
+
+export function verifyWater(before: World, after: World): boolean {
+  const b = after.waterBudget
+  if (!Object.values(b).every((n) => Number.isFinite(n) && n >= 0)) return false
+  if (!basinBalances(before, after)) return false
+  if (!validStores(after) || !idleBalances(before, after)) return false
+  const expectedRain = after.plots.reduce((sum, p) => sum + after.climate.rain * capacity(p) * 0.004, 0)
+  if (!close(expectedRain, b.fieldRain)) return false
+  const incoming = stored(before) + b.planting + b.irrigation + b.fieldRain
+  const outgoing =
+    b.conveyanceLoss + b.irrigationRunoff + b.rainRunoff + b.evapotranspiration + b.idleEvaporation
+  if (!close(incoming, stored(after) + outgoing)) return false
+  const harvested = after.events.reduce(
+    (sum, e) => (e.kind === "output" ? sum + Number(e.waterUsed) : sum),
+    0,
+  )
+  return close(uptake(before) + b.evapotranspiration, uptake(after) + harvested)
+}

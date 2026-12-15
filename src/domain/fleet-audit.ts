@@ -1,5 +1,6 @@
-import { Balance } from "./core/balance.ts"
-import { fleetRules, type Truck } from "./fleet.ts"
+import { Balance } from "../core/balance.ts"
+import type { Truck } from "./fleet.ts"
+import { fleetRules } from "./fleet-rules.ts"
 import { grams } from "./materials.ts"
 import type { Event, Shipment, World } from "./world.ts"
 

@@ -1,11 +1,11 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { Effect } from "effect"
-import { rulesVersion, type Action } from "../src/catalog.ts"
+import { rulesVersion, type Action } from "../src/domain/catalog.ts"
 import { advance, materialize, type World } from "../src/engine.ts"
-import { validFleet } from "../src/fleet.ts"
-import { decodeManifest } from "../src/setup.ts"
-import { at, firm, quantity } from "../src/world.ts"
+import { validFleet } from "../src/domain/fleet-audit.ts"
+import { decodeManifest } from "../src/domain/setup.ts"
+import { at, firm, quantity } from "../src/domain/world.ts"
 
 function step(w: World, ...actions: Action[]) {
   return Effect.runSync(advance(w, [{ tick: w.tick, seat: 0, actions }]))

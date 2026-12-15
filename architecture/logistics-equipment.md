@@ -33,7 +33,7 @@ A strong test for overfitting to Space Race is to remove market prices, all rank
 
 ## 3. The minimum route schema and the path beyond it
 
-A starter graph needs site IDs and directed edges. This complete example uses the [0.2.0 setup schema](../src/setup.ts). There are three sites, two trucks belonging to one carrier, two businesses, no outside market and no agent programs. A business can move its fruit without there being an automatic buyer at the port.
+A starter graph needs site IDs and directed edges. This complete example uses the [0.2.0 setup schema](../src/domain/setup.ts). There are three sites, two trucks belonging to one carrier, two businesses, no outside market and no agent programs. A business can move its fruit without there being an automatic buyer at the port.
 
 ```yaml
 version: 1

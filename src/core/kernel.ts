@@ -25,16 +25,17 @@ export function draw(w: Clock, key: string): number {
 
 // Only compiled code defines the schedule. A rejected step leaves its input untouched.
 export function transition<State extends Clock, Input, Admitted, Failure>(rules: {
-  admit: (prior: State, input: Input) => Effect.Effect<Admitted, Failure>
+  admit: (prior: Readonly<State>, input: Input) => Effect.Effect<Admitted, Failure>
   execute: (draft: State, admitted: Admitted) => void
-  verify: (prior: State, next: State) => Effect.Effect<void, Failure>
+  verify: (prior: Readonly<State>, next: Readonly<State>) => Effect.Effect<void, Failure>
 }) {
   return Effect.fn("Kernel.step")(function* (prior: State, input: Input) {
-    const admitted = yield* rules.admit(prior, input)
+    const reference = structuredClone(prior)
+    const admitted = yield* rules.admit(reference, input)
     const draft = structuredClone(prior)
     rules.execute(draft, admitted)
     draft.tick = prior.tick + 1
-    yield* rules.verify(prior, draft)
+    yield* rules.verify(reference, draft)
     return draft
   })
 }

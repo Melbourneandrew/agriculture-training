@@ -1,13 +1,19 @@
 // Exercise the public HTTP and MCP boundaries of one disposable local world.
 import { trace } from "./roundtrip-plan.ts"
 import { readWorld } from "./definition.ts"
-import { materialize } from "../src/engine.ts"
 import assert from "node:assert/strict"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import { Effect } from "effect"
 import { z } from "zod"
-import { advance, initialize, observe, type Plan } from "../src/engine.ts"
+import {
+  advance,
+  initialize,
+  observe,
+  materialize,
+  replay as replayWorld,
+  type Plan,
+} from "../src/engine.ts"
 
 const base = new URL(process.env.BASE_URL ?? "http://127.0.0.1:8787")
 assert(["http:", "https:"].includes(base.protocol))
@@ -284,7 +290,9 @@ async function physicalReplay() {
     assert.equal(local.firms[0]?.cash, 7297)
     assert.equal(local.firms[0].depots.town?.stock[0]?.quantity, 8)
     assert.equal(local.firms[0].depots.mill?.machines.mill?.[0]?.activeTicks, 2)
-    const log = z.object({ initial: z.unknown(), steps: z.unknown() }).parse(await admin(root + "/log"))
+    const exported = await admin(root + "/log")
+    assert.deepEqual(Effect.runSync(replayWorld(exported)), local)
+    const log = z.object({ initial: z.unknown(), steps: z.unknown() }).parse(exported)
     assert.deepEqual(log.initial, spec)
     assert.deepEqual(
       log.steps,
@@ -295,6 +303,43 @@ async function physicalReplay() {
   }
 }
 
+async function rotationReplay() {
+  const spec = readWorld("worlds/rotation.yaml")
+  const { id, tokens } = created.parse(await admin("/worlds", spec, 201))
+  const root = "/worlds/" + id
+  const owner = new Client({ name: "grower", version: "1" })
+  const peer = new Client({ name: "observer", version: "1" })
+  try {
+    await Promise.all([connect(owner, root, tokens[0]), connect(peer, root, tokens[1])])
+    const site = "terrace"
+    const plot = { site, slot: 0, asset: "field" }
+    const actions = [
+      { type: "sample_soil", ...plot },
+      { type: "fertilize", ...plot, grams: 100 },
+      { type: "start", site, recipe: "pulse", water: 0, slot: 0 },
+      { type: "start", site, recipe: "picking", slot: 0 },
+    ]
+    await call(owner, "submit_plan", { tick: 0, actions })
+    // Cross the journal's 128-tick page boundary with a live crop.
+    for (let tick = 0; tick < 129; tick++) await step(root, tick)
+    await call(owner, "submit_plan", { tick: 129, actions: [{ type: "inspect", job: 1 }] })
+    await step(root, 129)
+    const snapshot = Effect.runSync(replayWorld(await admin(root + "/log")))
+    assert.equal(snapshot.tick, 130)
+    assert.equal(snapshot.jobs.length, 1)
+    assert(snapshot.jobs[0]?.reading)
+    const ownerView = observe(snapshot, 0)
+    assert(ownerView.plots[0]?.sample)
+    assert.deepEqual(await call(owner, "observe"), ownerView)
+    const peerView = await call(peer, "observe")
+    assert.deepEqual(peerView?.plots, [])
+    const frames = history.parse(await call(peer, "history", { after: 0, limit: 2 }))
+    assert(frames.ticks.every((frame) => frame.events.every((e) => e.seat === null)))
+  } finally {
+    await Promise.all([owner.close(), peer.close()])
+  }
+}
+await rotationReplay()
 await physicalReplay()
 await scenarioSmoke()
 const first = new Client({ name: "acreworld-borrower", version: "1" })
@@ -302,7 +347,7 @@ const second = new Client({ name: "acreworld-neighbor", version: "1" })
 try {
   await run(first, second)
   console.log(
-    "Local MCP checks passed for authorization, concurrency, freight and seven-tick physical replay.",
+    "Local MCP checks passed for authorization, concurrency, freight and 130-tick plot replay.",
   )
 } finally {
   await Promise.all([first.close(), second.close()])

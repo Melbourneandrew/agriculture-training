@@ -14,6 +14,12 @@ npm run world -- worlds/estuary.yaml
 
 The core reads a versioned document. Agricultural rules check its contents before tick zero. A separate [valuation helper](scripts/nev.ts) can report net economic value from a participant observation if the caller supplies an appraisal for every holding. Valuation never changes a world.
 
+## Run three seasons on the same land
+
+Run `npm run rotation` to advance [two fields and two orchards](worlds/rotation.yaml) through 4,380 six-hour ticks. The script prints private operator data once per plot per year. The two fields open with the same water and nitrogen. One grows cereal every year. The other starts with pulses. In year two the first field produces 23 cereal units and the second produces 128. A control that equalizes the stored resources before year two gives both fields 23. No bonus depends on the name of the previous crop.
+
+The younger orchard cannot bear fruit at opening. Its next two harvests produce 10 and 25 units. The established orchard produces 38, 39 and 40. This deliberately wet scenario isolates carryover. The numbers illustrate the rules and have no calibrated yield interpretation. See the [starting parameters](worlds/README.md#plots-and-perennial-stands), [model rationale](architecture/biological-precedents.md) and [architecture review](architecture/review.md).
+
 ## Follow a physical delivery
 
 ```sh
@@ -52,7 +58,7 @@ In the second terminal, create three seats with seed 73. The helper returns an M
 npm run open -- 3 73
 ```
 
-Alternatively, use `npm run open -- worlds/estuary.yaml` to create a world from a file. Each invocation selects a fresh world. Existing worlds on rulesets 0.1.0 and 0.2.0 remain pinned to their original engines. See [replay and compatibility](PROTOCOL.md#clock-and-replay).
+Alternatively, use `npm run open -- worlds/estuary.yaml` to create a world from a file. Each invocation selects a fresh world. Existing worlds on rulesets 0.1.0, 0.2.0 and 0.3.0 remain pinned to their original engines. See [replay and compatibility](PROTOCOL.md#clock-and-replay).
 
 Supply the printed URL and one seat's token to a Streamable HTTP MCP client. Keep the admin credential out of agents. [Connection instructions, actions and tick order](PROTOCOL.md) include a Codex example. Use `catalog`, `observe`, `submit_plan` and `history`. After submitting a plan, run one step or a sequence of 96 steps spaced 2,500 milliseconds apart.
 
@@ -108,16 +114,16 @@ Read [Space Race design lessons](research/precedent.md), [business models](resea
 ## Verification and Cloudflare target
 
 ```sh
-npm run check
+npm run check    # types, lint, Effect, dependency boundaries, skills and formatting
 npm test
 npm run smoke    # requires local wrangler dev
 npm run build    # Wrangler deployment dry run
 npm run research # requires uv
 ```
 
-The Worker uses the [binding and migration](wrangler.jsonc) for a fresh SQLite-backed Durable Object namespace. A hosted release requires a private `ADMIN_KEY` Worker secret. Local files are never production secrets. No deployment is performed by the build. Before exposing a shared service, add credential rotation, request quotas, journal pagination, retention controls and a tested state migration policy. Replay export currently buffers the entire command history. Snapshot size and time per step bound a single world.
+The Worker uses the [binding and migration](wrangler.jsonc) for a fresh SQLite-backed Durable Object namespace. A hosted release requires a private `ADMIN_KEY` Worker secret. Local files are never production secrets. No deployment is performed by the build. Before exposing a shared service, add credential rotation, request quotas, retention controls and a tested state migration policy. The Worker streams the journal in 128-tick pages. The local replay client still needs the full document in memory. Snapshot size and time per step bound a single world.
 
 ### Scope of the prototype
 
-Each world has 1–12 businesses, 1–32 locations, up to 256 directed routes, nine goods, ten asset types and nine production recipes. Goods carry remaining life. Facilities, trucks, shared water, delayed settlement, noisy paid readings, spoilage, outside demand and interest can constrain operations. A mill, merchant or hauler can operate without growing anything. More detailed research proposals such as leases, crop-specific phenology, household labor, insurance, default cascades, bilateral forward contracts and calibrated infrastructure networks remain outside this version. Real farm decisions need independent evidence at the appropriate scale.
+Each world has 1–12 businesses, 1–32 locations, up to 256 directed routes, ten goods, ten asset types and ten production recipes. Goods carry remaining life. Facilities, trucks, shared water, delayed settlement, noisy paid readings, spoilage, outside demand and interest can constrain operations. A mill, merchant or hauler can operate without growing anything. More detailed research proposals such as leases, crop-specific phenology, household labor, insurance, default cascades, bilateral forward contracts and calibrated infrastructure networks remain outside this version. Real farm decisions need independent evidence at the appropriate scale.
 

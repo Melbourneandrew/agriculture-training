@@ -5,20 +5,13 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js"
 import { Effect, Schema } from "effect"
 import { z } from "zod"
-import { classic, decodeManifest } from "./setup.ts"
-import { scenarioSchema } from "./catalog.ts"
+import { exportLog } from "./export.ts"
+import { decodeStart, rulesVersion } from "../engine.ts"
 import type { Env, WorldStore } from "./storage.ts"
 
 export { WorldStore } from "./storage.ts"
 
 type World = DurableObjectStub<WorldStore>
-const createInput = Schema.fromJsonString(
-  Schema.Struct({
-    seed: Schema.Int.check(Schema.isUint32()),
-    scenario: Schema.optionalKey(scenarioSchema),
-    participants: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 12 })),
-  }),
-)
 const stepInput = Schema.fromJsonString(Schema.Struct({ tick: Schema.Natural }))
 
 function json(value: unknown, status = 200, headers: Record<string, string> = {}): Response {
@@ -63,15 +56,7 @@ async function withInput<A>(
 async function create(request: Request, env: Env): Promise<Response> {
   const createBody = Schema.fromJsonString(Schema.Unknown)
   return withInput(request, createBody, async (body) => {
-    const definition = Effect.gen(function* () {
-      if (typeof body === "object" && body !== null && "version" in body)
-        return yield* decodeManifest(body)
-      const legacy = yield* Schema.decodeUnknownEffect(createInput, { onExcessProperty: "error" })(
-        JSON.stringify(body),
-      )
-      return classic(legacy.seed, legacy.participants, legacy.scenario)
-    })
-    const result = Effect.runSync(Effect.option(definition))
+    const result = Effect.runSync(Effect.option(decodeStart(body)))
     if (result._tag === "None") return json({ error: "Invalid world configuration" }, 400)
     const manifest = result.value,
       participants = manifest.setup.firms.length
@@ -108,7 +93,10 @@ async function invoke(call: () => Promise<unknown>): Promise<CallToolResult> {
 }
 
 function tools(world: World, seat: number): McpServer {
-  const server = new McpServer({ name: "acreworld", version: "0.3.0" })
+  const server = new McpServer({
+    name: "acreworld",
+    version: rulesVersion.split("/")[1] ?? rulesVersion,
+  })
   const readOnly = { readOnlyHint: true, openWorldHint: false }
   server.registerTool(
     "catalog",
@@ -192,7 +180,7 @@ function existing(
   const world = lookup(env, id)
   if (!world) return json({ error: "Invalid world" }, 400)
   if (route === "mcp") return mcp(request, world, token)
-  if (route === "log") return world.exportLog().then((log) => json(log))
+  if (route === "log") return exportLog(world)
   return withInput(request, stepInput, async ({ tick }) => {
     const status = await world.step(tick)
     return json(status, status.ok ? 200 : 409)

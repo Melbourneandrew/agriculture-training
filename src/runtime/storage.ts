@@ -1,9 +1,18 @@
 import { DurableObject } from "cloudflare:workers"
 import { Effect, Result } from "effect"
-import { advance, materialize, observe, parsePlan, type Plan, type World } from "./engine.ts"
-
-import { rulesVersion, type Scenario } from "./catalog.ts"
-import { publicCatalog, type Manifest } from "./setup.ts"
+import {
+  advance,
+  createWorld,
+  observe,
+  parsePlan,
+  type Plan,
+  type World,
+  rulesVersion,
+  type Scenario,
+  visibleEvents,
+  publicCatalog,
+  type Manifest,
+} from "../engine.ts"
 
 export interface Env {
   WORLDS: DurableObjectNamespace<WorldStore>
@@ -111,7 +120,9 @@ export class WorldStore extends DurableObject<Env> {
       if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) return reject(-1, "Invalid seed")
       if (!validSeats(keys) || keys.length !== manifest.setup.firms.length)
         return reject(-1, "Expected 1–12 distinct seat credentials")
-      const world = materialize(manifest)
+      const result = Effect.runSync(Effect.result(createWorld(manifest)))
+      if (Result.isFailure(result)) return reject(-1, "Invalid starting conditions")
+      const world = result.success
       this.#db.exec(
         "INSERT INTO district VALUES (1, ?, ?, ?, ?)",
         world.tick,
@@ -179,9 +190,7 @@ export class WorldStore extends DurableObject<Env> {
     )
     const ticks = rows.toArray().map(({ tick, events }) => ({
       tick,
-      events: (JSON.parse(events) as World["events"]).filter(
-        (event) => event.seat === null || event.seat === seat,
-      ),
+      events: visibleEvents(JSON.parse(events) as World["events"], seat),
     }))
     return { ok: true, tick: header.tick, ticks }
   }
@@ -212,33 +221,47 @@ export class WorldStore extends DurableObject<Env> {
     })
   }
 
-  // The ordered log retains empty ticks and excludes the current, unconsumed plans.
-  exportLog(): Reply<{
+  // The range is a committed prefix. A writer may advance between pages.
+  committedPlans(start: number, end: number): Plan[][] {
+    const header = this.#header()
+    if (
+      !header ||
+      !Number.isSafeInteger(start) ||
+      !Number.isSafeInteger(end) ||
+      start < 0 ||
+      end <= start ||
+      end > header.tick ||
+      end - start > 128
+    )
+      throw new RangeError("Invalid log range")
+    const steps = Array.from({ length: end - start }, (): Plan[] => [])
+    const rows = this.#db.exec<{ tick: number; plan: string }>(
+      "SELECT tick, plan FROM plans WHERE tick >= ? AND tick < ? ORDER BY tick, seat",
+      start,
+      end,
+    )
+    for (const row of rows) {
+      const step = steps[row.tick - start]
+      if (!step) throw new Error("Invalid stored tick")
+      step.push(JSON.parse(row.plan) as Plan)
+    }
+    return steps
+  }
+  logHeader(): Reply<{
     version: string
     seed: number
     participants: number
-    steps: Plan[][]
     initial?: Manifest
     scenario: Manifest["setup"]["interventions"]
   }> {
     const header = this.#header()
     if (!header) return reject(-1, "Unknown district")
-    const steps = Array.from({ length: header.tick }, (): Plan[] => [])
-    const rows = this.#db.exec<{ tick: number; plan: string }>(
-      "SELECT tick, plan FROM plans WHERE tick < ? ORDER BY tick, seat",
-      header.tick,
-    )
-    for (const row of rows) {
-      const step = steps[row.tick]
-      if (!step) throw new Error("Invalid stored tick")
-      step.push(JSON.parse(row.plan) as Plan)
-    }
     const world = this.#world()
     if (world.version === "acreworld/0.1.0") {
       const legacy = world as World & { scenario?: Scenario }
-      return { ok: true, ...header, version: world.version, scenario: legacy.scenario ?? [], steps }
+      return { ok: true, ...header, version: world.version, scenario: legacy.scenario ?? [] }
     }
     const { version, initial } = world
-    return { ok: true, ...header, version, initial, scenario: initial.setup.interventions ?? [], steps }
+    return { ok: true, ...header, version, initial, scenario: initial.setup.interventions ?? [] }
   }
 }

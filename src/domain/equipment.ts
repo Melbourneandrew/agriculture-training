@@ -34,10 +34,20 @@ function busy(w: World, seat: number, site: Site, asset: Asset, slot: number) {
 }
 
 // Pure selection. A successful start commits the reservation by adding the job.
-export function reserveSlot(w: World, f: Firm, site: Site, asset: Asset, ticks: number) {
+export function reserveSlot(
+  w: World,
+  f: Firm,
+  site: Site,
+  asset: Asset,
+  ticks: number,
+  requested?: number,
+  eligible?: (slot: number) => boolean,
+) {
   const machines = at(f, site).machines[asset] ?? []
   for (const [slot, m] of machines.entries()) {
     if (m.readyTick > w.tick || m.conditionBps < ticks * equipmentRules.wearBpsPerActiveTick) continue
+    if (requested !== undefined && requested !== slot) continue
+    if (eligible && !eligible(slot)) continue
     if (!busy(w, f.seat, site, asset, slot)) return slot
   }
   return undefined

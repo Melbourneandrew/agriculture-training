@@ -2,8 +2,8 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { Effect } from "effect"
 import { initialize, advance, observe } from "../src/engine.ts"
-import { verifyMaterials } from "../src/materials.ts"
-import { at, firm, remove } from "../src/world.ts"
+import { verifyMaterials } from "../src/domain/materials.ts"
+import { at, firm, remove } from "../src/domain/world.ts"
 
 await test("Conversion reconciles work in progress, residue, location and title even when total mass is unchanged", () => {
   const opening = initialize(47, 2)
@@ -22,7 +22,10 @@ await test("Conversion reconciles work in progress, residue, location and title 
   const finished = Effect.runSync(advance(running, []))
   const e = finished.events.find((x) => x.kind === "conversion")
   assert(e)
-  assert.deepEqual([e.inputGrams, e.boundaryGrams, e.outputGrams, e.residueGrams], [10000, 0, 8000, 2000])
+  assert.deepEqual(
+    [e.inputGrams, e.boundaryGrams, e.outputGrams, e.residueGrams],
+    [10000, 0, 8000, 2000],
+  )
   assert(!observe(finished, 1).events.some((x) => x.kind === "conversion"))
   assert(verifyMaterials(running, finished))
   e.residueGrams = 0

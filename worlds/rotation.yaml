@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=./world.schema.json
+# Two fields with equal starting resources. The first fruit stand has one year
+# of establishment left. The second is fully mature.
+version: 1
+ruleset: acreworld/0.4.0
+seed: 812
+setup:
+  climate: {rainBps: 10000, heatBps: 0, outageBps: 0}
+  water: {initial: 250, capacity: 250, catchment: 0}
+  sites: [{id: terrace, buildable: []}]
+  routes: []
+  firms:
+    - cashCents: 150000
+      depots:
+        - site: terrace
+          assets:
+            - {asset: field, count: 2}
+            - {asset: orchard, count: 2}
+          plots:
+            - {asset: field, slot: 0, moisture: 20, mineralNGrams: 2600, organicNGrams: 800}
+            - {asset: field, slot: 1, moisture: 20, mineralNGrams: 2600, organicNGrams: 800}
+            - {asset: orchard, slot: 0, orchard: {ageTicks: 1460}}
+            - {asset: orchard, slot: 1, orchard: {ageTicks: 5840}}
+    - cashCents: 20000
+      depots: []

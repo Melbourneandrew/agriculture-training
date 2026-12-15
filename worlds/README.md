@@ -4,7 +4,7 @@ Copy [Commons](commons.yaml) for a tiny two-party market, [Creamery](creamery.ya
 
 ```sh
 npm ci
-npm run world -- worlds/commons.yaml worlds/creamery.yaml worlds/estuary.yaml worlds/roundtrip.yaml
+npm run world -- worlds/commons.yaml worlds/creamery.yaml worlds/estuary.yaml worlds/roundtrip.yaml worlds/rotation.yaml
 # With the local Worker running and .dev.vars already configured
 npm run open -- worlds/estuary.yaml
 npm run clock -- 4 1000
@@ -16,7 +16,7 @@ The validator materializes a world in memory, prints the compiled JSON digest an
 
 ```yaml
 version: 1
-ruleset: acreworld/0.3.0
+ruleset: acreworld/0.4.0
 seed: 17
 setup:
   water: {initial: 20, capacity: 40}
@@ -78,7 +78,7 @@ Trucks move with their cargo and stay at the destination. Each onward leg requir
 | `finance.annualInterestBps` | Annual nominal rate, 0–10,000, default 1,000. Fractional cents carry across 1,460 ticks per year. |
 | `finance.settlementTicks` | Spot sale proceeds release after this many ticks, default 2. Applies to newly executed trades. |
 | `firms[].depots` | List initial nonempty positions by site. A missing position starts with empty capacity, no stock and no service offer. One entry per site. Every firm can trade at every site. |
-| `depots[].assets` | One line per asset type with `asset` and `count` from 1–4. Names come from the [catalog](../src/catalog.ts). |
+| `depots[].assets` | One line per asset type with `asset` and `count` from 1–4. Names come from the [catalog](../src/domain/catalog.ts). |
 | `assets[].conditionBps` | Optional list for stationary assets. One value per unit in slot order, 0–10,000. Default 10,000 each. |
 | `depots[].trucks` | Optional list with exactly one entry per truck counted in this depot's assets. Truck IDs follow firm, depot and truck list order starting at 1. |
 | `trucks[].tankLitres`, `fuelLitres` | Tank capacity 1–10,000 litres, default 300. Opening fill from zero to capacity. Default full. |
@@ -87,7 +87,24 @@ Trucks move with their cargo and stay at the destination. Each onward leg requir
 | `depots[].tariffCents` | Freight charge per unit at origin. Zero closes the service. Requires an idle truck to execute. |
 | `depots[].cooling` | Enable powered chilling from the first boundary. It still needs assets, cash and an operating grid. Default false. |
 
-The release limits are 1–32 sites, 0–256 routes, 1–12 firms, 64 KiB of YAML and 64 KiB of compiled JSON. These are input limits. Maximum sustained load needs separate testing. The [decoder](../src/setup.ts) checks reference integrity beyond the editor schema. Run `npm run world -- --schema` after editing those types. YAML 1.2 with a single document, string keys and plain data only. Reject unknown keys, duplicate keys, aliases, anchors, explicit tags and excessive nesting.
+The release limits are 1–32 sites, 0–256 routes, 1–12 firms, 64 KiB of YAML and 64 KiB of compiled JSON. These are input limits. Maximum sustained load needs separate testing. The [decoder](../src/domain/setup.ts) checks reference integrity beyond the editor schema. Run `npm run world -- --schema` after editing those types. YAML 1.2 with a single document, string keys and plain data only. Reject unknown keys, duplicate keys, aliases, anchors, explicit tags and excessive nesting.
+
+### Plots and perennial stands
+
+Each field or orchard creates one plot per asset slot. Use `firms[].depots[].plots` to override up to eight plots at that depot. [Rotation](rotation.yaml) runs two plots of each kind with identical regional weather. Run `npm run rotation` to see the operator trace. Participants receive a narrower [observation](../PROTOCOL.md#persistent-plots-in-040).
+
+| Plot key | Opening rule |
+|---|---|
+| `asset`, `slot` | Required. Address an existing `field` or `orchard` with a zero-based slot. No repeated addresses. |
+| `moisture` | Stored water, default 0. Capacity 30 on fields and 10 on orchards. |
+| `mineralNGrams`, `organicNGrams` | Each 0–100,000 grams. Defaults 3,200 and 1,000 respectively. |
+| `orchard.ageTicks` | 0–1,000,000. An existing orchard defaults to 5,840 ticks. Newly built stands start at zero. |
+| `orchard.reservesBps` | 0–10,000, default 10,000. A stand needs at least 2,500 to start picking. |
+| `orchard.recoveryTicks` | 0–1,424 remaining idle ticks, default 0. A positive value prevents picking. |
+
+Only orchard plots accept `orchard`. First bearing is at 2,920 ticks with 25% potential, rising linearly to full potential at 5,840. Reserves scale yield. A harvest consumes 4,200–7,000 reserve points depending on water stress and starts 1,424 ticks of recovery. Idle ticks restore three reserve points or one during heat. Machine service cannot accelerate that biological clock.
+
+For an experiment, change only the initial mineral nitrogen on one plot, then repeat with a different crop sequence. Compare the same crop at the same age. These synthetic plots omit soil layers and local weather. The orchard model only charges crop water demand during picking.
 
 ## Worked example · what changes if a payment is six hours late?
 
@@ -115,8 +132,8 @@ These are proposed inputs. The current loader deliberately rejects them until th
 | Domain | Proposed starting state | Required consistency check |
 |---|---|---|
 | Land | Polygon, area, tenure expiry, parcel use history, easements | An acre cannot be leased twice over the same interval without explicit common rights |
-| Soil | Horizon depth, texture, stored water, carbon pools and salinity | Water and material balances across layers and previous seasons |
-| Perennials | Age cohorts, prior harvest dates, bearing state, remaining establishment costs | Avoid granting mature yield to an unestablished planting |
+| Soil | Horizon depth, texture, layered water, carbon pools and salinity | Water and material balances across layers and previous seasons |
+| Perennials | Mixed-age cohorts, prior harvest dates, remaining establishment costs | Avoid granting mature yield to an unestablished planting |
 | Production in progress | Start date, stage, sunk inputs, cumulative stress, maintenance due | Link committed capacity, consumed stock and remaining work |
 | Animals and fisheries | Cohorts, age distribution, housing or tank capacity, committed collections | Reconcile opening animals, feed inventory, output and capacity |
 | Weather | Station or gridded record, start timestamp, joint regional shocks, forecast vintages | Only reveal data available as of the decision boundary |

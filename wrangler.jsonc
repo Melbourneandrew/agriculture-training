@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "acreworld",
-  "main": "src/worker.ts",
+  "main": "src/runtime/worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   // ADMIN_KEY is supplied as a Worker secret or in an ignored .dev.vars file.

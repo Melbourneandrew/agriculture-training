@@ -1,4 +1,4 @@
-import { Effect } from "effect"
+import { Effect, Schema } from "effect"
 import { parseDocument, visit } from "yaml"
 
 // Operator adapter only. Neither the runtime nor remote participants interpret YAML.
@@ -28,9 +28,14 @@ function parse(source: string): unknown {
   return doc.toJS({ maxAliasCount: 0 }) as unknown
 }
 
+export class InvalidYaml extends Schema.TaggedError<InvalidYaml>()("InvalidYaml", {
+  message: Schema.String,
+}) {}
+
 export function loadYaml<A, E>(source: string, decode: (input: unknown) => Effect.Effect<A, E>) {
   return Effect.try({
     try: () => parse(source),
-    catch: (cause) => (cause instanceof Error ? cause : new Error("Invalid YAML")),
+    catch: (cause) =>
+      new InvalidYaml({ message: cause instanceof Error ? cause.message : "Invalid YAML" }),
   }).pipe(Effect.flatMap(decode))
 }

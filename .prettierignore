@@ -1,0 +1,6 @@
+tmp
+.wrangler
+.venv
+.agent-sources
+dist
+node_modules

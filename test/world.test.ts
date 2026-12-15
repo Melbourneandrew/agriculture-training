@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { Effect } from "effect"
 import { initialize, advance, observe, type Plan, type World } from "../src/engine.ts"
-import { at, firm, money, quantity } from "../src/world.ts"
+import { at, firm, money, quantity } from "../src/domain/world.ts"
 
 function next(w: World, plans: Plan[] = []) {
   return Effect.runSync(advance(w, plans))

@@ -1,5 +1,5 @@
-// Optional participant-side accounting. This file has no runtime import of the simulator.
-import type { observe } from "../src/engine.ts"
+// Optional participant-side accounting. Uses the public participant contract only.
+import { rulesVersion, type observe } from "../src/engine.ts"
 
 type Observation = ReturnType<typeof observe>
 type Shipment = Observation["cargo"][number]
@@ -56,7 +56,7 @@ function deductAccrual(whole: number, numerator: number): number {
 }
 
 export function nev(view: Observation, marks?: Appraisal) {
-  if (view.version !== "acreworld/0.3.0") throw new RangeError("Unsupported accounting rules")
+  if (view.version !== rulesVersion) throw new RangeError("Unsupported accounting rules")
   if (marks && !marks.basis.trim()) throw new RangeError("Supply an appraisal basis")
   const { cash, receipts, debt, accrued } = view.firm
   if (!Number.isSafeInteger(accrued) || accrued < 0 || accrued >= denominator) {

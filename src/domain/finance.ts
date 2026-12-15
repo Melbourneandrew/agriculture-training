@@ -1,0 +1,229 @@
+import { Balance } from "../core/balance.ts"
+import { costs, recipe, type Action } from "./catalog.ts"
+import { terms } from "./terms.ts"
+import type { Event, Firm, World } from "./world.ts"
+
+// A computational limit on capitalized debt, far above every opening credit line.
+// Waive only the portion of new interest above the limit. Repayments resume headroom.
+// Keep this separate from any insolvency or default rule.
+export const financeRules = Object.freeze({
+  debtCeilingCents: 1_000_000_000_000_000,
+  interestDenominator: 10_000 * 1_460,
+})
+
+const divisor = BigInt(financeRules.interestDenominator)
+
+function accrual(debt: number, carried: number, bps: number) {
+  // Use integer arithmetic for the intermediate product. No bigint enters a snapshot.
+  const total = BigInt(debt) * BigInt(bps) + BigInt(carried)
+  const room = BigInt(financeRules.debtCeilingCents - debt) * divisor
+  const posted = total > room ? room : total
+  const waived = total - posted
+  return {
+    interest: Number(posted / divisor),
+    accrued: Number(posted % divisor),
+    waivedCents: Number(waived / divisor),
+    waivedRemainder: Number(waived % divisor),
+  }
+}
+
+export function settle(w: World, f: Firm, next: number): void {
+  const { annualInterestBps } = terms(w.initial.setup)
+  const charge = accrual(f.debt, f.accrued, annualInterestBps)
+  f.debt += charge.interest
+  f.accrued = charge.accrued
+  if (charge.interest) w.events.push({ seat: f.seat, kind: "interest", cents: charge.interest })
+  const { waivedCents, waivedRemainder } = charge
+  if (waivedCents || waivedRemainder)
+    w.events.push({ seat: f.seat, kind: "interestLimit", waivedCents, waivedRemainder })
+  f.receipts = f.receipts.filter((r) => {
+    if (r.due > next) return true
+    f.cash += r.cents
+    w.events.push({ seat: f.seat, kind: "settlement", due: r.due, cents: r.cents })
+    return false
+  })
+}
+
+function amount(x: unknown): x is number {
+  return typeof x === "number" && Number.isSafeInteger(x) && x >= 0
+}
+
+function validFirm(f: Firm, tick: number) {
+  return (
+    amount(f.cash) &&
+    amount(f.debt) &&
+    f.debt <= financeRules.debtCeilingCents &&
+    amount(f.accrued) &&
+    f.accrued < financeRules.interestDenominator &&
+    f.receipts.every((r) => amount(r.cents) && amount(r.due) && r.due > tick)
+  )
+}
+
+function cash(seat: number) {
+  return "cash/" + String(seat)
+}
+
+function claim(seat: number, due: number) {
+  return ["claim", seat, due].join("/")
+}
+
+function balances(b: Balance, w: World, sign: number) {
+  if (!Number.isSafeInteger(w.externalCash)) return false
+  b.post("outside", sign * w.externalCash)
+  for (const [seat, f] of w.firms.entries()) {
+    if (seat !== f.seat || !validFirm(f, w.tick)) return false
+    b.post(cash(seat), sign * f.cash)
+    for (const r of f.receipts) b.post(claim(seat, r.due), sign * r.cents)
+  }
+  return true
+}
+
+interface Book {
+  residual: Balance
+  principal: number[]
+  next: number
+  due: number
+}
+
+function outside(b: Balance, seat: number, cents: number) {
+  b.post(cash(seat), -cents)
+  b.post("outside", cents)
+}
+
+function executed(book: Book, seat: number, e: Event) {
+  // Only successful, schema-checked commands have an executed receipt.
+  const a = e.action as Action | undefined
+  if (!a) return false
+  if (a.type === "build") outside(book.residual, seat, costs[a.asset])
+  if (a.type === "start") outside(book.residual, seat, recipe(a.recipe).cents)
+  if (a.type === "borrow" || a.type === "repay") {
+    const prior = book.principal[seat]
+    if (prior === undefined || !amount(a.cents)) return false
+    const change = a.type === "borrow" ? a.cents : -a.cents
+    book.principal[seat] = prior + change
+    outside(book.residual, seat, -change)
+  }
+  return true
+}
+
+function valued(e: Event): e is Event & { cents: number } {
+  return amount(e.cents) && amount(e.price) && amount(e.units) && e.cents === e.price * e.units
+}
+
+function counterparty(e: Event, bought: boolean, seat: number, peer: number) {
+  const [buyer, seller] = bought ? [seat, peer] : [peer, seat]
+  return peer === -1 ? "outside" : ["trade", buyer, seller, e.site, e.good].join("/")
+}
+
+function fill(book: Book, seat: number, e: Event) {
+  const peer = e.counterparty
+  if (peer !== -1 && !amount(peer)) return false
+  if (!valued(e)) return false
+  const bought = e.side === "buy"
+  if (!bought && (e.side !== "sell" || e.due !== book.due)) return false
+  const offset = counterparty(e, bought, seat, peer)
+  const delta = bought ? -e.cents : e.cents
+  book.residual.post(bought ? cash(seat) : claim(seat, book.due), delta)
+  book.residual.post(offset, -delta)
+  return true
+}
+
+function expense(e: Event): unknown {
+  switch (e.kind) {
+    case "soilSample":
+    case "fertilizer":
+    case "refuel":
+    case "repair":
+    case "maintenance":
+      return e.cents
+    case "pump":
+    case "measurement":
+    case "cooling":
+      return e.fee
+    case "departure":
+      return e.cost
+    default:
+      return 0
+  }
+}
+
+function sales(book: Book, seat: number, e: Event) {
+  if (e.kind === "fill") return fill(book, seat, e)
+  if (e.kind === "settlement") {
+    if (e.due !== book.next || !amount(e.cents)) return false
+    book.residual.post(claim(seat, book.next), -e.cents)
+    book.residual.post(cash(seat), e.cents)
+    return true
+  }
+  if (!amount(e.client) || !amount(e.fee)) return false
+  // Only freight posts the transfer. Booking is the client's mirror receipt.
+  book.residual.post(cash(e.client), -e.fee)
+  book.residual.post(cash(seat), e.fee)
+  return true
+}
+
+function postInterest(b: Balance, seat: number, e: Event) {
+  if (e.kind === "interest") {
+    if (!amount(e.cents) || !e.cents) return false
+    b.post("interest/" + String(seat), e.cents)
+    return true
+  }
+  if (!amount(e.waivedCents) || !amount(e.waivedRemainder)) return false
+  if (!e.waivedCents && !e.waivedRemainder) return false
+  b.post("waived/" + String(seat), e.waivedCents)
+  b.post("fraction/" + String(seat), e.waivedRemainder)
+  return true
+}
+
+function post(book: Book, e: Event) {
+  const seat = e.seat
+  if (seat === null) return true
+  if (book.principal[seat] === undefined) return false
+  const b = book.residual
+  if (["freight", "fill", "settlement"].includes(e.kind)) return sales(book, seat, e)
+  switch (e.kind) {
+    case "executed":
+      return executed(book, seat, e)
+    case "interest":
+    case "interestLimit":
+      return postInterest(b, seat, e)
+    default: {
+      const cents = expense(e)
+      if (!amount(cents)) return false
+      if (cents) outside(b, seat, cents)
+      return true
+    }
+  }
+}
+
+function debts(book: Book, before: World, after: World) {
+  const bps = terms(before.initial.setup).annualInterestBps
+  for (const f of after.firms) {
+    const p = book.principal[f.seat]
+    const prev = before.firms[f.seat]
+    if (!prev || !amount(p) || p > financeRules.debtCeilingCents) return false
+    if (prev.creditLimitCents !== f.creditLimitCents) return false
+    const charge = accrual(p, prev.accrued, bps)
+    if (f.debt !== p + charge.interest || f.accrued !== charge.accrued) return false
+    book.residual.post("interest/" + String(f.seat), -charge.interest)
+    book.residual.post("waived/" + String(f.seat), -charge.waivedCents)
+    book.residual.post("fraction/" + String(f.seat), -charge.waivedRemainder)
+  }
+  return true
+}
+
+// Each firm's cash and each maturity must clear individually. A peer transfer
+// cancels in the global balance even if posted to the wrong firm's account.
+export function verifyFinance(before: World, after: World): boolean {
+  if (before.firms.length !== after.firms.length || after.tick !== before.tick + 1) return false
+  const residual = new Balance()
+  const book: Book = {
+    residual,
+    principal: before.firms.map((f) => f.debt),
+    next: after.tick,
+    due: before.tick + terms(before.initial.setup).settlementTicks,
+  }
+  if (!balances(residual, before, 1) || !balances(residual, after, -1)) return false
+  for (const e of after.events) if (!post(book, e)) return false
+  return debts(book, before, after) && residual.balanced()
+}

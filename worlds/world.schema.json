@@ -11,7 +11,7 @@
     "ruleset": {
       "type": "string",
       "enum": [
-        "acreworld/0.3.0"
+        "acreworld/0.4.0"
       ]
     },
     "seed": {
@@ -147,11 +147,12 @@
                         "greens",
                         "fish",
                         "fruit",
-                        "juice"
+                        "juice",
+                        "pulses"
                       ]
                     },
                     "minItems": 1,
-                    "maxItems": 9
+                    "maxItems": 10
                   },
                   "priceBps": {
                     "type": "integer",
@@ -291,6 +292,68 @@
                     "site": {
                       "type": "string"
                     },
+                    "plots": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "asset": {
+                            "type": "string",
+                            "enum": [
+                              "field",
+                              "orchard"
+                            ]
+                          },
+                          "slot": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 3
+                          },
+                          "moisture": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 30
+                          },
+                          "mineralNGrams": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100000
+                          },
+                          "organicNGrams": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100000
+                          },
+                          "orchard": {
+                            "type": "object",
+                            "properties": {
+                              "ageTicks": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000000
+                              },
+                              "reservesBps": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 10000
+                              },
+                              "recoveryTicks": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1424
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "asset",
+                          "slot"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 8
+                    },
                     "trucks": {
                       "type": "array",
                       "items": {
@@ -345,7 +408,8 @@
                               "greens",
                               "fish",
                               "fruit",
-                              "juice"
+                              "juice",
+                              "pulses"
                             ]
                           },
                           "quantity": {
@@ -365,7 +429,7 @@
                         ],
                         "additionalProperties": false
                       },
-                      "maxItems": 9
+                      "maxItems": 10
                     },
                     "assets": {
                       "type": "array",

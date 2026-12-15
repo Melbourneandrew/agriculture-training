@@ -3,11 +3,11 @@ import { readFileSync } from "node:fs"
 import test from "node:test"
 import { Effect } from "effect"
 import { loadYaml } from "../src/core/yaml.ts"
-import { decodeManifest } from "../src/setup.ts"
+import { decodeManifest } from "../src/domain/setup.ts"
 import { advance, materialize, observe, type Plan } from "../src/engine.ts"
 import { readWorld } from "../scripts/definition.ts"
 import { nev } from "../scripts/nev.ts"
-import { at, firm, quantity } from "../src/world.ts"
+import { at, firm, quantity } from "../src/domain/world.ts"
 
 await test("World creation fails closed on unknown keys, ambiguous configuration and broken references", () => {
   const text = readFileSync("worlds/estuary.yaml", "utf8")
@@ -15,8 +15,8 @@ await test("World creation fails closed on unknown keys, ambiguous configuration
   assert.equal(decode(text).setup.firms.length, 3)
   for (const bad of [
     text + "\nseed: 1",
-    text.replace("tariffCents: 12","trucks: [{tankLitres: 5, fuelLitres: 6}]"),
-    text.replace("tariffCents: 12","trucks: []"),
+    text.replace("tariffCents: 12", "trucks: [{tankLitres: 5, fuelLitres: 6}]"),
+    text.replace("tariffCents: 12", "trucks: []"),
     text.replace("asset: field, count: 1", "asset: field, count: 1, conditionBps: [0, 1]"),
     text + "\nreward: 1",
     text.replace("from: ridge", "from: atlantis"),

@@ -1,5 +1,7 @@
 # Physical accounting in Acreworld 0.3
 
+> This record covers 0.3. The [0.4 review](review.md) and [plot protocol](../PROTOCOL.md#persistent-plots-in-040) describe the updated soil stores, nutrient accounting and harvest behavior.
+
 Each tick has to explain where goods went, what changed hands, what capacity was occupied and what each machine consumed. This is a consistency model. The coefficients are synthetic, including the relation between a market unit and its mass. No inference about the yields, prices or fuel efficiency of a real operation follows from passing a balance check.
 
 ## Try a seven-tick delivery
@@ -25,7 +27,7 @@ The [kernel](../src/core/kernel.ts) works on a draft. The [agricultural transiti
 
 ### Goods and transformations
 
-[Materials](../src/materials.ts) uses the reusable [integer balance](../src/core/balance.ts). Each stock account is identified by owner, depot or truck, and product. Opening mass plus recorded changes minus closing mass must be exactly zero for each account. Peer transfers must also cancel across counterparties. The global balance includes work in progress and goods in transit. A sale can change title without moving the lot. A shipment can change custody without transferring title.
+[Materials](../src/domain/materials.ts) uses the reusable [integer balance](../src/core/balance.ts). Each stock account is identified by owner, depot or truck, and product. Opening mass plus recorded changes minus closing mass must be exactly zero for each account. Peer transfers must also cancel across counterparties. The global balance includes work in progress and goods in transit. A sale can change title without moving the lot. A shipment can change custody without transferring title.
 
 - A job removes the recipe's required inputs and keeps their mass in process until completion. Jobs have identities and due ticks. Inputs are unavailable for resale.
 - At completion, input grams plus the recipe's fixed external allowance equal saleable output grams plus residual grams. The allowance is declared ahead of actual yield and the residual cannot be negative. The model does not create an inventory of saleable byproducts. Residue and spoiled stock leave the goods ledger.
@@ -34,7 +36,7 @@ The [kernel](../src/core/kernel.ts) works on a draft. The [agricultural transiti
 
 ### Water
 
-[Hydrology](../src/hydrology.ts) balances the basin in whole model units. Opening storage plus catchment inflow minus overflow, ordered water cuts, planting withdrawals, irrigation and indoor process use must equal closing storage. Rain directly on crops is a separate input over planted area.
+[Hydrology](../src/domain/hydrology.ts) balances the basin in whole model units. Opening storage plus catchment inflow minus overflow, ordered water cuts, planting withdrawals, irrigation and indoor process use must equal closing storage. Rain directly on crops is a separate input over planted area.
 
 Root stores use continuous quantities. Opening moisture plus planting, irrigation and field rain equals closing moisture, conveyance loss, irrigation and rainfall runoff, evapotranspiration and water remaining when a job ends. The sum is checked with a small numerical tolerance. The store ends with the crop. There is no persistence of soil moisture into the next planting yet. Water units are independent of grams on the goods ledger.
 
@@ -42,13 +44,13 @@ Participants see the public weather, basin level and overflow. Operators can ins
 
 ### Stationary capacity
 
-[Equipment](../src/equipment.ts) addresses a unit by owner, site, asset type and zero-based slot. Construction appends a full-condition unit. A machine loses one basis point per active interval. Idle time causes no wear. A job reserves the first eligible slot for its whole duration. A chiller wears when powered, even if empty. An outage leaves it idle. A serviced unit is restored to 10,000 basis points at one cent per point and cannot operate during that interval.
+[Equipment](../src/domain/equipment.ts) addresses a unit by owner, site, asset type and zero-based slot. Construction appends a full-condition unit. A machine loses one basis point per active interval. Idle time causes no wear. A job reserves the first eligible slot for its whole duration. A chiller wears when powered, even if empty. An outage leaves it idle. A serviced unit is restored to 10,000 basis points at one cent per point and cannot operate during that interval.
 
 The checks reconcile wear and service with prior state, prevent reservations sharing a slot, and require sufficient condition to finish. For fields and orchards the slot represents operating capacity including supporting equipment. Its condition says nothing about soil or tree health. Partial derating, spare parts, crew constraints and random failures remain open.
 
 ### Freight and ownership
 
-The [fleet](../src/fleet.ts) and its [audit](../src/fleet-audit.ts) track each truck through construction, departure, transit and arrival. Trucks have persistent one-based IDs. A depot's truck count is a projection of parked assets. An in-transit truck has no parking site. [Optional valuation](../scripts/nev.ts) counts a truck once wherever it is and assigns cargo to its owner.
+The [fleet](../src/domain/fleet.ts) and its [audit](../src/domain/fleet-audit.ts) track each truck through construction, departure, transit and arrival. Trucks have persistent one-based IDs. A depot's truck count is a projection of parked assets. An in-transit truck has no parking site. [Optional valuation](../scripts/nev.ts) counts a truck once wherever it is and assigns cargo to its owner.
 
 - A dispatch requires the origin, a directed edge, a parked truck, enough cargo and cash, and enough fuel and condition for the entire trip including any delay. The route's unit and mass limits and the truck's payload limit all apply. Rejected bookings leave the cargo and money in place.
 - Route operating spend is separate from fuel. Empty repositioning costs the route's base charge. Loaded dispatch adds the per-unit charge. A hired carrier receives the posted tariff. Offering a tariff authorizes eligible bookings on **all** outgoing edges, including one-way trips. A zero tariff closes third-party service.

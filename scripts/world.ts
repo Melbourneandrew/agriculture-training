@@ -1,8 +1,7 @@
 import { writeFileSync } from "node:fs"
 import { createHash } from "node:crypto"
 import { Schema } from "effect"
-import { materialize } from "../src/engine.ts"
-import { worldSchema } from "../src/setup.ts"
+import { materialize, worldSchema } from "../src/engine.ts"
 import { readWorld } from "./definition.ts"
 
 const [arg, ...others] = process.argv.slice(2)

@@ -1,7 +1,6 @@
 /** Example client policies. None of these decisions are part of world physics. */
 import { Effect } from "effect"
-import { initialize, advance, observe, type World, type Plan } from "../src/engine.ts"
-import type { Action } from "../src/catalog.ts"
+import { initialize, advance, observe, type World, type Plan, type Action } from "../src/engine.ts"
 
 type View = ReturnType<typeof observe>
 type Client = (obs: View) => Action[]

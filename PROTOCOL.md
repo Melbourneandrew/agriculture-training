@@ -39,7 +39,7 @@ After two advances the eight flour units should be in that depot. A client sleep
 
 ## Clock and replay
 
-The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.3.0`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
+The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.4.0`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
 
 ```json
 {
@@ -56,18 +56,16 @@ The optional scenario has at most 24 dated events. A water cut removes the integ
 
 POST `/worlds/<id>/step` with `{"tick":0}` commits the transition from 0 to 1. The tick field is a precondition. Retrying a committed step returns the current tick with a duplicate flag. A request from the future fails. The local `clock` utility counts new commits, so a new invocation adds steps. A paused driver leaves the world unchanged. To operate continuously, run a separate driver at the cadence of the experiment. No remote timer is started automatically.
 
-GET `/worlds/<id>/log` is privileged and contains private submitted plans, seed, participant count, scenario and rules version. The entry at index t defines the plans consumed at t. Unsubmitted ticks appear as empty arrays. Exports exclude credentials and pending commands. For rulesets 0.2.0 and 0.3.0 the log includes the private starting definition in `initial`. Its seed alone cannot reproduce the economy. Use the matching revision and replay in order.
+GET `/worlds/<id>/log` is privileged and contains private submitted plans, seed, participant count, scenario and rules version. The entry at index t defines the plans consumed at t. Unsubmitted ticks appear as empty arrays. Exports exclude credentials and pending commands. From ruleset 0.2.0 onward the log includes the private starting definition in `initial`. Its seed alone cannot reproduce the economy. The Worker streams the committed prefix as one JSON document in pages of 128 ticks. Pass the parsed document to the matching revision. The 0.4 client checks the ruleset, envelope, nested fields, redundant metadata and tick count before returning a reconstructed world.
 
 ```ts
 import { Effect } from "effect"
-import { decodeManifest } from "./src/setup.ts"
-import { advance, materialize } from "./src/engine.ts"
+import { replay } from "./src/engine.ts"
 
-let state = materialize(Effect.runSync(decodeManifest(log.initial)))
-for (const plans of log.steps) state = Effect.runSync(advance(state, plans))
+const state = Effect.runSync(replay(log))
 ```
 
-**Compatibility.** Earlier worlds are read-only under 0.3.0. History and privileged log export remain available. To continue or exactly replay them, use `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
+**Compatibility.** Earlier worlds are read-only under 0.4.0. History and privileged log export remain available. To continue or exactly replay them, use `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
 
 ## Order within a boundary
 
@@ -78,7 +76,7 @@ for (const plans of log.steps) state = Effect.runSync(advance(state, plans))
 5. Take buyer cash and hold seller proceeds until the configured settlement tick (default t+2). External parties have a separate offsetting account. There is no spending against an uncollected receivable. Freight service pays at dispatch. For `ship`, specify the origin in `site` and the destination in `to`. A sole outgoing route can be inferred. A truck leaves the origin and is busy for the route duration plus one tick under a road delay. It parks at the destination. The classic routes take two ticks before delays. Cargo moves one edge and keeps its remaining shelf life. Each additional leg needs its own dispatch.
 6. Charge powered cooling and age stored lots, accrue interest and release mature claims. Age goods in transit before delivery. Apply crop uptake and heat exposure, finish jobs and release capacity. Fresh output enters after aging. Advance the clock and commit the snapshot and events together.
 
-## Physical actions in 0.3.0
+## Physical actions
 
 Read `catalog` for `unitGrams`, `boundaryGrams`, `fleetRules`, `equipmentRules`, directed routes and local service prices. Read `observe.trucks` for owned vehicles and `observe.firm.depots[site].machines` for stationary units. A machine's key is the asset type and zero-based slot within a depot. A truck ID is a positive integer. Public freight offers count parked, fueled vehicles with at least one tick of condition. A specific route may require more. `ship.truck` is optional and restricted to self-carriage. Hired service automatically selects the first eligible truck.
 
@@ -91,14 +89,29 @@ Read `catalog` for `unitGrams`, `boundaryGrams`, `fleetRules`, `equipmentRules`,
 
 See [physical accounting](architecture/physical-ledgers.md) for equations, receipt visibility and simplifications. A truck tariff applies to every outgoing route from that site. A third-party booking can therefore leave a vehicle at a site with no return road.
 
+## Persistent plots in 0.4.0
+
+A plot belongs to a seat, site, asset and zero-based machine slot. `observe.plots` shows only the owner's plots. The owner sees the harvest count and last eight crops, harvest ticks and quantities, the most recent sample if any, and orchard age, recovery and biological readiness. The exact nitrogen stocks, moisture and perennial reserves stay private to the operator. Readiness does not guarantee machine availability.
+
+| Action at the terrace in [Rotation](worlds/rotation.yaml) | Effect |
+|---|---|
+| `{"type":"start","site":"terrace","recipe":"pulse","slot":1,"water":0}` | Start a 448-tick field job using carried soil moisture and rainfall. Omit `water` to withdraw the full recipe amount. |
+| `{"type":"sample_soil","site":"terrace","asset":"field","slot":1}` | Pay 35 cents to estimate moisture and mineral nitrogen at execution. Errors are bounded by 5% of capacity and 100 g respectively. Repeated measurements on a plot in one tick share noise. |
+| `{"type":"fertilize","site":"terrace","asset":"field","slot":1,"grams":500}` | Apply 1–5,000 g of mineral nitrogen at 2 cents/g. Commands execute in order. Uptake is bounded each interval. |
+| `{"type":"start","site":"terrace","recipe":"picking","slot":1,"water":10}` | Pick for 36 ticks if the stand is ready and a usable machine is available. |
+
+`start.slot` selects a stationary unit. Outdoor `start.water` ranges from zero to 30 units on a field or 10 on an orchard. Crops inherit the plot store, and unused moisture returns to the plot at harvest. Idle plots continue receiving rain and losing water to evaporation.
+
+Moist plots release 1/4,000 of organic nitrogen per interval with fractional carry. Pulses fix a share of their water-supported demand. Grain, pulse and fruit remove nitrogen at harvest. Residue returns to the organic pool. Nitrogen is a constituent of wet mass, recorded separately to avoid double counting. See [the parameters and limits](worlds/README.md#plots-and-perennial-stands) and [biological precedents](architecture/biological-precedents.md).
+
 ## Physical and economic conventions
 
-The [catalog](src/catalog.ts) defines goods, recipes and facilities. In the classic scenario a firm opens with 180,000 cents, 20 grain units, 12 feed and 10 fruit at the valley location. Physical units are specific to each product. Conversion ratios describe saleable output, with waste and ancillary inputs outside the modeled boundary. The pilot allows construction at any permitted location up to four units of each type present per depot. Parking arriving trucks can exceed that count. Its immediate build rule abstracts away permitting, land acquisition and capital-project lead times. Productive cycles start on demand. Water is common, with priority rationing by execution order.
+The [catalog](src/domain/catalog.ts) defines goods, recipes and facilities. In the classic scenario a firm opens with 180,000 cents, 20 grain units, 12 feed and 10 fruit at the valley location. Physical units are specific to each product. Conversion ratios describe saleable output, with waste and ancillary inputs outside the modeled boundary. The pilot allows construction at any permitted location up to four units of each type present per depot. Parking arriving trucks can exceed that count. Its immediate build rule abstracts away permitting, land acquisition and capital-project lead times. Productive cycles start on demand. Water is common, with priority rationing by execution order.
 
-- **Production.** Build a compatible facility, then start a recipe. A job locks one machine, consumes its inputs and pays its operating bill. Outdoor grain takes 448 ticks. The orchard recipe represents a picking window on a productive orchard. Livestock, controlled environment and aquaculture use stylized batches. They are deliberately coarse.
-- **Water.** Grain and fruit use a synthetic bucket. Initial effective water is 85 percent of the recipe withdrawal. A seasonally varying rain draw replenishes the store. Demand uses a sinusoidal canopy factor and heat multiplier. Limited storage reduces uptake. Saleable output depends on cumulative uptake relative to demand. The response form draws on [FAO 56, chapter 8](https://www.fao.org/4/x0490e/x0490e0e.htm). The coefficient 1.25 is a pilot choice for both processes and has no general orchard interpretation. A paid inspection returns an observation with error up to 5 percent of capacity, timestamped before that interval's growth. Repeating the same probe at the same time shares its noise.
+- **Production.** Build a compatible facility, then start a recipe. A job locks one machine, consumes its inputs and pays its operating bill. Both grain and pulses take 448 ticks. The orchard recipe represents a picking window on a productive orchard. Livestock, controlled environment and aquaculture use stylized batches. They are deliberately coarse.
+- **Water.** Outdoor crops use a synthetic bucket. Of each withdrawal 85 percent reaches the plot, with overflow counted as runoff. A seasonally varying rain draw replenishes the store. Demand uses a sinusoidal canopy factor and heat multiplier. Limited storage reduces uptake. Saleable output depends on cumulative uptake relative to demand. The response form draws on [FAO 56, chapter 8](https://www.fao.org/4/x0490e/x0490e0e.htm). The coefficient 1.25 is a pilot choice for these processes and has no general orchard interpretation. A paid inspection returns an observation with error up to 5 percent of capacity, timestamped before that interval's growth. Repeating the same probe at the same time shares its noise.
 - **Storage.** Lot lifetime is expressed in quarter-ticks. Ambient time consumes four units each tick, heat consumes six and active refrigeration consumes one. Each chiller protects 40 units in order of earliest expiry and costs 65 cents per powered tick when enabled and funded. Refrigeration is a simplified state transition, not a food safety model.
 - **Exchange.** External quotes have finite depth. Shared product shocks affect all sites with outside quotes. External purchases by firms raise local quote pressure and external sales lower it by 12 basis points per unit, clipped to 3,000 in either direction. Pressure decays by a tenth per step with truncation toward zero. Outside demand is a boundary assumption. Peer transactions redistribute title and funds within the same economic region.
-- **Finance.** Borrowing creates cash and an equal debt obligation. Interest accrues at a configurable nominal annual rate (default 10 percent) over 1,460 ticks. Fractional cents carry forward. Interest can take debt above the firm’s borrowing limit (default 120,000 cents). Repayment requires available funds and cannot exceed debt. There is no forced liquidation, insurance or insolvency administrator.
+- **Finance.** Borrowing creates cash and an equal debt obligation. Interest accrues at a configurable nominal annual rate (default 10 percent) over 1,460 ticks. Fractional cents carry forward. Interest can take debt above the firm’s borrowing limit (default 120,000 cents). Repayment requires available funds and cannot exceed debt. The computational ceiling is 10¹⁵ cents of debt per firm. Any excess interest is waived and reported privately as `interestLimit`. There is no forced liquidation, insurance or insolvency administrator.
 
 The pilot has no built-in definition of success. The ledger guards cash plus pending settlement plus the outside account. Checking this identity does not validate prices, investor behavior or the physical response of a real farm.

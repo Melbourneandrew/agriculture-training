@@ -1,6 +1,6 @@
 {
   "name": "acreworld",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "private": true,
   "engines": {
@@ -9,14 +9,21 @@
   "scripts": {
     "dev": "wrangler dev --local",
     "build": "wrangler deploy --dry-run --outdir dist",
-    "check": "tsc --noEmit && eslint src scripts test",
+    "check": "npm run typecheck && npm run lint && npm run check:effect && npm run check:boundaries && npm run check:skills && npm run format:check",
     "test": "node --test test/*.test.ts",
     "smoke": "node --env-file-if-exists=.dev.vars scripts/smoke.ts",
     "simulate": "node scripts/simulate.ts",
     "open": "node --env-file=.dev.vars scripts/operator.ts open",
     "clock": "node --env-file=.dev.vars scripts/operator.ts clock",
     "research": "uv run ruff check studies && uv run mypy studies",
-    "world": "node scripts/world.ts"
+    "world": "node scripts/world.ts",
+    "format:check": "prettier --check src scripts test eslint.config.mjs .dependency-cruiser.cjs",
+    "lint": "eslint src scripts test --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "check:effect": "effect-language-service diagnostics --project tsconfig.json --strict --severity error,warning",
+    "check:boundaries": "depcruise src scripts test --config .dependency-cruiser.cjs",
+    "check:skills": "skills-lint --profile spec .agents/skills",
+    "rotation": "node scripts/rotation.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
@@ -26,12 +33,19 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261211.1",
+    "@effect/language-service": "0.87.5",
     "@eslint/js": "10.0.1",
+    "@melbourneandrew/skills-lint": "1.4.0",
     "@types/node": "24.19.5",
+    "dependency-cruiser": "18.9.1",
     "eslint": "10.17.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
     "wrangler": "4.173.1"
+  },
+  "exports": {
+    ".": "./src/engine.ts",
+    "./yaml": "./src/core/yaml.ts"
   }
 }

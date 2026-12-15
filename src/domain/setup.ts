@@ -1,18 +1,8 @@
 import { Effect, Schema } from "effect"
-import { unitGrams, boundaryGrams } from "./materials.ts"
-import { fleetRules } from "./fleet.ts"
-import { equipmentRules } from "./equipment.ts"
-import { definition } from "./core/kernel.ts"
-import {
-  assets,
-  goods,
-  life,
-  rulesVersion,
-  scenarioSchema,
-  site,
-  catalog,
-  type Scenario,
-} from "./catalog.ts"
+import { fleetRules } from "./fleet-rules.ts"
+import { orchardRules } from "./orchard.ts"
+import { definition } from "../core/kernel.ts"
+import { assets, goods, life, rulesVersion, scenarioSchema, site, type Scenario } from "./catalog.ts"
 
 const range = (min: number, max: number) =>
   Schema.Int.check(Schema.isBetween({ minimum: min, maximum: max }))
@@ -38,8 +28,23 @@ const vehicle = Schema.Struct({
   payloadGrams: Schema.optionalKey(range(1, 1000000000)),
   conditionBps: risk,
 })
+const openingPlot = Schema.Struct({
+  asset: Schema.Literals(["field", "orchard"]),
+  slot: range(0, 3),
+  moisture: Schema.optionalKey(Schema.Finite.check(Schema.isBetween({ minimum: 0, maximum: 30 }))),
+  mineralNGrams: Schema.optionalKey(range(0, 100000)),
+  organicNGrams: Schema.optionalKey(range(0, 100000)),
+  orchard: Schema.optionalKey(
+    Schema.Struct({
+      ageTicks: Schema.optionalKey(range(0, 1000000)),
+      reservesBps: risk,
+      recoveryTicks: Schema.optionalKey(range(0, orchardRules.recoveryTicks)),
+    }),
+  ),
+})
 const facility = Schema.Struct({
   site,
+  plots: Schema.optionalKey(Schema.Array(openingPlot).check(Schema.isMaxLength(8))),
   trucks: Schema.optionalKey(Schema.Array(vehicle).check(Schema.isMaxLength(4))),
   tariffCents: Schema.optionalKey(range(0, 10000)),
   cooling: Schema.optionalKey(Schema.Boolean),
@@ -170,10 +175,28 @@ function checkEquipment(d: typeof facility.Type) {
   }
   return undefined
 }
+function exceedsOrchardCapacity(x = 0) {
+  return x > 10
+}
+function checkPlots(d: typeof facility.Type) {
+  const plots = d.plots ?? []
+  for (const p of plots) {
+    const slots = d.assets?.find((a) => a.asset === p.asset)
+    if (!slots || p.slot >= slots.count) return "Unknown plot slot"
+    if (p.asset === "field" && p.orchard) return "Orchard state on a field"
+    if (p.asset === "orchard" && exceedsOrchardCapacity(p.moisture))
+      return "Moisture exceeds orchard capacity"
+  }
+  return unique(
+    plots.map((p) => p.asset + String(p.slot)),
+    "plot",
+  )
+}
 function checkDepot(d: typeof facility.Type) {
   if (d.stock?.some((l) => (l.remainingTicks ?? 0) > life[l.good]))
     return "Stock exceeds full shelf life"
   return (
+    checkPlots(d) ??
     checkTrucks(d) ??
     checkEquipment(d) ??
     unique(
@@ -204,12 +227,12 @@ function checkFirms(s: Setup, ids: string[]) {
   return undefined
 }
 
+const validated = worldSchema.check(Schema.makeFilter((m) => problem(m.setup)))
+export const decodeManifestSync = Schema.decodeUnknownSync(validated, { onExcessProperty: "error" })
 export const decodeManifest = Effect.fn("World.decode")(function* (input: unknown) {
-  const manifest = yield* Schema.decodeUnknownEffect(worldSchema, { onExcessProperty: "error" })(
+  const manifest = yield* Schema.decodeUnknownEffect(validated, { onExcessProperty: "error" })(
     input,
   ).pipe(Effect.mapError((error) => new InvalidSetup({ message: error.message })))
-  const issue = problem(manifest.setup)
-  if (issue) return yield* new InvalidSetup({ message: issue })
   return manifest
 })
 
@@ -253,38 +276,16 @@ export function classic(seed: number, participants: number, interventions: Scena
   }
 }
 
-export function terms(s: Setup) {
-  return {
-    settlementTicks: s.finance?.settlementTicks ?? 2,
-    annualInterestBps: s.finance?.annualInterestBps ?? 1000,
-  }
-}
+const shortcut = Schema.Struct({
+  seed: Schema.Int.check(Schema.isUint32()),
+  scenario: Schema.optionalKey(scenarioSchema),
+  participants: range(1, 12),
+})
 
-export function publicCatalog(setup: Setup) {
-  const { sites, routes } = setup
-  const origin = routes[0]?.from ?? sites[0]?.id
-  const destination = routes[0]?.to
-  const examples = catalog.examples.flatMap<unknown>((a) => {
-    if ((a.type === "ship" || a.type === "reposition") && !destination) return []
-    if (!a.site) return [a]
-    return [
-      {
-        ...a,
-        site: a.site === "city" ? (destination ?? origin) : origin,
-        ...(a.type === "ship" || a.type === "reposition" ? { to: destination } : {}),
-      },
-    ]
-  })
-  return {
-    ...catalog,
-    unitGrams,
-    boundaryGrams,
-    fleetRules,
-    equipmentRules,
-    finance: terms(setup),
-    examples,
-    sites: sites.map((s) => s.id),
-    locations: sites,
-    routes,
-  }
-}
+export const decodeStart = Effect.fn("World.decodeStart")(function* (body: unknown) {
+  if (typeof body === "object" && body !== null && "version" in body) return yield* decodeManifest(body)
+  const legacy = yield* Schema.decodeUnknownEffect(shortcut, { onExcessProperty: "error" })(body).pipe(
+    Effect.mapError((error) => new InvalidSetup({ message: error.message })),
+  )
+  return yield* decodeManifest(classic(legacy.seed, legacy.participants, legacy.scenario))
+})

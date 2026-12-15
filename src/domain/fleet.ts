@@ -3,20 +3,7 @@ import type { Route, Setup } from "./setup.ts"
 import { grams } from "./materials.ts"
 import { at, firm, payment, quantity, remove, type Firm, type World } from "./world.ts"
 
-export { validFleet } from "./fleet-audit.ts"
-
-export const fleetRules = {
-  tankLitres: 300,
-  payloadGrams: 20_000_000,
-  conditionBps: 10_000,
-  defaultKmPerTransitTick: 100,
-  loadedLitresPer100Km: 30,
-  emptyLitresPer100Km: 20,
-  wearBpsPerTick: 10,
-  fuelCentsPerLitre: 150,
-  repairCentsPerBps: 2,
-} as const
-
+import { fleetRules } from "./fleet-rules.ts"
 export interface TruckOptions {
   tankLitres?: number
   fuelLitres?: number

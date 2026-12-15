@@ -1,9 +1,10 @@
 import { goods, recipe, type Good, type Recipe } from "./catalog.ts"
-import { Balance } from "./core/balance.ts"
+import { Balance } from "../core/balance.ts"
 import type { Event, Job, Lot, World } from "./world.ts"
 
 // Synthetic wet masses of one market unit. A quantity is never a mass.
 export const unitGrams: Readonly<Record<Good, number>> = Object.freeze({
+  pulses: 1000,
   grain: 1000,
   flour: 1000,
   feed: 800,
@@ -23,6 +24,7 @@ export function grams(good: Good, quantity: number): number {
 // Biological inputs such as air and water are unresolved at this scale. These grams
 // do not count the basin's abstract water units as a second source of goods.
 export const boundaryGrams: Readonly<Record<Recipe, number>> = Object.freeze({
+  pulse: 75000,
   cereal: 140000,
   milling: 0,
   blending: 0,
@@ -90,7 +92,13 @@ function holding(owner: number, location: number | string, good: Good): string {
   return [owner, typeof location === "string" ? "depot" : "truck", location, good].join("/")
 }
 
-function stock(b: Balance, owner: number, location: number | string, lots: Lot[], sign: number): boolean {
+function stock(
+  b: Balance,
+  owner: number,
+  location: number | string,
+  lots: Lot[],
+  sign: number,
+): boolean {
   for (const l of lots) {
     if (!product(l.good) || !natural(l.quantity) || !l.quantity || !natural(l.remaining) || !l.remaining)
       return false
@@ -127,7 +135,13 @@ function signedMass(e: Event): number {
 function fill(b: Balance, e: Event, seat: number): boolean {
   const peer = e.counterparty
   const delta = signedMass(e)
-  if (!delta || typeof peer !== "number" || peer === seat || !product(e.good) || typeof e.site !== "string")
+  if (
+    !delta ||
+    typeof peer !== "number" ||
+    peer === seat ||
+    !product(e.good) ||
+    typeof e.site !== "string"
+  )
     return false
   b.post(holding(seat, e.site, e.good), delta)
   if (peer === -1) b.post("mass", delta)
@@ -139,7 +153,8 @@ function fill(b: Balance, e: Event, seat: number): boolean {
 }
 
 function begin(b: Balance, jobs: Map<number, Batch>, e: Event, owner: number, tick: number): boolean {
-  if (!natural(e.job) || jobs.has(e.job) || !batchName(e.recipe) || typeof e.site !== "string") return false
+  if (!natural(e.job) || jobs.has(e.job) || !batchName(e.recipe) || typeof e.site !== "string")
+    return false
   const r = recipe(e.recipe)
   const j = { id: e.job, owner, recipe: e.recipe, site: e.site, due: tick + r.ticks }
   if (e.due !== j.due || e.inputGrams !== inputGrams(j)) return false
@@ -190,7 +205,8 @@ function loaded(b: Balance, e: Event, seat: number): boolean {
 }
 
 function delivered(b: Balance, e: Event, seat: number): boolean {
-  if (!natural(e.truck) || !e.truck || typeof e.site !== "string" || !Array.isArray(e.cargo)) return false
+  if (!natural(e.truck) || !e.truck || typeof e.site !== "string" || !Array.isArray(e.cargo))
+    return false
   // Delivery can contain several lots or none after total spoilage.
   for (const item of e.cargo) {
     if (!goodsLine(item)) return false

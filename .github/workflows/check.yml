@@ -1,0 +1,51 @@
+name: Verify simulation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: Verify world definitions and generated schema
+        run: |
+          npm run world -- worlds/*.yaml
+          npm run world -- --schema
+          git diff --exit-code -- worlds/world.schema.json
+      - run: npm run build
+      - name: Exercise local MCP and replay with a disposable admin key
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          umask 077
+          printf 'ADMIN_KEY=%s\n' "$(openssl rand -hex 32)" > .dev.vars
+          node_modules/.bin/wrangler dev --local --ip 127.0.0.1 --port 8787 > "$RUNNER_TEMP/worker.log" 2>&1 &
+          worker=$!
+          trap 'kill "$worker" 2>/dev/null || true' EXIT
+          curl -sS --retry 12 --retry-delay 1 --retry-connrefused http://127.0.0.1:8787/ -o /dev/null
+          npm run smoke
+  studies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          python-version: "3.13"
+      - run: uv run --locked ruff check studies
+      - run: uv run --locked mypy studies

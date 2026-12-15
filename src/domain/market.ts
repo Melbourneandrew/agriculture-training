@@ -1,7 +1,7 @@
 import { grams } from "./materials.ts"
 import { base, goods, type Good, type Offer, type Site } from "./catalog.ts"
-import { terms } from "./setup.ts"
-import { draw } from "./core/kernel.ts"
+import { terms } from "./terms.ts"
+import { draw } from "../core/kernel.ts"
 import { at, firm, lot, quantity, remove, type World } from "./world.ts"
 
 interface Order {
@@ -125,7 +125,8 @@ function transfer(w: World, b: Book, f: Fill, price: number): void {
     price,
     cents,
   }
-  const lots = f.seller < 0 ? [lot(b.good, f.units)] : remove(at(firm(w, f.seller), b.site), b.good, f.units)
+  const lots =
+    f.seller < 0 ? [lot(b.good, f.units)] : remove(at(firm(w, f.seller), b.site), b.good, f.units)
   if (f.buyer < 0 || f.seller < 0) {
     const key = b.site + "/" + b.good
     w.pressure[key] = Math.max(

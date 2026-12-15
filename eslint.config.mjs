@@ -6,5 +6,5 @@ export default defineConfig({
   files: ["**/*.ts"],
   extends: [js.configs.recommended, ts.configs.strictTypeChecked],
   languageOptions: { parserOptions: { projectService: true } },
-  rules: { complexity: ["error", 10], "max-lines": ["error", 499] },
+  rules: { "no-duplicate-imports": "error", complexity: ["error", 10], "max-lines": ["error", 499] },
 })

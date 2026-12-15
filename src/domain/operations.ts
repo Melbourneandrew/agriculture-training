@@ -1,8 +1,10 @@
 import { fleetAction, moveTrucks, addTruck } from "./fleet.ts"
-import { startWater, finishWater } from "./hydrology.ts"
+import { ready, newPlot } from "./plot-state.ts"
+import { manage, progressPlots, feedCrop, harvest } from "./plots.ts"
+import { startWater, finishWater, idleWater } from "./hydrology.ts"
 import { recordInput, recordOutput, grams } from "./materials.ts"
 import { reserveSlot, service, install, useMachine, runChillers } from "./equipment.ts"
-import { terms } from "./setup.ts"
+import { settle } from "./finance.ts"
 import { tend, grow } from "./water.ts"
 import { costs, recipe, type Action, type Site } from "./catalog.ts"
 import {
@@ -21,17 +23,31 @@ import {
 type Command<T extends string> = Extract<Action, { type: T }>
 type Outcome = string | undefined
 
+function checkWithdrawal(a: Command<"start">) {
+  if (a.water === undefined) return undefined
+  const r = recipe(a.recipe)
+  if (r.asset !== "field" && r.asset !== "orchard") return "only outdoor jobs accept initial water"
+  return a.water > r.water ? "excessive initial withdrawal" : undefined
+}
+function selectSlot(w: World, f: Firm, a: Command<"start">) {
+  const r = recipe(a.recipe)
+  const eligible = r.asset === "orchard" ? (slot: number) => ready(w, f.seat, a.site, slot) : undefined
+  return reserveSlot(w, f, a.site, r.asset, r.ticks, a.slot, eligible)
+}
 function start(w: World, f: Firm, a: Command<"start">): Outcome {
   const depot = at(f, a.site),
     r = recipe(a.recipe)
-  const slot = reserveSlot(w, f, a.site, r.asset, r.ticks)
-  if (slot === undefined) return "no available facility with sufficient condition"
+  const issue = checkWithdrawal(a)
+  if (issue) return issue
+  const slot = selectSlot(w, f, a)
+  if (slot === undefined) return "no eligible slot, check availability, condition and maturity"
   if (f.cash < r.cents) return "working capital"
-  if (w.water < r.water) return "water unavailable"
+  const withdrawal = a.water ?? r.water
+  if (w.water < withdrawal) return "water unavailable"
   if (r.input && quantity(depot, r.input) < r.units) return "missing input"
   if (r.input) remove(depot, r.input, r.units)
   payment(w, f, r.cents)
-  w.water -= r.water
+  w.water -= withdrawal
   const job: Job = {
     slot,
     id: w.nextJob++,
@@ -45,7 +61,7 @@ function start(w: World, f: Firm, a: Command<"start">): Outcome {
     due: w.tick + r.ticks,
     stress: 0,
   }
-  startWater(w, job)
+  startWater(w, job, withdrawal)
   recordInput(w, job)
   w.jobs.push(job)
   return undefined
@@ -62,6 +78,10 @@ function build(w: World, f: Firm, a: Command<"build">): Outcome {
   site.assets[a.asset]++
   if (a.asset === "truck") addTruck(w, f.seat, a.site)
   else install(site, a.asset)
+  if (a.asset === "field" || a.asset === "orchard")
+    w.plots.push(
+      newPlot({ owner: f.seat, site: a.site, asset: a.asset, slot: site.assets[a.asset] - 1 }),
+    )
   return undefined
 }
 
@@ -74,10 +94,18 @@ function credit(w: World, f: Firm, a: Command<"borrow" | "repay">): Outcome {
   return undefined
 }
 
-export function operate(w: World, f: Firm, a: Action): Outcome {
+type Direct = Exclude<Action, { type: "buy" | "sell" | "tariff" }>
+function isFleetAction(a: Direct) {
+  return a.type === "ship" || a.type === "reposition" || a.type === "refuel" || a.type === "repair"
+}
+export function operate(w: World, f: Firm, a: Direct): Outcome {
+  if (a.type === "sample_soil" || a.type === "fertilize") return manage(w, f, a)
   if (a.type === "inspect" || a.type === "irrigate") return tend(w, f, a)
   if (a.type === "service") return service(w, f, a)
-  if (["ship", "reposition", "refuel", "repair"].includes(a.type)) return fleetAction(w, f, a)
+  if (isFleetAction(a)) return fleetAction(w, f, a)
+  return basic(w, f, a)
+}
+function basic(w: World, f: Firm, a: Command<"build" | "start" | "borrow" | "repay" | "cool">): Outcome {
   switch (a.type) {
     case "build":
       return build(w, f, a)
@@ -89,8 +117,6 @@ export function operate(w: World, f: Firm, a: Action): Outcome {
     case "cool":
       at(f, a.site).cooling = a.enabled
       return undefined
-    default:
-      return "invalid phase"
   }
 }
 
@@ -136,37 +162,25 @@ function cool(w: World, f: Firm, site: Site): void {
   d.stock = age(w, f.seat, d.stock, n * 40, site)
 }
 
-// Interest uses an integer carry in cent-ticks. Cash and external settlement move separately.
-function settle(w: World, f: Firm, next: number): void {
-  f.accrued += f.debt * terms(w.initial.setup).annualInterestBps
-  const interest = Math.floor(f.accrued / 14600000)
-  f.debt += interest
-  f.accrued %= 14600000
-  if (interest) w.events.push({ seat: f.seat, kind: "interest", cents: interest })
-  f.receipts = f.receipts.filter((r) => {
-    if (r.due > next) return true
-    f.cash += r.cents
-    w.events.push({ seat: f.seat, kind: "settlement", cents: r.cents })
-    return false
-  })
-}
-
 function process(w: World, next: number): void {
   w.jobs = w.jobs.filter((j) => {
     const r = recipe(j.recipe)
     useMachine(at(firm(w, j.owner), j.site), r.asset, j.slot)
     grow(w, j)
+    feedCrop(w, j)
     const exposed = r.asset === "pond"
     if (w.climate.heat && exposed) j.stress++
     if (j.due > next) return true
     finishWater(w, j)
     const factor = j.demand ? Math.max(0, 1 - 1.25 * (1 - j.actual / j.demand)) : 1
-    const amount = Math.floor(r.yield * factor * (1 - (0.45 * j.stress) / r.ticks))
+    const amount = harvest(w, j, r.yield * factor * (1 - (0.45 * j.stress) / r.ticks))
     recordOutput(w, j, amount)
     if (amount) at(firm(w, j.owner), j.site).stock.push(lot(r.good, amount))
     w.events.push({
       seat: j.owner,
       kind: "output",
+      job: j.id,
+      slot: j.slot,
       recipe: j.recipe,
       good: r.good,
       quantity: amount,
@@ -187,5 +201,7 @@ export function elapse(w: World): void {
   }
   for (const s of w.shipments) s.cargo = age(w, s.owner, s.cargo, 0, "road", s.truck)
   moveTrucks(w, next)
+  idleWater(w)
+  progressPlots(w)
   process(w, next)
 }

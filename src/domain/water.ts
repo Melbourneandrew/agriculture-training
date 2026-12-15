@@ -1,5 +1,5 @@
 import { recipe, type Action } from "./catalog.ts"
-import { draw } from "./core/kernel.ts"
+import { draw } from "../core/kernel.ts"
 import { payment, type Firm, type World, type Job } from "./world.ts"
 import { irrigate, outdoor, rainOnField } from "./hydrology.ts"
 

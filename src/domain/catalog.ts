@@ -10,6 +10,7 @@ export const goods = [
   "fish",
   "fruit",
   "juice",
+  "pulses",
 ] as const
 export type Good = (typeof goods)[number]
 export type Site = string
@@ -51,6 +52,7 @@ interface Process {
 }
 export const processes = {
   cereal: { asset: "field", ticks: 448, units: 0, good: "grain", yield: 140, water: 30, cents: 13000 },
+  pulse: { asset: "field", ticks: 448, units: 0, good: "pulses", yield: 75, water: 30, cents: 11000 },
   milling: {
     asset: "mill",
     ticks: 2,
@@ -128,6 +130,7 @@ export function recipe(key: Recipe): Process {
 }
 
 export const life: Record<Good, number> = {
+  pulses: 360,
   grain: 480,
   flour: 200,
   feed: 240,
@@ -139,6 +142,7 @@ export const life: Record<Good, number> = {
   juice: 18,
 }
 export const base: Record<Good, number> = {
+  pulses: 285,
   grain: 180,
   flour: 345,
   feed: 201,
@@ -174,9 +178,13 @@ export const site = Schema.String.check(Schema.isPattern(/^[a-z][a-z0-9-]{0,31}$
 const good = Schema.Literals(goods)
 const terms = { good, site, quantity, limit: positive(100_000) }
 const currencies = { cents: positive(1_000_000) }
-const traded = Schema.Struct({ type: Schema.Literals(["buy", "sell"]), ...terms })
+const traded = Schema.Union([
+  Schema.Struct({ type: Schema.Literal("buy"), ...terms }),
+  Schema.Struct({ type: Schema.Literal("sell"), ...terms }),
+])
 export type Offer = typeof traded.Type
 const truck = positive(1_000_000_000)
+const plotAddress = { site, asset: Schema.Literals(["field", "orchard"]), slot: index(3) }
 const actionSchema = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("irrigate"),
@@ -185,10 +193,14 @@ const actionSchema = Schema.Union([
   }),
   Schema.Struct({ type: Schema.Literal("inspect"), job: positive(1_000_000_000) }),
   traded,
+  Schema.Struct({ type: Schema.Literal("sample_soil"), ...plotAddress }),
+  Schema.Struct({ type: Schema.Literal("fertilize"), ...plotAddress, grams: positive(5000) }),
   Schema.Struct({ type: Schema.Literal("build"), asset: Schema.Literals(assets), site }),
   Schema.Struct({
     type: Schema.Literal("start"),
     recipe: Schema.Literals(Object.keys(processes) as Recipe[]),
+    slot: Schema.optionalKey(index(3)),
+    water: Schema.optionalKey(index(30)),
     site,
   }),
   Schema.Struct({
@@ -222,7 +234,7 @@ export const planSchema = Schema.Struct({
 })
 export type Action = typeof actionSchema.Type
 export type Plan = typeof planSchema.Type
-export const rulesVersion = "acreworld/0.3.0"
+export const rulesVersion = "acreworld/0.4.0"
 export const catalog = {
   rulesVersion,
   goods,
@@ -242,11 +254,14 @@ export const catalog = {
   credit:
     "See firm.creditLimitCents and catalog.finance. Interest accrues each tick on principal plus capitalized interest.",
   water:
-    "Outdoor cereal and orchard jobs have a root-zone store. Use inspect for a paid reading at the next boundary (25 cents). Irrigate up to 30 water units at 15 cents each, 85% delivery, subject to basin balance. Job IDs come from observe.",
+    "Cereal, pulse and orchard jobs inherit plot moisture. start.water is an optional initial withdrawal from zero to recipe capacity. Use inspect for a paid reading at the next boundary (25 cents). Irrigate up to 30 water units at 15 cents each, 85% delivery, subject to basin balance. Job IDs come from observe.",
   exchange:
     "One order per site and good. Limit in cents per unit. Outside bidder/seller has seat -1. Unfilled orders expire. Seller proceeds release after finance.settlementTicks. Lot remaining is quarter-ticks at ambient temperature.",
   examples: [
     { type: "inspect", job: 1 },
+    { type: "sample_soil", site: "valley", asset: "field", slot: 0 },
+    { type: "fertilize", site: "valley", asset: "field", slot: 0, grams: 500 },
+    { type: "start", site: "valley", slot: 0, recipe: "pulse", water: 10 },
     { type: "irrigate", job: 1, quantity: 8 },
     { type: "build", asset: "mill", site: "city" },
     { type: "start", recipe: "milling", site: "valley" },
