@@ -43,7 +43,11 @@ def urls() -> list[str]:
             print("Missing index", state)
             continue
         profiles = sorted(
-            set(re.findall(r'href="([^"]+/cp\d{5}\.pdf)"', page.read_text(), re.IGNORECASE))
+            set(
+                re.findall(
+                    r'href="([^"]+/cp\d{5}\.pdf)"', page.read_text(), re.IGNORECASE
+                )
+            )
         )
         counties = [p for p in profiles if not re.search("cp99", p)]
         sample = sorted(counties, key=lambda p: hashlib.sha256(p.encode()).digest())[:8]
