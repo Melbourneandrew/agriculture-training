@@ -1,6 +1,9 @@
 import { DurableObject } from "cloudflare:workers"
 import { Effect, Result } from "effect"
-import { advance, initialize, observe, parsePlan, type Plan, type World } from "./engine.ts"
+import { advance, materialize, observe, parsePlan, type Plan, type World } from "./engine.ts"
+
+import { rulesVersion, type Scenario } from "./catalog.ts"
+import { publicCatalog, type Manifest } from "./setup.ts"
 
 export interface Env {
   WORLDS: DurableObjectNamespace<WorldStore>
@@ -83,21 +86,32 @@ export class WorldStore extends DurableObject<Env> {
     return JSON.parse(row.snapshot) as World
   }
 
+  #locked(): boolean {
+    const r = this.#db
+      .exec<{ v: string }>("SELECT json_extract(snapshot, '$.version') AS v FROM district")
+      .one()
+    return r.v !== rulesVersion
+  }
+
   #append(world: World): void {
     this.#db.exec("INSERT INTO frames VALUES (?, ?)", world.tick, JSON.stringify(world.events))
   }
 
-  create(
-    seed: number,
-    keys: string[],
-    scenario: World["scenario"] = [],
-  ): Reply<{ participants: number }> {
+  catalog() {
+    if (this.#locked())
+      return reject(this.#world().tick, "Read-only legacy version. Use the original engine.")
+    return publicCatalog(this.#world().initial.setup)
+  }
+
+  create(manifest: Manifest, keys: string[]): Reply<{ participants: number }> {
+    const { seed } = manifest
     return this.ctx.storage.transactionSync(() => {
       const existing = this.#header()
       if (existing) return reject(existing.tick, "District already exists")
       if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) return reject(-1, "Invalid seed")
-      if (!validSeats(keys)) return reject(-1, "Expected 1–12 distinct seat credentials")
-      const world = initialize(seed, keys.length, scenario)
+      if (!validSeats(keys) || keys.length !== manifest.setup.firms.length)
+        return reject(-1, "Expected 1–12 distinct seat credentials")
+      const world = materialize(manifest)
       this.#db.exec(
         "INSERT INTO district VALUES (1, ?, ?, ?, ?)",
         world.tick,
@@ -122,6 +136,7 @@ export class WorldStore extends DurableObject<Env> {
     const header = this.#header()
     if (!header) return reject(-1, "Unknown district")
     if (!hasSeat(header, seat)) return reject(header.tick, "Invalid seat")
+    if (this.#locked()) return reject(header.tick, "Read-only legacy version. Use the original engine.")
     return observe(this.#world(), seat)
   }
 
@@ -134,6 +149,7 @@ export class WorldStore extends DurableObject<Env> {
       const header = this.#header()
       if (!header) return reject(-1, "Unknown district")
       if (!hasSeat(header, seat)) return reject(header.tick, "Invalid seat")
+      if (this.#locked()) return reject(header.tick, "Read-only legacy version")
       const parsed = Effect.runSync(Effect.result(parsePlan({ seat, tick, actions })))
       if (Result.isFailure(parsed)) return reject(header.tick, ruleMessage(parsed.failure))
       const plan = canonical(parsed.success)
@@ -178,6 +194,7 @@ export class WorldStore extends DurableObject<Env> {
         return reject(header.tick, "Expected current tick")
       }
       if (tick < header.tick) return { ok: true, tick: header.tick, duplicate: true }
+      if (this.#locked()) return reject(header.tick, "Read-only legacy version")
       const plans = this.#db
         .exec<StoredPlan>("SELECT plan FROM plans WHERE tick = ? ORDER BY seat", tick)
         .toArray()
@@ -201,7 +218,8 @@ export class WorldStore extends DurableObject<Env> {
     seed: number
     participants: number
     steps: Plan[][]
-    scenario: World["scenario"]
+    initial?: Manifest
+    scenario: Manifest["setup"]["interventions"]
   }> {
     const header = this.#header()
     if (!header) return reject(-1, "Unknown district")
@@ -215,7 +233,12 @@ export class WorldStore extends DurableObject<Env> {
       if (!step) throw new Error("Invalid stored tick")
       step.push(JSON.parse(row.plan) as Plan)
     }
-    const { version, scenario } = this.#world()
-    return { ok: true, ...header, version, scenario, steps }
+    const world = this.#world()
+    if (world.version !== rulesVersion) {
+      const legacy = world as World & { scenario?: Scenario }
+      return { ok: true, ...header, version: world.version, scenario: legacy.scenario ?? [], steps }
+    }
+    const { version, initial } = world
+    return { ok: true, ...header, version, initial, scenario: initial.setup.interventions ?? [], steps }
   }
 }

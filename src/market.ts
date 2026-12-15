@@ -1,5 +1,7 @@
-import { base, goods, sites, type Good, type Offer, type Site } from "./catalog.ts"
-import { draw, firm, lot, quantity, remove, type World } from "./world.ts"
+import { base, goods, type Good, type Offer, type Site } from "./catalog.ts"
+import { terms } from "./setup.ts"
+import { draw } from "./core/kernel.ts"
+import { at, firm, lot, quantity, remove, type World } from "./world.ts"
 
 interface Order {
   owner: number
@@ -24,52 +26,55 @@ export interface Intent {
 }
 
 export function quotes(w: World) {
-  return sites.flatMap((site) =>
-    goods.map((good) => {
-      const center =
-        base[good] *
-        (1 + (w.pressure[site + good] ?? 0) / 10000) *
-        (site === "city" ? 1.3 : 0.96) *
-        (0.9 + 0.2 * draw(w, "price/" + good))
-      const depth = draw(w, "depth/" + site + "/" + good)
-      return {
-        site,
-        good,
-        bid: Math.floor(center * 0.92),
-        ask: Math.ceil(center * 1.08),
-        buys: Math.floor((site === "city" ? 42 : 15) * (0.5 + depth)),
-        sells: Math.floor((site === "city" ? 12 : 30) * (1.5 - depth)),
-      }
-    }),
+  return w.initial.setup.sites.flatMap(({ id: site, market }) =>
+    !market
+      ? []
+      : (market.goods ?? goods).map((good) => {
+          const center =
+            base[good] *
+            (1 + (w.pressure[site + "/" + good] ?? 0) / 10000) *
+            (market.priceBps / 10000) *
+            (0.9 + 0.2 * draw(w, "price/" + good))
+          const depth = draw(w, "depth/" + site + "/" + good)
+          return {
+            site,
+            good,
+            bid: Math.floor(center * 0.92),
+            ask: Math.ceil(center * 1.08),
+            buys: Math.floor(market.buys * (0.5 + depth)),
+            sells: Math.floor(market.sells * (1.5 - depth)),
+          }
+        }),
   )
 }
 
-function books(w: World): Map<string, Book> {
-  return new Map(
-    quotes(w).map((q) => [
-      q.site + q.good,
-      {
-        site: q.site,
-        good: q.good,
-        bids: [{ owner: -1, amount: q.buys, limit: q.bid }],
-        asks: [{ owner: -1, amount: q.sells, limit: q.ask }],
-      },
-    ]),
-  )
+function books(w: World) {
+  const result = new Map<string, Book>()
+  for (const q of quotes(w)) {
+    const b: Book = { site: q.site, good: q.good, bids: [], asks: [] }
+    if (q.buys) b.bids.push({ owner: -1, amount: q.buys, limit: q.bid })
+    if (q.sells) b.asks.push({ owner: -1, amount: q.sells, limit: q.ask })
+    result.set(q.site + "/" + q.good, b)
+  }
+  return result
+}
+
+function getBook(all: Map<string, Book>, a: Offer) {
+  const key = a.site + "/" + a.good
+  const b = all.get(key) ?? { site: a.site, good: a.good, bids: [], asks: [] }
+  all.set(key, b)
+  return b
 }
 
 function reserve(w: World, intents: Intent[], all: Map<string, Book>): void {
   const budget = w.firms.map((f) => f.cash)
   const seen = new Set<string>()
   for (const { seat, offer: a, index } of intents) {
-    const book = all.get(a.site + a.good)
-    if (!book) throw new Error("missing order book")
-    const key = String(seat) + "/" + a.site + a.good
+    const book = getBook(all, a)
+    const key = String(seat) + "/" + a.site + "/" + a.good
     const buying = a.type === "buy"
     const cash = budget[seat] ?? 0
-    const available = buying
-      ? Math.floor(cash / a.limit)
-      : quantity(firm(w, seat).depots[a.site], a.good)
+    const available = buying ? Math.floor(cash / a.limit) : quantity(at(firm(w, seat), a.site), a.good)
     if (seen.has(key) || a.quantity > available) {
       w.events.push({
         seat,
@@ -112,9 +117,9 @@ function transfer(w: World, b: Book, f: Fill, price: number): void {
   const cents = price * f.units
   const detail = { kind: "fill", site: b.site, good: b.good, units: f.units, price, cents }
   const lots =
-    f.seller < 0 ? [lot(b.good, f.units)] : remove(firm(w, f.seller).depots[b.site], b.good, f.units)
+    f.seller < 0 ? [lot(b.good, f.units)] : remove(at(firm(w, f.seller), b.site), b.good, f.units)
   if (f.buyer < 0 || f.seller < 0) {
-    const key = b.site + b.good
+    const key = b.site + "/" + b.good
     w.pressure[key] = Math.max(
       -3000,
       Math.min(3000, (w.pressure[key] ?? 0) + (f.seller < 0 ? 1 : -1) * f.units * 12),
@@ -124,12 +129,12 @@ function transfer(w: World, b: Book, f: Fill, price: number): void {
   else {
     const buyer = firm(w, f.buyer)
     buyer.cash -= cents
-    buyer.depots[b.site].stock.push(...lots)
+    at(buyer, b.site).stock.push(...lots)
     w.events.push({ ...detail, seat: f.buyer, side: "buy", counterparty: f.seller })
   }
   if (f.seller < 0) w.externalCash += cents
   else {
-    const due = w.tick + 2
+    const due = w.tick + terms(w.initial.setup).settlementTicks
     firm(w, f.seller).receipts.push({ due, cents })
     w.events.push({ ...detail, seat: f.seller, side: "sell", counterparty: f.buyer, due })
   }

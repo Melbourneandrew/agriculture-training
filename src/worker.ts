@@ -5,7 +5,8 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js"
 import { Effect, Schema } from "effect"
 import { z } from "zod"
-import { catalog, scenarioSchema } from "./catalog.ts"
+import { classic, decodeManifest } from "./setup.ts"
+import { scenarioSchema } from "./catalog.ts"
 import type { Env, WorldStore } from "./storage.ts"
 
 export { WorldStore } from "./storage.ts"
@@ -43,7 +44,7 @@ async function withInput<A>(
   handle: (input: A) => Promise<Response>,
 ): Promise<Response> {
   const decode = Effect.gen(function* () {
-    const body = yield* Effect.tryPromise(() => readRequestBody(request, 2048))
+    const body = yield* Effect.tryPromise(() => readRequestBody(request, 65536))
     if (body.tooLarge) return yield* Effect.fail("body_limit" as const)
     return yield* Schema.decodeUnknownEffect(schema, { onExcessProperty: "error" })(body.text)
   })
@@ -59,12 +60,25 @@ async function withInput<A>(
   )
 }
 
-function create(request: Request, env: Env): Promise<Response> {
-  return withInput(request, createInput, async ({ seed, participants, scenario }) => {
+async function create(request: Request, env: Env): Promise<Response> {
+  const createBody = Schema.fromJsonString(Schema.Unknown)
+  return withInput(request, createBody, async (body) => {
+    const definition = Effect.gen(function* () {
+      if (typeof body === "object" && body !== null && "version" in body)
+        return yield* decodeManifest(body)
+      const legacy = yield* Schema.decodeUnknownEffect(createInput, { onExcessProperty: "error" })(
+        JSON.stringify(body),
+      )
+      return classic(legacy.seed, legacy.participants, legacy.scenario)
+    })
+    const result = Effect.runSync(Effect.option(definition))
+    if (result._tag === "None") return json({ error: "Invalid world configuration" }, 400)
+    const manifest = result.value,
+      participants = manifest.setup.firms.length
     const id = env.WORLDS.newUniqueId()
     const tokens = Array.from({ length: participants }, () => randomBytes(32).toString("hex"))
     const keys = tokens.map((token) => digest(token).toString("hex"))
-    const status = await env.WORLDS.get(id).create(seed, keys, scenario ?? [])
+    const status = await env.WORLDS.get(id).create(manifest, keys)
     if (!status.ok) return json(status, 409)
     return json({ id: id.toString(), tokens }, 201)
   })
@@ -94,7 +108,7 @@ async function invoke(call: () => Promise<unknown>): Promise<CallToolResult> {
 }
 
 function tools(world: World, seat: number): McpServer {
-  const server = new McpServer({ name: "acreworld", version: "0.1.0" })
+  const server = new McpServer({ name: "acreworld", version: "0.2.0" })
   const readOnly = { readOnlyHint: true, openWorldHint: false }
   server.registerTool(
     "catalog",
@@ -103,7 +117,7 @@ function tools(world: World, seat: number): McpServer {
       inputSchema: z.strictObject({}),
       annotations: readOnly,
     },
-    () => result(catalog),
+    () => invoke(() => world.catalog()),
   )
   server.registerTool(
     "observe",

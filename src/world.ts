@@ -1,16 +1,15 @@
-import { Schema } from "effect"
+import { classic, type Manifest, type Setup } from "./setup.ts"
+import { draw } from "./core/kernel.ts"
 import {
   assets,
   goods,
   rulesVersion,
-  sites,
   life,
   type Asset,
   type Good,
   type Recipe,
   type Site,
   type Scenario,
-  scenarioSchema,
 } from "./catalog.ts"
 
 export interface Lot {
@@ -26,6 +25,7 @@ export interface Facility {
 }
 export interface Firm {
   seat: number
+  creditLimitCents: number
   cash: number
   debt: number
   accrued: number
@@ -52,12 +52,13 @@ export interface Job {
 export interface Shipment {
   owner: number
   carrier: number
+  to: Site
   from: Site
   due: number
   cargo: Lot[]
 }
 export interface World {
-  scenario: Scenario
+  initial: Manifest
   version: string
   seed: number
   tick: number
@@ -99,23 +100,50 @@ function depot(): Facility {
   }
 }
 
-function startup(seat: number): Firm {
-  const valley = depot()
-  valley.stock.push(lot("grain", 20), lot("feed", 12), lot("fruit", 10))
-  return { seat, cash: 180_000, debt: 0, accrued: 0, depots: { valley, city: depot() }, receipts: [] }
+export function at(f: Firm, site: string): Facility {
+  const d = f.depots[site]
+  if (!Object.hasOwn(f.depots, site) || !d) throw new RangeError("Unknown site")
+  return d
 }
 
-export function initialize(seed: number, participants: number, scenario: Scenario = []): World {
-  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff)
-    throw new RangeError("seed must be uint32")
-  if (!Number.isInteger(participants) || participants < 1 || participants > 12)
-    throw new RangeError("1..12 firms")
+function startup(seat: number, f: Setup["firms"][number], setup: Setup): Firm {
+  const depots: Record<string, Facility> = Object.fromEntries(setup.sites.map((s) => [s.id, depot()]))
+  const result = {
+    seat,
+    cash: f.cashCents,
+    creditLimitCents: f.creditLimitCents ?? 120000,
+    debt: f.debtCents ?? 0,
+    depots,
+    accrued: 0,
+    receipts: (f.receivables ?? []).map((x) => ({ due: x.dueTick, cents: x.cents })),
+  }
+  for (const entry of f.depots) {
+    const d = at(result, entry.site)
+    d.tariff = entry.tariffCents ?? 0
+    d.cooling = entry.cooling ?? false
+    d.stock = (entry.stock ?? []).map((x) => ({
+      good: x.good,
+      quantity: x.quantity,
+      remaining: (x.remainingTicks ?? life[x.good]) * 4,
+    }))
+    for (const x of entry.assets ?? []) d.assets[x.asset] = x.count
+  }
+  return result
+}
+
+export function initialize(seed: number, participants: number, scenario: Scenario = []) {
+  return materialize(classic(seed, participants, scenario))
+}
+
+export function materialize(validated: Manifest): World {
+  const initial = structuredClone(validated)
+  const { seed, setup } = initial
   return {
+    initial,
     version: rulesVersion,
-    scenario: Schema.decodeUnknownSync(scenarioSchema)(scenario),
     seed,
     tick: 0,
-    firms: Array.from({ length: participants }, (_, i) => startup(i)),
+    firms: setup.firms.map((f, i) => startup(i, f, setup)),
     events: [],
     jobs: [],
     nextJob: 1,
@@ -123,23 +151,19 @@ export function initialize(seed: number, participants: number, scenario: Scenari
     shipments: [],
     market: [],
     externalCash: 0,
-    water: 60 * participants,
-    outageUntil: 0,
-    climate: { rain: 0, heat: false, outage: false, roadDelay: false },
+    water: setup.water.initial,
+    outageUntil: setup.climate?.initialOutageTicks ?? 0,
+    climate: {
+      rain: 0,
+      heat: false,
+      outage: Boolean(setup.climate?.initialOutageTicks),
+      roadDelay: false,
+    },
   }
 }
 
-// FNV-1a key and avalanche mixer. Draws are independent of read or submission order.
-export function draw(w: World, key: string): number {
-  let x = 2166136261
-  for (const ch of [w.seed, w.tick, key].join("/")) x = Math.imul(x ^ ch.charCodeAt(0), 16777619)
-  x = Math.imul(x ^ (x >>> 16), 0x7feb352d)
-  x = Math.imul(x ^ (x >>> 15), 0x846ca68b)
-  return ((x ^ (x >>> 16)) >>> 0) / 4294967296
-}
-
 function interventions(w: World): void {
-  for (const e of w.scenario) {
+  for (const e of w.initial.setup.interventions ?? []) {
     if (e.tick !== w.tick) continue
     if (e.type === "outage") {
       w.outageUntil = Math.max(w.outageUntil, w.tick + e.duration)
@@ -153,18 +177,40 @@ function interventions(w: World): void {
   }
 }
 
+export function calendar(w: World) {
+  const c = w.initial.setup.climate
+  const q = (w.tick + ((c?.startDay ?? 1) - 1) * 4 + (c?.startQuarter ?? 0)) % 1460
+  const day = Math.floor(q / 4) + 1
+  return { day, quarter: q % 4, dry: day <= (c?.dryDays ?? 120) }
+}
+
+function risks(w: World) {
+  const { dry } = calendar(w)
+  const c = w.initial.setup.climate ?? {}
+  return {
+    dry,
+    rain: c.rainBps ?? (dry ? 600 : 2800),
+    heat: c.heatBps ?? (dry ? 4800 : 1200),
+    outage: c.outageBps ?? 120,
+    road: c.roadDelayBps ?? 1200,
+  }
+}
+
 export function weather(w: World): void {
-  const dry = w.tick % 1460 < 480
-  const rain = draw(w, "rain") < (dry ? 0.06 : 0.28) ? 5 : 0
-  if (draw(w, "grid") < 0.012) w.outageUntil = Math.max(w.outageUntil, w.tick + 8)
+  const c = risks(w)
+  const rain = draw(w, "rain") < c.rain / 10000 ? 5 : 0
+  if (draw(w, "grid") < c.outage / 10000) w.outageUntil = Math.max(w.outageUntil, w.tick + 8)
   w.climate = {
     rain,
-    heat: draw(w, "heat") < (dry ? 0.48 : 0.12),
-    roadDelay: draw(w, "road") < 0.12,
+    heat: draw(w, "heat") < c.heat / 10000,
+    roadDelay: draw(w, "road") < c.road / 10000,
     outage: w.tick < w.outageUntil,
   }
   const before = w.water
-  w.water = Math.min(w.firms.length * 60, w.water + (rain + (dry ? 0 : 1)) * w.firms.length)
+  w.water = Math.min(
+    w.initial.setup.water.capacity,
+    w.water + (rain + (c.dry ? 0 : 1)) * (w.initial.setup.water.catchment ?? 1),
+  )
   const waterAdded = w.water - before
   interventions(w)
   w.events.push({ seat: null, kind: "weather", ...w.climate, waterAdded })
@@ -194,10 +240,6 @@ export function payment(w: World, f: Firm, cents: number): void {
   w.externalCash += cents
 }
 
-export function other(site: Site): Site {
-  return site === "valley" ? "city" : "valley"
-}
-
 export function money(w: World): number {
   return (
     w.externalCash +
@@ -211,8 +253,8 @@ export function validate(w: World): boolean {
       Number.isSafeInteger(f.cash) &&
       f.cash >= 0 &&
       Number.isSafeInteger(f.debt) &&
-      sites.every((s) =>
-        f.depots[s].stock.every((l) => l.quantity > 0 && l.remaining > 0 && goods.includes(l.good)),
+      w.initial.setup.sites.every(({ id: s }) =>
+        at(f, s).stock.every((l) => l.quantity > 0 && l.remaining > 0 && goods.includes(l.good)),
       ),
   )
 }

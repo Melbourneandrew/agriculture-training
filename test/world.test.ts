@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { Effect } from "effect"
 import { initialize, advance, observe, type Plan, type World } from "../src/engine.ts"
-import { firm, money, quantity } from "../src/world.ts"
+import { at, firm, money, quantity } from "../src/world.ts"
 
 function next(w: World, plans: Plan[] = []) {
   return Effect.runSync(advance(w, plans))
@@ -19,8 +19,8 @@ await test("A sale moves stock once and releases the reserved payment one bounda
   const trades = next(start, [sell, buy])
   assert.deepEqual(next(start, [buy, sell]), trades)
   assert.deepEqual(start, initialize(1729, 2))
-  assert.equal(quantity(firm(trades, 0).depots.valley, "grain"), 11)
-  assert.equal(quantity(firm(trades, 1).depots.valley, "grain"), 29)
+  assert.equal(quantity(at(firm(trades, 0), "valley"), "grain"), 11)
+  assert.equal(quantity(at(firm(trades, 1), "valley"), "grain"), 29)
   assert.equal(firm(trades, 0).cash, 180000)
   assert.equal(firm(trades, 1).cash, 180000 - 9 * price)
   assert.deepEqual(firm(trades, 0).receipts, [{ due: 2, cents: 9 * price }])
@@ -56,12 +56,12 @@ await test("Freight locks the truck, preserves product age and charges actual di
   assert.equal(w.events.filter((x) => x.kind === "rejected").length, 1)
   assert.equal(firm(w, 1).cash, 180000 - 37000 + 120 - 68)
   assert.equal(firm(w, 0).cash, 180000 - 120)
-  assert.equal(quantity(firm(w, 0).depots.valley, "grain"), 14)
+  assert.equal(quantity(at(firm(w, 0), "valley"), "grain"), 14)
   w = next(next(w))
-  assert.equal(quantity(firm(w, 0).depots.city, "grain"), 6)
+  assert.equal(quantity(at(firm(w, 0), "city"), "grain"), 6)
   assert.equal(
-    firm(w, 0).depots.city.stock[0]?.remaining,
-    firm(w, 0).depots.valley.stock.find((x) => x.good === "grain")?.remaining,
+    at(firm(w, 0), "city").stock[0]?.remaining,
+    at(firm(w, 0), "valley").stock.find((x) => x.good === "grain")?.remaining,
   )
 })
 
@@ -98,7 +98,7 @@ await test("Crop histories branch on withdrawals without changing exogenous weat
     }
   }
   assert(wet.events.some((e) => e.kind === "output"))
-  assert(quantity(firm(wet, 0).depots.valley, "grain") > quantity(firm(dry, 0).depots.valley, "grain"))
+  assert(quantity(at(firm(wet, 0), "valley"), "grain") > quantity(at(firm(dry, 0), "valley"), "grain"))
 })
 
 await test("An announced outage becomes visible only when triggered and interrupts automatic chilling", () => {
@@ -119,13 +119,13 @@ await test("An announced outage becomes visible only when triggered and interrup
   }
   let cold = next(baseline, [opening]),
     hot = next(branch, [opening])
-  assert.equal(quantity(firm(hot, 0).depots.city, "milk"), 4)
+  assert.equal(quantity(at(firm(hot, 0), "city"), "milk"), 4)
   for (let t = 1; t <= 8; t++) {
     cold = next(cold)
     hot = next(hot)
     if (t === 1) assert.equal(cold.water - hot.water, 18)
     assert.equal(hot.climate.outage, true)
   }
-  assert.equal(quantity(firm(hot, 0).depots.city, "milk"), 0)
-  assert.equal(quantity(firm(cold, 0).depots.city, "milk"), 4)
+  assert.equal(quantity(at(firm(hot, 0), "city"), "milk"), 0)
+  assert.equal(quantity(at(firm(cold, 0), "city"), "milk"), 4)
 })

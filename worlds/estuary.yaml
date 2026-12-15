@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=./world.schema.json
+# A harvest in progress. Seat numbers follow list order. All coefficients are synthetic.
+version: 1
+ruleset: acreworld/0.2.0
+seed: 73
+setup:
+  climate:
+    startDay: 215
+    startQuarter: 1
+    dryDays: 230
+    rainBps: 500
+    heatBps: 3000
+    roadDelayBps: 0
+    outageBps: 0
+  water: {initial: 95, capacity: 220, catchment: 3}
+  finance: {annualInterestBps: 850, settlementTicks: 3}
+
+  # No background buyers or sellers at the farm or the mill.
+  sites:
+    - id: ridge
+      buildable: [field, orchard, truck]
+    - id: junction
+      buildable: [mill, truck, chiller, press]
+    - id: port
+      market: {priceBps: 13000, buys: 40, sells: 0, goods: [flour, fruit, juice]}
+      buildable: [truck, chiller]
+  routes:
+    - {from: ridge, to: junction, transitTicks: 1, capacity: 32, baseCents: 40, unitCents: 2}
+    - {from: junction, to: port, transitTicks: 2, capacity: 40, baseCents: 50, unitCents: 3}
+    - {from: ridge, to: port, transitTicks: 5, capacity: 10, baseCents: 160, unitCents: 8}
+
+  firms:
+    # 0 owns the harvest. Two kinds of inventory have very different deadlines.
+    - cashCents: 7000
+      debtCents: 42000
+      creditLimitCents: 45000
+      receivables: [{dueTick: 4, cents: 8000}]
+      depots:
+        - site: ridge
+          assets: [{asset: field, count: 1}]
+          stock:
+            - {good: grain, quantity: 32}
+            - {good: fruit, quantity: 10, remainingTicks: 4}
+    # 1 has processing capacity but no stock.
+    - cashCents: 72000
+      depots:
+        - site: junction
+          assets: [{asset: mill, count: 1}, {asset: chiller, count: 1}]
+          cooling: true
+    # 2 runs freight services without land.
+    - cashCents: 17500
+      creditLimitCents: 0
+      depots:
+        - site: ridge
+          assets: [{asset: truck, count: 1}]
+          tariffCents: 12
+        - site: junction
+          assets: [{asset: truck, count: 1}]
+          tariffCents: 16
+  interventions:
+    - {tick: 8, type: outage, duration: 8}
+    - {tick: 18, type: waterCut, percent: 30}

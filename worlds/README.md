@@ -1,0 +1,112 @@
+# Authoring a world
+
+Copy [Commons](commons.yaml) for a tiny two-party market or [Estuary](estuary.yaml) for a supply chain already in motion. The first line in each file points editors at the generated [JSON Schema](world.schema.json). All numbers are illustrative model units. Seat order is the order of the firms list, starting at zero.
+
+```sh
+npm ci
+npm run world -- worlds/commons.yaml worlds/estuary.yaml
+# With the local Worker running and .dev.vars already configured
+npm run open -- worlds/estuary.yaml
+npm run clock -- 4 1000
+```
+
+The validator materializes a world in memory, prints the compiled JSON digest and exits. No Worker or key is required for validation. Opening sends validated JSON to the authenticated Worker. The server revalidates it and creates new seat credentials. Editing YAML later cannot mutate a running instance. Never commit a participant secret, private deal or a hidden intervention to a repository visible to the participants in that experiment.
+
+## Smallest useful definition
+
+```yaml
+version: 1
+ruleset: acreworld/0.2.0
+seed: 17
+setup:
+  water: {initial: 20, capacity: 40}
+  sites: [{id: farm}]
+  routes: []
+  firms:
+    - cashCents: 150000
+      depots: []
+```
+
+The farmer can build a field and start cereal production but has no customer. Add a second firm, or set a market on the site. A configuration can be economically difficult or intentionally isolated. Validation checks whether the structure is coherent. It makes no promise that a firm can thrive.
+
+## The current starting parameters
+
+### World and shocks
+
+| Key under setup | Effect and default |
+|---|---|
+| `climate.startDay` | 1–365. Day 1 by default. |
+| `climate.startQuarter` | 0–3, offset in six-hour increments. Default 0. |
+| `climate.dryDays` | First 0–365 days of each year designated dry. Default 120. |
+| `climate.rainBps`, `heatBps` | Optional fixed per-tick probabilities in basis points. Without overrides, dry/wet rain probabilities are 600/2,800 and heat probabilities are 4,800/1,200. |
+| `climate.roadDelayBps` | Chance of one extra dispatch tick. Default 1,200. |
+| `climate.outageBps` | Chance of an eight-tick grid outage starting at a boundary. Default 120. An overlapping event can extend it. |
+| `climate.initialOutageTicks` | Already offline at opening, 0–1,460 ticks. Default 0. |
+| `water.initial`, `capacity` | Current and maximum shared storage. Nonnegative whole model units. Initial cannot exceed capacity. |
+| `water.catchment` | Multiplier on inflow from rain and the wet-season baseline, 0–1,000,000. Default 1 in authored worlds. Setting 0 isolates a finite reservoir. |
+| `interventions` | Up to 24 ordered events indexed by **elapsed** ticks starting at zero. `waterCut` removes 1–100 percent of shared water once. `outage` takes a duration of 1–1,460 ticks. |
+
+A basis point is one part in 10,000. Zero really means zero. The simulator only applies a default to an omitted value. Climate is common to the region. A site's market and productive capacity are independent of that choice. To start on day 215 at 06:00 use startDay 215 and startQuarter 1. Tick zero remains the first decision window.
+
+### Geography, trade and industry
+
+| Key | Behavior |
+|---|---|
+| `sites[].id` | A stable identifier, up to 32 lowercase letters, digits or hyphens, starting with a letter. Unique. `constructor` is reserved. |
+| `sites[].buildable` | Optional list of permitted **new** assets. Omitting it allows all catalog assets. An empty list prohibits new builds. Existing assets remain operable. |
+| `sites[].market` | Omit for peer-only trading. If enabled, `priceBps` is a multiplier on product base price before spread, local pressure and common price shocks. 10,000 means one times base. |
+| `market.buys`, `market.sells` | Outside buyer and seller base volumes per product, each 0–10,000. Actual depth is the floor of a draw around that base. Set one side to zero for one-way trade. |
+| `market.goods` | Optional subset of goods quoted by the outside market. All goods by default. Peer activity remains possible in any catalog product. |
+| `routes[].from`, `to` | Directed edges between two distinct known sites. One edge per ordered pair. No implied reverse connection. |
+| `routes[].transitTicks` | 1–1,460 ticks, plus possible road delay. Each dispatch follows one edge. |
+| `routes[].capacity` | Maximum units per dispatch, 1–1,000, in product units. Currently not a mass or volume constraint. |
+| `routes[].baseCents`, `unitCents` | Carrier operating spend per trip plus per unit. The fee paid to a carrier is separately determined by the service tariff. |
+
+A truck is currently an origin-based service slot that locks through arrival. Goods change location. The truck itself does not relocate. For multi-leg transport, arrange another truck at the transfer site. The [shipping design](../architecture/logistics-equipment.md) describes asset location, empty returns, queues and thermal exposure.
+
+### Ownership and financial position
+
+| Key | Behavior |
+|---|---|
+| `firms[].cashCents` | Opening cash. Required. |
+| `firms[].debtCents`, `creditLimitCents` | Opening principal defaults to 0. Additional draws cannot bring debt above the limit, default 120,000. A distressed firm can start over its limit and still repay. |
+| `firms[].receivables` | Up to 32 externally funded payments with positive `cents` and `dueTick` at least 1. These are opening assets. The simulation does not invent a second obligation for another participant. |
+| `finance.annualInterestBps` | Annual nominal rate, 0–10,000, default 1,000. Fractional cents carry across 1,460 ticks per year. |
+| `finance.settlementTicks` | Spot sale proceeds release after this many ticks, default 2. Applies to newly executed trades. |
+| `firms[].depots` | List initial nonempty positions by site. A missing position starts with empty capacity, no stock and no service offer. One entry per site. Every firm can trade at every site. |
+| `depots[].assets` | One line per asset type with `asset` and `count` from 1–4. Names come from the [catalog](../src/catalog.ts). |
+| `depots[].stock` | One line per product with `good`, positive `quantity` and optional `remainingTicks`. A whole ambient tick is four internal quarter-ticks. New stock defaults to full life. |
+| `depots[].tariffCents` | Freight charge per unit at origin. Zero closes the service. Requires an idle truck to execute. |
+| `depots[].cooling` | Enable powered chilling from the first boundary. It still needs assets, cash and an operating grid. Default false. |
+
+The release limits are 1–32 sites, 0–256 routes, 1–12 firms, 64 KiB of YAML and 64 KiB of compiled JSON. These are input limits. Maximum sustained load needs separate testing. The [decoder](../src/setup.ts) checks reference integrity beyond the editor schema. Run `npm run world -- --schema` after editing those types. YAML 1.2 with a single document, string keys and plain data only. Reject unknown keys, duplicate keys, aliases, anchors, explicit tags and excessive nesting.
+
+## Three experiments using the same engine
+
+1. **Harvest logistics.** In Estuary, seat 0 owns 10 fruit units with four ambient ticks left. The direct road to port takes five ticks. Sending the fruit there without temperature control loses the lot. The alternative is one tick to junction and two to port with a second booking. Heat can consume the margin. The port's outside buyer exists only for the specified finished products and fruit.
+2. **A liquidity interruption.** Move the first firm's externally funded claim from tick 4 to tick 20. Leave weather, stock and debt fixed. A cash constraint can now bind during dispatch without changing total contractual receipts. Compare histories at ticks 4 and 20.
+3. **A local economy.** In Commons neither participant can trade with the outside. Offer grain on one side and bid on the other. Then repeat the world with a background grain seller enabled. Inspect who takes title, where cash goes and whether any infrastructure gets built. No client is obligated to place either order.
+
+## What should eventually become configurable?
+
+These are proposed inputs. The current loader deliberately rejects them until their rules and accounting exist.
+
+| Domain | Proposed starting state | Required consistency check |
+|---|---|---|
+| Land | Polygon, area, tenure expiry, parcel use history, easements | An acre cannot be leased twice over the same interval without explicit common rights |
+| Soil | Horizon depth, texture, stored water, carbon pools and salinity | Water and material balances across layers and previous seasons |
+| Perennials | Age cohorts, prior harvest dates, bearing state, remaining establishment costs | Avoid granting mature yield to an unestablished planting |
+| Production in progress | Start date, stage, sunk inputs, cumulative stress, maintenance due | Link committed capacity, consumed stock and remaining work |
+| Animals and fisheries | Cohorts, age distribution, housing or tank capacity, committed collections | Reconcile opening animals, feed inventory, output and capacity |
+| Weather | Station or gridded record, start timestamp, joint regional shocks, forecast vintages | Only reveal data available as of the decision boundary |
+| Infrastructure | Terrain, grid feeders, reservoirs, pumping rights and priority classes | Identify the authority that can allocate each scarce resource |
+| Machinery | Fuel, odometer, condition, location, maintenance interval, owner-installed program | Reconcile custody, exclusive use and service obligations |
+| Trade | Order queues, contract positions, basis references, bid validity, export windows | Reserve offered cash or stock and preserve price-time priority |
+| Freight | Trucks already in transit, driver hours, route progress, cargo title, remaining cooling | One physical cargo, one custodian, one origin and one possible arrival |
+| Finance | Security interests, maturity ladder, credit covenants, guarantees, insurance | Validate every claim against its counterparty and priority before opening |
+| People | Labor calendars, crew qualifications, households, cash needs, cooperative membership | No double-booked people or implicit free labor |
+| Information | Sensor location, calibration drift, failure history, observation rights, private reports | No seed or future data exposed through catalog, replay or diagnostics |
+| Circular flows | Saleable co-products, recoverable fractions, waste and disposal obligations | Balance conserved mass or energy through every cycle |
+| Institutions | Tariffs, water rules, taxes, subsidies, eligibility and effective dates | Distinguish active law, announced future change and hidden intervention |
+
+Use an initialization document for a **new** economy, a checkpoint for exact continuation, and a policy configuration for external controllers. A partial midseason initialization may describe existing assets and debts but cannot reconstruct unobserved history. A future checkpoint import should include pending orders, event queue, lot identities and the exact rules build.

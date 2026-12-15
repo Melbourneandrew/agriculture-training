@@ -1,6 +1,6 @@
 {
   "name": "acreworld",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "private": true,
   "engines": {
@@ -15,11 +15,13 @@
     "simulate": "node scripts/simulate.ts",
     "open": "node --env-file=.dev.vars scripts/operator.ts open",
     "clock": "node --env-file=.dev.vars scripts/operator.ts clock",
-    "research": "uv run ruff check studies && uv run mypy studies"
+    "research": "uv run ruff check studies && uv run mypy studies",
+    "world": "node scripts/world.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
     "effect": "4.2.1",
+    "yaml": "2.9.1",
     "zod": "4.6.7"
   },
   "devDependencies": {

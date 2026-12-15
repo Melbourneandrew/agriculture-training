@@ -1,0 +1,477 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "enum": [
+        1
+      ]
+    },
+    "ruleset": {
+      "type": "string",
+      "enum": [
+        "acreworld/0.2.0"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991,
+      "allOf": [
+        {
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      ]
+    },
+    "setup": {
+      "type": "object",
+      "properties": {
+        "climate": {
+          "type": "object",
+          "properties": {
+            "startDay": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "startQuarter": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "dryDays": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 365
+            },
+            "rainBps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "heatBps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "roadDelayBps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "outageBps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "initialOutageTicks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1460
+            }
+          },
+          "additionalProperties": false
+        },
+        "finance": {
+          "type": "object",
+          "properties": {
+            "annualInterestBps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "settlementTicks": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1460
+            }
+          },
+          "additionalProperties": false
+        },
+        "sites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "buildable": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "field",
+                    "mill",
+                    "barn",
+                    "dairy",
+                    "glasshouse",
+                    "pond",
+                    "orchard",
+                    "press",
+                    "truck",
+                    "chiller"
+                  ]
+                },
+                "maxItems": 10
+              },
+              "market": {
+                "type": "object",
+                "properties": {
+                  "goods": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "grain",
+                        "flour",
+                        "feed",
+                        "milk",
+                        "cheese",
+                        "greens",
+                        "fish",
+                        "fruit",
+                        "juice"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 9
+                  },
+                  "priceBps": {
+                    "type": "integer",
+                    "minimum": 1000,
+                    "maximum": 100000
+                  },
+                  "buys": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "sells": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  }
+                },
+                "required": [
+                  "priceBps",
+                  "buys",
+                  "sells"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "transitTicks": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1460
+              },
+              "capacity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "baseCents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "unitCents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "transitTicks",
+              "capacity",
+              "baseCents",
+              "unitCents"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256
+        },
+        "firms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cashCents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "debtCents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "creditLimitCents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "receivables": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "dueTick": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000000
+                    },
+                    "cents": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000000
+                    }
+                  },
+                  "required": [
+                    "dueTick",
+                    "cents"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 32
+              },
+              "depots": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "site": {
+                      "type": "string"
+                    },
+                    "tariffCents": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "cooling": {
+                      "type": "boolean"
+                    },
+                    "stock": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "good": {
+                            "type": "string",
+                            "enum": [
+                              "grain",
+                              "flour",
+                              "feed",
+                              "milk",
+                              "cheese",
+                              "greens",
+                              "fish",
+                              "fruit",
+                              "juice"
+                            ]
+                          },
+                          "quantity": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000000
+                          },
+                          "remainingTicks": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 10000
+                          }
+                        },
+                        "required": [
+                          "good",
+                          "quantity"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 9
+                    },
+                    "assets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "asset": {
+                            "type": "string",
+                            "enum": [
+                              "field",
+                              "mill",
+                              "barn",
+                              "dairy",
+                              "glasshouse",
+                              "pond",
+                              "orchard",
+                              "press",
+                              "truck",
+                              "chiller"
+                            ]
+                          },
+                          "count": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 4
+                          }
+                        },
+                        "required": [
+                          "asset",
+                          "count"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 10
+                    }
+                  },
+                  "required": [
+                    "site"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 32
+              }
+            },
+            "required": [
+              "cashCents",
+              "depots"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "water": {
+          "type": "object",
+          "properties": {
+            "initial": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            "capacity": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            "catchment": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "initial",
+            "capacity"
+          ],
+          "additionalProperties": false
+        },
+        "interventions": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "tick": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "waterCut"
+                    ]
+                  },
+                  "percent": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "tick",
+                  "type",
+                  "percent"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "tick": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "outage"
+                    ]
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1460
+                  }
+                },
+                "required": [
+                  "tick",
+                  "type",
+                  "duration"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "sites",
+        "routes",
+        "firms",
+        "water"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "ruleset",
+    "seed",
+    "setup"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

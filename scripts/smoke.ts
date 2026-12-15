@@ -1,4 +1,6 @@
 // Exercise the public HTTP and MCP boundaries of one disposable local world.
+import { readWorld } from "./definition.ts"
+import { materialize } from "../src/engine.ts"
 import assert from "node:assert/strict"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
@@ -221,6 +223,44 @@ async function run(first: Client, second: Client) {
   await replay(root, [first, second])
 }
 
+async function scenarioSmoke() {
+  const spec = readWorld("worlds/estuary.yaml")
+  const invalid = { ...spec, setup: { ...spec.setup, sites: [] } }
+  await admin("/worlds", invalid, 400)
+  const { id, tokens } = z
+    .object({ id: z.string(), tokens: z.tuple([z.string(), z.string(), z.string()]) })
+    .parse(await admin("/worlds", spec, 201))
+  const root = "/worlds/" + id
+  const client = new Client({ name: "estuary", version: "1" })
+  try {
+    await connect(client, root, tokens[0])
+    const catalog = await call(client, "catalog")
+    assert(catalog)
+    assert.deepEqual(catalog.sites, ["ridge", "junction", "port"])
+    assert(!("firms" in catalog) && !("interventions" in catalog))
+    const shipment = {
+      type: "ship",
+      site: "ridge",
+      to: "junction",
+      good: "grain",
+      quantity: 10,
+      carrier: 2,
+      maxFee: 120,
+    } as const
+    await call(client, "submit_plan", { tick: 0, actions: [shipment] })
+    await step(root, 0)
+    const frame = await call(client, "observe")
+    const log = z.object({ initial: z.unknown() }).parse(await admin(root + "/log"))
+    assert.deepEqual(log.initial, spec)
+    const w = Effect.runSync(advance(materialize(spec), [{ seat: 0, tick: 0, actions: [shipment] }]))
+    assert.deepEqual(frame, observe(w, 0))
+    assert(w.events.some((e) => e.kind === "arrival" && e.site === "junction"))
+  } finally {
+    await client.close()
+  }
+}
+
+await scenarioSmoke()
 const first = new Client({ name: "acreworld-borrower", version: "1" })
 const second = new Client({ name: "acreworld-neighbor", version: "1" })
 try {

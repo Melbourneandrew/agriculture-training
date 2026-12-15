@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=./world.schema.json
+# One place, two owners, no outside market and no roads.
+version: 1
+ruleset: acreworld/0.2.0
+seed: 42
+setup:
+  water: {initial: 35, capacity: 60}
+  sites: [{id: commons}]
+  routes: []
+  firms:
+    - cashCents: 10000
+      depots:
+        - site: commons
+          stock: [{good: grain, quantity: 25}]
+    - cashCents: 40000
+      depots:
+        - site: commons
+          assets: [{asset: mill, count: 1}]

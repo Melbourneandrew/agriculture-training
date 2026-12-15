@@ -1,6 +1,7 @@
 /** Local operator utilities. Credentials go only into ignored files and Authorization headers. */
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs"
 import { setTimeout as wait } from "node:timers/promises"
+import { readWorld } from "./definition.ts"
 import { z } from "zod"
 
 const root = new URL(process.env.BASE_URL ?? "http://127.0.0.1:8787")
@@ -24,7 +25,8 @@ async function post(route: string, body: unknown): Promise<unknown> {
 }
 
 async function create() {
-  const participants = integer.max(12).parse(first ?? 3)
+  const path = first?.endsWith(".yaml") || first?.endsWith(".yml") ? first : undefined
+  const participants = path ? 0 : integer.max(12).parse(first ?? 3)
   const seed = z.coerce
     .number()
     .int()
@@ -33,7 +35,7 @@ async function create() {
     .parse(second ?? 73)
   const world = z
     .object({ id: idSchema, tokens: z.array(z.string().regex(/^[a-f0-9]{64}$/)) })
-    .parse(await post("", { participants, seed }))
+    .parse(await post("", path ? readWorld(path) : { participants, seed }))
   const dir = "tmp/" + world.id
   mkdirSync(dir, { recursive: true, mode: 0o700 })
   for (const [seat, token] of world.tokens.entries()) {

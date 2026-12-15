@@ -11,9 +11,8 @@ export const goods = [
   "fruit",
   "juice",
 ] as const
-export const sites = ["valley", "city"] as const
 export type Good = (typeof goods)[number]
-export type Site = (typeof sites)[number]
+export type Site = string
 export const assets = [
   "field",
   "mill",
@@ -171,7 +170,7 @@ export const scenarioSchema = Schema.Array(
 export type Scenario = typeof scenarioSchema.Type
 
 const quantity = positive(1000)
-const site = Schema.Literals(sites)
+export const site = Schema.String.check(Schema.isPattern(/^[a-z][a-z0-9-]{0,31}$/))
 const good = Schema.Literals(goods)
 const terms = { good, site, quantity, limit: positive(100_000) }
 const currencies = { cents: positive(1_000_000) }
@@ -193,6 +192,7 @@ const actionSchema = Schema.Union([
   }),
   Schema.Struct({
     type: Schema.Literal("ship"),
+    to: Schema.optionalKey(site),
     site,
     good,
     quantity,
@@ -211,10 +211,9 @@ export const planSchema = Schema.Struct({
 })
 export type Action = typeof actionSchema.Type
 export type Plan = typeof planSchema.Type
-export const rulesVersion = "acreworld/0.1.0"
+export const rulesVersion = "acreworld/0.2.0"
 export const catalog = {
   rulesVersion,
-  sites,
   goods,
   assets,
   costs,
@@ -226,15 +225,15 @@ export const catalog = {
   timing:
     "Queue one immutable batch per firm for current tick. Tick driver advances independently. Nonmarket actions run before single-tick orders. Output and deliveries available at following boundaries. Read history for execution.",
   logistics:
-    "Ship from site to the other using a truck at origin. Up to 40 units per dispatch. maxFee is total. Tariff in cents per unit applies from next tick. A zero tariff closes service. Own truck always available if idle.",
+    "Ship from site to an adjacent destination (to) using a truck at origin. Read routes for capacity. maxFee is total. Tariff in cents per unit applies from next tick. A zero tariff closes service. Own truck always available if idle.",
   cooling:
     "One chiller protects up to 40 oldest units per tick at its site. Operating fee 65 cents per chiller per tick. Shelf life in nominal ambient ticks.",
   credit:
-    "Unsecured revolver capped at 120000 cents, interest accrues each tick at 10% nominal annual rate on outstanding principal plus capitalized interest.",
+    "See firm.creditLimitCents and catalog.finance. Interest accrues each tick on principal plus capitalized interest.",
   water:
     "Outdoor cereal and orchard jobs have a root-zone store. Use inspect for a paid reading at the next boundary (25 cents). Irrigate up to 30 water units at 15 cents each, 85% delivery, subject to basin balance. Job IDs come from observe.",
   exchange:
-    "One order per site and good. Limit in cents per unit. Outside bidder/seller has seat -1. Unfilled orders expire. Seller proceeds release at t+2. Lot remaining is quarter-ticks at ambient temperature.",
+    "One order per site and good. Limit in cents per unit. Outside bidder/seller has seat -1. Unfilled orders expire. Seller proceeds release after finance.settlementTicks. Lot remaining is quarter-ticks at ambient temperature.",
   examples: [
     { type: "inspect", job: 1 },
     { type: "irrigate", job: 1, quantity: 8 },

@@ -1,5 +1,6 @@
 import { recipe, type Action } from "./catalog.ts"
-import { draw, payment, type Firm, type World, type Job } from "./world.ts"
+import { draw } from "./core/kernel.ts"
+import { payment, type Firm, type World, type Job } from "./world.ts"
 
 function outdoor(j: Job): boolean {
   return j.recipe === "cereal" || j.recipe === "picking"

@@ -12,6 +12,9 @@ function grainPrice(o: View): number {
   return Math.floor((q.ask + q.bid) / 2)
 }
 
+function available(o: View) {
+  return o.firm.depots.valley?.stock.find((x) => x.good === "grain")
+}
 const producer: Client = (o) => {
   const site = "valley"
   if (o.tick === 0)
@@ -25,7 +28,7 @@ const producer: Client = (o) => {
   if (job?.reading && job.reading.tick === o.tick - 1 && job.reading.moisture < 14)
     return [{ type: "irrigate", job: job.id, quantity: 10 }]
   if (o.tick >= 448) {
-    const stock = o.firm.depots.valley.stock.find((x) => x.good === "grain")
+    const stock = available(o)
     if (stock) return [{ type: "sell", site, good: "grain", quantity: stock.quantity, limit: 105 }]
   }
   return []
@@ -40,7 +43,7 @@ const merchant: Client = (o) => {
     ]
   if (o.tick === 1) return [{ type: "start", site, recipe: "milling" }]
   if (o.tick === 3) return [{ type: "ship", site, good: "flour", quantity: 8, carrier: 2, maxFee: 128 }]
-  const lot = o.firm.depots.city.stock.find((x) => x.good === "flour")
+  const lot = o.firm.depots.city?.stock.find((x) => x.good === "flour")
   return lot ? [{ type: "sell", site: "city", good: "flour", quantity: lot.quantity, limit: 300 }] : []
 }
 
