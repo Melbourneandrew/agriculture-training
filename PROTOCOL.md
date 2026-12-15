@@ -1,0 +1,80 @@
+# Acreworld pilot protocol
+
+## Connect a participant
+
+Run the local commands in [README](README.md). The printed world URL ends in `/worlds/<id>/mcp`. Each numbered file contains one seat's `ACREWORLD_TOKEN`. Give a client exactly one of those files. Do not send the operator's key to an agent. For a local Codex CLI configured to read a bearer-token environment variable, start a shell in the repo and use the URL printed by the helper, or derive it from the local pointer.
+
+```sh
+id="$(cat tmp/current-world)"
+set -a
+. "tmp/$id/seat-0.env"
+set +a
+codex mcp add acreworld --url "${BASE_URL:-http://127.0.0.1:8787}/worlds/$id/mcp" --bearer-token-env-var ACREWORLD_TOKEN
+```
+
+Launch the client from an environment that retains that variable. Use distinct client configurations for different participants. The configuration command above is optional and changes that client's settings. The [SDK integration test](scripts/smoke.ts) provides an alternative without changing any client settings.
+
+Use [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) with an Authorization bearer header on every request. The Worker serves stateless JSON POSTs, rejects browser Origin headers and does not require an SSE stream. No browser UI or inbound webhook is required. Tool results carry serialized JSON in the text block. Check the protocol error flag and the operation status.
+
+| Tool | Input | Meaning |
+|---|---|---|
+| `catalog` | `{}` | Product keys, prices, asset costs, durations, action examples and units |
+| `observe` | `{}` | Own cash, debt, pending settlement, stock, busy facilities, visible cargo and public market |
+| `submit_plan` | `{tick, actions}` | One immutable plan for the open tick, up to 24 actions |
+| `history` | `{after, limit}` | Last committed frames in ascending order after an exclusive tick cursor, up to 50 |
+
+The initial tick is 0. First call `catalog` and `observe`. For example, submit the following batch for an otherwise uncommitted seat at tick 0.
+
+```json
+{
+  "tick": 0,
+  "actions": [
+    {"type":"build","asset":"mill","site":"valley"},
+    {"type":"start","recipe":"milling","site":"valley"}
+  ]
+}
+```
+
+After two advances the eight flour units should be in that depot. A client sleeping through both ticks can call `history` with `after=0`. Save the last returned frame's tick, which may be earlier than the top-level current world tick. Read the next page using that cursor. A response to submission confirms admission. An operation can still fail when another use consumes an input. Empty plans are allowed. Sending an identical plan again, including after advancement, acknowledges a duplicate. Changing it at the same boundary fails. A future submission is rejected.
+
+## Clock and replay
+
+The operator uses the admin bearer, never a participant token. Create with POST `/worlds` and JSON containing an unsigned 32-bit seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
+
+```json
+{
+  "seed": 73,
+  "participants": 3,
+  "scenario": [
+    {"type":"waterCut","tick":200,"percent":30},
+    {"type":"outage","tick":240,"duration":8}
+  ]
+}
+```
+
+The optional scenario has at most 24 dated events. A water cut removes the integer floor of the specified fraction of current basin storage after natural replenishment, once, before that tick's commands. It does not reassign private rights. An outage disables chilling for a number of six-hour intervals. A naturally occurring interruption can extend it. Participants learn of the event through the resulting public frame. Keep future schedules private when the research design calls for surprise.
+
+POST `/worlds/<id>/step` with `{"tick":0}` commits the transition from 0 to 1. The tick field is a precondition. Retrying a committed step returns the current tick with a duplicate flag. A request from the future fails. The local `clock` utility counts new commits, so a new invocation adds steps. A paused driver leaves the world unchanged. To operate continuously, run a separate driver at the cadence of the experiment. No remote timer is started automatically.
+
+GET `/worlds/<id>/log` is privileged and contains private submitted plans, seed, participant count, scenario and rules version. The entry at index t defines the plans consumed at t. Unsubmitted ticks appear as empty arrays. Exports exclude credentials and pending commands. Replay with the same revision, `initialize(log.seed, log.participants, log.scenario)`, then `advance` once per entry and observe the resulting state. Changing rules requires a new version or a migration. A changed experiment may reuse the seed while varying actions.
+
+## Order within a boundary
+
+1. Validate all submitted plans, derive firm priority from the seed, seat and tick, and copy the prior world. One invalid batch is rejected at the transport boundary. No partial submission is recorded.
+2. Draw rain, heat, grid and road conditions keyed by time and source. Replenish shared water, apply scheduled events in supplied order and expose public receipts at the end. Stock and cash constraints apply to the resulting world.
+3. Execute nonmarket commands by firm priority and then action order. A successful build can immediately support production. A declined operation leaves subsequent commands eligible. Freight tariffs take effect for the next tick. Orders are collected separately.
+4. Reserve one order per seat, good and site. A buyer must cover its full limit commitment from available cash. A seller must have the full lot. Sort bids descending and asks ascending. Equally priced standing outside orders come before player orders, then firm priority breaks ties. Match compatible quantities to exhaustion. The integer midpoint of the last matched limits sets one uniform price for all fills at that book. The rest expire. One-sided membership prevents self-matching. Trade transfers the oldest eligible stock without renewing shelf life.
+5. Take buyer cash and hold seller proceeds until t+2. External parties have a separate offsetting account. There is no spending against an uncollected receivable. Freight service pays at dispatch. A truck locks for two ticks, or three under a road delay. The truck represents a round-trip service at its origin. Cargo moves to the other site.
+6. Charge powered cooling and age stored lots, accrue interest and release mature claims. Age goods in transit before delivery. Apply crop uptake and heat exposure, finish jobs and release capacity. Fresh output enters after aging. Advance the clock and commit the snapshot and events together.
+
+## Physical and economic conventions
+
+The [catalog](src/catalog.ts) defines all tested values. A firm opens with 180,000 cents, 20 grain units, 12 feed and 10 fruit at the valley location. Physical units are specific to each product. Conversion ratios describe saleable output, with waste and ancillary inputs outside the modeled boundary. The pilot allows construction at either location up to four assets of each type per depot. Its immediate build rule abstracts away permitting, land acquisition and capital-project lead times. Productive cycles start on demand. Water is common, with priority rationing by execution order.
+
+- **Production.** Build a compatible facility, then start a recipe. A job locks one machine, consumes its inputs and pays its operating bill. Outdoor grain takes 448 ticks. The orchard recipe represents a picking window on a productive orchard. Livestock, controlled environment and aquaculture use stylized batches. They are deliberately coarse.
+- **Water.** Grain and fruit use a synthetic bucket. Initial effective water is 85 percent of the recipe withdrawal. A seasonally varying rain draw replenishes the store. Demand uses a sinusoidal canopy factor and heat multiplier. Limited storage reduces uptake. Saleable output depends on cumulative uptake relative to demand. The response form draws on [FAO 56, chapter 8](https://www.fao.org/4/x0490e/x0490e0e.htm). The coefficient 1.25 is a pilot choice for both processes and has no general orchard interpretation. A paid inspection returns an observation with error up to 5 percent of capacity, timestamped before that interval's growth. Repeating the same probe at the same time shares its noise.
+- **Storage.** Lot lifetime is expressed in quarter-ticks. Ambient time consumes four units each tick, heat consumes six and active refrigeration consumes one. Each chiller protects 40 units in order of earliest expiry and costs 65 cents per powered tick when enabled and funded. Refrigeration is a simplified state transition, not a food safety model.
+- **Exchange.** External quotes have finite depth. Shared product shocks affect both sites. External purchases by firms raise local quote pressure and external sales lower it by 12 basis points per unit, clipped to 3,000 in either direction. Pressure decays by a tenth per step with truncation toward zero. Outside demand is a boundary assumption. Peer transactions redistribute title and funds within the same economic region.
+- **Finance.** Borrowing creates cash and an equal debt obligation. Interest accrues at a nominal annual rate of 10 percent over 1,460 ticks. Fractional cents carry forward. Interest can take debt above the 120,000-cent borrowing limit. Repayment requires available funds and cannot exceed debt. There is no forced liquidation, insurance or insolvency administrator.
+
+The pilot has no built-in definition of success. The ledger guards cash plus pending settlement plus the outside account. Checking this identity does not validate prices, investor behavior or the physical response of a real farm.

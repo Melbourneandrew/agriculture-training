@@ -1,17 +1,103 @@
 # Acreworld
 
-An agricultural economy for autonomous agents. A co-op selling cooling capacity, a dairy trying to keep a buyer, a trader managing freight and a household deciding whether to irrigate all belong in one market.
+A persistent agricultural economy for people, programs and learning agents. The clock runs even when nobody acts. Each tick changes the world and produces receipts. The experimenter supplies any objective, reward or stopping rule.
 
-## Research programme
+**Start with [the combined design](research/synthesis.md)** or run the three-firm example below. This is a headless research prototype using Effect TypeScript, Cloudflare Workers, a SQLite-backed Durable Object per world and MCP over HTTP. All economic and physical coefficients in the pilot are synthetic. The historical studies inform design and scenarios. No model has been fit to those data.
 
-1. Document [operating businesses](research/operations.md) and [what software can actually observe](research/telemetry.md).
-2. Compare agricultural agent evaluations, physical models and five competing economic designs. Test the designs against a common water cut and a cold-chain interruption.
-3. Estimate empirical targets and simple out-of-sample baselines. State the assumptions required to turn historical associations into simulated transitions.
-4. Select a hybrid. Exercise it as a headless Effect TypeScript engine and Model Context Protocol service for Cloudflare Workers.
+## Watch a supply chain
 
-This repository versions the editable studies, reproducible data cuts and publications. A pilot cannot establish a universally accurate model. Each mechanism needs its own acceptance test and evidence boundary.
+Use Node 24 or newer, npm and a local checkout.
 
-## Research builds
+```sh
+npm ci
+npm run simulate
+npm run simulate -- 32
+```
 
-Use Node 24+ and uv with Python 3.13+. Fetch the public source documents with `uv run python studies/collect.py`. The source cache stays under ignored `tmp/`. The URL manifest pins sampling separately from later revisions of the source files.
+One path prints JSON receipts and a final observation summary. Multiple paths print one row per seed. In the [example](scripts/simulate.ts), a producer sells grain to a mill. The mill hires another firm to deliver flour, then sells in the city. The producer inspects an outdoor crop and can pump more water. These three policies belong to the example. The engine has no required roles.
+
+With seed 73, ten units of grain changed hands at 162 cents each. Milling produced eight units of flour at tick 3. Freight cost the shipper 128 cents, including 74 cents spent by the carrier on fuel. The flour arrived at tick 5. A city buyer paid 2,680 cents and the merchant collected at tick 7. Those are cash flows. They omit the cost of building and owning the facilities. Run the same world with different actions and the chain may never form.
+
+## Run MCP locally
+
+In the first terminal create a local admin secret once. Keep the file private.
+
+```sh
+umask 077
+test -f .dev.vars || printf 'ADMIN_KEY=%s\n' "$(openssl rand -hex 32)" > .dev.vars
+npm run dev
+```
+
+In the second terminal, create three seats with seed 73. The helper returns an MCP URL and writes one bearer credential per seat to a private, ignored directory. It also selects this world for the local clock.
+
+```sh
+npm run open -- 3 73
+```
+
+Supply the printed URL and one seat's token to a Streamable HTTP MCP client. Keep the admin credential out of agents. [Connection instructions, actions and tick order](PROTOCOL.md) include a Codex example. Use `catalog`, `observe`, `submit_plan` and `history`. After submitting a plan, run one step or a sequence of 96 steps spaced 2,500 milliseconds apart.
+
+```sh
+npm run clock
+npm run clock -- 96 2500
+```
+
+Clock requests do not wait for every seat. Stopping the driver pauses this instance. To change local port, set `BASE_URL` for open, clock and smoke. `WORLD_ID` overrides the current-world pointer for the clock. The tools restrict these helpers to loopback addresses.
+
+## Use the local environment directly
+
+```ts
+import { Effect } from "effect"
+import { advance, initialize, observe } from "./src/engine.ts"
+
+const start = initialize(73, 2, [
+  { type: "waterCut", tick: 200, percent: 30 },
+  { type: "outage", tick: 240, duration: 8 },
+])
+const first = Effect.runSync(advance(start, [
+  { tick: 0, seat: 0, actions: [
+    { type: "build", site: "valley", asset: "field" },
+    { type: "start", site: "valley", recipe: "cereal" },
+  ] },
+]))
+const observation = observe(first, 0)
+const idleBranch = Effect.runSync(advance(start, []))
+```
+
+Keep the world private to the environment. Pass only `observe` results to a participant. Use stored states to branch trajectories or replay the same actions under different seeds. Training code may consume metrics, choose a utility function and set a horizon independently. There is no model inference in the tick loop.
+
+## Research edition 1
+
+The three volumes total **1,073 pages** in this edition. The first is the written study. The remaining pages are generated empirical case sheets with charts, local calculations and source links. The [source register](research/sources.md) traces 271 cited resources and 358 individual county reports with one overlap, 628 combined. They include manuals, papers, datasets, technical documentation and preprints. The county reports share one Census programme.
+
+| Volume | Pages | Contents |
+|---|---:|---|
+| [Research and five designs](output/pdf/01-research.pdf) | 115 | Synthesis, operating models, software, evidence review, alternative designs and validation |
+| [International markets](output/pdf/02-market-atlas.pdf) | 600 | Annual prices and production for 600 area-product pairs, joint transitions and exposure decompositions |
+| [County economies](output/pdf/03-county-atlas.pdf) | 358 | Published farm structure, sector mix, cash reconciliation and delayed-settlement branches |
+
+Read [Space Race design lessons](research/precedent.md), [business models](research/operations.md), [telemetry and software](research/telemetry.md), [agent evaluations](research/agent-evaluations.md), [physical models and RL environments](research/models.md), [empirical methods](research/empirical.md) and [validation limits](research/validation.md). Forecasting or scoring discussed in benchmark reviews belongs to those external experiments.
+
+1. [Biophysical processes](research/designs/01-process.md) govern production and losses.
+2. [Constrained enterprises](research/designs/02-enterprise.md) govern capacity and feasible commitments.
+3. [Spatial markets](research/designs/03-spatial.md) link local orders, storage and transport.
+4. [Financial networks](research/designs/04-finance.md) carry debt and payments across time.
+5. [Business networks](research/designs/05-network.md) determine what firms can observe and arrange.
+
+[Data provenance and reproduction](data/README.md) covers the versioned extracts, upstream sources, analysis scripts, build order and limitations. Each research chapter is editable Markdown.
+
+## Verification and Cloudflare target
+
+```sh
+npm run check
+npm test
+npm run smoke    # requires local wrangler dev
+npm run build    # Wrangler deployment dry run
+npm run research # requires uv
+```
+
+The Worker uses the [binding and migration](wrangler.jsonc) for a fresh SQLite-backed Durable Object namespace. A hosted release requires a private `ADMIN_KEY` Worker secret. Local files are never production secrets. No deployment is performed by the build. Before exposing a shared service, add credential rotation, request quotas, journal pagination, retention controls and a tested state migration policy. Replay export currently buffers the entire command history. Snapshot size and time per step bound a single world.
+
+### Scope of the prototype
+
+Each world has 1–12 businesses, two locations, nine goods, ten asset types and nine production recipes. Goods carry remaining life. Facilities, trucks, shared water, delayed settlement, noisy paid readings, spoilage, outside demand and interest can constrain operations. A mill, merchant or hauler can operate without growing anything. More detailed research proposals such as leases, crop-specific phenology, household labor, insurance, default cascades, bilateral forward contracts and calibrated infrastructure networks remain outside this version. Real farm decisions need independent evidence at the appropriate scale.
 

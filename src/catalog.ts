@@ -1,0 +1,251 @@
+import { Schema } from "effect"
+
+export const goods = [
+  "grain",
+  "flour",
+  "feed",
+  "milk",
+  "cheese",
+  "greens",
+  "fish",
+  "fruit",
+  "juice",
+] as const
+export const sites = ["valley", "city"] as const
+export type Good = (typeof goods)[number]
+export type Site = (typeof sites)[number]
+export const assets = [
+  "field",
+  "mill",
+  "barn",
+  "dairy",
+  "glasshouse",
+  "pond",
+  "orchard",
+  "press",
+  "truck",
+  "chiller",
+] as const
+export type Asset = (typeof assets)[number]
+export const costs: Record<Asset, number> = {
+  field: 82000,
+  mill: 46000,
+  barn: 68000,
+  dairy: 48000,
+  glasshouse: 52000,
+  pond: 67000,
+  orchard: 97000,
+  press: 31000,
+  truck: 37000,
+  chiller: 23000,
+}
+// Saleable units per batch. Input/output units are product-specific and exclude residuals.
+interface Process {
+  asset: Asset
+  ticks: number
+  input?: Good
+  units: number
+  good: Good
+  yield: number
+  water: number
+  cents: number
+}
+export const processes = {
+  cereal: { asset: "field", ticks: 448, units: 0, good: "grain", yield: 140, water: 30, cents: 13000 },
+  milling: {
+    asset: "mill",
+    ticks: 2,
+    input: "grain",
+    units: 10,
+    good: "flour",
+    yield: 8,
+    water: 0,
+    cents: 480,
+  },
+  blending: {
+    asset: "mill",
+    ticks: 1,
+    input: "grain",
+    units: 8,
+    good: "feed",
+    yield: 10,
+    water: 0,
+    cents: 320,
+  },
+  milking: {
+    asset: "barn",
+    ticks: 2,
+    input: "feed",
+    units: 6,
+    good: "milk",
+    yield: 10,
+    water: 3,
+    cents: 610,
+  },
+  curing: {
+    asset: "dairy",
+    ticks: 6,
+    input: "milk",
+    units: 8,
+    good: "cheese",
+    yield: 3,
+    water: 1,
+    cents: 320,
+  },
+  hydroponics: {
+    asset: "glasshouse",
+    ticks: 112,
+    units: 0,
+    good: "greens",
+    yield: 24,
+    water: 6,
+    cents: 2770,
+  },
+  fishery: {
+    asset: "pond",
+    ticks: 240,
+    input: "feed",
+    units: 20,
+    good: "fish",
+    yield: 20,
+    water: 12,
+    cents: 2880,
+  },
+  picking: { asset: "orchard", ticks: 36, units: 0, good: "fruit", yield: 40, water: 10, cents: 3630 },
+  pressing: {
+    asset: "press",
+    ticks: 2,
+    input: "fruit",
+    units: 10,
+    good: "juice",
+    yield: 7,
+    water: 1,
+    cents: 530,
+  },
+} as const satisfies Record<string, Process>
+export type Recipe = keyof typeof processes
+export function recipe(key: Recipe): Process {
+  return processes[key]
+}
+
+export const life: Record<Good, number> = {
+  grain: 480,
+  flour: 200,
+  feed: 240,
+  milk: 6,
+  cheese: 60,
+  greens: 8,
+  fruit: 20,
+  fish: 6,
+  juice: 18,
+}
+export const base: Record<Good, number> = {
+  grain: 180,
+  flour: 345,
+  feed: 201,
+  milk: 275,
+  cheese: 1040,
+  greens: 252,
+  fish: 600,
+  fruit: 221,
+  juice: 455,
+}
+const positive = (maximum: number) =>
+  Schema.Number.check(Schema.isInt(), Schema.isBetween({ minimum: 1, maximum }))
+const index = (maximum: number) =>
+  Schema.Number.check(Schema.isInt(), Schema.isBetween({ minimum: 0, maximum }))
+export const scenarioSchema = Schema.Array(
+  Schema.Union([
+    Schema.Struct({
+      tick: index(1_000_000_000),
+      type: Schema.Literal("waterCut"),
+      percent: positive(100),
+    }),
+    Schema.Struct({
+      tick: index(1_000_000_000),
+      type: Schema.Literal("outage"),
+      duration: positive(1460),
+    }),
+  ]),
+).check(Schema.isMaxLength(24))
+export type Scenario = typeof scenarioSchema.Type
+
+const quantity = positive(1000)
+const site = Schema.Literals(sites)
+const good = Schema.Literals(goods)
+const terms = { good, site, quantity, limit: positive(100_000) }
+const currencies = { cents: positive(1_000_000) }
+const traded = Schema.Struct({ type: Schema.Literals(["buy", "sell"]), ...terms })
+export type Offer = typeof traded.Type
+const actionSchema = Schema.Union([
+  Schema.Struct({
+    type: Schema.Literal("irrigate"),
+    job: positive(1_000_000_000),
+    quantity: positive(30),
+  }),
+  Schema.Struct({ type: Schema.Literal("inspect"), job: positive(1_000_000_000) }),
+  traded,
+  Schema.Struct({ type: Schema.Literal("build"), asset: Schema.Literals(assets), site }),
+  Schema.Struct({
+    type: Schema.Literal("start"),
+    recipe: Schema.Literals(Object.keys(processes) as Recipe[]),
+    site,
+  }),
+  Schema.Struct({
+    type: Schema.Literal("ship"),
+    site,
+    good,
+    quantity,
+    carrier: index(11),
+    maxFee: index(100000),
+  }),
+  Schema.Struct({ type: Schema.Literal("tariff"), site, cents: index(10000) }),
+  Schema.Struct({ type: Schema.Literal("cool"), site, enabled: Schema.Boolean }),
+  Schema.Struct({ type: Schema.Literal("borrow"), ...currencies }),
+  Schema.Struct({ type: Schema.Literal("repay"), ...currencies }),
+])
+export const planSchema = Schema.Struct({
+  seat: index(11),
+  tick: index(1_000_000_000),
+  actions: Schema.Array(actionSchema).check(Schema.isMaxLength(24)),
+})
+export type Action = typeof actionSchema.Type
+export type Plan = typeof planSchema.Type
+export const rulesVersion = "acreworld/0.1.0"
+export const catalog = {
+  rulesVersion,
+  sites,
+  goods,
+  assets,
+  costs,
+  processes,
+  base,
+  life,
+  units:
+    "All money in integer cents, lots in product-specific units. One tick = 6 hours. All numbers are synthetic.",
+  timing:
+    "Queue one immutable batch per firm for current tick. Tick driver advances independently. Nonmarket actions run before single-tick orders. Output and deliveries available at following boundaries. Read history for execution.",
+  logistics:
+    "Ship from site to the other using a truck at origin. Up to 40 units per dispatch. maxFee is total. Tariff in cents per unit applies from next tick. A zero tariff closes service. Own truck always available if idle.",
+  cooling:
+    "One chiller protects up to 40 oldest units per tick at its site. Operating fee 65 cents per chiller per tick. Shelf life in nominal ambient ticks.",
+  credit:
+    "Unsecured revolver capped at 120000 cents, interest accrues each tick at 10% nominal annual rate on outstanding principal plus capitalized interest.",
+  water:
+    "Outdoor cereal and orchard jobs have a root-zone store. Use inspect for a paid reading at the next boundary (25 cents). Irrigate up to 30 water units at 15 cents each, 85% delivery, subject to basin balance. Job IDs come from observe.",
+  exchange:
+    "One order per site and good. Limit in cents per unit. Outside bidder/seller has seat -1. Unfilled orders expire. Seller proceeds release at t+2. Lot remaining is quarter-ticks at ambient temperature.",
+  examples: [
+    { type: "inspect", job: 1 },
+    { type: "irrigate", job: 1, quantity: 8 },
+    { type: "build", asset: "mill", site: "city" },
+    { type: "start", recipe: "milling", site: "valley" },
+    { type: "buy", good: "grain", site: "valley", quantity: 10, limit: 230 },
+    { type: "sell", good: "flour", site: "city", quantity: 8, limit: 280 },
+    { type: "ship", site: "valley", good: "flour", quantity: 8, carrier: 0, maxFee: 200 },
+    { type: "tariff", site: "valley", cents: 12 },
+    { type: "cool", site: "city", enabled: true },
+    { type: "borrow", cents: 10000 },
+    { type: "repay", cents: 10000 },
+  ],
+}

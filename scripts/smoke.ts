@@ -1,0 +1,231 @@
+// Exercise the public HTTP and MCP boundaries of one disposable local world.
+import assert from "node:assert/strict"
+import { Client } from "@modelcontextprotocol/sdk/client/index.js"
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
+import { Effect } from "effect"
+import { z } from "zod"
+import { advance, initialize, observe, type Plan } from "../src/engine.ts"
+
+const base = new URL(process.env.BASE_URL ?? "http://127.0.0.1:8787")
+assert(["http:", "https:"].includes(base.protocol))
+assert(["127.0.0.1", "[::1]", "localhost"].includes(base.hostname), "Local Worker required")
+const key = z
+  .string({ error: "Set ADMIN_KEY to match the local Worker" })
+  .min(1)
+  .parse(process.env.ADMIN_KEY)
+const loan = { type: "borrow", cents: 1234 } as const
+const loanPlan = { tick: 0, actions: [loan] }
+const emptyPlan = { tick: 0, actions: [] }
+const start = {
+  seed: 48,
+  participants: 2,
+  scenario: [{ tick: 1, type: "waterCut", percent: 30 }],
+} as const
+
+const created = z.object({
+  id: z.string().min(1),
+  tokens: z.tuple([z.string().min(1), z.string().min(1)]),
+})
+const stepped = z.object({ ok: z.literal(true), tick: z.int(), duplicate: z.boolean() })
+const accepted = z.object({
+  ok: z.literal(true),
+  acceptedTick: z.literal(0),
+  tick: z.int(),
+  duplicate: z.boolean(),
+})
+const textBlock = z.tuple([z.object({ type: z.literal("text"), text: z.string() })])
+const observed = z.looseObject({
+  tick: z.int(),
+  seat: z.int(),
+  firm: z.looseObject({ debt: z.int() }),
+})
+const history = z.object({
+  ok: z.literal(true),
+  tick: z.int(),
+  ticks: z.array(
+    z.object({
+      tick: z.int(),
+      events: z.array(z.looseObject({ seat: z.int().nullable() })),
+    }),
+  ),
+})
+const journal = z.object({
+  ok: z.literal(true),
+  tick: z.int(),
+  seed: z.int(),
+  scenario: z.array(z.object({ type: z.literal("waterCut"), tick: z.int(), percent: z.int() })),
+  participants: z.int(),
+  steps: z.array(
+    z.array(
+      z.strictObject({
+        seat: z.int(),
+        tick: z.int(),
+        actions: z.array(z.strictObject({ type: z.literal("borrow"), cents: z.int() })),
+      }),
+    ),
+  ),
+})
+
+function request(path: string, token: string, data?: object) {
+  return fetch(new URL(path, base), {
+    redirect: "error",
+    signal: AbortSignal.timeout(15_000),
+    headers: {
+      authorization: `Bearer ${token}`,
+      "content-type": "application/json",
+      accept: "application/json, text/event-stream",
+    },
+    ...(data === undefined ? { method: "GET" } : { method: "POST", body: JSON.stringify(data) }),
+  })
+}
+
+async function admin(path: string, data?: object, expected = 200): Promise<unknown> {
+  const res = await request(path, key, data)
+  assert.equal(res.status, expected, `Unexpected HTTP status for ${path}: ${String(res.status)}`)
+  return res.json()
+}
+
+async function denied(path: string, token: string, data?: object) {
+  const res = await request(path, token, data)
+  await res.body?.cancel()
+  assert(
+    [401, 403].includes(res.status),
+    `Expected auth rejection for ${path}, got ${String(res.status)}`,
+  )
+}
+
+async function connect(client: Client, root: string, token: string) {
+  const transport = new StreamableHTTPClientTransport(new URL(root + "/mcp", base), {
+    requestInit: { headers: { authorization: `Bearer ${token}` }, redirect: "error" },
+  })
+  await client.connect(transport, { timeout: 15_000 })
+  const { tools } = await client.listTools()
+  const names = new Set(tools.map((tool) => tool.name))
+  for (const name of ["catalog", "observe", "submit_plan", "history"]) {
+    assert(names.has(name), `Missing MCP tool ${name}`)
+  }
+}
+
+async function call(client: Client, name: string, args: Record<string, unknown> = {}, reject = false) {
+  const result = await client.callTool({ name, arguments: args }, undefined, { timeout: 15_000 })
+  if (result.isError) {
+    assert(reject, `Unexpected MCP error from ${name}`)
+    return
+  }
+  const body: unknown = result.structuredContent ?? JSON.parse(textBlock.parse(result.content)[0].text)
+  const reply = z.looseObject({ ok: z.boolean().optional() }).parse(body)
+  assert.equal(reply.ok === false, reject, `Unexpected acceptance status for ${name}`)
+  return reply
+}
+
+async function read(client: Client, seat: number, tick: number) {
+  const snapshot = observed.parse(await call(client, "observe"))
+  assert.equal(snapshot.seat, seat)
+  assert.equal(snapshot.tick, tick)
+  assert.equal(snapshot.firm.debt, tick > 0 && seat === 0 ? loan.cents : 0)
+  return snapshot
+}
+
+async function submit(first: Client, second: Client) {
+  await call(first, "submit_plan", { tick: 0, actions: [{ ...loan, cents: -1 }] }, true)
+  await call(first, "submit_plan", { tick: 1, actions: [] }, true)
+  const retries = await Promise.all([
+    call(first, "submit_plan", loanPlan),
+    call(first, "submit_plan", { tick: 0, actions: [{ cents: 1234, type: "borrow" }] }),
+  ])
+  assert.equal(retries.filter((entry) => accepted.parse(entry).duplicate).length, 1)
+  await call(first, "submit_plan", emptyPlan, true)
+  assert.equal(accepted.parse(await call(second, "submit_plan", emptyPlan)).duplicate, false)
+}
+
+async function inspectHistory(client: Client, seat: number) {
+  const result = history.parse(await call(client, "history", { after: 0, limit: 50 }))
+  assert.equal(result.tick, 2)
+  assert.deepEqual(
+    result.ticks.map((entry) => entry.tick),
+    [1, 2],
+  )
+  const events = result.ticks.flatMap((entry) => entry.events)
+  assert(
+    events.every((e) => e.seat === null || e.seat === seat),
+    "Another seat’s event leaked",
+  )
+  if (seat === 0) {
+    assert(
+      events.some((e) => e.seat === seat),
+      "Expected private activity for the borrower",
+    )
+  }
+  return events.filter((e) => e.seat === null)
+}
+
+async function step(root: string, tick: number) {
+  return stepped.parse(await admin(root + "/step", { tick }))
+}
+
+async function advanceTwice(root: string) {
+  const responses = await Promise.all([step(root, 0), step(root, 0)])
+  assert(responses.every((r) => r.tick === 1))
+  assert.equal(responses.filter((r) => r.duplicate).length, 1, "Exactly one advance must commit")
+  const idle = await step(root, 1)
+  assert.equal(idle.tick, 2)
+  assert.equal(idle.duplicate, false)
+  const retry = await step(root, 0)
+  assert.equal(retry.duplicate, true)
+  assert.equal(retry.tick, 2)
+}
+
+async function replay(root: string, clients: Client[]) {
+  const log = journal.parse(await admin(root + "/log"))
+  assert.equal(log.tick, 2)
+  const expected: Plan[][] = [
+    [
+      { seat: 0, ...loanPlan },
+      { seat: 1, ...emptyPlan },
+    ],
+    [],
+  ]
+  assert.deepEqual(log.steps, expected, "Plans must commit exactly once, including the empty tick")
+  assert.equal(log.seed, start.seed)
+  assert.equal(log.participants, start.participants)
+  assert.deepEqual(log.scenario, start.scenario)
+  let world = initialize(log.seed, log.participants, log.scenario)
+  for (const plans of log.steps) world = Effect.runSync(advance(world, plans))
+  for (const [seat, client] of clients.entries()) {
+    assert.deepEqual(await read(client, seat, 2), observe(world, seat), "Replay diverged")
+  }
+}
+
+async function run(first: Client, second: Client) {
+  await denied("/worlds", crypto.randomUUID(), start)
+  const {
+    id,
+    tokens: [a, b],
+  } = created.parse(await admin("/worlds", start, 201))
+  const root = "/worlds/" + encodeURIComponent(id)
+  assert(a !== b, "Seat credentials must be distinct")
+  await denied(root + "/log", a)
+  await denied(root + "/step", b, { tick: 0 })
+  await denied(root + "/mcp", "invalid", { jsonrpc: "2.0", id: 1, method: "tools/list" })
+  await Promise.all([connect(first, root, a), connect(second, root, b)])
+  const catalog = await call(first, "catalog")
+  assert(catalog && Array.isArray(catalog.goods) && catalog.goods.length > 0)
+  await Promise.all([read(first, 0, 0), read(second, 1, 0)])
+  await submit(first, second)
+  await advanceTwice(root)
+  const past = accepted.parse(await call(first, "submit_plan", loanPlan))
+  assert.equal(past.tick, 2)
+  assert.equal(past.duplicate, true)
+  const [left, right] = await Promise.all([inspectHistory(first, 0), inspectHistory(second, 1)])
+  assert.deepEqual(left, right, "Published events differ by seat")
+  await replay(root, [first, second])
+}
+
+const first = new Client({ name: "acreworld-borrower", version: "1" })
+const second = new Client({ name: "acreworld-neighbor", version: "1" })
+try {
+  await run(first, second)
+  console.log("Local MCP checks passed for two seats, two ticks and deterministic replay.")
+} finally {
+  await Promise.all([first.close(), second.close()])
+}

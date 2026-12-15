@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "acreworld",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // ADMIN_KEY is supplied as a Worker secret or in an ignored .dev.vars file.
+  "durable_objects": {
+    "bindings": [{ "name": "WORLDS", "class_name": "WorldStore" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WorldStore"] }],
+}
