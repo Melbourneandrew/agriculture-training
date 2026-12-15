@@ -1,4 +1,5 @@
 // Exercise the public HTTP and MCP boundaries of one disposable local world.
+import { plans as harvestPlans } from "./harvest-plan.ts"
 import { trace } from "./roundtrip-plan.ts"
 import { readWorld } from "./definition.ts"
 import assert from "node:assert/strict"
@@ -339,6 +340,35 @@ async function rotationReplay() {
     await Promise.all([owner.close(), peer.close()])
   }
 }
+async function marketReplay() {
+  const spec = readWorld("worlds/harvest.yaml")
+  const { id, tokens } = z
+    .object({ id: z.string(), tokens: z.tuple([z.string(), z.string(), z.string()]) })
+    .parse(await admin("/worlds", spec, 201))
+  const root = "/worlds/" + id
+  const grower = new Client({ name: "grower", version: "1" })
+  const mill = new Client({ name: "mill", version: "1" })
+  try {
+    await Promise.all([connect(grower, root, tokens[0]), connect(mill, root, tokens[1])])
+    const catalog = await call(grower, "catalog")
+    assert(catalog && catalog.fertilizerSource === "inventory" && !("indices" in catalog))
+    let w = materialize(spec)
+    for (let tick = 0; tick < 8; tick++) {
+      const batch = harvestPlans(tick)
+      for (const { seat, actions } of batch)
+        await call(seat === 0 ? grower : mill, "submit_plan", { tick, actions })
+      await step(root, tick)
+      w = Effect.runSync(advance(w, batch))
+      assert.deepEqual(await call(grower, "observe"), observe(w, 0))
+      assert.deepEqual(await call(mill, "observe"), observe(w, 1))
+    }
+    assert.equal(w.firms[0]?.cash, 11890)
+    assert.deepEqual(Effect.runSync(replayWorld(await admin(root + "/log"))), w)
+  } finally {
+    await Promise.all([grower.close(), mill.close()])
+  }
+}
+await marketReplay()
 await rotationReplay()
 await physicalReplay()
 await scenarioSmoke()
@@ -347,7 +377,7 @@ const second = new Client({ name: "acreworld-neighbor", version: "1" })
 try {
   await run(first, second)
   console.log(
-    "Local MCP checks passed for authorization, concurrency, freight and 130-tick plot replay.",
+    "Local MCP checks passed for authorization, concurrency, markets, freight and 130-tick plot replay.",
   )
 } finally {
   await Promise.all([first.close(), second.close()])

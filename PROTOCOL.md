@@ -39,7 +39,7 @@ After two advances the eight flour units should be in that depot. A client sleep
 
 ## Clock and replay
 
-The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.4.0`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
+The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.5.0`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
 
 ```json
 {
@@ -56,7 +56,7 @@ The optional scenario has at most 24 dated events. A water cut removes the integ
 
 POST `/worlds/<id>/step` with `{"tick":0}` commits the transition from 0 to 1. The tick field is a precondition. Retrying a committed step returns the current tick with a duplicate flag. A request from the future fails. The local `clock` utility counts new commits, so a new invocation adds steps. A paused driver leaves the world unchanged. To operate continuously, run a separate driver at the cadence of the experiment. No remote timer is started automatically.
 
-GET `/worlds/<id>/log` is privileged and contains private submitted plans, seed, participant count, scenario and rules version. The entry at index t defines the plans consumed at t. Unsubmitted ticks appear as empty arrays. Exports exclude credentials and pending commands. From ruleset 0.2.0 onward the log includes the private starting definition in `initial`. Its seed alone cannot reproduce the economy. The Worker streams the committed prefix as one JSON document in pages of 128 ticks. Pass the parsed document to the matching revision. The 0.4 client checks the ruleset, envelope, nested fields, redundant metadata and tick count before returning a reconstructed world.
+GET `/worlds/<id>/log` is privileged and contains private submitted plans, seed, participant count, scenario and rules version. The entry at index t defines the plans consumed at t. Unsubmitted ticks appear as empty arrays. Exports exclude credentials and pending commands. From ruleset 0.2.0 onward the log includes the private starting definition in `initial`. Its seed alone cannot reproduce the economy. The Worker streams the committed prefix as one JSON document in pages of 128 ticks. Pass the parsed document to the matching revision. The current client checks the ruleset, envelope, nested fields, redundant metadata and tick count before returning a reconstructed world.
 
 ```ts
 import { Effect } from "effect"
@@ -65,7 +65,7 @@ import { replay } from "./src/engine.ts"
 const state = Effect.runSync(replay(log))
 ```
 
-**Compatibility.** Earlier worlds are read-only under 0.4.0. History and privileged log export remain available. To continue or exactly replay them, use `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
+**Compatibility.** Earlier worlds are read-only under 0.5.0. History and privileged log export remain available. To continue or exactly replay them, use `f1e3cd7` for 0.4.0, `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
 
 ## Order within a boundary
 
@@ -74,7 +74,30 @@ const state = Effect.runSync(replay(log))
 3. Execute nonmarket commands by firm priority and then action order. A successful build can immediately support production. A declined operation leaves subsequent commands eligible. Freight tariffs take effect for the next tick. Orders are collected separately.
 4. Reserve one order per seat, good and site. A buyer must cover its full limit commitment from available cash. A seller must have the full lot. Sort bids descending and asks ascending. Equally priced standing outside orders come before player orders, then firm priority breaks ties. Match compatible quantities to exhaustion. The integer midpoint of the last matched limits sets one uniform price for all fills at that book. The rest expire. One-sided membership prevents self-matching. Trade transfers the oldest eligible stock without renewing shelf life.
 5. Take buyer cash and hold seller proceeds until the configured settlement tick (default t+2). External parties have a separate offsetting account. There is no spending against an uncollected receivable. Freight service pays at dispatch. For `ship`, specify the origin in `site` and the destination in `to`. A sole outgoing route can be inferred. A truck leaves the origin and is busy for the route duration plus one tick under a road delay. It parks at the destination. The classic routes take two ticks before delays. Cargo moves one edge and keeps its remaining shelf life. Each additional leg needs its own dispatch.
-6. Charge powered cooling and age stored lots, accrue interest and release mature claims. Age goods in transit before delivery. Apply crop uptake and heat exposure, finish jobs and release capacity. Fresh output enters after aging. Advance the clock and commit the snapshot and events together.
+6. Clear each futures series in declaration order using available cash after spot debits. A completed offset can release funds for the next series.
+7. Charge powered cooling and age stored lots, accrue interest and release mature claims. Age goods in transit before delivery. Apply crop uptake and heat exposure, finish jobs and release capacity. Fresh output enters after aging.
+8. Mark futures on daily boundaries, release expiring collateral once and publish the next reference values. Advance the clock and commit the snapshot and events together.
+
+## Markets and clearing
+
+Read [the world guide](worlds/markets.md) for the price model, configuration and worked numbers. `catalog` lists contracts, underlying index names, locations and input sourcing. `observe` supplies regional `indices`, local `bidsAndAsks` with pressure and available depth, `lastTrades` and active `futures`. Each series includes a common mark, mark tick, open interest and only this seat's signed position (`units`) and `restrictedCents`. `firm.cash` is spendable. Never add notional value to equity.
+
+A participant in Harvest can submit the following through `submit_plan` at tick zero.
+
+```json
+{"tick":0,"actions":[
+  {"type":"sell","site":"farm","good":"grain","quantity":12,"limit":184},
+  {"type":"buy","site":"farm","good":"fertilizer","quantity":5,"limit":110},
+  {"type":"future","contract":"grain-d2","side":"short","quantity":10,"limit":200}
+]}
+```
+
+A different seat must submit a crossing `long` order in the same tick for a hedge to open. Quantities are 1–1,000 underlying units per order. A long limit is a maximum, a short limit a minimum. The spot matching rule applies to a separate book with no outside orders. One admissible order per seat per series can execute, with opposing fills first reducing existing exposure. Reversals are permitted. Limits must be in range and the entire intended net position must be within the series limit. The last order window is the tick immediately before expiry.
+
+At price P, a long unit requires P minus the payoff floor and a short unit requires the cap minus P. Before entry the account must fund the maximum new requirement at its limit. An execution replaces prior security at the fill price with the requirement for the new net position at that price. Its restricted value is then reported at the common mark. Mark at tick zero and every four elapsed ticks using the independent reference clipped to the contract range. Daily changes stay restricted. An offset or expiry releases collateral. Expiry closes remaining exposure at the new mark and never delivers stock. See [the proof and accounting trace](architecture/clearing-design.md#net-positions-and-a-proof-of-funding).
+
+- Public `futureAuction` gives volume, price and open interest after trade. `fixing` gives the daily mark and open interest before any expiry release. `indices` records raw values effective at the resulting tick.
+- Private `futureOrder` records an admitted order. `futureExpired` covers the unfilled remainder. `futureFill` records signed delta, execution price, cash change, resulting position and `valuationCents` relative to the previous official mark. `futureMark` records `variationCents` since that mark and any final cash release. For trading profit sum valuation and variation, excluding cash transfers into and out of collateral. For cash reconciliation use `cashDelta` alone. A private `rejected` event explains a declined order.
 
 ## Physical actions
 
@@ -97,7 +120,7 @@ A plot belongs to a seat, site, asset and zero-based machine slot. `observe.plot
 |---|---|
 | `{"type":"start","site":"terrace","recipe":"pulse","slot":1,"water":0}` | Start a 448-tick field job using carried soil moisture and rainfall. Omit `water` to withdraw the full recipe amount. |
 | `{"type":"sample_soil","site":"terrace","asset":"field","slot":1}` | Pay 35 cents to estimate moisture and mineral nitrogen at execution. Errors are bounded by 5% of capacity and 100 g respectively. Repeated measurements on a plot in one tick share noise. |
-| `{"type":"fertilize","site":"terrace","asset":"field","slot":1,"grams":500}` | Apply 1–5,000 g of mineral nitrogen at 2 cents/g. Commands execute in order. Uptake is bounded each interval. |
+| `{"type":"fertilize","site":"terrace","asset":"field","slot":1,"grams":500}` | Apply 1–5,000 g of mineral nitrogen at 2 cents/g in direct mode. Inventory mode consumes previously acquired 100 g N units at this depot. Commands execute in order. Uptake is bounded each interval. |
 | `{"type":"start","site":"terrace","recipe":"picking","slot":1,"water":10}` | Pick for 36 ticks if the stand is ready and a usable machine is available. |
 
 `start.slot` selects a stationary unit. Outdoor `start.water` ranges from zero to 30 units on a field or 10 on an orchard. Crops inherit the plot store, and unused moisture returns to the plot at harvest. Idle plots continue receiving rain and losing water to evaporation.
@@ -110,8 +133,8 @@ The [catalog](src/domain/catalog.ts) defines goods, recipes and facilities. In t
 
 - **Production.** Build a compatible facility, then start a recipe. A job locks one machine, consumes its inputs and pays its operating bill. Both grain and pulses take 448 ticks. The orchard recipe represents a picking window on a productive orchard. Livestock, controlled environment and aquaculture use stylized batches. They are deliberately coarse.
 - **Water.** Outdoor crops use a synthetic bucket. Of each withdrawal 85 percent reaches the plot, with overflow counted as runoff. A seasonally varying rain draw replenishes the store. Demand uses a sinusoidal canopy factor and heat multiplier. Limited storage reduces uptake. Saleable output depends on cumulative uptake relative to demand. The response form draws on [FAO 56, chapter 8](https://www.fao.org/4/x0490e/x0490e0e.htm). The coefficient 1.25 is a pilot choice for these processes and has no general orchard interpretation. A paid inspection returns an observation with error up to 5 percent of capacity, timestamped before that interval's growth. Repeating the same probe at the same time shares its noise.
-- **Storage.** Lot lifetime is expressed in quarter-ticks. Ambient time consumes four units each tick, heat consumes six and active refrigeration consumes one. Each chiller protects 40 units in order of earliest expiry and costs 65 cents per powered tick when enabled and funded. Refrigeration is a simplified state transition, not a food safety model.
-- **Exchange.** External quotes have finite depth. Shared product shocks affect all sites with outside quotes. External purchases by firms raise local quote pressure and external sales lower it by 12 basis points per unit, clipped to 3,000 in either direction. Pressure decays by a tenth per step with truncation toward zero. Outside demand is a boundary assumption. Peer transactions redistribute title and funds within the same economic region.
+- **Storage.** Lot lifetime is expressed in quarter-ticks. Ambient time consumes four units each tick, heat consumes six and active refrigeration consumes one. Fertilizer ages at ambient rate without refrigeration or heat acceleration. Each chiller protects 40 eligible units in order of earliest expiry and costs 65 cents per powered tick when enabled and funded. Refrigeration is a simplified state transition, not a food safety model.
+- **Exchange.** External depth is finite per tick. Each site's product pressure responds to net outside fills and recovers over time. Peer transfers preserve local ownership totals and never move the outside reference. Physical settlement, hedging and input consumption follow the [market rules](worlds/markets.md).
 - **Finance.** Borrowing creates cash and an equal debt obligation. Interest accrues at a configurable nominal annual rate (default 10 percent) over 1,460 ticks. Fractional cents carry forward. Interest can take debt above the firm’s borrowing limit (default 120,000 cents). Repayment requires available funds and cannot exceed debt. The computational ceiling is 10¹⁵ cents of debt per firm. Any excess interest is waived and reported privately as `interestLimit`. There is no forced liquidation, insurance or insolvency administrator.
 
-The pilot has no built-in definition of success. The ledger guards cash plus pending settlement plus the outside account. Checking this identity does not validate prices, investor behavior or the physical response of a real farm.
+The pilot has no built-in definition of success. The ledger guards free cash, restricted collateral, pending settlement and the outside account together. Checking this identity does not validate prices, investor behavior or the physical response of a real farm.

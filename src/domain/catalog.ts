@@ -11,6 +11,7 @@ export const goods = [
   "fruit",
   "juice",
   "pulses",
+  "fertilizer",
 ] as const
 export type Good = (typeof goods)[number]
 export type Site = string
@@ -130,6 +131,7 @@ export function recipe(key: Recipe): Process {
 }
 
 export const life: Record<Good, number> = {
+  fertilizer: 5840,
   pulses: 360,
   grain: 480,
   flour: 200,
@@ -142,6 +144,7 @@ export const life: Record<Good, number> = {
   juice: 18,
 }
 export const base: Record<Good, number> = {
+  fertilizer: 200,
   pulses: 285,
   grain: 180,
   flour: 345,
@@ -193,6 +196,13 @@ const actionSchema = Schema.Union([
   }),
   Schema.Struct({ type: Schema.Literal("inspect"), job: positive(1_000_000_000) }),
   traded,
+  Schema.Struct({
+    type: Schema.Literal("future"),
+    contract: site,
+    side: Schema.Literals(["long", "short"]),
+    quantity,
+    limit: positive(100000),
+  }),
   Schema.Struct({ type: Schema.Literal("sample_soil"), ...plotAddress }),
   Schema.Struct({ type: Schema.Literal("fertilize"), ...plotAddress, grams: positive(5000) }),
   Schema.Struct({ type: Schema.Literal("build"), asset: Schema.Literals(assets), site }),
@@ -234,7 +244,7 @@ export const planSchema = Schema.Struct({
 })
 export type Action = typeof actionSchema.Type
 export type Plan = typeof planSchema.Type
-export const rulesVersion = "acreworld/0.4.0"
+export const rulesVersion = "acreworld/0.5.0"
 export const catalog = {
   rulesVersion,
   goods,

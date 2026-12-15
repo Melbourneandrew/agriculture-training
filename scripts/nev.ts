@@ -65,7 +65,8 @@ export function nev(view: Observation, marks?: Appraisal) {
 
   // The buyer already paid. Only unreleased, funded seller receipts belong here.
   const pending = receipts.reduce((sum, r) => cents(sum + cents(r.cents)), 0)
-  const net = cents(cents(cents(cash) + pending) - cents(debt))
+  const restricted = view.futures.reduce((n, c) => cents(n + c.restrictedCents), 0)
+  const net = cents(cents(cents(cash) + pending + restricted) - cents(debt))
   const lines = holdings(view).map((holding) => ({
     holding,
     netCents: marks ? marks.netCents(Object.freeze(holding)) : null,
@@ -81,6 +82,7 @@ export function nev(view: Observation, marks?: Appraisal) {
     rules: view.version,
     basis: marks?.basis ?? null,
     freeCashCents: cash,
+    restrictedCents: restricted,
     fundedProceedsCents: pending,
     debtCents: debt,
     accruedInterestCents: { numerator: accrued, denominator },

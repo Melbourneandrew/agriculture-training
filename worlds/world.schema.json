@@ -11,7 +11,7 @@
     "ruleset": {
       "type": "string",
       "enum": [
-        "acreworld/0.4.0"
+        "acreworld/0.5.0"
       ]
     },
     "seed": {
@@ -77,6 +77,232 @@
             }
           },
           "additionalProperties": false
+        },
+        "indices": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "good": {
+                    "type": "string",
+                    "enum": [
+                      "grain",
+                      "flour",
+                      "feed",
+                      "milk",
+                      "cheese",
+                      "greens",
+                      "fish",
+                      "fruit",
+                      "juice",
+                      "pulses",
+                      "fertilizer"
+                    ]
+                  },
+                  "anchorCents": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 2500
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "fixed"
+                    ]
+                  }
+                },
+                "required": [
+                  "good",
+                  "anchorCents",
+                  "mode"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "good": {
+                    "type": "string",
+                    "enum": [
+                      "grain",
+                      "flour",
+                      "feed",
+                      "milk",
+                      "cheese",
+                      "greens",
+                      "fish",
+                      "fruit",
+                      "juice",
+                      "pulses",
+                      "fertilizer"
+                    ]
+                  },
+                  "anchorCents": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 2500
+                  },
+                  "stepTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1460
+                  },
+                  "cycleBps": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 5000,
+                      "maximum": 15000
+                    },
+                    "minItems": 1,
+                    "maxItems": 366
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "schedule"
+                    ]
+                  }
+                },
+                "required": [
+                  "good",
+                  "anchorCents",
+                  "stepTicks",
+                  "cycleBps",
+                  "mode"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "good": {
+                    "type": "string",
+                    "enum": [
+                      "grain",
+                      "flour",
+                      "feed",
+                      "milk",
+                      "cheese",
+                      "greens",
+                      "fish",
+                      "fruit",
+                      "juice",
+                      "pulses",
+                      "fertilizer"
+                    ]
+                  },
+                  "anchorCents": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 2500
+                  },
+                  "stepTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1460
+                  },
+                  "cycleBps": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 5000,
+                      "maximum": 15000
+                    },
+                    "minItems": 1,
+                    "maxItems": 366
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "seeded"
+                    ]
+                  },
+                  "volatilityBps": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3000
+                  }
+                },
+                "required": [
+                  "good",
+                  "anchorCents",
+                  "stepTicks",
+                  "cycleBps",
+                  "mode",
+                  "volatilityBps"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "maxItems": 11
+        },
+        "futures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "good": {
+                "type": "string",
+                "enum": [
+                  "grain",
+                  "flour",
+                  "feed",
+                  "milk",
+                  "cheese",
+                  "greens",
+                  "fish",
+                  "fruit",
+                  "juice",
+                  "pulses",
+                  "fertilizer"
+                ]
+              },
+              "expiryTick": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 1000000
+              },
+              "floorCents": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 99999
+              },
+              "capCents": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 100000
+              },
+              "positionLimit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              }
+            },
+            "required": [
+              "id",
+              "good",
+              "expiryTick",
+              "floorCents",
+              "capCents",
+              "positionLimit"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 24
+        },
+        "fertilizerSource": {
+          "type": "string",
+          "enum": [
+            "direct",
+            "inventory"
+          ]
         },
         "finance": {
           "type": "object",
@@ -148,11 +374,76 @@
                         "fish",
                         "fruit",
                         "juice",
-                        "pulses"
+                        "pulses",
+                        "fertilizer"
                       ]
                     },
                     "minItems": 1,
-                    "maxItems": 10
+                    "maxItems": 11
+                  },
+                  "books": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "good": {
+                          "type": "string",
+                          "enum": [
+                            "grain",
+                            "flour",
+                            "feed",
+                            "milk",
+                            "cheese",
+                            "greens",
+                            "fish",
+                            "fruit",
+                            "juice",
+                            "pulses",
+                            "fertilizer"
+                          ]
+                        },
+                        "buys": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 10000
+                        },
+                        "sells": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 10000
+                        },
+                        "spreadBps": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 2000
+                        },
+                        "depthNoiseBps": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 5000
+                        },
+                        "impactBpsPerUnit": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 5000
+                        },
+                        "pressureCapBps": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 5000
+                        },
+                        "recoveryBps": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 10000
+                        }
+                      },
+                      "required": [
+                        "good"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 11
                   },
                   "priceBps": {
                     "type": "integer",
@@ -409,7 +700,8 @@
                               "fish",
                               "fruit",
                               "juice",
-                              "pulses"
+                              "pulses",
+                              "fertilizer"
                             ]
                           },
                           "quantity": {
@@ -429,7 +721,7 @@
                         ],
                         "additionalProperties": false
                       },
-                      "maxItems": 10
+                      "maxItems": 11
                     },
                     "assets": {
                       "type": "array",

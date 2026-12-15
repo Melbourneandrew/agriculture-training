@@ -78,6 +78,7 @@ function fromDefinition(validated: Manifest): World {
     events: [],
     jobs: [],
     nextJob: 1,
+    positions: [],
     pressure: {},
     shipments: [],
     market: [],

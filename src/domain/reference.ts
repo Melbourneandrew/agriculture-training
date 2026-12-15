@@ -22,9 +22,26 @@ export function publicCatalog(setup: Setup) {
       },
     ]
   })
+  const contract = setup.futures?.[0]
+  if (contract)
+    examples.push({
+      type: "future",
+      contract: contract.id,
+      side: "long",
+      quantity: 1,
+      limit: Math.floor((contract.floorCents + contract.capCents) / 2),
+    })
   return structuredClone({
     ...catalog,
     financeRules,
+    fertilizerSource: setup.fertilizerSource ?? "direct",
+    fertilizer:
+      "One 400 g inventory unit contains 100 g N. In inventory worlds fertilize must consume whole units at the plot depot. In direct worlds it costs 2 cents per g N.",
+    futures: setup.futures ?? [],
+    indexGoods: (setup.indices ?? []).map((i) => i.good),
+    clearing:
+      "Spot clears first. One future order per contract per seat and tick, quantity in underlying units. Long or short closes opposing exposure first. Maximum loss is locked until offset or expiry. Daily marks and final cash payout use an independent bounded index. No physical delivery.",
+
     unitGrams,
     boundaryGrams,
     fleetRules,

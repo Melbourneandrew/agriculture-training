@@ -1,5 +1,6 @@
 import { observations } from "./plot-state.ts"
-import { quotes } from "./market.ts"
+import { quotes, publishedIndices } from "./pricing.ts"
+import { clearingView } from "./margin.ts"
 import { available } from "./fleet.ts"
 import { calendar } from "./weather.ts"
 import { at, firm, type World, type Event } from "./world.ts"
@@ -50,6 +51,8 @@ export function observe(w: World, seat: number) {
     trucks: w.trucks.filter((t) => t.owner === seat).map(vehicle),
     water: w.water,
     lastWeather: w.climate,
+    indices: publishedIndices(w),
+    futures: clearingView(w, seat),
     bidsAndAsks: quotes(w),
     lastTrades: w.market,
     freight,

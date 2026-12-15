@@ -4,7 +4,7 @@ Copy [Commons](commons.yaml) for a tiny two-party market, [Creamery](creamery.ya
 
 ```sh
 npm ci
-npm run world -- worlds/commons.yaml worlds/creamery.yaml worlds/estuary.yaml worlds/roundtrip.yaml worlds/rotation.yaml
+npm run world -- worlds/*.yaml
 # With the local Worker running and .dev.vars already configured
 npm run open -- worlds/estuary.yaml
 npm run clock -- 4 1000
@@ -16,7 +16,7 @@ The validator materializes a world in memory, prints the compiled JSON digest an
 
 ```yaml
 version: 1
-ruleset: acreworld/0.4.0
+ruleset: acreworld/0.5.0
 seed: 17
 setup:
   water: {initial: 20, capacity: 40}
@@ -50,13 +50,15 @@ A basis point is one part in 10,000. Zero really means zero. The simulator only 
 
 ### Geography, trade and industry
 
+[Configure the markets](markets.md) for `setup.indices`, `setup.futures`, `setup.fertilizerSource` and per-product `market.books`. The [Harvest world](harvest.yaml) demonstrates fixed, scheduled and seeded references, one-way outlets and a financial hedge. For a fresh replayable draw, use `npm run open -- worlds/harvest.yaml --random-seed`.
+
 | Key | Behavior |
 |---|---|
 | `sites[].id` | A stable identifier, up to 32 lowercase letters, digits or hyphens, starting with a letter. Unique. `constructor` is reserved. |
 | `sites[].buildable` | Optional list of permitted **new** assets. Omitting it allows all catalog assets. An empty list prohibits new builds. Existing assets remain operable. |
 | `sites[].market` | Omit for peer-only trading. If enabled, `priceBps` is a multiplier on product base price before spread, local pressure and common price shocks. 10,000 means one times base. |
 | `market.buys`, `market.sells` | Outside buyer and seller base volumes per product, each 0–10,000. Actual depth is the floor of a draw around that base. Set one side to zero for one-way trade. |
-| `market.goods` | Optional subset of goods quoted by the outside market. All goods by default. Peer activity remains possible in any catalog product. |
+| `market.goods` | Optional subset of goods quoted by the outside market. Defaults to all goods except fertilizer, which joins by default in inventory mode. Peer activity remains possible in any catalog product. |
 | `routes[].from`, `to` | Directed edges between two distinct known sites. One edge per ordered pair. No implied reverse connection. |
 | `routes[].transitTicks` | 1–1,460 ticks, plus possible road delay. Each dispatch follows one edge. |
 | `routes[].capacity` | Maximum units per dispatch, 1–1,000, in product units. Independent of the mass limit. |

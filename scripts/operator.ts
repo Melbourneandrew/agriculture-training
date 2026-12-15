@@ -1,4 +1,5 @@
 /** Local operator utilities. Credentials go only into ignored files and Authorization headers. */
+import { randomInt } from "node:crypto"
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs"
 import { setTimeout as wait } from "node:timers/promises"
 import { readWorld } from "./definition.ts"
@@ -24,18 +25,28 @@ async function post(route: string, body: unknown): Promise<unknown> {
   return r.json()
 }
 
-async function create() {
-  const path = first?.endsWith(".yaml") || first?.endsWith(".yml") ? first : undefined
-  const participants = path ? 0 : integer.max(12).parse(first ?? 3)
+function definition(path: string) {
+  const spec = readWorld(path)
+  if (second === undefined) return spec
+  if (second !== "--random-seed" || third !== undefined)
+    throw new Error("Use a YAML path and optionally --random-seed")
+  return { ...spec, seed: randomInt(0x100000000) }
+}
+function opening() {
+  if (first?.endsWith(".yaml") || first?.endsWith(".yml")) return definition(first)
+  const participants = integer.max(12).parse(first ?? 3)
   const seed = z.coerce
     .number()
     .int()
     .min(0)
     .max(0xffffffff)
     .parse(second ?? 73)
+  return { participants, seed }
+}
+async function create() {
   const world = z
     .object({ id: idSchema, tokens: z.array(z.string().regex(/^[a-f0-9]{64}$/)) })
-    .parse(await post("", path ? readWorld(path) : { participants, seed }))
+    .parse(await post("", opening()))
   const dir = "tmp/" + world.id
   mkdirSync(dir, { recursive: true, mode: 0o700 })
   for (const [seat, token] of world.tokens.entries()) {

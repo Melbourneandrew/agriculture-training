@@ -6,7 +6,7 @@
 - [Production and physical constraints](physical-roadmap.md) follows inputs from procurement to fields, weather, autonomous equipment, cold storage and animals.
 - [Scale, checkpoints and migrations](scale-design.md) includes a [reproducible profiler](../scripts/profile.ts) and release gates for larger worlds.
 
-> Start with the [0.4 architecture review and coverage audit](review.md) for the current implementation. This design study describes the 0.2 baseline. See [physical accounting in 0.3](physical-ledgers.md) for the implemented changes to freight, equipment, material flows and water.
+> For 0.5, see [the exchange](../worlds/markets.md) and [protocol](../PROTOCOL.md#markets-and-clearing). The [0.4 architecture review and coverage audit](review.md) records the preceding implementation. This design study describes the 0.2 baseline. See [physical accounting in 0.3](physical-ledgers.md) for the implemented changes to freight, equipment, material flows and water.
 
 **Recommendation for v0.2.** Use a data-driven modular monolith. One authoritative process owns each connected economy. A fixed clock advances an ordered set of domain operations. A versioned world definition supplies initial conditions. Human clients, learning programs and other controllers all use the same participant boundary. The simulation ships with no resident agents, goals, leaderboard or model calls.
 

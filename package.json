@@ -1,6 +1,6 @@
 {
   "name": "acreworld",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "private": true,
   "engines": {
@@ -23,7 +23,9 @@
     "check:effect": "effect-language-service diagnostics --project tsconfig.json --strict --severity error,warning",
     "check:boundaries": "depcruise src scripts test --config .dependency-cruiser.cjs",
     "check:skills": "skills-lint --profile spec .agents/skills",
-    "rotation": "node scripts/rotation.ts"
+    "rotation": "node scripts/rotation.ts",
+    "harvest": "node scripts/harvest.ts",
+    "profile": "node scripts/profile.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

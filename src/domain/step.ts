@@ -1,5 +1,8 @@
 import { Effect, Schema } from "effect"
 import { planSchema, rulesVersion, type Plan } from "./catalog.ts"
+import { clearFutures, markFutures, type FutureIntent } from "./futures.ts"
+import { verifyClearing } from "./clearing-audit.ts"
+import { publishedIndices } from "./pricing.ts"
 import { clear, type Intent } from "./market.ts"
 import { operate, elapse } from "./operations.ts"
 import { openInterval } from "./plots.ts"
@@ -25,13 +28,21 @@ export const parsePlan = (input: unknown) =>
     ),
   )
 
-function dispatch(w: World, plans: readonly Plan[]): Intent[] {
+function unknownSite(w: World, seat: number, a: Plan["actions"][number]) {
+  return "site" in a && !Object.hasOwn(firm(w, seat).depots, a.site)
+}
+function dispatch(w: World, plans: readonly Plan[]) {
+  const futures: FutureIntent[] = []
   const intents: Intent[] = []
   const tariffs: { seat: number; site: string; cents: number }[] = []
   for (const { seat, actions } of plans) {
     for (const [index, a] of actions.entries()) {
-      if ("site" in a && !Object.hasOwn(firm(w, seat).depots, a.site)) {
+      if (unknownSite(w, seat, a)) {
         w.events.push({ seat, index, kind: "rejected", reason: "unknown site" })
+        continue
+      }
+      if (a.type === "future") {
+        futures.push({ seat, index, offer: a })
         continue
       }
       if (a.type === "buy" || a.type === "sell") {
@@ -52,7 +63,7 @@ function dispatch(w: World, plans: readonly Plan[]): Intent[] {
     }
   }
   for (const t of tariffs) at(firm(w, t.seat), t.site).tariff = t.cents
-  return intents
+  return { intents, futures }
 }
 
 function currentRules(version: string, initial: string) {
@@ -84,12 +95,23 @@ export const advance = transition<World, readonly Plan[], Plan[], RuleError>({
     w.events = []
     openInterval(w)
     weather(w)
-    clear(w, dispatch(w, plans))
+    const { intents, futures } = dispatch(w, plans)
+    clear(w, intents)
+    clearFutures(w, futures)
     elapse(w)
+    markFutures(w)
+    if (w.initial.setup.indices?.length)
+      w.events.push({
+        kind: "indices",
+        seat: null,
+        effectiveTick: w.tick + 1,
+        values: publishedIndices(w, w.tick + 1),
+      })
   },
   verify(world, w) {
     const invalid = (name: string) => Effect.fail(new RuleError({ message: "Inconsistent " + name }))
     if (!validate(w) || money(w) !== money(world)) return invalid("inventory or cash ledger")
+    if (!verifyClearing(world, w)) return invalid("futures clearing")
     if (!verifyFinance(world, w)) return invalid("financial postings")
     if (!verifyPlots(world, w)) return invalid("plot history or nitrogen balance")
     if (!verifyWater(world, w)) return invalid("water budget")

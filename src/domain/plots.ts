@@ -3,33 +3,45 @@ import { recipe, type Action } from "./catalog.ts"
 import { harvestOrchard, orchardFactor, progressOrchard } from "./orchard.ts"
 import { cropName, mineralize, nutrition, returnResidue, soilRules, zeroFlows } from "./nutrients.ts"
 import { soilMoisture } from "./hydrology.ts"
-import { payment, type World, type Job, type Firm } from "./world.ts"
+import { at, quantity, remove, payment, type World, type Job, type Firm } from "./world.ts"
 import { plotAt, plotFor, type Plot } from "./plot-state.ts"
 type PlotAction = Extract<Action, { type: "sample_soil" | "fertilize" }>
+function apply(w: World, f: Firm, a: Extract<PlotAction, { type: "fertilize" }>, p: Plot) {
+  const { site, asset, slot, grams } = a
+  const source = w.initial.setup.fertilizerSource ?? "direct"
+  const cents = source === "inventory" ? 0 : grams * soilRules.fertilizerCentsPerGram
+  if (f.cash < cents) return "working capital"
+  const units = source === "inventory" ? grams / 100 : 0
+  if (units) {
+    const d = at(f, site)
+    if (!Number.isInteger(units)) return "apply whole 100 g N units"
+    if (quantity(d, "fertilizer") < units) return "missing fertilizer"
+    remove(d, "fertilizer", units)
+  }
+  payment(w, f, cents)
+  p.soil.mineralNGrams += grams
+  p.soil.flow.purchased += grams
+  w.events.push({ seat: f.seat, site, asset, slot, kind: "fertilizer", source, grams, units, cents })
+  return undefined
+}
 export function manage(w: World, f: Firm, a: PlotAction): string | undefined {
   const { site, asset, slot } = a
   const p = plotAt(w, f.seat, site, asset, slot)
   if (!p) return "unknown plot"
-  const cents =
-    a.type === "sample_soil" ? soilRules.sampleCents : a.grams * soilRules.fertilizerCentsPerGram
+  if (a.type === "fertilize") return apply(w, f, a, p)
+  const cents = soilRules.sampleCents
   if (f.cash < cents) return "working capital"
   payment(w, f, cents)
   const receipt = { seat: f.seat, site, asset, slot, cents }
-  if (a.type === "fertilize") {
-    p.soil.mineralNGrams += a.grams
-    p.soil.flow.purchased += a.grams
-    w.events.push({ ...receipt, kind: "fertilizer", grams: a.grams })
-  } else {
-    const key = ["soil", f.seat, site, asset, slot].join("/")
-    const cap = asset === "field" ? 30 : 10
-    const moisture = soilMoisture(w, p) + (draw(w, key + "/water") - 0.5) * 0.1 * cap
-    p.sample = {
-      tick: w.tick,
-      moisture: Math.round(Math.min(cap, Math.max(0, moisture)) * 10) / 10,
-      mineralNGrams: Math.max(0, Math.round(p.soil.mineralNGrams + (draw(w, key + "/n") - 0.5) * 200)),
-    }
-    w.events.push({ ...receipt, kind: "soilSample", ...p.sample })
+  const key = ["soil", f.seat, site, asset, slot].join("/")
+  const cap = asset === "field" ? 30 : 10
+  const moisture = soilMoisture(w, p) + (draw(w, key + "/water") - 0.5) * 0.1 * cap
+  p.sample = {
+    tick: w.tick,
+    moisture: Math.round(Math.min(cap, Math.max(0, moisture)) * 10) / 10,
+    mineralNGrams: Math.max(0, Math.round(p.soil.mineralNGrams + (draw(w, key + "/n") - 0.5) * 200)),
   }
+  w.events.push({ ...receipt, kind: "soilSample", ...p.sample })
   return undefined
 }
 

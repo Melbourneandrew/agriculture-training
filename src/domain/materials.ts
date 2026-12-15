@@ -1,9 +1,11 @@
+import { soilRules } from "./nutrients.ts"
 import { goods, recipe, type Good, type Recipe } from "./catalog.ts"
 import { Balance } from "../core/balance.ts"
 import type { Event, Job, Lot, World } from "./world.ts"
 
 // Synthetic wet masses of one market unit. A quantity is never a mass.
 export const unitGrams: Readonly<Record<Good, number>> = Object.freeze({
+  fertilizer: 400,
   pulses: 1000,
   grain: 1000,
   flour: 1000,
@@ -229,9 +231,23 @@ function spoiled(b: Balance, e: Event, seat: number): boolean {
   return true
 }
 
+function applied(b: Balance, e: Event, seat: number) {
+  if (!natural(e.grams) || !e.grams) return false
+  if (e.source === "direct")
+    return e.units === 0 && e.cents === e.grams * soilRules.fertilizerCentsPerGram
+  if (e.source !== "inventory" || typeof e.site !== "string" || !natural(e.units)) return false
+  if (e.units * 100 !== e.grams || e.cents !== 0) return false
+  const mass = grams("fertilizer", e.units)
+  b.post(holding(seat, e.site, "fertilizer"), -mass)
+  b.post("mass", -mass)
+  return true
+}
+
 function account(b: Balance, jobs: Map<number, Batch>, e: Event, tick: number): boolean {
   if (e.seat === null) return true
   switch (e.kind) {
+    case "fertilizer":
+      return applied(b, e, e.seat)
     case "materialInput":
       return begin(b, jobs, e, e.seat, tick)
     case "conversion":
@@ -273,6 +289,8 @@ export function verifyMaterials(before: World, after: World): boolean {
   const jobs = new Map<number, Batch>(before.jobs.map((j) => [j.id, j]))
   if (!holdings(b, before, 1) || !holdings(b, after, -1)) return false
   for (const e of after.events) {
+    if (e.kind === "fertilizer" && e.source !== (before.initial.setup.fertilizerSource ?? "direct"))
+      return false
     if (!account(b, jobs, e, before.tick)) return false
   }
   return b.balanced() && pending(jobs, after)

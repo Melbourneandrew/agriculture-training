@@ -1,3 +1,4 @@
+import { pool } from "./margin.ts"
 import type { Plot } from "./plot-state.ts"
 import type { WaterBudget } from "./hydrology.ts"
 import type { Truck } from "./fleet.ts"
@@ -64,6 +65,7 @@ export interface World {
   trucks: Truck[]
   waterBudget: WaterBudget
   shipments: Shipment[]
+  positions: { contract: string; seat: number; units: number }[]
   pressure: Record<string, number>
   nextJob: number
   externalCash: number
@@ -121,6 +123,7 @@ export function payment(w: World, f: Firm, cents: number): void {
 
 export function money(w: World): number {
   return (
+    pool(w) +
     w.externalCash +
     w.firms.reduce((n, f) => n + f.cash + f.receipts.reduce((r, x) => r + x.cents, 0), 0)
   )

@@ -94,7 +94,7 @@ function credit(w: World, f: Firm, a: Command<"borrow" | "repay">): Outcome {
   return undefined
 }
 
-type Direct = Exclude<Action, { type: "buy" | "sell" | "tariff" }>
+type Direct = Exclude<Action, { type: "buy" | "sell" | "future" | "tariff" }>
 function isFleetAction(a: Direct) {
   return a.type === "ship" || a.type === "reposition" || a.type === "refuel" || a.type === "repair"
 }
@@ -131,11 +131,11 @@ function age(
   const result: Lot[] = []
   const rate = w.climate.heat ? 6 : 4
   for (const l of stock.toSorted((a, b) => a.remaining - b.remaining)) {
-    const protectedUnits = Math.min(capacity, l.quantity)
+    const protectedUnits = l.good === "fertilizer" ? 0 : Math.min(capacity, l.quantity)
     capacity -= protectedUnits
     for (const [n, loss] of [
       [protectedUnits, 1],
-      [l.quantity - protectedUnits, rate],
+      [l.quantity - protectedUnits, l.good === "fertilizer" ? 4 : rate],
     ] as const) {
       if (n === 0) continue
       if (l.remaining > loss) result.push({ ...l, remaining: l.remaining - loss, quantity: n })

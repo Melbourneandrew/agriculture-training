@@ -22,4 +22,6 @@ Use Node 24 or newer and `npm ci`. Keep TypeScript strict, source files under 50
 - For protocol, persistence or tick changes, follow the [local setup](README.md#run-mcp-locally), run `npm run smoke` against local Wrangler and use `npm run build` for a deployment dry run.
 - Run `npm run research` for study code. Version research with sources and distinguish measured data from synthetic assumptions.
 
+For exchange changes, read the [clearing design](architecture/clearing-design.md). Run `npm run harvest` and `node scripts/clearing-study.ts`. Trace cash, restricted equity and physical title separately. Keep benchmark fixings independent of local trading.
+
 Keep credentials, private logs and local databases out of Git. Report which checks ran and whether they used the local engine, local Worker or a hosted instance.

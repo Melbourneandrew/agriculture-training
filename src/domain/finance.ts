@@ -175,11 +175,17 @@ function postInterest(b: Balance, seat: number, e: Event) {
   return true
 }
 
+function postClearing(b: Balance, e: Event, seat: number) {
+  if (typeof e.cashDelta !== "number" || !Number.isSafeInteger(e.cashDelta)) return false
+  b.post(cash(seat), e.cashDelta)
+  return true
+}
 function post(book: Book, e: Event) {
   const seat = e.seat
   if (seat === null) return true
   if (book.principal[seat] === undefined) return false
   const b = book.residual
+  if (["futureFill", "futureMark"].includes(e.kind)) return postClearing(b, e, seat)
   if (["freight", "fill", "settlement"].includes(e.kind)) return sales(book, seat, e)
   switch (e.kind) {
     case "executed":

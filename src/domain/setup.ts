@@ -78,6 +78,41 @@ const startup = Schema.Struct({
   ),
   depots: Schema.Array(facility).check(Schema.isMaxLength(32)),
 })
+const good = Schema.Literals(goods)
+const series = {
+  stepTicks: range(1, 1460),
+  cycleBps: Schema.Array(range(5000, 15000)).check(Schema.isBetweenLength(1, 366)),
+}
+const indexBase = { good, anchorCents: range(10, 2500) }
+const priceIndex = Schema.Union([
+  Schema.Struct({ ...indexBase, mode: Schema.Literal("fixed") }),
+  Schema.Struct({ ...indexBase, ...series, mode: Schema.Literal("schedule") }),
+  Schema.Struct({
+    ...indexBase,
+    ...series,
+    mode: Schema.Literal("seeded"),
+    volatilityBps: range(0, 3000),
+  }),
+])
+const localBook = Schema.Struct({
+  good,
+  buys: Schema.optionalKey(range(0, 10000)),
+  sells: Schema.optionalKey(range(0, 10000)),
+  spreadBps: Schema.optionalKey(range(1, 2000)),
+  depthNoiseBps: Schema.optionalKey(range(0, 5000)),
+  impactBpsPerUnit: Schema.optionalKey(range(0, 5000)),
+  pressureCapBps: Schema.optionalKey(range(0, 5000)),
+  recoveryBps: risk,
+})
+const future = Schema.Struct({
+  id: site,
+  good,
+  expiryTick: range(4, 1000000),
+  floorCents: range(1, 99999),
+  capCents: range(2, 100000),
+  positionLimit: range(1, 100000),
+})
+export type Contract = typeof future.Type
 const location = Schema.Struct({
   id: site,
   fuelCentsPerLitre: Schema.optionalKey(range(0, 10000)),
@@ -90,6 +125,7 @@ const location = Schema.Struct({
       goods: Schema.optionalKey(
         Schema.Array(Schema.Literals(goods)).check(Schema.isBetweenLength(1, goods.length)),
       ),
+      books: Schema.optionalKey(Schema.Array(localBook).check(Schema.isMaxLength(goods.length))),
       priceBps: range(1000, 100000),
       buys: range(0, 10000),
       sells: range(0, 10000),
@@ -110,6 +146,9 @@ export const worldSchema = definition(
   rulesVersion,
   Schema.Struct({
     climate: Schema.optionalKey(climate),
+    indices: Schema.optionalKey(Schema.Array(priceIndex).check(Schema.isMaxLength(goods.length))),
+    futures: Schema.optionalKey(Schema.Array(future).check(Schema.isMaxLength(24))),
+    fertilizerSource: Schema.optionalKey(Schema.Literals(["direct", "inventory"])),
     finance: Schema.optionalKey(finance),
     sites: Schema.Array(location).check(Schema.isBetweenLength(1, 32)),
     routes: Schema.Array(lane).check(Schema.isMaxLength(256)),
@@ -134,10 +173,47 @@ function problem(s: Setup): string | undefined {
   const ids = s.sites.map((x) => x.id)
   if (ids.includes("constructor")) return "Reserved site name"
   if (s.water.initial > s.water.capacity) return "Initial water exceeds capacity"
-  return checkSites(s, ids) ?? checkFirms(s, ids)
+  return checkMarkets(s) ?? checkSites(s, ids) ?? checkFirms(s, ids)
+}
+function checkMarkets(s: Setup) {
+  if (
+    s.fertilizerSource !== "inventory" &&
+    s.sites.some((x) => !x.market?.goods && x.market?.books?.some((b) => b.good === "fertilizer"))
+  )
+    return "List fertilizer explicitly in a direct world"
+  const indices = (s.indices ?? []).map((i) => i.good)
+  const contracts = s.futures ?? []
+  for (const c of contracts) {
+    if (!indices.includes(c.good)) return "A future requires an explicit index"
+    if (c.expiryTick % 4) return "Expiry must be a daily settlement boundary"
+    if (c.floorCents >= c.capCents) return "Invalid settlement range"
+  }
+  return (
+    unique(indices, "price index") ??
+    unique(
+      contracts.map((c) => c.id),
+      "contract",
+    )
+  )
+}
+function capIssue(m: NonNullable<(typeof location.Type)["market"]>) {
+  for (const b of m.books ?? []) {
+    if (
+      (b.buys ?? m.buys) > 0 &&
+      (b.sells ?? m.sells) > 0 &&
+      (b.pressureCapBps ?? 0) > (b.spreadBps ?? 800)
+    )
+      return "Two-sided pressure cap exceeds half-spread"
+  }
+  return undefined
 }
 function siteIssue(x: typeof location.Type) {
-  return unique(x.buildable ?? [], "buildable asset") ?? unique(x.market?.goods ?? [], "market product")
+  const m = x.market
+  const assetIssue = unique(x.buildable ?? [], "buildable asset")
+  if (assetIssue || !m) return assetIssue
+  const books = (m.books ?? []).map((b) => b.good)
+  if (books.some((g) => !(m.goods ?? goods).includes(g))) return "Book outside market goods"
+  return capIssue(m) ?? unique(books, "local book") ?? unique(m.goods ?? [], "market product")
 }
 function checkSites(s: Setup, ids: string[]) {
   for (const x of s.sites) {
