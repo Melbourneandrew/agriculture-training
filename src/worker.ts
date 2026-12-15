@@ -108,7 +108,7 @@ async function invoke(call: () => Promise<unknown>): Promise<CallToolResult> {
 }
 
 function tools(world: World, seat: number): McpServer {
-  const server = new McpServer({ name: "acreworld", version: "0.2.0" })
+  const server = new McpServer({ name: "acreworld", version: "0.3.0" })
   const readOnly = { readOnlyHint: true, openWorldHint: false }
   server.registerTool(
     "catalog",

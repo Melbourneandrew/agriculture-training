@@ -1,0 +1,177 @@
+import { Balance } from "./core/balance.ts"
+import { fleetRules, type Truck } from "./fleet.ts"
+import { grams } from "./materials.ts"
+import type { Event, Shipment, World } from "./world.ts"
+
+function inRange(n: number, min: number, max: number) {
+  return Number.isSafeInteger(n) && n >= min && n <= max
+}
+
+function validTruck(t: Truck) {
+  return (
+    inRange(t.conditionBps, 0, fleetRules.conditionBps) &&
+    inRange(t.fuelLitres, 0, t.tankLitres) &&
+    inRange(t.tankLitres, 1, 10000) &&
+    inRange(t.payloadGrams, 1, 1_000_000_000) &&
+    inRange(t.odometerKm, 0, Number.MAX_SAFE_INTEGER)
+  )
+}
+
+function carries(t: Truck, s: Shipment) {
+  const p = t.trip
+  return (
+    p?.loaded &&
+    t.owner === s.carrier &&
+    s.from === p.from &&
+    s.to === p.to &&
+    s.due === p.due &&
+    s.cargo.reduce((total, l) => total + grams(l.good, l.quantity), 0) <= t.payloadGrams
+  )
+}
+
+// Parked counts and in-flight manifests are independent projections of the
+// fleet. Each loaded truck must have exactly one shipment, even after spoilage.
+function depotCounts(w: World) {
+  const parking = new Balance()
+  for (const f of w.firms) {
+    for (const [site, d] of Object.entries(f.depots)) {
+      parking.post([f.seat, site].join("/"), d.assets.truck)
+    }
+  }
+  return parking
+}
+
+function track(w: World, t: Truck, parking: Balance, loaded: Set<number>) {
+  const f = w.firms[t.owner]
+  if (!f || !validTruck(t)) return false
+  if (t.trip) {
+    if (!onRoad(w, t)) return false
+    if (t.trip.loaded) loaded.add(t.id)
+  } else {
+    if (t.site === null || !Object.hasOwn(f.depots, t.site)) return false
+    parking.post([f.seat, t.site].join("/"), -1)
+  }
+  return true
+}
+
+function locations(w: World) {
+  const parking = depotCounts(w)
+  const loaded = new Set<number>()
+  for (const [index, t] of w.trucks.entries()) {
+    if (t.id !== index + 1 || !track(w, t, parking, loaded)) return false
+  }
+  if (!parking.balanced() || loaded.size !== w.shipments.length) return false
+  return w.shipments.every((s) => {
+    const t = w.trucks[s.truck - 1]
+    return t && w.firms[s.owner] && loaded.delete(s.truck) && carries(t, s)
+  })
+}
+
+function onRoad(w: World, t: Truck) {
+  const p = t.trip
+  if (!p || t.site !== null || p.departed >= w.tick || p.due <= w.tick) return false
+  const r = w.initial.setup.routes.find((r) => r.from === p.from && r.to === p.to)
+  if (!r) return false
+  const delay = p.due - p.departed - r.transitTicks
+  return (
+    (delay === 0 || delay === 1) &&
+    p.distanceKm === (r.distanceKm ?? r.transitTicks * fleetRules.defaultKmPerTransitTick) &&
+    t.conditionBps >= (p.due - w.tick) * fleetRules.wearBpsPerTick
+  )
+}
+
+function physical(residual: Balance, id: number, litres: number, condition: number, km: number) {
+  residual.post([id, "fuel"].join("/"), litres)
+  residual.post([id, "condition"].join("/"), condition)
+  residual.post([id, "odometer"].join("/"), km)
+}
+
+function receipt(residual: Balance, e: Event) {
+  if (typeof e.truck !== "number") return
+  if (e.kind === "departure") {
+    residual.post([e.truck, "at", e.from].join("/"), -1)
+    residual.post([e.truck, "at", e.to].join("/"), 1)
+  }
+  if (e.kind === "drive")
+    physical(residual, e.truck, -Number(e.litres), -Number(e.wearBps), Number(e.km))
+  if (e.kind === "refuel" || e.kind === "repair")
+    physical(residual, e.truck, Number(e.litres), Number(e.restoredBps), 0)
+}
+
+function truckBuild(a: unknown): a is { site: string } {
+  if (typeof a !== "object" || a === null) return false
+  return (
+    "type" in a &&
+    a.type === "build" &&
+    "asset" in a &&
+    a.asset === "truck" &&
+    "site" in a &&
+    typeof a.site === "string"
+  )
+}
+
+function openingSites(w: World, residual: Balance, nextId: number) {
+  for (const e of w.events) {
+    receipt(residual, e)
+    if (e.kind !== "executed" || !truckBuild(e.action)) continue
+    if (w.trucks[nextId - 1]?.owner !== e.seat) return false
+    residual.post([nextId++, "at", e.action.site].join("/"), 1)
+  }
+  return nextId === w.trucks.length + 1
+}
+
+// On dispatch move the truck's accounting address to the destination. The
+// physical parking balance remains separate until the trip reaches its due tick.
+function position(residual: Balance, t: Truck, sign: number) {
+  residual.post([t.id, "at", t.site ?? t.trip?.to].join("/"), sign)
+}
+
+function staysOnCourse(prev: Truck, t: Truck, tick: number) {
+  const p = prev.trip
+  if (!p) return true
+  if (p.due === tick) return t.site === p.to
+  return (
+    t.trip?.from === p.from &&
+    t.trip.to === p.to &&
+    t.trip.loaded === p.loaded &&
+    t.trip.departed === p.departed &&
+    t.trip.due === p.due
+  )
+}
+
+function sameVehicle(prev: Truck, t: Truck) {
+  return (
+    prev.id === t.id &&
+    prev.owner === t.owner &&
+    prev.payloadGrams === t.payloadGrams &&
+    prev.tankLitres === t.tankLitres
+  )
+}
+
+function beginning(residual: Balance, id: number, prev: Truck | undefined) {
+  physical(
+    residual,
+    id,
+    prev?.fuelLitres ?? fleetRules.tankLitres,
+    prev?.conditionBps ?? fleetRules.conditionBps,
+    prev?.odometerKm ?? 0,
+  )
+}
+
+export function validFleet(w: World, prior?: World): boolean {
+  if (!locations(w)) return false
+  if (!prior) return true
+  const residual = new Balance()
+  if (!openingSites(w, residual, prior.trucks.length + 1)) return false
+  for (const [i, t] of w.trucks.entries()) {
+    const prev = prior.trucks[i]
+    if (prev) {
+      if (!sameVehicle(prev, t) || !staysOnCourse(prev, t, w.tick)) return false
+      position(residual, prev, 1)
+    }
+    position(residual, t, -1)
+    beginning(residual, t.id, prev)
+    physical(residual, t.id, -t.fuelLitres, -t.conditionBps, -t.odometerKm)
+  }
+  return residual.balanced()
+}

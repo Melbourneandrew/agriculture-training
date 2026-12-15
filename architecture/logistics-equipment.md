@@ -1,5 +1,7 @@
 # A harvest has to get somewhere
 
+> This design study describes the 0.2 baseline. See [physical accounting in 0.3](physical-ledgers.md) for the implemented changes to freight, equipment, material flows and water.
+
 **Decision proposal.** Build a transport network that moves identifiable loads through capacity-constrained places. Let owners program authorized simulated devices by supplying finite control rules. Keep the physics, order of execution, observation rights and journal under the world's authority. Every market participant lives outside the engine. With zero clients connected, a dispatched truck can finish its trip, an enabled cooler can consume energy and a consignment can deteriorate. No default merchant finds a better buyer or invents a return load.
 
 This chapter distinguishes the original pilot at commit `24a40b9`, an incremental route schema and a proposed higher-fidelity system. It describes simulated equipment only. It is neither a controller for real machines nor a food-safety assessment. All worked numerical values are deliberately illustrative unless explicitly attributed.

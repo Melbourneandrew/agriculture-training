@@ -15,6 +15,9 @@ await test("World creation fails closed on unknown keys, ambiguous configuration
   assert.equal(decode(text).setup.firms.length, 3)
   for (const bad of [
     text + "\nseed: 1",
+    text.replace("tariffCents: 12","trucks: [{tankLitres: 5, fuelLitres: 6}]"),
+    text.replace("tariffCents: 12","trucks: []"),
+    text.replace("asset: field, count: 1", "asset: field, count: 1, conditionBps: [0, 1]"),
     text + "\nreward: 1",
     text.replace("from: ridge", "from: atlantis"),
     text.replace("id: junction", "id: ridge"),

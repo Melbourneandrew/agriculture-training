@@ -1,3 +1,6 @@
+import { emptyWaterBudget, fillBasin, type WaterBudget } from "./hydrology.ts"
+import { addTruck, type Truck } from "./fleet.ts"
+import { install, type Machine } from "./equipment.ts"
 import { classic, type Manifest, type Setup } from "./setup.ts"
 import { draw } from "./core/kernel.ts"
 import {
@@ -19,6 +22,7 @@ export interface Lot {
 }
 export interface Facility {
   assets: Record<Asset, number>
+  machines: Partial<Record<Asset, Machine[]>>
   stock: Lot[]
   tariff: number
   cooling: boolean
@@ -38,6 +42,7 @@ export interface Event {
   [key: string]: unknown
 }
 export interface Job {
+  slot: number
   id: number
   moisture: number
   demand: number
@@ -50,6 +55,7 @@ export interface Job {
   stress: number
 }
 export interface Shipment {
+  truck: number
   owner: number
   carrier: number
   to: Site
@@ -65,6 +71,8 @@ export interface World {
   firms: Firm[]
   events: Event[]
   jobs: Job[]
+  trucks: Truck[]
+  waterBudget: WaterBudget
   shipments: Shipment[]
   pressure: Record<string, number>
   nextJob: number
@@ -94,6 +102,7 @@ export function lot(good: Good, quantity: number): Lot {
 function depot(): Facility {
   return {
     stock: [],
+    machines: {},
     tariff: 0,
     cooling: false,
     assets: Object.fromEntries(assets.map((k) => [k, 0])) as Record<Asset, number>,
@@ -126,9 +135,18 @@ function startup(seat: number, f: Setup["firms"][number], setup: Setup): Firm {
       quantity: x.quantity,
       remaining: (x.remainingTicks ?? life[x.good]) * 4,
     }))
-    for (const x of entry.assets ?? []) d.assets[x.asset] = x.count
+    installAssets(d, entry)
   }
   return result
+}
+
+function installAssets(d: Facility, entry: Setup["firms"][number]["depots"][number]) {
+  for (const x of entry.assets ?? []) {
+    d.assets[x.asset] = x.count
+    if (x.asset !== "truck") {
+      for (let slot = 0; slot < x.count; slot++) install(d, x.asset, x.conditionBps?.[slot])
+    }
+  }
 }
 
 export function initialize(seed: number, participants: number, scenario: Scenario = []) {
@@ -138,8 +156,10 @@ export function initialize(seed: number, participants: number, scenario: Scenari
 export function materialize(validated: Manifest): World {
   const initial = structuredClone(validated)
   const { seed, setup } = initial
-  return {
+  const w: World = {
     initial,
+    trucks: [],
+    waterBudget: emptyWaterBudget(),
     version: rulesVersion,
     seed,
     tick: 0,
@@ -160,6 +180,13 @@ export function materialize(validated: Manifest): World {
       roadDelay: false,
     },
   }
+  for (const [owner, f] of setup.firms.entries()) {
+    for (const d of f.depots) {
+      const n = at(firm(w, owner), d.site).assets.truck
+      for (let slot = 0; slot < n; slot++) addTruck(w, owner, d.site, d.trucks?.[slot])
+    }
+  }
+  return w
 }
 
 function interventions(w: World): void {
@@ -206,14 +233,16 @@ export function weather(w: World): void {
     roadDelay: draw(w, "road") < c.road / 10000,
     outage: w.tick < w.outageUntil,
   }
-  const before = w.water
-  w.water = Math.min(
-    w.initial.setup.water.capacity,
-    w.water + (rain + (c.dry ? 0 : 1)) * (w.initial.setup.water.catchment ?? 1),
-  )
-  const waterAdded = w.water - before
+  const waterAdded = fillBasin(w, rain, c.dry)
   interventions(w)
-  w.events.push({ seat: null, kind: "weather", ...w.climate, waterAdded })
+  w.events.push({
+    seat: null,
+    kind: "weather",
+    ...w.climate,
+    waterAdded,
+    inflow: w.waterBudget.inflow,
+    overflow: w.waterBudget.overflow,
+  })
 }
 
 export function quantity(f: Facility, good: Good): number {

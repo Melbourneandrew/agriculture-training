@@ -14,6 +14,14 @@ npm run world -- worlds/estuary.yaml
 
 The core reads a versioned document. Agricultural rules check its contents before tick zero. A separate [valuation helper](scripts/nev.ts) can report net economic value from a participant observation if the caller supplies an appraisal for every holding. Valuation never changes a world.
 
+## Follow a physical delivery
+
+```sh
+node scripts/roundtrip.ts
+```
+
+[Round Trip](worlds/roundtrip.yaml) opens with a worn mill and one truck. The seven-tick [walkthrough](architecture/physical-ledgers.md) follows the grain, flour, residue, cash, truck and fuel. The new checks account for material by title and location, reconcile water use and reject impossible changes in machine condition. All parameters remain synthetic.
+
 ## Watch a supply chain
 
 Use Node 24 or newer, npm and a local checkout.
@@ -26,7 +34,7 @@ npm run simulate -- 32
 
 One path prints JSON receipts and a final observation summary. Multiple paths print one row per seed. In the [example](scripts/simulate.ts), a producer sells grain to a mill. The mill hires another firm to deliver flour, then sells in the city. The producer inspects an outdoor crop and can pump more water. These three policies belong to the example. The engine has no required roles.
 
-With seed 73, ten units of grain changed hands at 162 cents each. Milling produced eight units of flour at tick 3. Freight cost the shipper 128 cents, including 74 cents spent by the carrier on fuel. The flour arrived at tick 5. A city buyer paid 2,680 cents and the merchant collected at tick 7. Those are cash flows. They omit the cost of building and owning the facilities. Run the same world with different actions and the chain may never form.
+With seed 73, ten units of grain changed hands at 162 cents each. Milling produced eight units of flour at tick 3. Freight cost the shipper 128 cents, with a 74-cent operating charge to the carrier. The truck used 60 litres from its opening tank and ended at the city. The flour arrived at tick 5. A city buyer paid 2,680 cents and the merchant collected at tick 7. Those are cash flows. They omit the cost of building and owning the facilities. Run the same world with different actions and the chain may never form.
 
 ## Run MCP locally
 
@@ -44,7 +52,7 @@ In the second terminal, create three seats with seed 73. The helper returns an M
 npm run open -- 3 73
 ```
 
-Alternatively, use `npm run open -- worlds/estuary.yaml` to create a world from a file. Each invocation selects a fresh world. Existing worlds on ruleset 0.1.0 remain pinned to that engine. See [replay and compatibility](PROTOCOL.md#clock-and-replay).
+Alternatively, use `npm run open -- worlds/estuary.yaml` to create a world from a file. Each invocation selects a fresh world. Existing worlds on rulesets 0.1.0 and 0.2.0 remain pinned to their original engines. See [replay and compatibility](PROTOCOL.md#clock-and-replay).
 
 Supply the printed URL and one seat's token to a Streamable HTTP MCP client. Keep the admin credential out of agents. [Connection instructions, actions and tick order](PROTOCOL.md) include a Codex example. Use `catalog`, `observe`, `submit_plan` and `history`. After submitting a plan, run one step or a sequence of 96 steps spaced 2,500 milliseconds apart.
 

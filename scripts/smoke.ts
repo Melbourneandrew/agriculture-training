@@ -1,4 +1,5 @@
 // Exercise the public HTTP and MCP boundaries of one disposable local world.
+import { trace } from "./roundtrip-plan.ts"
 import { readWorld } from "./definition.ts"
 import { materialize } from "../src/engine.ts"
 import assert from "node:assert/strict"
@@ -260,12 +261,49 @@ async function scenarioSmoke() {
   }
 }
 
+async function physicalReplay() {
+  const spec = readWorld("worlds/roundtrip.yaml")
+  const { id, tokens } = created.parse(await admin("/worlds", spec, 201))
+  const root = "/worlds/" + id
+  const client = new Client({ name: "physical-replay", version: "1" })
+  try {
+    await connect(client, root, tokens[0])
+    let local = materialize(spec)
+    for (const [tick, actions] of trace.entries()) {
+      await call(client, "submit_plan", { tick, actions })
+      await step(root, tick)
+      local = Effect.runSync(advance(local, [{ seat: 0, tick, actions }]))
+      assert.deepEqual(await call(client, "observe"), observe(local, 0))
+    }
+    const truck = local.trucks[0]
+    assert(truck)
+    assert.deepEqual(
+      [truck.site, truck.odometerKm, truck.fuelLitres, truck.conditionBps],
+      ["mill", 202, 0, 9980],
+    )
+    assert.equal(local.firms[0]?.cash, 7297)
+    assert.equal(local.firms[0].depots.town?.stock[0]?.quantity, 8)
+    assert.equal(local.firms[0].depots.mill?.machines.mill?.[0]?.activeTicks, 2)
+    const log = z.object({ initial: z.unknown(), steps: z.unknown() }).parse(await admin(root + "/log"))
+    assert.deepEqual(log.initial, spec)
+    assert.deepEqual(
+      log.steps,
+      trace.map((actions, tick) => [{ seat: 0, tick, actions }]),
+    )
+  } finally {
+    await client.close()
+  }
+}
+
+await physicalReplay()
 await scenarioSmoke()
 const first = new Client({ name: "acreworld-borrower", version: "1" })
 const second = new Client({ name: "acreworld-neighbor", version: "1" })
 try {
   await run(first, second)
-  console.log("Local MCP checks passed for two seats, two ticks and deterministic replay.")
+  console.log(
+    "Local MCP checks passed for authorization, concurrency, freight and seven-tick physical replay.",
+  )
 } finally {
   await Promise.all([first.close(), second.close()])
 }

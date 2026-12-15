@@ -176,6 +176,7 @@ const terms = { good, site, quantity, limit: positive(100_000) }
 const currencies = { cents: positive(1_000_000) }
 const traded = Schema.Struct({ type: Schema.Literals(["buy", "sell"]), ...terms })
 export type Offer = typeof traded.Type
+const truck = positive(1_000_000_000)
 const actionSchema = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("irrigate"),
@@ -192,12 +193,22 @@ const actionSchema = Schema.Union([
   }),
   Schema.Struct({
     type: Schema.Literal("ship"),
+    truck: Schema.optionalKey(truck),
     to: Schema.optionalKey(site),
     site,
     good,
     quantity,
     carrier: index(11),
     maxFee: index(100000),
+  }),
+  Schema.Struct({ type: Schema.Literal("reposition"), site, to: site, truck }),
+  Schema.Struct({ type: Schema.Literal("repair"), site, truck }),
+  Schema.Struct({ type: Schema.Literal("refuel"), site, truck, litres: positive(10000) }),
+  Schema.Struct({
+    type: Schema.Literal("service"),
+    site,
+    asset: Schema.Literals(assets.filter((x) => x !== "truck")),
+    slot: index(3),
   }),
   Schema.Struct({ type: Schema.Literal("tariff"), site, cents: index(10000) }),
   Schema.Struct({ type: Schema.Literal("cool"), site, enabled: Schema.Boolean }),
@@ -211,7 +222,7 @@ export const planSchema = Schema.Struct({
 })
 export type Action = typeof actionSchema.Type
 export type Plan = typeof planSchema.Type
-export const rulesVersion = "acreworld/0.2.0"
+export const rulesVersion = "acreworld/0.3.0"
 export const catalog = {
   rulesVersion,
   goods,
@@ -225,7 +236,7 @@ export const catalog = {
   timing:
     "Queue one immutable batch per firm for current tick. Tick driver advances independently. Nonmarket actions run before single-tick orders. Output and deliveries available at following boundaries. Read history for execution.",
   logistics:
-    "Ship from site to an adjacent destination (to) using a truck at origin. Read routes for capacity. maxFee is total. Tariff in cents per unit applies from next tick. A zero tariff closes service. Own truck always available if idle.",
+    "Ship one directed edge. Select a carrier and optionally a truck ID for self-carriage. Check unit and mass limits, fuel and condition. maxFee is total. Tariff in cents per unit applies from next tick. Zero closes service. The truck stays at destination. Use reposition for empty journeys. refuel and repair require a parked truck you own and an enabled service at that site.",
   cooling:
     "One chiller protects up to 40 oldest units per tick at its site. Operating fee 65 cents per chiller per tick. Shelf life in nominal ambient ticks.",
   credit:
@@ -242,6 +253,10 @@ export const catalog = {
     { type: "buy", good: "grain", site: "valley", quantity: 10, limit: 230 },
     { type: "sell", good: "flour", site: "city", quantity: 8, limit: 280 },
     { type: "ship", site: "valley", good: "flour", quantity: 8, carrier: 0, maxFee: 200 },
+    { type: "reposition", site: "valley", to: "city", truck: 1 },
+    { type: "refuel", site: "valley", truck: 1, litres: 10 },
+    { type: "repair", site: "valley", truck: 1 },
+    { type: "service", site: "valley", asset: "mill", slot: 0 },
     { type: "tariff", site: "valley", cents: 12 },
     { type: "cool", site: "city", enabled: true },
     { type: "borrow", cents: 10000 },

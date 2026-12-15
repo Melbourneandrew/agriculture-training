@@ -1,5 +1,7 @@
 # Architecture decision record · an open simulation with a small core
 
+> This design study describes the 0.2 baseline. See [physical accounting in 0.3](physical-ledgers.md) for the implemented changes to freight, equipment, material flows and water.
+
 **Recommendation for v0.2.** Use a data-driven modular monolith. One authoritative process owns each connected economy. A fixed clock advances an ordered set of domain operations. A versioned world definition supplies initial conditions. Human clients, learning programs and other controllers all use the same participant boundary. The simulation ships with no resident agents, goals, leaderboard or model calls.
 
 This is a synthesis of working patterns. No comparison below establishes that a particular design is the most common by market share. The conservative choice is the smallest combination of well-understood mechanisms that supports deterministic replay, private observations, physical and financial consistency, and real differences between starting worlds.

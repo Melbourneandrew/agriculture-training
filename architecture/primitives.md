@@ -1,5 +1,7 @@
 # What should be reusable across worlds?
 
+> This design study describes the 0.2 baseline. See [physical accounting in 0.3](physical-ledgers.md) for the implemented changes to freight, equipment, material flows and water.
+
 ## Smallest demonstrated core
 
 The [current kernel](../src/core/kernel.ts) owns a versioned definition envelope, a keyed random draw and the transactional shape of one local step. It accepts domain admission, execution and verification functions. The [YAML adapter](../src/core/yaml.ts) parses plain data and accepts a decoder. Neither source file imports a crop, truck, market, policy, owner, Worker or MCP type.

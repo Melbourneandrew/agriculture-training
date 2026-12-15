@@ -8,7 +8,8 @@ type Lot = Shipment["cargo"][number]
 export type Holding =
   | ({ kind: "stock"; site: string } & Lot)
   | ({ kind: "cargo" } & Pick<Shipment, "from" | "to" | "due" | "carrier"> & Lot)
-  | { kind: "asset"; site: string; asset: string; count: number }
+  | { kind: "asset"; site: string; asset: string; count: number; conditionBps: readonly number[] }
+  | ({ kind: "truck" } & Observation["trucks"][number])
   | ({ kind: "work" } & Pick<Observation["jobs"][number], "site" | "id" | "recipe" | "due">)
 
 // Net amount for the entire line, after any remaining costs. Null means unpriced.
@@ -21,10 +22,17 @@ function holdings(view: Observation): Holding[] {
   const lines: Holding[] = []
   for (const [site, depot] of Object.entries(view.firm.depots)) {
     for (const lot of depot.stock) lines.push({ kind: "stock", site, ...lot })
-    for (const [asset, count] of Object.entries(depot.assets)) {
-      if (count > 0) lines.push({ kind: "asset", site, asset, count })
+    for (const [asset, machines] of Object.entries(depot.machines)) {
+      lines.push({
+        kind: "asset",
+        site,
+        asset,
+        count: machines.length,
+        conditionBps: machines.map((m) => m.conditionBps),
+      })
     }
   }
+  for (const truck of view.trucks) lines.push({ kind: "truck", ...structuredClone(truck) })
   for (const { owner, from, to, due, carrier, cargo } of view.cargo) {
     if (owner !== view.seat) continue
     for (const lot of cargo) lines.push({ kind: "cargo", from, to, due, carrier, ...lot })
@@ -38,7 +46,7 @@ function cents(value: number): number {
   return value
 }
 
-// v0.2 capitalizes whole cents. The unposted remainder is basis-point ticks per cent.
+// v0.3 capitalizes whole cents. The unposted remainder is basis-point ticks per cent.
 const denominator = 10_000 * 1_460
 
 function deductAccrual(whole: number, numerator: number): number {
@@ -48,7 +56,7 @@ function deductAccrual(whole: number, numerator: number): number {
 }
 
 export function nev(view: Observation, marks?: Appraisal) {
-  if (view.version !== "acreworld/0.2.0") throw new RangeError("Unsupported accounting rules")
+  if (view.version !== "acreworld/0.3.0") throw new RangeError("Unsupported accounting rules")
   if (marks && !marks.basis.trim()) throw new RangeError("Supply an appraisal basis")
   const { cash, receipts, debt, accrued } = view.firm
   if (!Number.isSafeInteger(accrued) || accrued < 0 || accrued >= denominator) {

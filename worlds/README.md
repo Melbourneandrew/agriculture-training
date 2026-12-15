@@ -4,7 +4,7 @@ Copy [Commons](commons.yaml) for a tiny two-party market, [Creamery](creamery.ya
 
 ```sh
 npm ci
-npm run world -- worlds/commons.yaml worlds/creamery.yaml worlds/estuary.yaml
+npm run world -- worlds/commons.yaml worlds/creamery.yaml worlds/estuary.yaml worlds/roundtrip.yaml
 # With the local Worker running and .dev.vars already configured
 npm run open -- worlds/estuary.yaml
 npm run clock -- 4 1000
@@ -16,7 +16,7 @@ The validator materializes a world in memory, prints the compiled JSON digest an
 
 ```yaml
 version: 1
-ruleset: acreworld/0.2.0
+ruleset: acreworld/0.3.0
 seed: 17
 setup:
   water: {initial: 20, capacity: 40}
@@ -59,10 +59,14 @@ A basis point is one part in 10,000. Zero really means zero. The simulator only 
 | `market.goods` | Optional subset of goods quoted by the outside market. All goods by default. Peer activity remains possible in any catalog product. |
 | `routes[].from`, `to` | Directed edges between two distinct known sites. One edge per ordered pair. No implied reverse connection. |
 | `routes[].transitTicks` | 1–1,460 ticks, plus possible road delay. Each dispatch follows one edge. |
-| `routes[].capacity` | Maximum units per dispatch, 1–1,000, in product units. Currently not a mass or volume constraint. |
+| `routes[].capacity` | Maximum units per dispatch, 1–1,000, in product units. Independent of the mass limit. |
 | `routes[].baseCents`, `unitCents` | Carrier operating spend per trip plus per unit. The fee paid to a carrier is separately determined by the service tariff. |
+| `sites[].fuelCentsPerLitre` | Parked truck refuel price, 0–10,000 cents per litre. Default 150. Zero disables fuel sales. |
+| `sites[].repairCentsPerBps` | Parked truck repair price, 0–10,000 cents per basis point. Default 2. Zero disables truck repair. |
+| `routes[].distanceKm` | 1–100,000 km. Default 100 times `transitTicks`. Distance drives fuel requirements. |
+| `routes[].payloadGrams` | Optional maximum mass per dispatch, 1–1,000,000,000 grams. This and the truck's own mass capacity both apply. |
 
-A truck is currently an origin-based service slot that locks through arrival. Goods change location. The truck itself does not relocate. For multi-leg transport, arrange another truck at the transfer site. The [shipping design](../architecture/logistics-equipment.md) describes asset location, empty returns, queues and thermal exposure.
+Trucks move with their cargo and stay at the destination. Each onward leg requires another dispatch. Plan reverse routes and refueling access when you want repeated deliveries. A valid configuration can include a route that no starting truck can complete. See [Round Trip](roundtrip.yaml) and [the seven-tick walkthrough](../architecture/physical-ledgers.md).
 
 ### Ownership and financial position
 
@@ -75,6 +79,10 @@ A truck is currently an origin-based service slot that locks through arrival. Go
 | `finance.settlementTicks` | Spot sale proceeds release after this many ticks, default 2. Applies to newly executed trades. |
 | `firms[].depots` | List initial nonempty positions by site. A missing position starts with empty capacity, no stock and no service offer. One entry per site. Every firm can trade at every site. |
 | `depots[].assets` | One line per asset type with `asset` and `count` from 1–4. Names come from the [catalog](../src/catalog.ts). |
+| `assets[].conditionBps` | Optional list for stationary assets. One value per unit in slot order, 0–10,000. Default 10,000 each. |
+| `depots[].trucks` | Optional list with exactly one entry per truck counted in this depot's assets. Truck IDs follow firm, depot and truck list order starting at 1. |
+| `trucks[].tankLitres`, `fuelLitres` | Tank capacity 1–10,000 litres, default 300. Opening fill from zero to capacity. Default full. |
+| `trucks[].conditionBps`, `payloadGrams` | 0–10,000 basis points of condition and 1–1,000,000,000 grams of payload. Defaults are 10,000 and 20,000,000. |
 | `depots[].stock` | One line per product with `good`, positive `quantity` and optional `remainingTicks`. A whole ambient tick is four internal quarter-ticks. New stock defaults to full life. |
 | `depots[].tariffCents` | Freight charge per unit at origin. Zero closes the service. Requires an idle truck to execute. |
 | `depots[].cooling` | Enable powered chilling from the first boundary. It still needs assets, cash and an operating grid. Default false. |
@@ -113,7 +121,7 @@ These are proposed inputs. The current loader deliberately rejects them until th
 | Animals and fisheries | Cohorts, age distribution, housing or tank capacity, committed collections | Reconcile opening animals, feed inventory, output and capacity |
 | Weather | Station or gridded record, start timestamp, joint regional shocks, forecast vintages | Only reveal data available as of the decision boundary |
 | Infrastructure | Terrain, grid feeders, reservoirs, pumping rights and priority classes | Identify the authority that can allocate each scarce resource |
-| Machinery | Fuel, odometer, condition, location, maintenance interval, owner-installed program | Reconcile custody, exclusive use and service obligations |
+| Machinery | Opening odometer, maintenance interval, part inventory, owner-installed program | Reconcile custody, exclusive use and service obligations |
 | Trade | Order queues, contract positions, basis references, bid validity, export windows | Reserve offered cash or stock and preserve price-time priority |
 | Freight | Trucks already in transit, driver hours, route progress, cargo title, remaining cooling | One physical cargo, one custodian, one origin and one possible arrival |
 | Finance | Security interests, maturity ladder, credit covenants, guarantees, insurance | Validate every claim against its counterparty and priority before opening |

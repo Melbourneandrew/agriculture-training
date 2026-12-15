@@ -1,4 +1,7 @@
 import { Effect, Schema } from "effect"
+import { unitGrams, boundaryGrams } from "./materials.ts"
+import { fleetRules } from "./fleet.ts"
+import { equipmentRules } from "./equipment.ts"
 import { definition } from "./core/kernel.ts"
 import {
   assets,
@@ -29,8 +32,15 @@ const finance = Schema.Struct({
   annualInterestBps: risk,
   settlementTicks: Schema.optionalKey(range(1, 1460)),
 })
+const vehicle = Schema.Struct({
+  tankLitres: Schema.optionalKey(range(1, 10000)),
+  fuelLitres: Schema.optionalKey(range(0, 10000)),
+  payloadGrams: Schema.optionalKey(range(1, 1000000000)),
+  conditionBps: risk,
+})
 const facility = Schema.Struct({
   site,
+  trucks: Schema.optionalKey(Schema.Array(vehicle).check(Schema.isMaxLength(4))),
   tariffCents: Schema.optionalKey(range(0, 10000)),
   cooling: Schema.optionalKey(Schema.Boolean),
   stock: Schema.optionalKey(
@@ -43,9 +53,13 @@ const facility = Schema.Struct({
     ).check(Schema.isMaxLength(goods.length)),
   ),
   assets: Schema.optionalKey(
-    Schema.Array(Schema.Struct({ asset: Schema.Literals(assets), count: range(1, 4) })).check(
-      Schema.isMaxLength(assets.length),
-    ),
+    Schema.Array(
+      Schema.Struct({
+        asset: Schema.Literals(assets),
+        count: range(1, 4),
+        conditionBps: Schema.optionalKey(Schema.Array(range(0, 10000)).check(Schema.isMaxLength(4))),
+      }),
+    ).check(Schema.isMaxLength(assets.length)),
   ),
 })
 const startup = Schema.Struct({
@@ -61,6 +75,8 @@ const startup = Schema.Struct({
 })
 const location = Schema.Struct({
   id: site,
+  fuelCentsPerLitre: Schema.optionalKey(range(0, 10000)),
+  repairCentsPerBps: Schema.optionalKey(range(0, 10000)),
   buildable: Schema.optionalKey(
     Schema.Array(Schema.Literals(assets)).check(Schema.isMaxLength(assets.length)),
   ),
@@ -78,6 +94,8 @@ const location = Schema.Struct({
 const lane = Schema.Struct({
   from: site,
   to: site,
+  distanceKm: Schema.optionalKey(range(1, 100000)),
+  payloadGrams: Schema.optionalKey(range(1, 1000000000)),
   transitTicks: range(1, 1460),
   capacity: range(1, 1000),
   baseCents: c,
@@ -134,10 +152,30 @@ function checkSites(s: Setup, ids: string[]) {
   )
 }
 
+function checkTrucks(d: typeof facility.Type) {
+  if (!d.trucks) return undefined
+  const trucks = d.assets?.find((x) => x.asset === "truck")?.count ?? 0
+  if (trucks !== d.trucks.length) return "Truck list must match owned truck count"
+  for (const truck of d.trucks) {
+    if ((truck.fuelLitres ?? 0) > (truck.tankLitres ?? fleetRules.tankLitres))
+      return "Fuel exceeds tank capacity"
+  }
+  return undefined
+}
+function checkEquipment(d: typeof facility.Type) {
+  for (const a of d.assets ?? []) {
+    if (!a.conditionBps) continue
+    if (a.asset === "truck" || a.conditionBps.length !== a.count)
+      return "Supply one condition per stationary asset and specify trucks separately"
+  }
+  return undefined
+}
 function checkDepot(d: typeof facility.Type) {
   if (d.stock?.some((l) => (l.remainingTicks ?? 0) > life[l.good]))
     return "Stock exceeds full shelf life"
   return (
+    checkTrucks(d) ??
+    checkEquipment(d) ??
     unique(
       (d.stock ?? []).map((x) => x.good),
       "stock",
@@ -227,18 +265,22 @@ export function publicCatalog(setup: Setup) {
   const origin = routes[0]?.from ?? sites[0]?.id
   const destination = routes[0]?.to
   const examples = catalog.examples.flatMap<unknown>((a) => {
-    if (a.type === "ship" && !destination) return []
+    if ((a.type === "ship" || a.type === "reposition") && !destination) return []
     if (!a.site) return [a]
     return [
       {
         ...a,
         site: a.site === "city" ? (destination ?? origin) : origin,
-        ...(a.type === "ship" ? { to: destination } : {}),
+        ...(a.type === "ship" || a.type === "reposition" ? { to: destination } : {}),
       },
     ]
   })
   return {
     ...catalog,
+    unitGrams,
+    boundaryGrams,
+    fleetRules,
+    equipmentRules,
     finance: terms(setup),
     examples,
     sites: sites.map((s) => s.id),

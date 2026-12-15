@@ -1,3 +1,4 @@
+import { grams } from "./materials.ts"
 import { base, goods, type Good, type Offer, type Site } from "./catalog.ts"
 import { terms } from "./setup.ts"
 import { draw } from "./core/kernel.ts"
@@ -115,9 +116,16 @@ function match(b: Book): { fills: Fill[]; price: number } {
 
 function transfer(w: World, b: Book, f: Fill, price: number): void {
   const cents = price * f.units
-  const detail = { kind: "fill", site: b.site, good: b.good, units: f.units, price, cents }
-  const lots =
-    f.seller < 0 ? [lot(b.good, f.units)] : remove(at(firm(w, f.seller), b.site), b.good, f.units)
+  const detail = {
+    kind: "fill",
+    site: b.site,
+    good: b.good,
+    units: f.units,
+    grams: grams(b.good, f.units),
+    price,
+    cents,
+  }
+  const lots = f.seller < 0 ? [lot(b.good, f.units)] : remove(at(firm(w, f.seller), b.site), b.good, f.units)
   if (f.buyer < 0 || f.seller < 0) {
     const key = b.site + "/" + b.good
     w.pressure[key] = Math.max(

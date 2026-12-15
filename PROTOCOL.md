@@ -39,7 +39,7 @@ After two advances the eight flour units should be in that depot. A client sleep
 
 ## Clock and replay
 
-The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.2.0`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
+The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.3.0`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
 
 ```json
 {
@@ -56,7 +56,7 @@ The optional scenario has at most 24 dated events. A water cut removes the integ
 
 POST `/worlds/<id>/step` with `{"tick":0}` commits the transition from 0 to 1. The tick field is a precondition. Retrying a committed step returns the current tick with a duplicate flag. A request from the future fails. The local `clock` utility counts new commits, so a new invocation adds steps. A paused driver leaves the world unchanged. To operate continuously, run a separate driver at the cadence of the experiment. No remote timer is started automatically.
 
-GET `/worlds/<id>/log` is privileged and contains private submitted plans, seed, participant count, scenario and rules version. The entry at index t defines the plans consumed at t. Unsubmitted ticks appear as empty arrays. Exports exclude credentials and pending commands. For ruleset 0.2.0 the log includes the private starting definition in `initial`. Its seed alone cannot reproduce the economy. Use the matching revision and replay in order.
+GET `/worlds/<id>/log` is privileged and contains private submitted plans, seed, participant count, scenario and rules version. The entry at index t defines the plans consumed at t. Unsubmitted ticks appear as empty arrays. Exports exclude credentials and pending commands. For rulesets 0.2.0 and 0.3.0 the log includes the private starting definition in `initial`. Its seed alone cannot reproduce the economy. Use the matching revision and replay in order.
 
 ```ts
 import { Effect } from "effect"
@@ -67,7 +67,7 @@ let state = materialize(Effect.runSync(decodeManifest(log.initial)))
 for (const plans of log.steps) state = Effect.runSync(advance(state, plans))
 ```
 
-**Compatibility.** Existing 0.1.0 worlds remain read-only under 0.2.0, with no automatic migration. Export the log and use the original revision (`24a40b9`) for exact replay or continuation in its original storage. Its replay starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
+**Compatibility.** Earlier worlds are read-only under 0.3.0. History and privileged log export remain available. To continue or exactly replay them, use `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
 
 ## Order within a boundary
 
@@ -75,12 +75,25 @@ for (const plans of log.steps) state = Effect.runSync(advance(state, plans))
 2. Draw rain, heat, grid and road conditions keyed by time and source. Replenish shared water, apply scheduled events in supplied order and expose public receipts at the end. Stock and cash constraints apply to the resulting world.
 3. Execute nonmarket commands by firm priority and then action order. A successful build can immediately support production. A declined operation leaves subsequent commands eligible. Freight tariffs take effect for the next tick. Orders are collected separately.
 4. Reserve one order per seat, good and site. A buyer must cover its full limit commitment from available cash. A seller must have the full lot. Sort bids descending and asks ascending. Equally priced standing outside orders come before player orders, then firm priority breaks ties. Match compatible quantities to exhaustion. The integer midpoint of the last matched limits sets one uniform price for all fills at that book. The rest expire. One-sided membership prevents self-matching. Trade transfers the oldest eligible stock without renewing shelf life.
-5. Take buyer cash and hold seller proceeds until the configured settlement tick (default t+2). External parties have a separate offsetting account. There is no spending against an uncollected receivable. Freight service pays at dispatch. For `ship`, specify the origin in `site` and the destination in `to`. A sole outgoing route can be inferred. A truck locks at the origin for the route duration plus one tick under a road delay. The classic routes take two ticks before delays. Cargo moves one edge and keeps its remaining shelf life. Each additional leg needs its own dispatch.
+5. Take buyer cash and hold seller proceeds until the configured settlement tick (default t+2). External parties have a separate offsetting account. There is no spending against an uncollected receivable. Freight service pays at dispatch. For `ship`, specify the origin in `site` and the destination in `to`. A sole outgoing route can be inferred. A truck leaves the origin and is busy for the route duration plus one tick under a road delay. It parks at the destination. The classic routes take two ticks before delays. Cargo moves one edge and keeps its remaining shelf life. Each additional leg needs its own dispatch.
 6. Charge powered cooling and age stored lots, accrue interest and release mature claims. Age goods in transit before delivery. Apply crop uptake and heat exposure, finish jobs and release capacity. Fresh output enters after aging. Advance the clock and commit the snapshot and events together.
+
+## Physical actions in 0.3.0
+
+Read `catalog` for `unitGrams`, `boundaryGrams`, `fleetRules`, `equipmentRules`, directed routes and local service prices. Read `observe.trucks` for owned vehicles and `observe.firm.depots[site].machines` for stationary units. A machine's key is the asset type and zero-based slot within a depot. A truck ID is a positive integer. Public freight offers count parked, fueled vehicles with at least one tick of condition. A specific route may require more. `ship.truck` is optional and restricted to self-carriage. Hired service automatically selects the first eligible truck.
+
+| Action example | Effect |
+|---|---|
+| `{"type":"service","site":"mill","asset":"mill","slot":0}` | Restore an idle stationary unit and reserve it for this interval |
+| `{"type":"refuel","site":"town","truck":1,"litres":21}` | Buy fuel for a parked truck, rejecting an overfill |
+| `{"type":"repair","site":"town","truck":1}` | Restore a parked truck to full condition |
+| `{"type":"reposition","site":"town","to":"mill","truck":1}` | Drive an owned truck empty over a directed edge |
+
+See [physical accounting](architecture/physical-ledgers.md) for equations, receipt visibility and simplifications. A truck tariff applies to every outgoing route from that site. A third-party booking can therefore leave a vehicle at a site with no return road.
 
 ## Physical and economic conventions
 
-The [catalog](src/catalog.ts) defines goods, recipes and facilities. In the classic scenario a firm opens with 180,000 cents, 20 grain units, 12 feed and 10 fruit at the valley location. Physical units are specific to each product. Conversion ratios describe saleable output, with waste and ancillary inputs outside the modeled boundary. The pilot allows construction at any permitted location up to four assets of each type per depot. Its immediate build rule abstracts away permitting, land acquisition and capital-project lead times. Productive cycles start on demand. Water is common, with priority rationing by execution order.
+The [catalog](src/catalog.ts) defines goods, recipes and facilities. In the classic scenario a firm opens with 180,000 cents, 20 grain units, 12 feed and 10 fruit at the valley location. Physical units are specific to each product. Conversion ratios describe saleable output, with waste and ancillary inputs outside the modeled boundary. The pilot allows construction at any permitted location up to four units of each type present per depot. Parking arriving trucks can exceed that count. Its immediate build rule abstracts away permitting, land acquisition and capital-project lead times. Productive cycles start on demand. Water is common, with priority rationing by execution order.
 
 - **Production.** Build a compatible facility, then start a recipe. A job locks one machine, consumes its inputs and pays its operating bill. Outdoor grain takes 448 ticks. The orchard recipe represents a picking window on a productive orchard. Livestock, controlled environment and aquaculture use stylized batches. They are deliberately coarse.
 - **Water.** Grain and fruit use a synthetic bucket. Initial effective water is 85 percent of the recipe withdrawal. A seasonally varying rain draw replenishes the store. Demand uses a sinusoidal canopy factor and heat multiplier. Limited storage reduces uptake. Saleable output depends on cumulative uptake relative to demand. The response form draws on [FAO 56, chapter 8](https://www.fao.org/4/x0490e/x0490e0e.htm). The coefficient 1.25 is a pilot choice for both processes and has no general orchard interpretation. A paid inspection returns an observation with error up to 5 percent of capacity, timestamped before that interval's growth. Repeating the same probe at the same time shares its noise.

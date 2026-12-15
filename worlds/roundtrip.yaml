@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=./world.schema.json
+# Synthetic exercise in deferred maintenance. No external orders or automatic trips.
+version: 1
+ruleset: acreworld/0.3.0
+seed: 21
+setup:
+  climate: {roadDelayBps: 0, heatBps: 0}
+  water: {initial: 0, capacity: 0}
+  sites:
+    - {id: mill, buildable: [], fuelCentsPerLitre: 0, repairCentsPerBps: 0}
+    - {id: town, buildable: [], fuelCentsPerLitre: 100, repairCentsPerBps: 1}
+  routes:
+    - from: mill
+      to: town
+      capacity: 20
+      distanceKm: 101
+      payloadGrams: 8000
+      transitTicks: 2
+      baseCents: 50
+      unitCents: 3
+    - from: town
+      to: mill
+      capacity: 20
+      distanceKm: 101
+      transitTicks: 2
+      baseCents: 50
+      unitCents: 3
+  firms:
+    - cashCents: 30000
+      creditLimitCents: 0
+      depots:
+        - site: mill
+          assets:
+            - {asset: mill, count: 1, conditionBps: [1]}
+            - {asset: truck, count: 1}
+          stock: [{good: grain, quantity: 10}]
+          trucks:
+            - {tankLitres: 55, fuelLitres: 31, payloadGrams: 12000, conditionBps: 20}
+    - cashCents: 5000
+      depots: []

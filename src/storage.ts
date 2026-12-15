@@ -234,7 +234,7 @@ export class WorldStore extends DurableObject<Env> {
       step.push(JSON.parse(row.plan) as Plan)
     }
     const world = this.#world()
-    if (world.version !== rulesVersion) {
+    if (world.version === "acreworld/0.1.0") {
       const legacy = world as World & { scenario?: Scenario }
       return { ok: true, ...header, version: world.version, scenario: legacy.scenario ?? [], steps }
     }

@@ -2,6 +2,10 @@ import { Effect, Schema } from "effect"
 import { planSchema, rulesVersion, type Plan } from "./catalog.ts"
 import { clear, quotes, type Intent } from "./market.ts"
 import { operate, elapse } from "./operations.ts"
+import { verifyWater } from "./hydrology.ts"
+import { verifyMaterials } from "./materials.ts"
+import { available, validFleet } from "./fleet.ts"
+import { validEquipment } from "./equipment.ts"
 import { draw, transition } from "./core/kernel.ts"
 import { calendar, at, firm, money, validate, weather, type World } from "./world.ts"
 
@@ -76,9 +80,13 @@ export const advance = transition<World, readonly Plan[], Plan[], RuleError>({
     elapse(w)
   },
   verify(world, w) {
-    return !validate(w) || money(w) !== money(world) || w.water < 0
-      ? Effect.fail(new RuleError({ message: "Inconsistent inventory or cash ledger" }))
-      : Effect.void
+    const invalid = (name: string) => Effect.fail(new RuleError({ message: "Inconsistent " + name }))
+    if (!validate(w) || money(w) !== money(world)) return invalid("inventory or cash ledger")
+    if (!verifyWater(world, w)) return invalid("water budget")
+    if (!validFleet(w, world)) return invalid("fleet state")
+    if (!validEquipment(world,w)) return invalid("equipment reservations")
+    if (!verifyMaterials(world, w)) return invalid("material balance")
+    return Effect.void
   },
 })
 
@@ -90,7 +98,7 @@ export function observe(w: World, seat: number) {
         seat: carrier.seat,
         site,
         tariff: at(carrier, site).tariff,
-        trucks: at(carrier, site).assets.truck,
+        trucks: available(w, carrier.seat, site),
       })),
     )
     .filter((q) => q.trucks > 0 && q.tariff > 0)
@@ -102,6 +110,7 @@ export function observe(w: World, seat: number) {
     seat,
     version: w.version,
     firm: f,
+    trucks: w.trucks.filter((t) => t.owner === seat),
     water: w.water,
     lastWeather: w.climate,
     bidsAndAsks: quotes(w),
@@ -109,7 +118,14 @@ export function observe(w: World, seat: number) {
     freight,
     jobs: w.jobs
       .filter((j) => j.owner === seat)
-      .map((j) => ({ id: j.id, recipe: j.recipe, site: j.site, due: j.due, reading: j.reading })),
+      .map((j) => ({
+        id: j.id,
+        slot: j.slot,
+        recipe: j.recipe,
+        site: j.site,
+        due: j.due,
+        reading: j.reading,
+      })),
     cargo: w.shipments.filter((s) => s.owner === seat || s.carrier === seat),
     events: w.events.filter((e) => e.seat === null || e.seat === seat),
   })
