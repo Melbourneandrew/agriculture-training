@@ -58,6 +58,19 @@ The installed Effect source and its diagnostics are pinned. A request-specific L
 | Continuous operation | Local Worker, MCP, serialized SQLite updates, authenticated driver, idempotent submission, paged history and streamed log | Hosted deployment, automatic scheduling, quotas, key rotation, retention and load-tested multiplayer. See [runtime study](multiplayer.md). |
 | Research | Versioned source register, five proposals and empirical atlases in [edition 1](../README.md#research-edition-1), plus [biological precedents](biological-precedents.md) | Independent validation against observed multi-season, logistical and settlement histories |
 
+## Local cost of one transition
+
+One run on Node 26.14.0 at revision `f73b11c` measured elapsed time around `Effect.runSync(advance(world, []))` using `performance.now()`. All runs started with `classic(73, seats)`. For 32 sites, append `farm-2` through `farm-31` with no markets or additional routes. Discard 100 warm-up ticks. The first three runs then measured 1,000 ticks each. The fourth added four fields at each valley depot, started all 48 cereal jobs with zero water at tick zero, then warmed up and measured 300 active ticks before harvest. Snapshot size is the final serialized world length. All characters in these examples were ASCII.
+
+| Firms | Sites | Active crops | Snapshot bytes | Median ms | 95th percentile ms |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 0 | 1,679 | 0.055 | 0.086 |
+| 12 | 2 | 0 | 8,366 | 0.205 | 0.265 |
+| 12 | 32 | 0 | 73,932 | 1.485 | 1.684 |
+| 12 | 32 | 48 | 101,074 | 2.015 | 2.292 |
+
+Even adding empty sites raised median elapsed time sevenfold at 12 firms. Every firm currently has a depot object at every site. Before splitting a world into multiple services, profile how much time goes to cloning, visiting unused depots, auditing and persistence. Compare a sparse depot representation under identical plans and check observations as well as totals. These timings exclude authentication, network, SQLite, participant projection and heavy order flow. They cannot establish hosted throughput.
+
 ## Remaining architectural debt
 
 - Snapshots contain full starting definitions and working state. They are cloned, serialized and rewritten each tick. Measure CPU, serialized bytes and replay time before raising the world limits. Bound or compact long-lived claims and lot fragments before expanding hosted use.
