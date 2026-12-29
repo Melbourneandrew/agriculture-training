@@ -10,7 +10,7 @@
     "dev": "wrangler dev --local",
     "build": "wrangler deploy --dry-run --outdir dist",
     "bundle": "node scripts/bundle-office.ts",
-    "check": "npm run bundle && npm run typecheck && npm run lint && npm run check:effect && npm run check:boundaries && npm run check:skills && npm run format:check",
+    "check": "npm run bundle && npm run typecheck && npm run lint && npm run check:effect && npm run check:boundaries && npm run check:skills && npm run format:check && npm run check:knowledge",
     "test": "node --test test/*.test.ts",
     "smoke": "node --env-file-if-exists=.dev.vars scripts/smoke.ts",
     "simulate": "node scripts/simulate.ts",
@@ -27,7 +27,8 @@
     "rotation": "node scripts/rotation.ts",
     "harvest": "node scripts/harvest.ts",
     "profile": "node scripts/profile.ts",
-    "office": "node scripts/office.ts"
+    "office": "node scripts/office.ts",
+    "check:knowledge": "node scripts/knowledge.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
