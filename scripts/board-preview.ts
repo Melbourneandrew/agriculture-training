@@ -3,7 +3,7 @@ import { recommend } from "./research-schedule.ts"
 import { Effect, Schema } from "effect"
 
 const channel = "agriculture-training"
-const url = "https://board.melbourneandrew.com/api/board/messages?channel=" + channel + "&limit=25"
+const base = "https://board.melbourneandrew.com/api/board/"
 const page = Schema.Struct({
   cursor: Schema.String,
   messages: Schema.Array(
@@ -17,7 +17,22 @@ const page = Schema.Struct({
   ).check(Schema.isMaxLength(25)),
 })
 
-async function readPage(): Promise<unknown> {
+const taskPage = Schema.Struct({
+  tasks: Schema.Array(
+    Schema.Struct({
+      message: Schema.Struct({
+        channel: Schema.Literal(channel),
+        id: Schema.String.check(Schema.isPattern(/^[0-9]{1,20}$/u)),
+        deleted: Schema.Boolean,
+        task: Schema.Struct({ state: Schema.String }),
+      }),
+    }),
+  ).check(Schema.isMaxLength(25)),
+})
+
+async function readPage(path: "messages" | "tasks"): Promise<unknown> {
+  const url =
+    base + path + "?channel=" + channel + "&limit=25" + (path === "tasks" ? "&state=ready" : "")
   const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(5000) })
   if (!response.ok || !response.body) throw new Error("Board unavailable")
   const reader = response.body.getReader()
@@ -38,8 +53,8 @@ async function readPage(): Promise<unknown> {
   }
 }
 
-const preview = Effect.gen(function* () {
-  const input = yield* Effect.tryPromise(readPage)
+const messagesPage = Effect.gen(function* () {
+  const input = yield* Effect.tryPromise(() => readPage("messages"))
   const { messages } = yield* Schema.decodeUnknownEffect(page)(input)
   const references = new Set<string>()
   for (const message of messages) {
@@ -50,39 +65,51 @@ const preview = Effect.gen(function* () {
   return { sampled: messages.length, references }
 })
 
+const readyPage = Effect.gen(function* () {
+  const input = yield* Effect.tryPromise(() => readPage("tasks"))
+  const { tasks } = yield* Schema.decodeUnknownEffect(taskPage)(input)
+  return tasks.flatMap(({ message: m }) => (!m.deleted && m.task.state === "ready" ? [m.id] : []))
+})
+
+const preview = Effect.gen(function* () {
+  const [posts, ready] = yield* Effect.all(
+    [
+      messagesPage.pipe(Effect.orElseSucceed(() => null)),
+      readyPage.pipe(Effect.orElseSucceed(() => null)),
+    ],
+    { concurrency: 2 },
+  )
+  return {
+    board: posts && ready ? "available" : posts || ready ? "degraded" : "unavailable",
+    sampled: posts?.sampled ?? 0,
+    references: posts?.references ?? new Set<string>(),
+    ready: ready ?? [],
+  }
+})
 export default {
   async scheduled(controller: ScheduledController) {
-    const state = await Effect.runPromise(
-      preview.pipe(
-        Effect.match({
-          onSuccess: ({ references }) => ({ references, board: "available" }),
-          onFailure: () => ({ references: new Set<string>(), board: "unavailable" }),
-        }),
-      ),
-    )
+    const state = await Effect.runPromise(preview)
     console.log(
       JSON.stringify({
         board: state.board,
-        ...recommend(index, controller.scheduledTime, state.references),
+        ...recommend(index, controller.scheduledTime, state.references, state.ready),
       }),
     )
   },
   async fetch(request: Request) {
     if (request.method !== "GET" || new URL(request.url).pathname !== "/preview")
       return new Response(null, { status: 404 })
-    return Effect.runPromise(
-      preview.pipe(
-        Effect.match({
-          onSuccess: ({ sampled, references }) =>
-            Response.json({
-              channel,
-              sampled,
-              distinctReferences: references.size,
-              suggestion: recommend(index, Date.now(), references),
-            }),
-          onFailure: () => Response.json({ error: "Board read failed" }, { status: 502 }),
-        }),
-      ),
+    const state = await Effect.runPromise(preview)
+    return Response.json(
+      {
+        channel,
+        board: state.board,
+        sampled: state.sampled,
+        distinctReferences: state.references.size,
+        ready: state.ready,
+        suggestion: recommend(index, Date.now(), state.references, state.ready),
+      },
+      { status: state.board === "unavailable" ? 502 : 200 },
     )
   },
 } satisfies ExportedHandler

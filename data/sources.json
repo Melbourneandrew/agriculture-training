@@ -1,16 +1,16 @@
 {
   "counts": {
     "studies": 19,
-    "mentions": 451,
-    "distinct_cited_urls": 353,
-    "cited_resources": 344,
+    "mentions": 461,
+    "distinct_cited_urls": 363,
+    "cited_resources": 354,
     "host_families": 123,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 710,
-    "combined_resources": 701
+    "combined_distinct_urls": 720,
+    "combined_resources": 711
   },
   "citations": [
     {
@@ -496,6 +496,23 @@
           "anchor": "what-to-borrow",
           "label": "Anthropic multi-agent research",
           "url": "https://www.anthropic.com/research/multi-agent-research-system",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Anthropic's Fermat formalization",
+      "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+      "family": "anthropic.com",
+      "resource_key": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 42,
+          "heading": "Coordination precedents",
+          "anchor": "coordination-precedents",
+          "label": "Anthropic's Fermat formalization",
+          "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
           "context": ""
         }
       ]
@@ -2942,6 +2959,40 @@
       ]
     },
     {
+      "title": "Boardwalk",
+      "url": "https://github.com/andrew-bierman/boardwalk/tree/72c7b053b11ffaecad7d7cc6f68f3638bbd25b00",
+      "family": "github.com",
+      "resource_key": "https://github.com/andrew-bierman/boardwalk/tree/72c7b053b11ffaecad7d7cc6f68f3638bbd25b00",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 45,
+          "heading": "Coordination precedents",
+          "anchor": "coordination-precedents",
+          "label": "Boardwalk",
+          "url": "https://github.com/andrew-bierman/boardwalk/tree/72c7b053b11ffaecad7d7cc6f68f3638bbd25b00",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Bordeaux",
+      "url": "https://github.com/dosu-ai/bordeaux/tree/d356217b7080c32604f894f6c5decae0d7126570",
+      "family": "github.com",
+      "resource_key": "https://github.com/dosu-ai/bordeaux/tree/d356217b7080c32604f894f6c5decae0d7126570",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 45,
+          "heading": "Coordination precedents",
+          "anchor": "coordination-precedents",
+          "label": "Bordeaux",
+          "url": "https://github.com/dosu-ai/bordeaux/tree/d356217b7080c32604f894f6c5decae0d7126570",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "CropGym · PCSE-Gym code",
       "url": "https://github.com/WUR-AI/PCSE-Gym",
       "family": "github.com",
@@ -2955,6 +3006,23 @@
           "label": "PCSE-Gym code",
           "url": "https://github.com/WUR-AI/PCSE-Gym",
           "context": "CropGym"
+        }
+      ]
+    },
+    {
+      "title": "current Board adapter",
+      "url": "https://github.com/Melbourneandrew/board-cloudflare/blob/main/worker.ts",
+      "family": "github.com",
+      "resource_key": "https://github.com/Melbourneandrew/board-cloudflare/blob/main/worker.ts",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 49,
+          "heading": "Trigger contract",
+          "anchor": "trigger-contract",
+          "label": "current Board adapter",
+          "url": "https://github.com/Melbourneandrew/board-cloudflare/blob/main/worker.ts",
+          "context": ""
         }
       ]
     },
@@ -3097,6 +3165,23 @@
       ]
     },
     {
+      "title": "Hugging Face Legion",
+      "url": "https://github.com/huggingface/legion/blob/0a195b7c72e176e56b66aad9544192f91da046db/docs/design.md",
+      "family": "github.com",
+      "resource_key": "https://github.com/huggingface/legion/blob/0a195b7c72e176e56b66aad9544192f91da046db/docs/design.md",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 41,
+          "heading": "Coordination precedents",
+          "anchor": "coordination-precedents",
+          "label": "Hugging Face Legion",
+          "url": "https://github.com/huggingface/legion/blob/0a195b7c72e176e56b66aad9544192f91da046db/docs/design.md",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Kaggriculture",
       "url": "https://github.com/Kaggle/kaggle-environments/blob/master/kaggle_environments/envs/kaggriculture/AGENTS.md",
       "family": "github.com",
@@ -3131,6 +3216,23 @@
       ]
     },
     {
+      "title": "native lease",
+      "url": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/11-tasks.md",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/11-tasks.md",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 51,
+          "heading": "Trigger contract",
+          "anchor": "trigger-contract",
+          "label": "native lease",
+          "url": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/11-tasks.md",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "OpenAI Symphony specification",
       "url": "https://github.com/openai/symphony/blob/main/SPEC.md",
       "family": "github.com",
@@ -3160,6 +3262,74 @@
           "anchor": "choosing-independent-reference-models",
           "label": "package metadata",
           "url": "https://github.com/ajwdewit/pcse/blob/master/pyproject.toml",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Schedules",
+      "url": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/07-schedules.md",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/07-schedules.md",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 49,
+          "heading": "Trigger contract",
+          "anchor": "trigger-contract",
+          "label": "Schedules",
+          "url": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/07-schedules.md",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Vercel Board Factory",
+      "url": "https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/factory",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/factory",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 44,
+          "heading": "Coordination precedents",
+          "anchor": "coordination-precedents",
+          "label": "Vercel Board Factory",
+          "url": "https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/factory",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Vercel Board Swarm",
+      "url": "https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/swarm",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/swarm",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 43,
+          "heading": "Coordination precedents",
+          "anchor": "coordination-precedents",
+          "label": "Vercel Board Swarm",
+          "url": "https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/swarm",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Watchers",
+      "url": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/06-watchers.md",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/06-watchers.md",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 49,
+          "heading": "Trigger contract",
+          "anchor": "trigger-contract",
+          "label": "Watchers",
+          "url": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/06-watchers.md",
           "context": ""
         }
       ]

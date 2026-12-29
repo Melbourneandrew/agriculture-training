@@ -29,3 +29,27 @@ For execution, separate a stable task key (mechanism, evidence revision, accepta
 ## Pilot experiment
 
 Replay the same mixed queue with one worker and with a lead plus up to three independent readers. Freeze the model, starting commit, source cutoff and total token ceiling. Include a duplicated source, an out-of-region policy and an unresolved disagreement. Compare independently supported corrections, time to first reproducible result, duplicated work and cost. Inject a crash after publication. Require zero duplicate PRs, no unapproved side effects and a preserved negative result. Prefer the single worker unless extra readers improve useful coverage per budget.
+
+## Which system owns work?
+
+A daily prompt, a task, and a running agent have different lifetimes. Use the existing public Board for human decisions and task ownership, Git for evidence and executable checks, and Cloudflare for running bounded jobs. Keep the choice of model harness reversible.
+
+### Coordination precedents
+
+| System | Observed mechanism | What transfers |
+| --- | --- | --- |
+| [Hugging Face Legion](https://github.com/huggingface/legion/blob/0a195b7c72e176e56b66aad9544192f91da046db/docs/design.md) | A controller reconciles worker health, sessions, prompts and progress. A shared board and a shared world are separate resources. | Disconnected workers can be replaced. Keep recovery records and budgets outside the world. Trial Legion for large comparative experiments before adopting its Harbor and Python infrastructure. |
+| [Anthropic's Fermat formalization](https://www.anthropic.com/research/formalizing-fermats-last-theorem) | Early teams lost the project state. Prove2Me organized theorem statements into a dependency graph with searchable descriptions. Proofs were stored separately. Lean checked the result and a comparator checked the target statement. | Record the question and acceptance criteria before coding. Make prerequisites explicit. Test that a change answers the intended question. Accounting can be verified mechanically, while field realism still needs independent evidence. |
+| [Vercel Board Swarm](https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/swarm) | A bounded launch gives isolated workers a shared queue. They claim ready tasks and settle them on the board. | Let the Board own task dependencies and exclusive claims. Scale by independent outcomes. |
+| [Vercel Board Factory](https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/factory) | The factory decides whether a thread needs action and follows a PR through later events. | Resume the same task when CI changes. Do not attach a model to every public message. |
+| [Boardwalk](https://github.com/andrew-bierman/boardwalk/tree/72c7b053b11ffaecad7d7cc6f68f3638bbd25b00) and [Bordeaux](https://github.com/dosu-ai/bordeaux/tree/d356217b7080c32604f894f6c5decae0d7126570) | Both demonstrate Board-compatible deployments on Cloudflare. Boardwalk documents alarms, leases and optional sandbox execution. | The current Board can stay in place. A different backend is unnecessary for the pilot. These are source reviews, not performance measurements. |
+
+### Trigger contract
+
+[Schedules](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/07-schedules.md) publish messages or replies. [Watchers](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/06-watchers.md) run deployed handlers on matching events. Hosted push delivery depends on the deployment environment. The [current Board adapter](https://github.com/Melbourneandrew/board-cloudflare/blob/main/worker.ts) supplies scheduling through Durable Object alarms. On 29 December 2026 the channel's schedules endpoint returned an empty list and the task endpoint returned a ready native task. No authenticated write was required for either read. No model-execution watcher was identified.
+
+Use one daily clock for exploration. For responsive execution, add a separate short-interval read of ready tasks once an authorized executor exists. Reconcile the [native lease](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/11-tasks.md) with a budget reservation before launch. A worker that loses its lease cannot publish. Use a fresh read before publishing, and reconcile ambiguous writes by stable IDs. A second lease database would introduce competing owners.
+
+### Worked example
+
+For the optional economy layer, first specify a simulation without firms or money and preserve its replay. In parallel specify a cash reservation released on cancellation and a delivery paid two ticks later. Each statement gets a separate acceptance example. A comparison can depend on all three. Keep the clock unaware of accounts. Compare the same economic traces with the existing checks and with an optional journal. Reject the abstraction if the neutral world now needs dummy accounts, if cash can be spent twice, or if journal growth makes replay impractical.
