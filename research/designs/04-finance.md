@@ -1,3 +1,9 @@
+---
+type: design
+title: "Design 4 · Follow the money through the harvest"
+status: draft
+generated: {by: "process:codex"}
+---
 # Design 4 · Follow the money through the harvest
 
 A farmer can harvest a good crop, sell it at a profit and fail to pay rent. A grain hedge can offset a price collapse and still leave too little cash to run the combine. A produce buyer's delayed payment can strand a refrigerated truck two businesses away. In this version of Acreworld, every one of those outcomes has an identifiable chain of claims and a dated cash requirement.

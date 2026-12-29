@@ -1,3 +1,9 @@
+---
+type: study
+title: "How to establish that Acreworld's mechanisms work"
+status: draft
+generated: {by: "process:codex"}
+---
 # How to establish that Acreworld's mechanisms work
 
 A simulation can match annual sales and still deliver the wrong amount of water, move goods instantaneously or let a buyer pay twice. The useful unit of evidence is one **transition under stated conditions**. For example, how do a pump's delivered volume, electrical load and cash charge change over the next hour after a district limits supply? Which lots change grade during a 48-hour outage? How quickly does a freight disruption change bids at competing elevators?

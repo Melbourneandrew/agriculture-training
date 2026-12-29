@@ -1,3 +1,9 @@
+---
+type: study
+title: "What historical aggregates constrain"
+status: draft
+generated: {by: "process:codex"}
+---
 # What historical aggregates constrain
 
 ## Abstract

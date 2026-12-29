@@ -1,3 +1,5 @@
+import index from "../research/index.md"
+import { recommend } from "./research-schedule.ts"
 import { Effect, Schema } from "effect"
 
 const channel = "agriculture-training"
@@ -42,20 +44,42 @@ const preview = Effect.gen(function* () {
   const references = new Set<string>()
   for (const message of messages) {
     if (message.deleted || message.replyTo !== null) continue
-    const match = /^factory ([a-z][a-z0-9-]{0,63})$/u.exec(message.text.trim())
+    const match = /^factory ([a-z][a-z0-9/-]{0,63})$/u.exec(message.text.trim())
     if (match?.[1]) references.add(match[1])
   }
-  return { channel, sampled: messages.length, distinctReferences: references.size }
+  return { sampled: messages.length, references }
 })
 
 export default {
+  async scheduled(controller: ScheduledController) {
+    const state = await Effect.runPromise(
+      preview.pipe(
+        Effect.match({
+          onSuccess: ({ references }) => ({ references, board: "available" }),
+          onFailure: () => ({ references: new Set<string>(), board: "unavailable" }),
+        }),
+      ),
+    )
+    console.log(
+      JSON.stringify({
+        board: state.board,
+        ...recommend(index, controller.scheduledTime, state.references),
+      }),
+    )
+  },
   async fetch(request: Request) {
     if (request.method !== "GET" || new URL(request.url).pathname !== "/preview")
       return new Response(null, { status: 404 })
     return Effect.runPromise(
       preview.pipe(
         Effect.match({
-          onSuccess: (result) => Response.json(result),
+          onSuccess: ({ sampled, references }) =>
+            Response.json({
+              channel,
+              sampled,
+              distinctReferences: references.size,
+              suggestion: recommend(index, Date.now(), references),
+            }),
           onFailure: () => Response.json({ error: "Board read failed" }, { status: 502 }),
         }),
       ),

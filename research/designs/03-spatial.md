@@ -1,3 +1,9 @@
+---
+type: design
+title: "Design 3 · Spatial equilibrium across agricultural markets"
+status: draft
+generated: {by: "process:codex"}
+---
 # Design 3 · Spatial equilibrium across agricultural markets
 
 A 30% reduction in irrigation can raise a grain price by 15% in an isolated district and by 10% when a nearby district can send trucks. A cold store can restore thousands of dollars of economic value and leave fruit sellers collectively poorer. In both examples below, the difference comes from who else can respond when supply changes.

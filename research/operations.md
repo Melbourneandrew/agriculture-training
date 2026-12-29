@@ -1,3 +1,9 @@
+---
+type: study
+title: "What a farm business actually controls"
+status: draft
+generated: {by: "process:codex"}
+---
 # What a farm business actually controls
 
 A profitable harvest can bankrupt a farm. The lender wants principal before the buyer pays, the custom operator has only two workable days left, and the scale ticket records wet grain while the contract specifies dry-equivalent quantity. These are three different problems. A good simulator lets an agent solve them by financing receivables, rescheduling work or changing delivery terms, and makes it possible to lose money on a record yield.

@@ -1,3 +1,9 @@
+---
+type: study
+title: "What an agricultural agent evaluation can claim"
+status: draft
+generated: {by: "process:codex"}
+---
 # What an agricultural agent evaluation can claim
 
 ## The unit of success

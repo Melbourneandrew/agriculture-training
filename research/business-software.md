@@ -1,3 +1,9 @@
+---
+type: study
+title: "Where business software earns its place in Acreworld"
+status: draft
+generated: {by: "process:codex"}
+---
 # Where business software earns its place in Acreworld
 
 Research and implementation priorities · 15 December 2026

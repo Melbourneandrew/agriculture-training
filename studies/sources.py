@@ -117,7 +117,8 @@ def links(tokens: list[Token]) -> Iterator[tuple[str, str]]:
 
 
 def mentions(path: Path) -> Iterator[Mention]:
-    tokens = PARSER.parse(path.read_text())
+    header, body = path.read_text().split("\n---\n", 1)
+    tokens = PARSER.parse("\n" * (header.count("\n") + 2) + body)
     heading, anchor = "", ""
     slugs: Counter[str] = Counter()
     for i, block in enumerate(tokens):
@@ -151,7 +152,7 @@ def title(m: Mention) -> str:
 def citations() -> list[Citation]:
     by_key: dict[str, list[Mention]] = defaultdict(list)
     for path in sorted(RESEARCH.rglob("*.md")):
-        if path != REGISTER:
+        if path != REGISTER and path.name != "index.md":
             for m in mentions(path):
                 by_key[identity(m.url)].append(m)
     rows = []
@@ -310,7 +311,8 @@ def main() -> None:
     }
     markdown = "\n".join(register(refs, profiles, c)) + "\n"
     OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
-    REGISTER.write_text(markdown)
+    header = REGISTER.read_text().split("\n---\n", 1)[0]
+    REGISTER.write_text(header + "\n---\n" + markdown)
     print(c)
 
 

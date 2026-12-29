@@ -1,3 +1,9 @@
+---
+type: study
+title: "Space Race operator interface field notes"
+status: draft
+generated: {by: "process:codex"}
+---
 # Space Race operator interface field notes
 
 15 December 2026 · [Diagram atlas](atlas.md) · [Game overview](https://space-race.durableintel.com/) · [Live scene](https://space-race.durableintel.com/#/live) · [Company console](https://space-race.durableintel.com/#/console)

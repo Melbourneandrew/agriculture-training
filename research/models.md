@@ -1,3 +1,9 @@
+---
+type: study
+title: "Which farm decisions can a simulator credibly evaluate?"
+status: draft
+generated: {by: "process:codex"}
+---
 # Which farm decisions can a simulator credibly evaluate?
 
 **First benchmark to reproduce** — Can a manager earn more than a tuned soil-moisture rule under a seasonal water cap, after paying for observations and pumping? Repeat the comparison under ample water. A benchmark that produces the same winner in both cases deserves scrutiny. [Kelly, Foster & Schultz (2024)](https://doi.org/10.1016/j.atech.2024.100403) found the advantage of deep reinforcement learning depended on the scarcity regime.

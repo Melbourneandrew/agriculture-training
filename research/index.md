@@ -1,0 +1,26 @@
+---
+okf_version: "0.2"
+---
+# Research and evidence
+
+* [What an agricultural agent evaluation can claim](agent-evaluations.md)
+* [Where business software earns its place in Acreworld](business-software.md)
+* [Design 1 · A process model for the agricultural economy](designs/01-process.md)
+* [Design 2 · The constrained enterprise](designs/02-enterprise.md)
+* [Design 3 · Spatial equilibrium across agricultural markets](designs/03-spatial.md)
+* [Design 4 · Follow the money through the harvest](designs/04-finance.md)
+* [Design 5 · A network of agricultural businesses under uncertainty](designs/05-network.md)
+* [What historical aggregates constrain](empirical.md)
+* [Scheduling research and engineering work](factory.md)
+* [Grain settlement](grain-settlement.md)
+* [From a combine reading to an insurance claim](harvest-instruments.md)
+* [What the operator can see and prove](interface/atlas.md)
+* [Space Race operator interface field notes](interface/console.md)
+* [Which farm decisions can a simulator credibly evaluate?](models.md)
+* [Notice of loss](notice-of-loss.md)
+* [What a farm business actually controls](operations.md)
+* [What to carry forward from Space Race](precedent.md)
+* [Research source register](sources.md)
+* [Acreworld · A clock for agricultural economies](synthesis.md)
+* [What a farm agent can actually know](telemetry.md)
+* [How to establish that Acreworld's mechanisms work](validation.md)

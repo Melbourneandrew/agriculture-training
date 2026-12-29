@@ -1,16 +1,16 @@
 {
   "counts": {
-    "studies": 13,
-    "mentions": 351,
-    "distinct_cited_urls": 272,
-    "cited_resources": 271,
-    "host_families": 101,
+    "studies": 19,
+    "mentions": 451,
+    "distinct_cited_urls": 353,
+    "cited_resources": 344,
+    "host_families": 123,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 629,
-    "combined_resources": 628
+    "combined_distinct_urls": 710,
+    "combined_resources": 701
   },
   "citations": [
     {
@@ -21,7 +21,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 210,
+          "line": 216,
           "heading": "Test the spatial mechanism independently",
           "anchor": "test-the-spatial-mechanism-independently",
           "label": "Barrett and Li",
@@ -38,7 +38,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 17,
+          "line": 23,
           "heading": "1. Why a network is worth the complexity",
           "anchor": "1-why-a-network-is-worth-the-complexity",
           "label": "Burke, Bergquist and Miguel",
@@ -55,7 +55,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 16,
+          "line": 22,
           "heading": "1. Why a network is worth the complexity",
           "anchor": "1-why-a-network-is-worth-the-complexity",
           "label": "Fafchamps and Minten",
@@ -72,7 +72,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 204,
+          "line": 210,
           "heading": "Reconcile quantities before estimating responses",
           "anchor": "reconcile-quantities-before-estimating-responses",
           "label": "Howitt’s positive mathematical programming",
@@ -89,7 +89,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 15,
+          "line": 21,
           "heading": "1. Why a network is worth the complexity",
           "anchor": "1-why-a-network-is-worth-the-complexity",
           "label": "Jensen’s study",
@@ -106,7 +106,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 60,
+          "line": 66,
           "heading": "Three recurring identification failures",
           "anchor": "three-recurring-identification-failures",
           "label": "Raue et al.",
@@ -123,7 +123,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 125,
+          "line": 131,
           "heading": "Estimation rules that travel across these studies",
           "anchor": "estimation-rules-that-travel-across-these-studies",
           "label": "sensitivity to deviations from parallel trends",
@@ -140,7 +140,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 27,
+          "line": 33,
           "heading": "Related models and the design choices they support",
           "anchor": "related-models-and-the-design-choices-they-support",
           "label": "Takayama and Judge’s spatial equilibrium model",
@@ -150,14 +150,84 @@
       ]
     },
     {
-      "title": "ADAPT work record",
+      "title": "ADAPT yield-map scenario",
+      "url": "https://adaptstandard.org/docs/scenario-001/",
+      "family": "adaptstandard.org",
+      "resource_key": "https://adaptstandard.org/docs/scenario-001/",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 66,
+          "heading": "2. Moving records from field to office",
+          "anchor": "2-moving-records-from-field-to-office",
+          "label": "ADAPT yield-map scenario",
+          "url": "https://adaptstandard.org/docs/scenario-001/",
+          "context": ""
+        },
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 120,
+          "heading": "How to falsify the design",
+          "anchor": "how-to-falsify-the-design",
+          "label": "ADAPT example",
+          "url": "https://adaptstandard.org/docs/scenario-001/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "AgGateway ADAPT Standard",
+      "url": "https://adaptstandard.org/",
+      "family": "adaptstandard.org",
+      "resource_key": "https://adaptstandard.org/",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 65,
+          "heading": "2. Moving records from field to office",
+          "anchor": "2-moving-records-from-field-to-office",
+          "label": "AgGateway ADAPT Standard",
+          "url": "https://adaptstandard.org/",
+          "context": ""
+        },
+        {
+          "file": "research/telemetry.md",
+          "line": 69,
+          "heading": "Interoperability without building a universal device driver",
+          "anchor": "interoperability-without-building-a-universal-device-driver",
+          "label": "AgGateway ADAPT",
+          "url": "https://adaptstandard.org/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "AgGateway ADAPT work records",
       "url": "https://adaptstandard.org/docs/work-record/",
       "family": "adaptstandard.org",
       "resource_key": "https://adaptstandard.org/docs/work-record/",
       "occurrences": [
         {
-          "file": "research/telemetry.md",
+          "file": "research/business-software.md",
           "line": 63,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "AgGateway ADAPT work records",
+          "url": "https://adaptstandard.org/docs/work-record/",
+          "context": ""
+        },
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 65,
+          "heading": "2. Moving records from field to office",
+          "anchor": "2-moving-records-from-field-to-office",
+          "label": "Work Record",
+          "url": "https://adaptstandard.org/docs/work-record/",
+          "context": ""
+        },
+        {
+          "file": "research/telemetry.md",
+          "line": 69,
           "heading": "Interoperability without building a universal device driver",
           "anchor": "interoperability-without-building-a-universal-device-driver",
           "label": "work record",
@@ -167,18 +237,18 @@
       ]
     },
     {
-      "title": "AgGateway ADAPT standard",
-      "url": "https://adaptstandard.org/",
+      "title": "Operation",
+      "url": "https://adaptstandard.org/docs/operation/",
       "family": "adaptstandard.org",
-      "resource_key": "https://adaptstandard.org/",
+      "resource_key": "https://adaptstandard.org/docs/operation/",
       "occurrences": [
         {
-          "file": "research/telemetry.md",
-          "line": 63,
-          "heading": "Interoperability without building a universal device driver",
-          "anchor": "interoperability-without-building-a-universal-device-driver",
-          "label": "AgGateway ADAPT",
-          "url": "https://adaptstandard.org/",
+          "file": "research/harvest-instruments.md",
+          "line": 65,
+          "heading": "2. Moving records from field to office",
+          "anchor": "2-moving-records-from-field-to-office",
+          "label": "Operation",
+          "url": "https://adaptstandard.org/docs/operation/",
           "context": ""
         }
       ]
@@ -191,7 +261,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 194,
+          "line": 200,
           "heading": "6. A 48-hour cooling outage with perishable inventory",
           "anchor": "6-a-48-hour-cooling-outage-with-perishable-inventory",
           "label": "Bergquist and Dinerstein’s experiment on agricultural intermediaries",
@@ -200,7 +270,7 @@
         },
         {
           "file": "research/designs/05-network.md",
-          "line": 19,
+          "line": 25,
           "heading": "1. Why a network is worth the complexity",
           "anchor": "1-why-a-network-is-worth-the-complexity",
           "label": "Bergquist and Dinerstein",
@@ -217,7 +287,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 218,
+          "line": 224,
           "heading": "Test the spatial mechanism independently",
           "anchor": "test-the-spatial-mechanism-independently",
           "label": "Bergquist, McIntosh and Startz’s Ugandan market experiment",
@@ -234,7 +304,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 18,
+          "line": 24,
           "heading": "1. Why a network is worth the complexity",
           "anchor": "1-why-a-network-is-worth-the-complexity",
           "label": "Macchiavello and Morjaria",
@@ -251,7 +321,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 62,
+          "line": 68,
           "heading": "Interoperability without building a universal device driver",
           "anchor": "interoperability-without-building-a-universal-device-driver",
           "label": "AEF ISOBUS functionalities",
@@ -268,7 +338,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 221,
+          "line": 227,
           "heading": "9. How to falsify this design",
           "anchor": "9-how-to-falsify-this-design",
           "label": "Agricultural Model Intercomparison and Improvement Project protocols",
@@ -285,11 +355,28 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 124,
+          "line": 130,
           "heading": "A drought becomes an allocation problem",
           "anchor": "a-drought-becomes-an-allocation-problem",
           "label": "ABARES research on carryover",
           "url": "https://www.agriculture.gov.au/abares/research-topics/water/benefits-of-carryover-in-the-southern-murray-darling-basin",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Trimble Advisor Prime",
+      "url": "https://agriculture.trimble.com/downloads/7EyKUalFpqTJvVIsr2ol15/594aba36e30bc974b0aad954a62d1764/agriculture-advisor-prime-brochure-en-us.pdf#page=3",
+      "family": "agriculture.trimble.com",
+      "resource_key": "https://agriculture.trimble.com/downloads/7EyKUalFpqTJvVIsr2ol15/594aba36e30bc974b0aad954a62d1764/agriculture-advisor-prime-brochure-en-us.pdf",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 64,
+          "heading": "2. Moving records from field to office",
+          "anchor": "2-moving-records-from-field-to-office",
+          "label": "Trimble Advisor Prime",
+          "url": "https://agriculture.trimble.com/downloads/7EyKUalFpqTJvVIsr2ol15/594aba36e30bc974b0aad954a62d1764/agriculture-advisor-prime-brochure-en-us.pdf#page=3",
           "context": ""
         }
       ]
@@ -302,7 +389,7 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 15,
+          "line": 21,
           "heading": "The nearest competition",
           "anchor": "the-nearest-competition",
           "label": "AgriPoliS",
@@ -319,7 +406,7 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 29,
+          "line": 35,
           "heading": "Tools, inference and evidence",
           "anchor": "tools-inference-and-evidence",
           "label": "AI AgriBench",
@@ -336,11 +423,28 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 29,
+          "line": 35,
           "heading": "Tools, inference and evidence",
           "anchor": "tools-inference-and-evidence",
           "label": "smallholder track",
           "url": "https://aiagribench.org/smallholders",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "AKVA production planning",
+      "url": "https://www.akvagroup.com/news/launching-a-new-production-planning-tool-at-aquanext",
+      "family": "akvagroup.com",
+      "resource_key": "https://www.akvagroup.com/news/launching-a-new-production-planning-tool-at-aquanext",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 75,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "AKVA production planning",
+          "url": "https://www.akvagroup.com/news/launching-a-new-production-planning-tool-at-aquanext",
           "context": ""
         }
       ]
@@ -353,11 +457,62 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 30,
+          "line": 36,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "AKVA’s buoy",
           "url": "https://www.akvagroup.com/camera-sensors/environmental-sensors/akva-oceangraphic-enviromental-buoy",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Anthropic compiler experiment",
+      "url": "https://www.anthropic.com/research/building-c-compiler",
+      "family": "anthropic.com",
+      "resource_key": "https://www.anthropic.com/research/building-c-compiler",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 17,
+          "heading": "What to borrow",
+          "anchor": "what-to-borrow",
+          "label": "Anthropic compiler experiment",
+          "url": "https://www.anthropic.com/research/building-c-compiler",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Anthropic multi-agent research",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "family": "anthropic.com",
+      "resource_key": "https://www.anthropic.com/research/multi-agent-research-system",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 16,
+          "heading": "What to borrow",
+          "anchor": "what-to-borrow",
+          "label": "Anthropic multi-agent research",
+          "url": "https://www.anthropic.com/research/multi-agent-research-system",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "MCP Apps overview",
+      "url": "https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html",
+      "family": "apps.extensions.modelcontextprotocol.io",
+      "resource_key": "https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 74,
+          "heading": "Screens inside the main MCP connection",
+          "anchor": "screens-inside-the-main-mcp-connection",
+          "label": "MCP Apps overview",
+          "url": "https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html",
           "context": ""
         }
       ]
@@ -370,7 +525,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 75,
+          "line": 81,
           "heading": "A league that can disprove its own claims",
           "anchor": "a-league-that-can-disprove-its-own-claims",
           "label": "Agarwal et al.",
@@ -387,7 +542,7 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 27,
+          "line": 33,
           "heading": "Tools, inference and evidence",
           "anchor": "tools-inference-and-evidence",
           "label": "AgriGym",
@@ -404,7 +559,7 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 23,
+          "line": 29,
           "heading": "Tools, inference and evidence",
           "anchor": "tools-inference-and-evidence",
           "label": "AgriWorld",
@@ -421,7 +576,7 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 25,
+          "line": 31,
           "heading": "Tools, inference and evidence",
           "anchor": "tools-inference-and-evidence",
           "label": "AgroTools",
@@ -438,7 +593,7 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 11,
+          "line": 17,
           "heading": "The nearest competition",
           "anchor": "the-nearest-competition",
           "label": "CoffeeBench",
@@ -455,7 +610,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 34,
+          "line": 40,
           "heading": "What remains open",
           "anchor": "what-remains-open",
           "label": "Common-pool resource work in multi-agent RL",
@@ -472,7 +627,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 203,
+          "line": 209,
           "heading": "7. How other businesses fit",
           "anchor": "7-how-other-businesses-fit",
           "label": "GreenLight-Gym",
@@ -481,7 +636,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 29,
+          "line": 35,
           "heading": "Controlled environments and real agent trials",
           "anchor": "controlled-environments-and-real-agent-trials",
           "label": "paper",
@@ -498,7 +653,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 124,
+          "line": 130,
           "heading": "Estimation rules that travel across these studies",
           "anchor": "estimation-rules-that-travel-across-these-studies",
           "label": "group-by-time comparisons",
@@ -515,7 +670,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 22,
+          "line": 28,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "manuscript",
@@ -532,7 +687,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 16,
+          "line": 22,
           "heading": "Water decisions",
           "anchor": "water-decisions",
           "label": "open manuscript",
@@ -549,7 +704,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 134,
+          "line": 140,
           "heading": "Start with a synthetic recovery test",
           "anchor": "start-with-a-synthetic-recovery-test",
           "label": "simulation-based calibration",
@@ -566,7 +721,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 21,
+          "line": 27,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "paper and observation table",
@@ -583,7 +738,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 24,
+          "line": 30,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "paper, §§3–4",
@@ -600,7 +755,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 184,
+          "line": 190,
           "heading": "7. Research questions the network can answer",
           "anchor": "7-research-questions-the-network-can-answer",
           "label": "The Bank of England's contagion accounting study",
@@ -617,7 +772,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 136,
+          "line": 142,
           "heading": "When a payment fails",
           "anchor": "when-a-payment-fails",
           "label": "BIS payment infrastructure principles",
@@ -634,11 +789,28 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 184,
+          "line": 190,
           "heading": "7. Research questions the network can answer",
           "anchor": "7-research-questions-the-network-can-answer",
           "label": "BIS research on bank networks",
           "url": "https://www.bis.org/publ/work597.pdf",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Michigan State's operator guidance",
+      "url": "https://www.canr.msu.edu/news/thinking-about-collecting-yield-data-with-your-combine",
+      "family": "canr.msu.edu",
+      "resource_key": "https://www.canr.msu.edu/news/thinking-about-collecting-yield-data-with-your-combine",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 23,
+          "heading": "1. Physical chain and data chain",
+          "anchor": "1-physical-chain-and-data-chain",
+          "label": "Michigan State's operator guidance",
+          "url": "https://www.canr.msu.edu/news/thinking-about-collecting-yield-data-with-your-combine",
           "context": ""
         }
       ]
@@ -651,7 +823,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 29,
+          "line": 35,
           "heading": "Related models and the design choices they support",
           "anchor": "related-models-and-the-design-choices-they-support",
           "label": "CAPRI regional supply models",
@@ -668,7 +840,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 29,
+          "line": 35,
           "heading": "Related models and the design choices they support",
           "anchor": "related-models-and-the-design-choices-they-support",
           "label": "market structure",
@@ -685,7 +857,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 217,
+          "line": 223,
           "heading": "An explicit evidence hierarchy",
           "anchor": "an-explicit-evidence-hierarchy",
           "label": "US Census Commodity Flow Survey",
@@ -702,7 +874,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 30,
+          "line": 36,
           "heading": "Related models and the design choices they support",
           "anchor": "related-models-and-the-design-choices-they-support",
           "label": "IFPRI IMPACT 3.6",
@@ -719,11 +891,28 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 97,
+          "line": 103,
           "heading": "Cold transport and outage exposure",
           "anchor": "cold-transport-and-outage-exposure",
           "label": "IFPRI Nigeria randomized cool-transport discussion paper",
           "url": "https://cgspace.cgiar.org/items/b4c2e0de-f716-4587-b162-f6ae621abedd",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "FieldView's harvest checklist",
+      "url": "https://climate.com/en-us/knowledge-center/harvest/fieldview-pre-harvest-checklist-and-resources.html",
+      "family": "climate.com",
+      "resource_key": "https://climate.com/en-us/knowledge-center/harvest/fieldview-pre-harvest-checklist-and-resources.html",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 27,
+          "heading": "1. Physical chain and data chain",
+          "anchor": "1-physical-chain-and-data-chain",
+          "label": "FieldView's harvest checklist",
+          "url": "https://climate.com/en-us/knowledge-center/harvest/fieldview-pre-harvest-checklist-and-resources.html",
           "context": ""
         }
       ]
@@ -736,7 +925,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 142,
+          "line": 148,
           "heading": "5. Drought · A hedge can consume cash before the grain is sold",
           "anchor": "5-drought--a-hedge-can-consume-cash-before-the-grain-is-sold",
           "label": "5,000-bushel conventional corn multiplier",
@@ -753,7 +942,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 99,
+          "line": 105,
           "heading": "Futures and risk transfer",
           "anchor": "futures-and-risk-transfer",
           "label": "CME's performance bond guidance",
@@ -769,8 +958,17 @@
       "resource_key": "https://www.cmegroup.com/clearing/files/CME-Money-Calculations-Futures-and-Options.pdf",
       "occurrences": [
         {
+          "file": "research/business-software.md",
+          "line": 54,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "CME clearing calculations",
+          "url": "https://www.cmegroup.com/clearing/files/CME-Money-Calculations-Futures-and-Options.pdf#page=1",
+          "context": ""
+        },
+        {
           "file": "research/designs/04-finance.md",
-          "line": 99,
+          "line": 105,
           "heading": "Futures and risk transfer",
           "anchor": "futures-and-risk-transfer",
           "label": "CME's settlement calculations",
@@ -787,7 +985,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 137,
+          "line": 143,
           "heading": "Three settlement checks",
           "anchor": "three-settlement-checks",
           "label": "CME soybean crush convention",
@@ -796,7 +994,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 207,
+          "line": 213,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "CME's soybean conversion convention",
@@ -805,7 +1003,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 217,
+          "line": 223,
           "heading": "What these businesses actually earn",
           "anchor": "what-these-businesses-actually-earn",
           "label": "CME's benchmark soybean spread",
@@ -822,7 +1020,7 @@
       "occurrences": [
         {
           "file": "research/empirical.md",
-          "line": 11,
+          "line": 17,
           "heading": "International market atlas",
           "anchor": "international-market-atlas",
           "label": "CC BY 4.0",
@@ -839,12 +1037,63 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 20,
+          "line": 26,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "project",
           "url": "https://cropgym.ai/",
           "context": "CropGym"
+        }
+      ]
+    },
+    {
+      "title": "Iowa State's calibration discussion",
+      "url": "https://crops.extension.iastate.edu/post/tips-calibrating-your-combines-yield-monitor",
+      "family": "crops.extension.iastate.edu",
+      "resource_key": "https://crops.extension.iastate.edu/post/tips-calibrating-your-combines-yield-monitor",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 25,
+          "heading": "1. Physical chain and data chain",
+          "anchor": "1-physical-chain-and-data-chain",
+          "label": "Iowa State's calibration discussion",
+          "url": "https://crops.extension.iastate.edu/post/tips-calibrating-your-combines-yield-monitor",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Croptracker field packing and labor tracking",
+      "url": "https://www.croptracker.com/product/farm-management-software/harvest-field-packing.html",
+      "family": "croptracker.com",
+      "resource_key": "https://www.croptracker.com/product/farm-management-software/harvest-field-packing.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 69,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "Croptracker field packing and labor tracking",
+          "url": "https://www.croptracker.com/product/farm-management-software/harvest-field-packing.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Croptracker lot and storage reports",
+      "url": "https://www.croptracker.com/blog/software-updates-spring-2025-round-up.html",
+      "family": "croptracker.com",
+      "resource_key": "https://www.croptracker.com/blog/software-updates-spring-2025-round-up.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 86,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "Croptracker lot and storage reports",
+          "url": "https://www.croptracker.com/blog/software-updates-spring-2025-round-up.html",
+          "context": ""
         }
       ]
     },
@@ -856,7 +1105,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 96,
+          "line": 102,
           "heading": "An explicit clearing mechanism",
           "anchor": "an-explicit-clearing-mechanism",
           "label": "Myerson and Satterthwaite",
@@ -873,7 +1122,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 28,
+          "line": 34,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "DairyNZ",
@@ -890,7 +1139,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 148,
+          "line": 154,
           "heading": "6. Different production systems, different feasible sets",
           "anchor": "6-different-production-systems-different-feasible-sets",
           "label": "DairyNZ's pasture planning",
@@ -899,7 +1148,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 110,
+          "line": 116,
           "heading": "4. Pasture and dairy",
           "anchor": "4-pasture-and-dairy",
           "label": "DairyNZ's spring management guide",
@@ -909,18 +1158,78 @@
       ]
     },
     {
-      "title": "Deere Operations Center",
+      "title": "Deere's ActiveYield guide, manual fallback example",
+      "url": "https://www.deere.com/assets/pdfs/common/parts-and-service/manuals-training/Active-Yield.pdf#page=22",
+      "family": "deere.com",
+      "resource_key": "https://www.deere.com/assets/pdfs/common/parts-and-service/manuals-training/Active-Yield.pdf",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 26,
+          "heading": "1. Physical chain and data chain",
+          "anchor": "1-physical-chain-and-data-chain",
+          "label": "Deere's ActiveYield guide, manual fallback example",
+          "url": "https://www.deere.com/assets/pdfs/common/parts-and-service/manuals-training/Active-Yield.pdf#page=22",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "DeLaval DelPro milk records",
+      "url": "https://www.delaval.com/en-us/farm-solutions/farm-management/delaval-delpro/better-decisions/better-milk-yield/",
+      "family": "delaval.com",
+      "resource_key": "https://www.delaval.com/en-us/farm-solutions/farm-management/delaval-delpro/better-decisions/better-milk-yield/",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 74,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "DeLaval DelPro milk records",
+          "url": "https://www.delaval.com/en-us/farm-solutions/farm-management/delaval-delpro/better-decisions/better-milk-yield/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Deere Operations Center, Field Operations",
       "url": "https://developer.deere.com/dev-docs/field-operations",
       "family": "developer.deere.com",
       "resource_key": "https://developer.deere.com/dev-docs/field-operations",
       "occurrences": [
         {
+          "file": "research/harvest-instruments.md",
+          "line": 62,
+          "heading": "2. Moving records from field to office",
+          "anchor": "2-moving-records-from-field-to-office",
+          "label": "Deere Operations Center, Field Operations",
+          "url": "https://developer.deere.com/dev-docs/field-operations",
+          "context": ""
+        },
+        {
           "file": "research/telemetry.md",
-          "line": 25,
+          "line": 31,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "Deere Operations Center",
           "url": "https://developer.deere.com/dev-docs/field-operations",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Deere work plans",
+      "url": "https://developer.deere.com/dev-docs/work-plans",
+      "family": "developer.deere.com",
+      "resource_key": "https://developer.deere.com/dev-docs/work-plans",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 63,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "Deere work plans",
+          "url": "https://developer.deere.com/dev-docs/work-plans",
           "context": ""
         }
       ]
@@ -933,7 +1242,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 64,
+          "line": 70,
           "heading": "Interoperability without building a universal device driver",
           "anchor": "interoperability-without-building-a-universal-device-driver",
           "label": "Deere’s authorization model",
@@ -950,7 +1259,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 235,
+          "line": 241,
           "heading": "10. A feasible implementation boundary",
           "anchor": "10-a-feasible-implementation-boundary",
           "label": "Alarms can execute more than once",
@@ -959,7 +1268,7 @@
         },
         {
           "file": "research/designs/05-network.md",
-          "line": 257,
+          "line": 263,
           "heading": "9. A feasible Acreworld implementation",
           "anchor": "9-a-feasible-acreworld-implementation",
           "label": "at-least-once alarm execution",
@@ -967,8 +1276,17 @@
           "context": ""
         },
         {
+          "file": "research/factory.md",
+          "line": 23,
+          "heading": "Operating policy to test",
+          "anchor": "operating-policy-to-test",
+          "label": "Durable Object alarms",
+          "url": "https://developers.cloudflare.com/durable-objects/api/alarms/",
+          "context": ""
+        },
+        {
           "file": "research/synthesis.md",
-          "line": 89,
+          "line": 95,
           "heading": "7. A research environment with no mandatory experiment",
           "anchor": "7-a-research-environment-with-no-mandatory-experiment",
           "label": "alarm retries",
@@ -985,7 +1303,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 235,
+          "line": 241,
           "heading": "10. A feasible implementation boundary",
           "anchor": "10-a-feasible-implementation-boundary",
           "label": "storage transaction",
@@ -994,7 +1312,7 @@
         },
         {
           "file": "research/designs/03-spatial.md",
-          "line": 226,
+          "line": 232,
           "heading": "8. Operating the exchange in a persistent world",
           "anchor": "8-operating-the-exchange-in-a-persistent-world",
           "label": "SQLite-backed Durable Object",
@@ -1003,7 +1321,7 @@
         },
         {
           "file": "research/designs/05-network.md",
-          "line": 257,
+          "line": 263,
           "heading": "9. A feasible Acreworld implementation",
           "anchor": "9-a-feasible-acreworld-implementation",
           "label": "Cloudflare documents the storage boundary",
@@ -1012,7 +1330,7 @@
         },
         {
           "file": "research/synthesis.md",
-          "line": 89,
+          "line": 95,
           "heading": "7. A research environment with no mandatory experiment",
           "anchor": "7-a-research-environment-with-no-mandatory-experiment",
           "label": "Cloudflare Durable Object",
@@ -1029,7 +1347,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 239,
+          "line": 245,
           "heading": "10. A feasible implementation boundary",
           "anchor": "10-a-feasible-implementation-boundary",
           "label": "Cloudflare's Durable Object limits",
@@ -1038,7 +1356,7 @@
         },
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 229,
+          "line": 235,
           "heading": "10. Execution on Effect, TypeScript, Workers and MCP",
           "anchor": "10-execution-on-effect-typescript-workers-and-mcp",
           "label": "Durable Object limits",
@@ -1047,7 +1365,7 @@
         },
         {
           "file": "research/designs/04-finance.md",
-          "line": 211,
+          "line": 217,
           "heading": "8. Implementation boundary",
           "anchor": "8-implementation-boundary",
           "label": "platform's execution limits",
@@ -1056,7 +1374,7 @@
         },
         {
           "file": "research/designs/05-network.md",
-          "line": 263,
+          "line": 269,
           "heading": "9. A feasible Acreworld implementation",
           "anchor": "9-a-feasible-acreworld-implementation",
           "label": "Workers and Durable Object limits",
@@ -1073,7 +1391,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 227,
+          "line": 233,
           "heading": "10. Execution on Effect, TypeScript, Workers and MCP",
           "anchor": "10-execution-on-effect-typescript-workers-and-mcp",
           "label": "Cloudflare's storage guidance",
@@ -1082,11 +1400,28 @@
         },
         {
           "file": "research/designs/04-finance.md",
-          "line": 211,
+          "line": 217,
           "heading": "8. Implementation boundary",
           "anchor": "8-implementation-boundary",
           "label": "Cloudflare's storage guidance",
           "url": "https://developers.cloudflare.com/workers/platform/storage-options/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Cron Triggers",
+      "url": "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+      "family": "developers.cloudflare.com",
+      "resource_key": "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 23,
+          "heading": "Operating policy to test",
+          "anchor": "operating-policy-to-test",
+          "label": "Cron Triggers",
+          "url": "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
           "context": ""
         }
       ]
@@ -1099,7 +1434,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 239,
+          "line": 245,
           "heading": "10. A feasible implementation boundary",
           "anchor": "10-a-feasible-implementation-boundary",
           "label": "Worker isolates have a 128 MB memory limit",
@@ -1108,7 +1443,7 @@
         },
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 229,
+          "line": 235,
           "heading": "10. Execution on Effect, TypeScript, Workers and MCP",
           "anchor": "10-execution-on-effect-typescript-workers-and-mcp",
           "label": "Workers limits",
@@ -1125,7 +1460,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 47,
+          "line": 53,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "NASS Cropland Data Layer",
@@ -1142,11 +1477,45 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 34,
+          "line": 40,
           "heading": "What remains open",
           "anchor": "what-remains-open",
           "label": "PyCHAMP",
           "url": "https://dises-pychamp.readthedocs.io/en/latest/general_intro.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "ERPNext asset movement",
+      "url": "https://docs.frappe.io/erpnext/asset-movement",
+      "family": "docs.frappe.io",
+      "resource_key": "https://docs.frappe.io/erpnext/asset-movement",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 66,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "ERPNext asset movement",
+          "url": "https://docs.frappe.io/erpnext/asset-movement",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "ERPNext stock reconciliation",
+      "url": "https://docs.frappe.io/erpnext/stock-reconciliation",
+      "family": "docs.frappe.io",
+      "resource_key": "https://docs.frappe.io/erpnext/stock-reconciliation",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 81,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "ERPNext stock reconciliation",
+          "url": "https://docs.frappe.io/erpnext/stock-reconciliation",
           "context": ""
         }
       ]
@@ -1159,11 +1528,62 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 61,
+          "line": 67,
           "heading": "Interoperability without building a universal device driver",
           "anchor": "interoperability-without-building-a-universal-device-driver",
           "label": "OGC SensorThings",
           "url": "https://docs.ogc.org/is/15-078r6/15-078r6.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "OGC SensorThings observations",
+      "url": "https://docs.ogc.org/is/18-088/18-088.pdf#page=48",
+      "family": "docs.ogc.org",
+      "resource_key": "https://docs.ogc.org/is/18-088/18-088.pdf",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 72,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "OGC SensorThings observations",
+          "url": "https://docs.ogc.org/is/18-088/18-088.pdf#page=48",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Precision Planting's display guide",
+      "url": "https://docs.precisionplanting.com/2020/operators_guide/gen_3_monitor/",
+      "family": "docs.precisionplanting.com",
+      "resource_key": "https://docs.precisionplanting.com/2020/operators_guide/gen_3_monitor/",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 27,
+          "heading": "1. Physical chain and data chain",
+          "anchor": "1-physical-chain-and-data-chain",
+          "label": "Precision Planting's display guide",
+          "url": "https://docs.precisionplanting.com/2020/operators_guide/gen_3_monitor/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Precision Planting's YieldSense and YieldSight guide",
+      "url": "https://docs.precisionplanting.com/2020/operators_guide/yieldsense/",
+      "family": "docs.precisionplanting.com",
+      "resource_key": "https://docs.precisionplanting.com/2020/operators_guide/yieldsense/",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 24,
+          "heading": "1. Physical chain and data chain",
+          "anchor": "1-physical-chain-and-data-chain",
+          "label": "Precision Planting's YieldSense and YieldSight guide",
+          "url": "https://docs.precisionplanting.com/2020/operators_guide/yieldsense/",
           "context": ""
         }
       ]
@@ -1176,7 +1596,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 105,
+          "line": 111,
           "heading": "Landslides and alternative routes",
           "anchor": "landslides-and-alternative-routes",
           "label": "A Colombian study of local food markets",
@@ -1193,7 +1613,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 30,
+          "line": 36,
           "heading": "Controlled environments and real agent trials",
           "anchor": "controlled-environments-and-real-agent-trials",
           "label": "fourth data",
@@ -1210,7 +1630,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 60,
+          "line": 66,
           "heading": "Three recurring identification failures",
           "anchor": "three-recurring-identification-failures",
           "label": "Brynjarsdóttir and O'Hagan",
@@ -1227,7 +1647,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 117,
+          "line": 123,
           "heading": "Liquidity, storage and price spillovers",
           "anchor": "liquidity-storage-and-price-spillovers",
           "label": "Burke, Bergquist and Miguel's Kenyan grain study",
@@ -1244,7 +1664,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 20,
+          "line": 26,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "2023 winter wheat study",
@@ -1261,7 +1681,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 3,
+          "line": 9,
           "heading": "Which farm decisions can a simulator credibly evaluate?",
           "anchor": "which-farm-decisions-can-a-simulator-credibly-evaluate",
           "label": "Kelly, Foster & Schultz (2024)",
@@ -1270,7 +1690,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 13,
+          "line": 19,
           "heading": "Water decisions",
           "anchor": "water-decisions",
           "label": "Study",
@@ -1287,7 +1707,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 16,
+          "line": 22,
           "heading": "Water decisions",
           "anchor": "water-decisions",
           "label": "Agyeman et al.",
@@ -1304,7 +1724,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 91,
+          "line": 97,
           "heading": "Water allocation and water stress",
           "anchor": "water-allocation-and-water-stress",
           "label": "Idaho study by Cobourn and Ji",
@@ -1321,7 +1741,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 111,
+          "line": 117,
           "heading": "River levels, freight and farm-gate bids",
           "anchor": "river-levels-freight-and-farm-gate-bids",
           "label": "Research on barge shocks and local grain basis",
@@ -1338,7 +1758,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 223,
+          "line": 229,
           "heading": "9. How to falsify this design",
           "anchor": "9-how-to-falsify-this-design",
           "label": "USDA Colorado maize dataset",
@@ -1347,7 +1767,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 52,
+          "line": 58,
           "heading": "A reproducible field check before training",
           "anchor": "a-reproducible-field-check-before-training",
           "label": "USDA ARS Colorado maize experiment",
@@ -1364,7 +1784,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 81,
+          "line": 87,
           "heading": "Three independent checks",
           "anchor": "three-independent-checks",
           "label": "discrete-time rescaling method",
@@ -1381,7 +1801,7 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 15,
+          "line": 21,
           "heading": "The nearest competition",
           "anchor": "the-nearest-competition",
           "label": "Dong et al.",
@@ -1398,7 +1818,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 225,
+          "line": 231,
           "heading": "10. Execution on Effect, TypeScript, Workers and MCP",
           "anchor": "10-execution-on-effect-typescript-workers-and-mcp",
           "label": "Effect Schema",
@@ -1407,7 +1827,7 @@
         },
         {
           "file": "research/designs/04-finance.md",
-          "line": 209,
+          "line": 215,
           "heading": "8. Implementation boundary",
           "anchor": "8-implementation-boundary",
           "label": "Effect Schema",
@@ -1424,7 +1844,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 233,
+          "line": 239,
           "heading": "10. A feasible implementation boundary",
           "anchor": "10-a-feasible-implementation-boundary",
           "label": "services",
@@ -1441,7 +1861,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 233,
+          "line": 239,
           "heading": "10. A feasible implementation boundary",
           "anchor": "10-a-feasible-implementation-boundary",
           "label": "Effect's typed success, error and requirement channels",
@@ -1458,7 +1878,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 226,
+          "line": 232,
           "heading": "8. Operating the exchange in a persistent world",
           "anchor": "8-operating-the-exchange-in-a-persistent-world",
           "label": "replaceable layers",
@@ -1467,7 +1887,7 @@
         },
         {
           "file": "research/designs/05-network.md",
-          "line": 255,
+          "line": 261,
           "heading": "9. A feasible Acreworld implementation",
           "anchor": "9-a-feasible-acreworld-implementation",
           "label": "Effect’s layer model",
@@ -1484,7 +1904,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 125,
+          "line": 131,
           "heading": "5. A market where a player can win without farmland",
           "anchor": "5-a-market-where-a-player-can-win-without-farmland",
           "label": "India's eNAM",
@@ -1493,7 +1913,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 51,
+          "line": 57,
           "heading": "Contract terms that change the optimal action",
           "anchor": "contract-terms-that-change-the-optimal-action",
           "label": "eNAM assaying workflow",
@@ -1502,11 +1922,28 @@
         },
         {
           "file": "research/operations.md",
-          "line": 202,
+          "line": 208,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "eNAM quality reporting",
           "url": "https://enam.gov.in/commodity/assaying",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "India's eNAM warehouse receipt trading",
+      "url": "https://www.enam.gov.in/web/enwr-trade",
+      "family": "enam.gov.in",
+      "resource_key": "https://www.enam.gov.in/web/enwr-trade",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 56,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "India's eNAM warehouse receipt trading",
+          "url": "https://www.enam.gov.in/web/enwr-trade",
           "context": ""
         }
       ]
@@ -1519,7 +1956,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 149,
+          "line": 155,
           "heading": "A practical experiment budget",
           "anchor": "a-practical-experiment-budget",
           "label": "Shapley effects",
@@ -1536,11 +1973,45 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 45,
+          "line": 51,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "OpenET",
           "url": "https://etdata.org/faqs/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Iowa State custom farming contracts",
+      "url": "https://www.extension.iastate.edu/agdm/wholefarm/pdf/c2-01.pdf#page=2",
+      "family": "extension.iastate.edu",
+      "resource_key": "https://www.extension.iastate.edu/agdm/wholefarm/pdf/c2-01.pdf",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 65,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "Iowa State custom farming contracts",
+          "url": "https://www.extension.iastate.edu/agdm/wholefarm/pdf/c2-01.pdf#page=2",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Iowa State flexible lease examples",
+      "url": "https://www.extension.iastate.edu/AGDm/wholefarm/pdf/c2-22.pdf#page=1",
+      "family": "extension.iastate.edu",
+      "resource_key": "https://www.extension.iastate.edu/AGDm/wholefarm/pdf/c2-22.pdf",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 52,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "Iowa State flexible lease examples",
+          "url": "https://www.extension.iastate.edu/AGDm/wholefarm/pdf/c2-22.pdf#page=1",
           "context": ""
         }
       ]
@@ -1553,7 +2024,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 32,
+          "line": 38,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "Iowa State",
@@ -1570,7 +2041,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 145,
+          "line": 151,
           "heading": "6. Different production systems, different feasible sets",
           "anchor": "6-different-production-systems-different-feasible-sets",
           "label": "Iowa State's field capacity equations",
@@ -1579,7 +2050,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 59,
+          "line": 65,
           "heading": "Work has duration, place and prerequisites",
           "anchor": "work-has-duration-place-and-prerequisites",
           "label": "Iowa State's field capacity worksheet",
@@ -1596,7 +2067,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 77,
+          "line": 83,
           "heading": "Leases and shared risk",
           "anchor": "leases-and-shared-risk",
           "label": "Iowa State's flexible lease guide",
@@ -1605,7 +2076,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 47,
+          "line": 53,
           "heading": "Contract terms that change the optimal action",
           "anchor": "contract-terms-that-change-the-optimal-action",
           "label": "Iowa State's flexible lease guide",
@@ -1622,7 +2093,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 144,
+          "line": 150,
           "heading": "Price is a tuple",
           "anchor": "price-is-a-tuple",
           "label": "Iowa State's marketing matrix",
@@ -1639,7 +2110,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 120,
+          "line": 126,
           "heading": "5. A market where a player can win without farmland",
           "anchor": "5-a-market-where-a-player-can-win-without-farmland",
           "label": "Iowa's custom rate survey",
@@ -1648,7 +2119,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 200,
+          "line": 206,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "Iowa custom rates",
@@ -1657,7 +2128,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 213,
+          "line": 219,
           "heading": "What these businesses actually earn",
           "anchor": "what-these-businesses-actually-earn",
           "label": "2025 Iowa survey, p. 3",
@@ -1674,7 +2145,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 16,
+          "line": 22,
           "heading": "A measured delivery beats a perfect plan",
           "anchor": "a-measured-delivery-beats-a-perfect-plan",
           "label": "Oklahoma State’s center-pivot test",
@@ -1691,7 +2162,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 102,
+          "line": 108,
           "heading": "3. Protected vegetables",
           "anchor": "3-protected-vegetables",
           "label": "heated greenhouse",
@@ -1708,7 +2179,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 102,
+          "line": 108,
           "heading": "3. Protected vegetables",
           "anchor": "3-protected-vegetables",
           "label": "High tunnels in Pennsylvania",
@@ -1725,7 +2196,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 148,
+          "line": 154,
           "heading": "6. Different production systems, different feasible sets",
           "anchor": "6-different-production-systems-different-feasible-sets",
           "label": "Penn State's income over feed cost",
@@ -1734,7 +2205,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 112,
+          "line": 118,
           "heading": "4. Pasture and dairy",
           "anchor": "4-pasture-and-dairy",
           "label": "That contribution",
@@ -1751,7 +2222,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 112,
+          "line": 118,
           "heading": "4. Pasture and dairy",
           "anchor": "4-pasture-and-dairy",
           "label": "Penn State's milk-price example",
@@ -1768,7 +2239,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 77,
+          "line": 83,
           "heading": "Measure the water before valuing it",
           "anchor": "measure-the-water-before-valuing-it",
           "label": "FAO 56, chapter 8",
@@ -1785,7 +2256,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 127,
+          "line": 133,
           "heading": "5. A market where a player can win without farmland",
           "anchor": "5-a-market-where-a-player-can-win-without-farmland",
           "label": "FAO's value-chain finance cases",
@@ -1794,7 +2265,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 208,
+          "line": 214,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "FAO agricultural value-chain finance",
@@ -1803,7 +2274,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 219,
+          "line": 225,
           "heading": "What these businesses actually earn",
           "anchor": "what-these-businesses-actually-earn",
           "label": "FAO's examples",
@@ -1820,7 +2291,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 40,
+          "line": 46,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "FAO AquaCrop",
@@ -1837,7 +2308,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 75,
+          "line": 81,
           "heading": "Measure the water before valuing it",
           "anchor": "measure-the-water-before-valuing-it",
           "label": "FAO Irrigation and Drainage Paper 56, chapter 2",
@@ -1854,7 +2325,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 121,
+          "line": 127,
           "heading": "5. A market where a player can win without farmland",
           "anchor": "5-a-market-where-a-player-can-win-without-farmland",
           "label": "FAO's hire service material",
@@ -1863,7 +2334,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 200,
+          "line": 206,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "FAO machinery hire businesses",
@@ -1880,7 +2351,7 @@
       "occurrences": [
         {
           "file": "research/empirical.md",
-          "line": 11,
+          "line": 17,
           "heading": "International market atlas",
           "anchor": "international-market-atlas",
           "label": "FAO terms",
@@ -1897,7 +2368,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 90,
+          "line": 96,
           "heading": "Convert transpiration to output",
           "anchor": "convert-transpiration-to-output",
           "label": "FAO's AquaCrop calculation scheme",
@@ -1914,7 +2385,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 157,
+          "line": 163,
           "heading": "Track temperature and commercial condition separately",
           "anchor": "track-temperature-and-commercial-condition-separately",
           "label": "FAO's cold-chain report, Table 1",
@@ -1931,7 +2402,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 130,
+          "line": 136,
           "heading": "Postharvest is a second production system",
           "anchor": "postharvest-is-a-second-production-system",
           "label": "FAO's Food Loss Index",
@@ -1948,7 +2419,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 9,
+          "line": 15,
           "heading": "Pick a population before picking an average farm",
           "anchor": "pick-a-population-before-picking-an-average-farm",
           "label": "FAO's global farm-size estimates",
@@ -1965,7 +2436,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 201,
+          "line": 207,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "FAO's hire service manual",
@@ -1982,7 +2453,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 34,
+          "line": 40,
           "heading": "A country's historical price–volume relationship often changes sign",
           "anchor": "a-countrys-historical-pricevolume-relationship-often-changes-sign",
           "label": "FAO's price methodology",
@@ -1999,7 +2470,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 43,
+          "line": 49,
           "heading": "2. The economic unit",
           "anchor": "2-the-economic-unit",
           "label": "FAO's warehouse finance examples",
@@ -2008,7 +2479,7 @@
         },
         {
           "file": "research/designs/04-finance.md",
-          "line": 93,
+          "line": 99,
           "heading": "Warehouse receipts and collateral calls",
           "anchor": "warehouse-receipts-and-collateral-calls",
           "label": "FAO's inventory finance analysis",
@@ -2017,7 +2488,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 206,
+          "line": 212,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "FAO inventory credit operations",
@@ -2034,7 +2505,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 15,
+          "line": 21,
           "heading": "1. Why mathematical programming belongs at the center",
           "anchor": "1-why-mathematical-programming-belongs-at-the-center",
           "label": "FAO's whole-farm planning manual",
@@ -2051,7 +2522,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 174,
+          "line": 180,
           "heading": "7. Common stress test A · A 30% midseason irrigation cut",
           "anchor": "7-common-stress-test-a--a-30-midseason-irrigation-cut",
           "label": "FAO's yield response work",
@@ -2068,7 +2539,7 @@
       "occurrences": [
         {
           "file": "research/empirical.md",
-          "line": 11,
+          "line": 17,
           "heading": "International market atlas",
           "anchor": "international-market-atlas",
           "label": "FAOSTAT producer price domain",
@@ -2085,7 +2556,7 @@
       "occurrences": [
         {
           "file": "research/empirical.md",
-          "line": 11,
+          "line": 17,
           "heading": "International market atlas",
           "anchor": "international-market-atlas",
           "label": "PP extract",
@@ -2102,7 +2573,7 @@
       "occurrences": [
         {
           "file": "research/empirical.md",
-          "line": 11,
+          "line": 17,
           "heading": "International market atlas",
           "anchor": "international-market-atlas",
           "label": "production domain",
@@ -2119,7 +2590,7 @@
       "occurrences": [
         {
           "file": "research/empirical.md",
-          "line": 11,
+          "line": 17,
           "heading": "International market atlas",
           "anchor": "international-market-atlas",
           "label": "QCL extract",
@@ -2136,7 +2607,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 200,
+          "line": 206,
           "heading": "Reconcile quantities before estimating responses",
           "anchor": "reconcile-quantities-before-estimating-responses",
           "label": "FAO’s food balance handbook",
@@ -2153,7 +2624,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 40,
+          "line": 46,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "Input requirements",
@@ -2170,7 +2641,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 32,
+          "line": 38,
           "heading": "Related models and the design choices they support",
           "anchor": "related-models-and-the-design-choices-they-support",
           "label": "FAPRI-MU stochastic baseline",
@@ -2187,7 +2658,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 73,
+          "line": 79,
           "heading": "3.2 Cash and solvency",
           "anchor": "32-cash-and-solvency",
           "label": "2024 Illinois crop budget for high-productivity central land",
@@ -2196,7 +2667,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 78,
+          "line": 84,
           "heading": "1. Annual grains and oilseeds in central Illinois",
           "anchor": "1-annual-grains-and-oilseeds-in-central-illinois",
           "label": "University of Illinois 2024 planning budgets, Table 2",
@@ -2213,11 +2684,62 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 17,
+          "line": 23,
           "heading": "The nearest competition",
           "anchor": "the-nearest-competition",
           "label": "FarmerBench",
           "url": "https://farmerbench.dev/methodology/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Farmers.gov electronic signatures and programs",
+      "url": "https://www.farmers.gov/blog/what-can-i-do-with-farmersgov-account",
+      "family": "farmers.gov",
+      "resource_key": "https://www.farmers.gov/blog/what-can-i-do-with-farmersgov-account",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 92,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "Farmers.gov electronic signatures and programs",
+          "url": "https://www.farmers.gov/blog/what-can-i-do-with-farmersgov-account",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA FSA online loan application guide",
+      "url": "https://www.farmers.gov/sites/default/files/documents/fsa-ola-user-guide.pdf#page=6",
+      "family": "farmers.gov",
+      "resource_key": "https://www.farmers.gov/sites/default/files/documents/fsa-ola-user-guide.pdf",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 50,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "USDA FSA online loan application guide",
+          "url": "https://www.farmers.gov/sites/default/files/documents/fsa-ola-user-guide.pdf#page=6",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "farmOS exports",
+      "url": "https://farmos.org/guide/export/",
+      "family": "farmos.org",
+      "resource_key": "https://farmos.org/guide/export/",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 63,
+          "heading": "2. Moving records from field to office",
+          "anchor": "2-moving-records-from-field-to-office",
+          "label": "farmOS exports",
+          "url": "https://farmos.org/guide/export/",
           "context": ""
         }
       ]
@@ -2230,7 +2752,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 33,
+          "line": 39,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "farmOS",
@@ -2239,11 +2761,28 @@
         },
         {
           "file": "research/telemetry.md",
-          "line": 64,
+          "line": 70,
           "heading": "Interoperability without building a universal device driver",
           "anchor": "interoperability-without-building-a-universal-device-driver",
           "label": "farmOS JSON:API",
           "url": "https://farmos.org/development/api/changes/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "farmOS movement logs",
+      "url": "https://farmos.org/guide/location/",
+      "family": "farmos.org",
+      "resource_key": "https://farmos.org/guide/location/",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 64,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "farmOS movement logs",
+          "url": "https://farmos.org/guide/location/",
           "context": ""
         }
       ]
@@ -2256,7 +2795,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 13,
+          "line": 19,
           "heading": "1. The economy starts with a set of opening books",
           "anchor": "1-the-economy-starts-with-a-set-of-opening-books",
           "label": "Federal Reserve's Financial Accounts",
@@ -2273,11 +2812,71 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 30,
+          "line": 36,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "Norway’s production-area statistics",
           "url": "https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-akvakultur/biomassestatistikk-etter-produksjonsomrade",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Farmers Mutual Hail's policyholder portal",
+      "url": "https://www.fmh.com/policyholders",
+      "family": "fmh.com",
+      "resource_key": "https://www.fmh.com/policyholders",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 51,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "Farmers Mutual Hail policyholder tools",
+          "url": "https://www.fmh.com/policyholders",
+          "context": ""
+        },
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 15,
+          "heading": "The case for one connected workflow",
+          "anchor": "the-case-for-one-connected-workflow",
+          "label": "Farmers Mutual Hail's policyholder portal",
+          "url": "https://www.fmh.com/policyholders",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "FMH's planting and harvest checklist",
+      "url": "https://www.fmh.com/docs/librariesprovider79/resources/precision-solutions/pcischecklist_plantingharvestsetup.pdf#page=2",
+      "family": "fmh.com",
+      "resource_key": "https://www.fmh.com/docs/librariesprovider79/resources/precision-solutions/pcischecklist_plantingharvestsetup.pdf",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 86,
+          "heading": "3. What a farm office actually submits",
+          "anchor": "3-what-a-farm-office-actually-submits",
+          "label": "FMH's planting and harvest checklist",
+          "url": "https://www.fmh.com/docs/librariesprovider79/resources/precision-solutions/pcischecklist_plantingharvestsetup.pdf#page=2",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "production reporting page",
+      "url": "https://www.fmh.com/fmh-precision-solutions/harvest",
+      "family": "fmh.com",
+      "resource_key": "https://www.fmh.com/fmh-precision-solutions/harvest",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 15,
+          "heading": "The case for one connected workflow",
+          "anchor": "the-case-for-one-connected-workflow",
+          "label": "production reporting page",
+          "url": "https://www.fmh.com/fmh-precision-solutions/harvest",
           "context": ""
         }
       ]
@@ -2290,7 +2889,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 27,
+          "line": 33,
           "heading": "Related models and the design choices they support",
           "anchor": "related-models-and-the-design-choices-they-support",
           "label": "GAMS spatial example",
@@ -2307,7 +2906,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 13,
+          "line": 19,
           "heading": "Water decisions",
           "anchor": "water-decisions",
           "label": "code",
@@ -2324,7 +2923,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 97,
+          "line": 103,
           "heading": "Convert transpiration to output",
           "anchor": "convert-transpiration-to-output",
           "label": "AquaCrop-OSPy",
@@ -2333,7 +2932,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 40,
+          "line": 46,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "AquaCrop-OSPy",
@@ -2350,7 +2949,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 20,
+          "line": 26,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "PCSE-Gym code",
@@ -2367,7 +2966,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 23,
+          "line": 29,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "code",
@@ -2376,7 +2975,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 48,
+          "line": 54,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "CyclesGym",
@@ -2393,7 +2992,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 97,
+          "line": 103,
           "heading": "Convert transpiration to output",
           "anchor": "convert-transpiration-to-output",
           "label": "DSSAT Cropping System Model",
@@ -2402,7 +3001,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 42,
+          "line": 48,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "DSSAT-CSM source",
@@ -2419,11 +3018,28 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 42,
+          "line": 48,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "license",
           "url": "https://github.com/DSSAT/dssat-csm-os/blob/develop/license.txt",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Eve Foreman",
+      "url": "https://github.com/vercel-labs/eve-software-factory-template/tree/2e26691237c1e14fcb714fa34ab1dcc0b8de88f6",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel-labs/eve-software-factory-template/tree/2e26691237c1e14fcb714fa34ab1dcc0b8de88f6",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 18,
+          "heading": "What to borrow",
+          "anchor": "what-to-borrow",
+          "label": "Eve Foreman",
+          "url": "https://github.com/vercel-labs/eve-software-factory-template/tree/2e26691237c1e14fcb714fa34ab1dcc0b8de88f6",
           "context": ""
         }
       ]
@@ -2436,7 +3052,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 25,
+          "line": 31,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "software and examples",
@@ -2445,7 +3061,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 48,
+          "line": 54,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "FarmGym",
@@ -2462,7 +3078,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 29,
+          "line": 35,
           "heading": "Controlled environments and real agent trials",
           "anchor": "controlled-environments-and-real-agent-trials",
           "label": "code",
@@ -2471,7 +3087,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 48,
+          "line": 54,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "GreenLight-Gym",
@@ -2488,11 +3104,45 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 17,
+          "line": 23,
           "heading": "The nearest competition",
           "anchor": "the-nearest-competition",
           "label": "Kaggriculture",
           "url": "https://github.com/Kaggle/kaggle-environments/blob/master/kaggle_environments/envs/kaggriculture/AGENTS.md",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Nanocode on Cloudflare",
+      "url": "https://github.com/nanocodexyz/durable-cloudflare/tree/4fce80733f14335b013c8c4d56cc90d1bac3fea8",
+      "family": "github.com",
+      "resource_key": "https://github.com/nanocodexyz/durable-cloudflare/tree/4fce80733f14335b013c8c4d56cc90d1bac3fea8",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 19,
+          "heading": "What to borrow",
+          "anchor": "what-to-borrow",
+          "label": "Nanocode on Cloudflare",
+          "url": "https://github.com/nanocodexyz/durable-cloudflare/tree/4fce80733f14335b013c8c4d56cc90d1bac3fea8",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "OpenAI Symphony specification",
+      "url": "https://github.com/openai/symphony/blob/main/SPEC.md",
+      "family": "github.com",
+      "resource_key": "https://github.com/openai/symphony/blob/main/SPEC.md",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 15,
+          "heading": "What to borrow",
+          "anchor": "what-to-borrow",
+          "label": "OpenAI Symphony specification",
+          "url": "https://github.com/openai/symphony/blob/main/SPEC.md",
           "context": ""
         }
       ]
@@ -2505,7 +3155,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 41,
+          "line": 47,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "package metadata",
@@ -2522,7 +3172,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 24,
+          "line": 30,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "code",
@@ -2539,11 +3189,28 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 31,
+          "line": 37,
           "heading": "Related models and the design choices they support",
           "anchor": "related-models-and-the-design-choices-they-support",
           "label": "IIASA GLOBIOM",
           "url": "https://globiom.org/introduction.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Bushel Farm cost records",
+      "url": "https://go.bushelfarm.com/set-yourself-up-for-a-successful-season",
+      "family": "go.bushelfarm.com",
+      "resource_key": "https://go.bushelfarm.com/set-yourself-up-for-a-successful-season",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 49,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "Bushel Farm cost records",
+          "url": "https://go.bushelfarm.com/set-yourself-up-for-a-successful-season",
           "context": ""
         }
       ]
@@ -2556,7 +3223,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 71,
+          "line": 77,
           "heading": "A league that can disprove its own claims",
           "anchor": "a-league-that-can-disprove-its-own-claims",
           "label": "Gymnasium termination and truncation semantics",
@@ -2573,7 +3240,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 229,
+          "line": 235,
           "heading": "10. Execution on Effect, TypeScript, Workers and MCP",
           "anchor": "10-execution-on-effect-typescript-workers-and-mcp",
           "label": "HiGHS",
@@ -2590,7 +3257,7 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 19,
+          "line": 25,
           "heading": "The nearest competition",
           "anchor": "the-nearest-competition",
           "label": "Athric FarmSim",
@@ -2607,7 +3274,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 29,
+          "line": 35,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "ICAR milk recording",
@@ -2624,7 +3291,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 85,
+          "line": 91,
           "heading": "Trade credit, agency and invoice finance",
           "anchor": "trade-credit-agency-and-invoice-finance",
           "label": "IFC supply chain finance guide",
@@ -2641,7 +3308,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 46,
+          "line": 52,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "ISRIC SoilGrids",
@@ -2658,7 +3325,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 159,
+          "line": 165,
           "heading": "6. Evidence requirements before claiming realism",
           "anchor": "6-evidence-requirements-before-claiming-realism",
           "label": "ODD protocol",
@@ -2675,7 +3342,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 14,
+          "line": 20,
           "heading": "Water decisions",
           "anchor": "water-decisions",
           "label": "PLOS Water study",
@@ -2692,11 +3359,96 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 13,
+          "line": 19,
           "heading": "1. The economy starts with a set of opening books",
           "anchor": "1-the-economy-starts-with-a-set-of-opening-books",
           "label": "Kansas City Fed's first-quarter 2025 survey analysis",
           "url": "https://www.kansascityfed.org/agriculture/agfinance-updates/gradual-deterioration-in-agricultural-credit-conditions-continues/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Business Central bank reconciliation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately",
+      "family": "learn.microsoft.com",
+      "resource_key": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 48,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "Business Central bank reconciliation",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Dynamics 365 loading appointments",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-appointment-load",
+      "family": "learn.microsoft.com",
+      "resource_key": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-appointment-load",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 87,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "Dynamics 365 loading appointments",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/tasks/set-up-appointment-load",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Dynamics 365 production planning",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/production-planning",
+      "family": "learn.microsoft.com",
+      "resource_key": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/production-planning",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 83,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "Dynamics 365 production planning",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/production-planning",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Dynamics 365 purchase invoice matching",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching",
+      "family": "learn.microsoft.com",
+      "resource_key": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 47,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "Dynamics 365 purchase invoice matching",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Dynamics 365 quality orders",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-orders",
+      "family": "learn.microsoft.com",
+      "resource_key": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-orders",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 85,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "Dynamics 365 quality orders",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-orders",
           "context": ""
         }
       ]
@@ -2709,7 +3461,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 29,
+          "line": 35,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "Lely’s farm example",
@@ -2726,7 +3478,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 30,
+          "line": 36,
           "heading": "Controlled environments and real agent trials",
           "anchor": "controlled-environments-and-real-agent-trials",
           "label": "fourth tomato experiment",
@@ -2743,7 +3495,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 30,
+          "line": 36,
           "heading": "Controlled environments and real agent trials",
           "anchor": "controlled-environments-and-real-agent-trials",
           "label": "second tomato experiment",
@@ -2760,7 +3512,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 203,
+          "line": 209,
           "heading": "7. How other businesses fit",
           "anchor": "7-how-other-businesses-fit",
           "label": "FEEDNETICS evaluation",
@@ -2769,7 +3521,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 45,
+          "line": 51,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "FEEDNETICS validation study",
@@ -2779,14 +3531,23 @@
       ]
     },
     {
-      "title": "event overview",
+      "title": "Event simulation guide",
       "url": "https://mntnview-hack.durableintel.com/sim",
       "family": "mntnview-hack.durableintel.com",
       "resource_key": "https://mntnview-hack.durableintel.com/sim",
       "occurrences": [
         {
+          "file": "research/interface/atlas.md",
+          "line": 69,
+          "heading": "Which facts can be trusted?",
+          "anchor": "which-facts-can-be-trusted",
+          "label": "Event simulation guide",
+          "url": "https://mntnview-hack.durableintel.com/sim",
+          "context": ""
+        },
+        {
           "file": "research/precedent.md",
-          "line": 5,
+          "line": 11,
           "heading": "Method of comparison",
           "anchor": "method-of-comparison",
           "label": "event overview",
@@ -2803,7 +3564,7 @@
       "occurrences": [
         {
           "file": "research/precedent.md",
-          "line": 23,
+          "line": 29,
           "heading": "Autonomy at two speeds",
           "anchor": "autonomy-at-two-speeds",
           "label": "hybrid architecture guide",
@@ -2813,18 +3574,18 @@
       ]
     },
     {
-      "title": "ingestion cookbook",
-      "url": "https://mntnview-hack.durableintel.com/cookbooks/stream-ingestor",
+      "title": "local qualification guide",
+      "url": "https://mntnview-hack.durableintel.com/cookbooks/local-rk4-hitl-pipeline",
       "family": "mntnview-hack.durableintel.com",
-      "resource_key": "https://mntnview-hack.durableintel.com/cookbooks/stream-ingestor",
+      "resource_key": "https://mntnview-hack.durableintel.com/cookbooks/local-rk4-hitl-pipeline",
       "occurrences": [
         {
-          "file": "research/precedent.md",
-          "line": 17,
-          "heading": "Commands and receipts",
-          "anchor": "commands-and-receipts",
-          "label": "ingestion cookbook",
-          "url": "https://mntnview-hack.durableintel.com/cookbooks/stream-ingestor",
+          "file": "research/interface/atlas.md",
+          "line": 70,
+          "heading": "Which facts can be trusted?",
+          "anchor": "which-facts-can-be-trusted",
+          "label": "local qualification guide",
+          "url": "https://mntnview-hack.durableintel.com/cookbooks/local-rk4-hitl-pipeline",
           "context": ""
         }
       ]
@@ -2837,11 +3598,37 @@
       "occurrences": [
         {
           "file": "research/precedent.md",
-          "line": 23,
+          "line": 29,
           "heading": "Autonomy at two speeds",
           "anchor": "autonomy-at-two-speeds",
           "label": "site autonomy example",
           "url": "https://mntnview-hack.durableintel.com/cookbooks/site-autonomy-fdir",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "stream ingestion guide",
+      "url": "https://mntnview-hack.durableintel.com/cookbooks/stream-ingestor",
+      "family": "mntnview-hack.durableintel.com",
+      "resource_key": "https://mntnview-hack.durableintel.com/cookbooks/stream-ingestor",
+      "occurrences": [
+        {
+          "file": "research/interface/atlas.md",
+          "line": 69,
+          "heading": "Which facts can be trusted?",
+          "anchor": "which-facts-can-be-trusted",
+          "label": "stream ingestion guide",
+          "url": "https://mntnview-hack.durableintel.com/cookbooks/stream-ingestor",
+          "context": ""
+        },
+        {
+          "file": "research/precedent.md",
+          "line": 23,
+          "heading": "Commands and receipts",
+          "anchor": "commands-and-receipts",
+          "label": "ingestion cookbook",
+          "url": "https://mntnview-hack.durableintel.com/cookbooks/stream-ingestor",
           "context": ""
         }
       ]
@@ -2854,7 +3641,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 231,
+          "line": 237,
           "heading": "10. Execution on Effect, TypeScript, Workers and MCP",
           "anchor": "10-execution-on-effect-typescript-workers-and-mcp",
           "label": "MCP resources",
@@ -2863,7 +3650,7 @@
         },
         {
           "file": "research/designs/04-finance.md",
-          "line": 213,
+          "line": 219,
           "heading": "8. Implementation boundary",
           "anchor": "8-implementation-boundary",
           "label": "MCP resources",
@@ -2880,7 +3667,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 237,
+          "line": 243,
           "heading": "10. A feasible implementation boundary",
           "anchor": "10-a-feasible-implementation-boundary",
           "label": "MCP tools with input and output schemas",
@@ -2889,7 +3676,7 @@
         },
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 231,
+          "line": 237,
           "heading": "10. Execution on Effect, TypeScript, Workers and MCP",
           "anchor": "10-execution-on-effect-typescript-workers-and-mcp",
           "label": "MCP tools",
@@ -2898,7 +3685,7 @@
         },
         {
           "file": "research/designs/03-spatial.md",
-          "line": 230,
+          "line": 236,
           "heading": "8. Operating the exchange in a persistent world",
           "anchor": "8-operating-the-exchange-in-a-persistent-world",
           "label": "MCP tools",
@@ -2907,7 +3694,7 @@
         },
         {
           "file": "research/designs/04-finance.md",
-          "line": 213,
+          "line": 219,
           "heading": "8. Implementation boundary",
           "anchor": "8-implementation-boundary",
           "label": "MCP tools",
@@ -2916,7 +3703,7 @@
         },
         {
           "file": "research/designs/05-network.md",
-          "line": 259,
+          "line": 265,
           "heading": "9. A feasible Acreworld implementation",
           "anchor": "9-a-feasible-acreworld-implementation",
           "label": "MCP tool interface",
@@ -2933,7 +3720,7 @@
       "occurrences": [
         {
           "file": "research/synthesis.md",
-          "line": 89,
+          "line": 95,
           "heading": "7. A research environment with no mandatory experiment",
           "anchor": "7-a-research-environment-with-no-mandatory-experiment",
           "label": "MCP transport",
@@ -2950,7 +3737,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 134,
+          "line": 140,
           "heading": "When a payment fails",
           "anchor": "when-a-payment-fails",
           "label": "Eisenberg and Noe's financial clearing model",
@@ -2967,7 +3754,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 25,
+          "line": 31,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "Mississippi State",
@@ -2984,7 +3771,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 150,
+          "line": 156,
           "heading": "6. Different production systems, different feasible sets",
           "anchor": "6-different-production-systems-different-feasible-sets",
           "label": "Mississippi State's 2024 catfish report",
@@ -2993,7 +3780,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 124,
+          "line": 130,
           "heading": "6. Pond aquaculture in Mississippi",
           "anchor": "6-pond-aquaculture-in-mississippi",
           "label": "Mississippi State Extension reported in 2024",
@@ -3010,7 +3797,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 225,
+          "line": 231,
           "heading": "9. How to falsify this design",
           "anchor": "9-how-to-falsify-this-design",
           "label": "A 23-model maize comparison across four sites",
@@ -3019,7 +3806,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 58,
+          "line": 64,
           "heading": "A reproducible field check before training",
           "anchor": "a-reproducible-field-check-before-training",
           "label": "Bassu et al.",
@@ -3036,7 +3823,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 47,
+          "line": 53,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "access",
@@ -3053,7 +3840,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 47,
+          "line": 53,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "NASA HLS L30",
@@ -3070,7 +3857,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 103,
+          "line": 109,
           "heading": "4. Expectations, storage and investment",
           "anchor": "4-expectations-storage-and-investment",
           "label": "Deaton and Laroque’s competitive storage model",
@@ -3087,7 +3874,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 216,
+          "line": 222,
           "heading": "Test the spatial mechanism independently",
           "anchor": "test-the-spatial-mechanism-independently",
           "label": "Donaldson’s study of railroad access in India",
@@ -3104,7 +3891,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 107,
+          "line": 113,
           "heading": "Price pumping as physical work",
           "anchor": "price-pumping-as-physical-work",
           "label": "North Dakota State University's pump guide",
@@ -3121,7 +3908,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 43,
+          "line": 49,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "format guide",
@@ -3138,7 +3925,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 43,
+          "line": 49,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "NOAA GHCN-Daily",
@@ -3155,11 +3942,147 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 51,
+          "line": 57,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "NOAA NERRS monitoring",
           "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc%3ANERRS-SWMP",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Odoo analytic accounts",
+      "url": "https://www.odoo.com/documentation/19.0/applications/finance/accounting/reporting/analytic_accounting.html",
+      "family": "odoo.com",
+      "resource_key": "https://www.odoo.com/documentation/19.0/applications/finance/accounting/reporting/analytic_accounting.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 49,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "Odoo analytic accounts",
+          "url": "https://www.odoo.com/documentation/19.0/applications/finance/accounting/reporting/analytic_accounting.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Odoo credit notes",
+      "url": "https://www.odoo.com/documentation/19.0/applications/finance/accounting/customer_invoices/credit_notes.html",
+      "family": "odoo.com",
+      "resource_key": "https://www.odoo.com/documentation/19.0/applications/finance/accounting/customer_invoices/credit_notes.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 57,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "Odoo credit notes",
+          "url": "https://www.odoo.com/documentation/19.0/applications/finance/accounting/customer_invoices/credit_notes.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Odoo expiry-based picking",
+      "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.html",
+      "family": "odoo.com",
+      "resource_key": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 82,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "Odoo expiry-based picking",
+          "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Odoo maintenance requests",
+      "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/maintenance/maintenance_requests.html",
+      "family": "odoo.com",
+      "resource_key": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/maintenance/maintenance_requests.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 67,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "Odoo maintenance requests",
+          "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/maintenance/maintenance_requests.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Odoo manufacturing by-products",
+      "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/manufacturing/workflows/byproducts.html",
+      "family": "odoo.com",
+      "resource_key": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/manufacturing/workflows/byproducts.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 84,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "Odoo manufacturing by-products",
+          "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/manufacturing/workflows/byproducts.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Odoo rental pickup and return",
+      "url": "https://www.odoo.com/documentation/19.0/applications/sales/rental/rental_orders/pickup_return.html",
+      "family": "odoo.com",
+      "resource_key": "https://www.odoo.com/documentation/19.0/applications/sales/rental/rental_orders/pickup_return.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 66,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "Odoo rental pickup and return",
+          "url": "https://www.odoo.com/documentation/19.0/applications/sales/rental/rental_orders/pickup_return.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Odoo service tickets and repairs",
+      "url": "https://www.odoo.com/documentation/19.0/applications/services/helpdesk/advanced/after_sales.html",
+      "family": "odoo.com",
+      "resource_key": "https://www.odoo.com/documentation/19.0/applications/services/helpdesk/advanced/after_sales.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 68,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "Odoo service tickets and repairs",
+          "url": "https://www.odoo.com/documentation/19.0/applications/services/helpdesk/advanced/after_sales.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Odoo supplier tenders",
+      "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/purchase/manage_deals/calls_for_tenders.html",
+      "family": "odoo.com",
+      "resource_key": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/purchase/manage_deals/calls_for_tenders.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 46,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "Odoo supplier tenders",
+          "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/purchase/manage_deals/calls_for_tenders.html",
           "context": ""
         }
       ]
@@ -3172,7 +4095,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 28,
+          "line": 34,
           "heading": "Related models and the design choices they support",
           "anchor": "related-models-and-the-design-choices-they-support",
           "label": "OECD and FAO Aglink-Cosimo",
@@ -3189,7 +4112,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 44,
+          "line": 50,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "API access terms",
@@ -3206,7 +4129,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 44,
+          "line": 50,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "Open-Meteo single runs",
@@ -3223,7 +4146,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 44,
+          "line": 50,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "stitched series",
@@ -3240,7 +4163,7 @@
       "occurrences": [
         {
           "file": "research/agent-evaluations.md",
-          "line": 23,
+          "line": 29,
           "heading": "Tools, inference and evidence",
           "anchor": "tools-inference-and-evidence",
           "label": "Shinoda et al., ICCV 2025",
@@ -3257,7 +4180,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 23,
+          "line": 29,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "results, Table 1",
@@ -3274,7 +4197,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 228,
+          "line": 234,
           "heading": "8. Operating the exchange in a persistent world",
           "anchor": "8-operating-the-exchange-in-a-persistent-world",
           "label": "OSQP description of primal and dual residuals",
@@ -3291,7 +4214,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 23,
+          "line": 29,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "NeurIPS benchmark",
@@ -3308,7 +4231,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 97,
+          "line": 103,
           "heading": "Convert transpiration to output",
           "anchor": "convert-transpiration-to-output",
           "label": "PCSE",
@@ -3317,7 +4240,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 41,
+          "line": 47,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "PCSE",
@@ -3334,7 +4257,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 71,
+          "line": 77,
           "heading": "A league that can disprove its own claims",
           "anchor": "a-league-that-can-disprove-its-own-claims",
           "label": "simultaneous-action interface",
@@ -3351,7 +4274,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 119,
+          "line": 125,
           "heading": "Liquidity, storage and price spillovers",
           "anchor": "liquidity-storage-and-price-spillovers",
           "label": "Hudgens and Halloran",
@@ -3368,7 +4291,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 223,
+          "line": 229,
           "heading": "9. How to falsify this design",
           "anchor": "9-how-to-falsify-this-design",
           "label": "experimental methods",
@@ -3377,7 +4300,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 52,
+          "line": 58,
           "heading": "A reproducible field check before training",
           "anchor": "a-reproducible-field-check-before-training",
           "label": "methods",
@@ -3386,11 +4309,28 @@
         },
         {
           "file": "research/validation.md",
-          "line": 93,
+          "line": 99,
           "heading": "Water allocation and water stress",
           "anchor": "water-allocation-and-water-stress",
           "label": "USDA Colorado maize treatments",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231082/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Ag Leader's grain-cart weighing guidance",
+      "url": "https://portal.agleader.com/community/sfc/servlet.shepherd/document/download/069f4000008p0PKAAY?operationContext=S1#page=5",
+      "family": "portal.agleader.com",
+      "resource_key": "https://portal.agleader.com/community/sfc/servlet.shepherd/document/download/069f4000008p0PKAAY?operationContext=S1",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 26,
+          "heading": "1. Physical chain and data chain",
+          "anchor": "1-physical-chain-and-data-chain",
+          "label": "Ag Leader's grain-cart weighing guidance",
+          "url": "https://portal.agleader.com/community/sfc/servlet.shepherd/document/download/069f4000008p0PKAAY?operationContext=S1#page=5",
           "context": ""
         }
       ]
@@ -3403,11 +4343,28 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 27,
+          "line": 33,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "Priva climate computer",
           "url": "https://www.priva.com/horticulture/solutions/climate-and-process-computers/priva-compact-cc",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Priva horticulture systems",
+      "url": "https://www.priva.com/horticulture/solutions/climate-and-process-computers/priva-one",
+      "family": "priva.com",
+      "resource_key": "https://www.priva.com/horticulture/solutions/climate-and-process-computers/priva-one",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 73,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "Priva horticulture systems",
+          "url": "https://www.priva.com/horticulture/solutions/climate-and-process-computers/priva-one",
           "context": ""
         }
       ]
@@ -3420,7 +4377,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 15,
+          "line": 21,
           "heading": "1. Why mathematical programming belongs at the center",
           "anchor": "1-why-mathematical-programming-belongs-at-the-center",
           "label": "European Commission's Individual Farm Model for CAP",
@@ -3429,7 +4386,7 @@
         },
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 219,
+          "line": 225,
           "heading": "Calibration and falsification",
           "anchor": "calibration-and-falsification",
           "label": "IFM-CAP prototype",
@@ -3446,7 +4403,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 15,
+          "line": 21,
           "heading": "1. Why mathematical programming belongs at the center",
           "anchor": "1-why-mathematical-programming-belongs-at-the-center",
           "label": "JRC application to small-scale irrigation in Niger",
@@ -3463,7 +4420,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 145,
+          "line": 151,
           "heading": "5. From field to perishables",
           "anchor": "5-from-field-to-perishables",
           "label": "GS1 EPCIS 2.0",
@@ -3479,8 +4436,17 @@
       "resource_key": "https://ref.gs1.org/guidelines/epcis-cbv/2.0.0/",
       "occurrences": [
         {
+          "file": "research/business-software.md",
+          "line": 88,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "GS1 EPCIS events",
+          "url": "https://ref.gs1.org/guidelines/epcis-cbv/2.0.0/#page=15",
+          "context": ""
+        },
+        {
           "file": "research/designs/05-network.md",
-          "line": 110,
+          "line": 116,
           "heading": "4. What gets produced, damaged, financed and settled",
           "anchor": "4-what-gets-produced-damaged-financed-and-settled",
           "label": "GS1 EPCIS implementation guidance",
@@ -3489,7 +4455,7 @@
         },
         {
           "file": "research/telemetry.md",
-          "line": 31,
+          "line": 37,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "GS1 EPCIS",
@@ -3498,7 +4464,7 @@
         },
         {
           "file": "research/telemetry.md",
-          "line": 66,
+          "line": 72,
           "heading": "Interoperability without building a universal device driver",
           "anchor": "interoperability-without-building-a-universal-device-driver",
           "label": "GS1 EPCIS and CBV",
@@ -3515,7 +4481,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 43,
+          "line": 49,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "APSIM",
@@ -3532,7 +4498,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 22,
+          "line": 28,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "daily interface",
@@ -3549,7 +4515,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 22,
+          "line": 28,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "observation spaces",
@@ -3566,7 +4532,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 22,
+          "line": 28,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "rewards",
@@ -3583,7 +4549,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 24,
+          "line": 30,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "Reinforcement Learning Journal",
@@ -3600,7 +4566,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 149,
+          "line": 155,
           "heading": "A practical experiment budget",
           "anchor": "a-practical-experiment-budget",
           "label": "elementary-effect screening",
@@ -3617,7 +4583,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 81,
+          "line": 87,
           "heading": "Three independent checks",
           "anchor": "three-independent-checks",
           "label": "energy distance",
@@ -3634,7 +4600,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 155,
+          "line": 161,
           "heading": "A physical failure becomes a contest over time",
           "anchor": "a-physical-failure-becomes-a-contest-over-time",
           "label": "Experimental observations of packaged strawberry quality",
@@ -3651,7 +4617,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 15,
+          "line": 21,
           "heading": "Water decisions",
           "anchor": "water-decisions",
           "label": "2026 multi-site benchmark",
@@ -3668,7 +4634,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 149,
+          "line": 155,
           "heading": "Track temperature and commercial condition separately",
           "anchor": "track-temperature-and-commercial-condition-separately",
           "label": "A full-scale citrus transport study",
@@ -3677,7 +4643,7 @@
         },
         {
           "file": "research/validation.md",
-          "line": 97,
+          "line": 103,
           "heading": "Cold transport and outage exposure",
           "anchor": "cold-transport-and-outage-exposure",
           "label": "full-scale citrus transport experiment",
@@ -3694,7 +4660,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 159,
+          "line": 165,
           "heading": "6. Evidence requirements before claiming realism",
           "anchor": "6-evidence-requirements-before-claiming-realism",
           "label": "TRACE",
@@ -3711,7 +4677,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 149,
+          "line": 155,
           "heading": "A practical experiment budget",
           "anchor": "a-practical-experiment-budget",
           "label": "variance-based total effects",
@@ -3728,7 +4694,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 81,
+          "line": 87,
           "heading": "3.3 Objective, risk and time",
           "anchor": "33-objective-risk-and-time",
           "label": "Rockafellar and Uryasev's scenario formulation",
@@ -3738,14 +4704,23 @@
       ]
     },
     {
-      "title": "action catalog",
+      "title": "Action and market reference",
       "url": "https://space-race.durableintel.com/docs/actions",
       "family": "space-race.durableintel.com",
       "resource_key": "https://space-race.durableintel.com/docs/actions",
       "occurrences": [
         {
+          "file": "research/interface/atlas.md",
+          "line": 72,
+          "heading": "Which facts can be trusted?",
+          "anchor": "which-facts-can-be-trusted",
+          "label": "Action and market reference",
+          "url": "https://space-race.durableintel.com/docs/actions",
+          "context": ""
+        },
+        {
           "file": "research/precedent.md",
-          "line": 5,
+          "line": 11,
           "heading": "Method of comparison",
           "anchor": "method-of-comparison",
           "label": "action catalog",
@@ -3762,11 +4737,45 @@
       "occurrences": [
         {
           "file": "research/precedent.md",
-          "line": 17,
+          "line": 23,
           "heading": "Commands and receipts",
           "anchor": "commands-and-receipts",
           "label": "engineering guide",
           "url": "https://space-race.durableintel.com/SKILL.md",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Game overview",
+      "url": "https://space-race.durableintel.com/",
+      "family": "space-race.durableintel.com",
+      "resource_key": "https://space-race.durableintel.com/",
+      "occurrences": [
+        {
+          "file": "research/interface/console.md",
+          "line": 9,
+          "heading": "Space Race operator interface field notes",
+          "anchor": "space-race-operator-interface-field-notes",
+          "label": "Game overview",
+          "url": "https://space-race.durableintel.com/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Live scene",
+      "url": "https://space-race.durableintel.com/#/live",
+      "family": "space-race.durableintel.com",
+      "resource_key": "https://space-race.durableintel.com/#/live",
+      "occurrences": [
+        {
+          "file": "research/interface/console.md",
+          "line": 9,
+          "heading": "Space Race operator interface field notes",
+          "anchor": "space-race-operator-interface-field-notes",
+          "label": "Live scene",
+          "url": "https://space-race.durableintel.com/#/live",
           "context": ""
         }
       ]
@@ -3778,8 +4787,17 @@
       "resource_key": "https://space-race.durableintel.com/docs/flight-vm",
       "occurrences": [
         {
+          "file": "research/interface/atlas.md",
+          "line": 70,
+          "heading": "Which facts can be trusted?",
+          "anchor": "which-facts-can-be-trusted",
+          "label": "Onboard programming guide",
+          "url": "https://space-race.durableintel.com/docs/flight-vm",
+          "context": ""
+        },
+        {
           "file": "research/precedent.md",
-          "line": 5,
+          "line": 11,
           "heading": "Method of comparison",
           "anchor": "method-of-comparison",
           "label": "local program specification",
@@ -3796,7 +4814,7 @@
       "occurrences": [
         {
           "file": "research/precedent.md",
-          "line": 5,
+          "line": 11,
           "heading": "Method of comparison",
           "anchor": "method-of-comparison",
           "label": "machine-readable schema",
@@ -3813,7 +4831,7 @@
       "occurrences": [
         {
           "file": "research/precedent.md",
-          "line": 5,
+          "line": 11,
           "heading": "Method of comparison",
           "anchor": "method-of-comparison",
           "label": "physics reference",
@@ -3823,14 +4841,32 @@
       ]
     },
     {
-      "title": "Space Race protocol",
+      "title": "Protocol, telemetry and streams",
       "url": "https://space-race.durableintel.com/docs/protocol",
       "family": "space-race.durableintel.com",
       "resource_key": "https://space-race.durableintel.com/docs/protocol",
       "occurrences": [
         {
+          "file": "research/interface/atlas.md",
+          "line": 68,
+          "heading": "Which facts can be trusted?",
+          "anchor": "which-facts-can-be-trusted",
+          "label": "Protocol, telemetry and streams",
+          "url": "https://space-race.durableintel.com/docs/protocol",
+          "context": ""
+        },
+        {
+          "file": "research/interface/atlas.md",
+          "line": 71,
+          "heading": "Which facts can be trusted?",
+          "anchor": "which-facts-can-be-trusted",
+          "label": "Protocol, action receipts",
+          "url": "https://space-race.durableintel.com/docs/protocol",
+          "context": ""
+        },
+        {
           "file": "research/precedent.md",
-          "line": 5,
+          "line": 11,
           "heading": "Method of comparison",
           "anchor": "method-of-comparison",
           "label": "protocol",
@@ -3840,19 +4876,105 @@
       ]
     },
     {
-      "title": "Iowa State's moisture shrink accounting",
-      "url": "https://store.extension.iastate.edu/Product/nch61-pdf",
+      "title": "Space Race console",
+      "url": "https://space-race.durableintel.com/#/console",
+      "family": "space-race.durableintel.com",
+      "resource_key": "https://space-race.durableintel.com/#/console",
+      "occurrences": [
+        {
+          "file": "research/interface/atlas.md",
+          "line": 15,
+          "heading": "How to read this record",
+          "anchor": "how-to-read-this-record",
+          "label": "Space Race console",
+          "url": "https://space-race.durableintel.com/#/console",
+          "context": "Observed in the supplied image."
+        },
+        {
+          "file": "research/interface/console.md",
+          "line": 9,
+          "heading": "Space Race operator interface field notes",
+          "anchor": "space-race-operator-interface-field-notes",
+          "label": "Company console",
+          "url": "https://space-race.durableintel.com/#/console",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "the National Corn Handbook on drying shrink",
+      "url": "https://store.extension.iastate.edu/Product/nch61-pdf#page=1",
       "family": "store.extension.iastate.edu",
       "resource_key": "https://store.extension.iastate.edu/Product/nch61-pdf",
       "occurrences": [
         {
+          "file": "research/harvest-instruments.md",
+          "line": 52,
+          "heading": "The unit problem",
+          "anchor": "the-unit-problem",
+          "label": "the National Corn Handbook on drying shrink",
+          "url": "https://store.extension.iastate.edu/Product/nch61-pdf#page=1",
+          "context": ""
+        },
+        {
           "file": "research/operations.md",
-          "line": 134,
+          "line": 140,
           "heading": "Two lot-level checks",
           "anchor": "two-lot-level-checks",
           "label": "Iowa State's moisture shrink accounting",
           "url": "https://store.extension.iastate.edu/Product/nch61-pdf",
           "context": "Grain."
+        }
+      ]
+    },
+    {
+      "title": "Bushel grain elevator portal",
+      "url": "https://support.bushelpowered.com/hc/en-us/articles/43869539124499-How-to-see-contracts-settlements-and-or-tickets-in-my-grain-elevator-s-customer-portal",
+      "family": "support.bushelpowered.com",
+      "resource_key": "https://support.bushelpowered.com/hc/en-us/articles/43869539124499-How-to-see-contracts-settlements-and-or-tickets-in-my-grain-elevator-s-customer-portal",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 55,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "Bushel grain elevator portal",
+          "url": "https://support.bushelpowered.com/hc/en-us/articles/43869539124499-How-to-see-contracts-settlements-and-or-tickets-in-my-grain-elevator-s-customer-portal",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "GS1 EANCOM business messages",
+      "url": "https://support.gs1.org/support/solutions/articles/43000734250-what-kind-of-messages-does-gs1-eancom-provide-",
+      "family": "support.gs1.org",
+      "resource_key": "https://support.gs1.org/support/solutions/articles/43000734250-what-kind-of-messages-does-gs1-eancom-provide-",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 88,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "GS1 EANCOM business messages",
+          "url": "https://support.gs1.org/support/solutions/articles/43000734250-what-kind-of-messages-does-gs1-eancom-provide-",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "MCP TypeScript SDK resource guide",
+      "url": "https://ts.sdk.modelcontextprotocol.io/v2/servers/resources",
+      "family": "ts.sdk.modelcontextprotocol.io",
+      "resource_key": "https://ts.sdk.modelcontextprotocol.io/v2/servers/resources",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 74,
+          "heading": "Screens inside the main MCP connection",
+          "anchor": "screens-inside-the-main-mcp-connection",
+          "label": "MCP TypeScript SDK resource guide",
+          "url": "https://ts.sdk.modelcontextprotocol.io/v2/servers/resources",
+          "context": ""
         }
       ]
     },
@@ -3864,7 +4986,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 26,
+          "line": 32,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "UC Agriculture and Natural Resources",
@@ -3881,7 +5003,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 26,
+          "line": 32,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "UC Davis chill calculator",
@@ -3898,7 +5020,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 178,
+          "line": 184,
           "heading": "8. Common stress test B · A 48-hour cooling outage",
           "anchor": "8-common-stress-test-b--a-48-hour-cooling-outage",
           "label": "UC Davis's strawberry reference",
@@ -3907,7 +5029,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 136,
+          "line": 142,
           "heading": "Two lot-level checks",
           "anchor": "two-lot-level-checks",
           "label": "UC Davis's strawberry quality reference",
@@ -3924,7 +5046,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 150,
+          "line": 156,
           "heading": "Finance and failure modes",
           "anchor": "finance-and-failure-modes",
           "label": "balance sheet",
@@ -3941,7 +5063,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 103,
+          "line": 109,
           "heading": "4. Expectations, storage and investment",
           "anchor": "4-expectations-storage-and-investment",
           "label": "Gustafson’s work on grain carryover",
@@ -3958,7 +5080,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 71,
+          "line": 77,
           "heading": "3.2 Cash and solvency",
           "anchor": "32-cash-and-solvency",
           "label": "income statement guide",
@@ -3967,7 +5089,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 150,
+          "line": 156,
           "heading": "Finance and failure modes",
           "anchor": "finance-and-failure-modes",
           "label": "income statement",
@@ -3976,11 +5098,28 @@
         },
         {
           "file": "research/telemetry.md",
-          "line": 33,
+          "line": 39,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "Minnesota Extension",
           "url": "https://extension.umn.edu/agriculture/farm-operations-and-systems/agricultural-business-management/farm-finance/income-statement",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Minnesota Extension",
+      "url": "https://extension.umn.edu/agriculture/crop-production/corn/pre-harvest-considerations-for-corn",
+      "family": "umn.edu",
+      "resource_key": "https://extension.umn.edu/agriculture/crop-production/corn/pre-harvest-considerations-for-corn",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 25,
+          "heading": "1. Physical chain and data chain",
+          "anchor": "1-physical-chain-and-data-chain",
+          "label": "Minnesota Extension",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/pre-harvest-considerations-for-corn",
           "context": ""
         }
       ]
@@ -3993,7 +5132,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 31,
+          "line": 37,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "Minnesota Extension",
@@ -4010,7 +5149,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 16,
+          "line": 22,
           "heading": "A measured delivery beats a perfect plan",
           "anchor": "a-measured-delivery-beats-a-perfect-plan",
           "label": "Minnesota Extension’s water balance",
@@ -4027,7 +5166,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 24,
+          "line": 30,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "Soil moisture probes",
@@ -4044,7 +5183,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 85,
+          "line": 91,
           "heading": "Trade credit, agency and invoice finance",
           "anchor": "trade-credit-agency-and-invoice-finance",
           "label": "University of Minnesota Extension's deferred payment discussion",
@@ -4061,7 +5200,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 71,
+          "line": 77,
           "heading": "3.2 Cash and solvency",
           "anchor": "32-cash-and-solvency",
           "label": "University of Minnesota's cash-flow guide",
@@ -4070,7 +5209,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 150,
+          "line": 156,
           "heading": "Finance and failure modes",
           "anchor": "finance-and-failure-modes",
           "label": "cash flow",
@@ -4087,7 +5226,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 93,
+          "line": 99,
           "heading": "Warehouse receipts and collateral calls",
           "anchor": "warehouse-receipts-and-collateral-calls",
           "label": "UNCITRAL–UNIDROIT model law",
@@ -4104,7 +5243,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 89,
+          "line": 95,
           "heading": "Water allocation and water stress",
           "anchor": "water-allocation-and-water-stress",
           "label": "August notice",
@@ -4121,7 +5260,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 89,
+          "line": 95,
           "heading": "Water allocation and water stress",
           "anchor": "water-allocation-and-water-stress",
           "label": "Bureau of Reclamation's July 2024 Yakima notice",
@@ -4138,7 +5277,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 11,
+          "line": 17,
           "heading": "A county can conceal opposite types of farm economy",
           "anchor": "a-county-can-conceal-opposite-types-of-farm-economy",
           "label": "2022 Fresno County profile",
@@ -4155,7 +5294,7 @@
       "occurrences": [
         {
           "file": "research/empirical.md",
-          "line": 33,
+          "line": 39,
           "heading": "County atlas",
           "anchor": "county-atlas",
           "label": "2022 USDA NASS profiles",
@@ -4172,11 +5311,115 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 93,
+          "line": 99,
           "heading": "Water allocation and water stress",
           "anchor": "water-allocation-and-water-stress",
           "label": "2023 USDA irrigation survey",
           "url": "https://www.nass.usda.gov/Newsroom/archive/2024/10-31-2024.php",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "2026 Basic Provisions, §14",
+      "url": "https://www.rma.usda.gov/sites/default/files/2025-11/Basic-Provisions-26-BR.pdf#page=26",
+      "family": "usda.gov",
+      "resource_key": "https://www.rma.usda.gov/sites/default/files/2025-11/Basic-Provisions-26-BR.pdf",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 90,
+          "heading": "3. What a farm office actually submits",
+          "anchor": "3-what-a-farm-office-actually-submits",
+          "label": "2026 Basic Provisions, §14",
+          "url": "https://www.rma.usda.gov/sites/default/files/2025-11/Basic-Provisions-26-BR.pdf#page=26",
+          "context": "Time matters even if every quantity is correct."
+        },
+        {
+          "file": "research/notice-of-loss.md",
+          "line": 17,
+          "heading": "",
+          "anchor": "",
+          "label": "policy edition",
+          "url": "https://www.rma.usda.gov/sites/default/files/2025-11/Basic-Provisions-26-BR.pdf#page=26",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "2026 Crop Insurance Handbook, Exhibit 13B",
+      "url": "https://www.rma.usda.gov/sites/default/files/2025-08/2026-18010-1-Crop-Insurance-Handbook.pdf#page=742",
+      "family": "usda.gov",
+      "resource_key": "https://www.rma.usda.gov/sites/default/files/2025-08/2026-18010-1-Crop-Insurance-Handbook.pdf",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 84,
+          "heading": "3. What a farm office actually submits",
+          "anchor": "3-what-a-farm-office-actually-submits",
+          "label": "2026 Crop Insurance Handbook, Exhibit 13B",
+          "url": "https://www.rma.usda.gov/sites/default/files/2025-08/2026-18010-1-Crop-Insurance-Handbook.pdf#page=742",
+          "context": ""
+        },
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 94,
+          "heading": "Similar records can face different evidence rules",
+          "anchor": "similar-records-can-face-different-evidence-rules",
+          "label": "2026 Crop Insurance Handbook, §§1432–1433",
+          "url": "https://www.rma.usda.gov/sites/default/files/2025-08/2026-18010-1-Crop-Insurance-Handbook.pdf#page=298",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "agency's process overview",
+      "url": "https://www.rma.usda.gov/about-crop-insurance/managing-your-farm-risk/insurance-cycle/claims-process",
+      "family": "usda.gov",
+      "resource_key": "https://www.rma.usda.gov/about-crop-insurance/managing-your-farm-risk/insurance-cycle/claims-process",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 51,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "USDA loss process",
+          "url": "https://www.rma.usda.gov/about-crop-insurance/managing-your-farm-risk/insurance-cycle/claims-process",
+          "context": ""
+        },
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 90,
+          "heading": "3. What a farm office actually submits",
+          "anchor": "3-what-a-farm-office-actually-submits",
+          "label": "agency's process overview",
+          "url": "https://www.rma.usda.gov/about-crop-insurance/managing-your-farm-risk/insurance-cycle/claims-process",
+          "context": "Time matters even if every quantity is correct."
+        },
+        {
+          "file": "research/notice-of-loss.md",
+          "line": 17,
+          "heading": "",
+          "anchor": "",
+          "label": "claims overview",
+          "url": "https://www.rma.usda.gov/about-crop-insurance/managing-your-farm-risk/insurance-cycle/claims-process",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "APHIS PCIT",
+      "url": "https://www.aphis.usda.gov/plant-exports/pcit",
+      "family": "usda.gov",
+      "resource_key": "https://www.aphis.usda.gov/plant-exports/pcit",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 89,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "APHIS PCIT",
+          "url": "https://www.aphis.usda.gov/plant-exports/pcit",
           "context": ""
         }
       ]
@@ -4189,11 +5432,28 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 206,
+          "line": 212,
           "heading": "Reconcile quantities before estimating responses",
           "anchor": "reconcile-quantities-before-estimating-responses",
           "label": "ERS international food consumption estimates",
           "url": "https://www.ers.usda.gov/data-products/international-food-consumption-patterns/documentation",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "FSA acreage reporting initiative",
+      "url": "https://www.fsa.usda.gov/resources/initiatives/acreage-crop-reporting-streamlining-initiative-acrsi",
+      "family": "usda.gov",
+      "resource_key": "https://www.fsa.usda.gov/resources/initiatives/acreage-crop-reporting-streamlining-initiative-acrsi",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 85,
+          "heading": "3. What a farm office actually submits",
+          "anchor": "3-what-a-farm-office-actually-submits",
+          "label": "FSA acreage reporting initiative",
+          "url": "https://www.fsa.usda.gov/resources/initiatives/acreage-crop-reporting-streamlining-initiative-acrsi",
           "context": ""
         }
       ]
@@ -4206,11 +5466,72 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 48,
+          "line": 54,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "NASS Quick Stats",
           "url": "https://quickstats.nass.usda.gov/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "pasture rainfall index",
+      "url": "https://www.rma.usda.gov/about-crop-insurance/frequently-asked-questions/pasture-rangeland-forage",
+      "family": "usda.gov",
+      "resource_key": "https://www.rma.usda.gov/about-crop-insurance/frequently-asked-questions/pasture-rangeland-forage",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 113,
+          "heading": "4. Run one case through the books",
+          "anchor": "4-run-one-case-through-the-books",
+          "label": "pasture rainfall index",
+          "url": "https://www.rma.usda.gov/about-crop-insurance/frequently-asked-questions/pasture-rangeland-forage",
+          "context": "Model boundary."
+        }
+      ]
+    },
+    {
+      "title": "precision technology provisions on the next pages",
+      "url": "https://www.rma.usda.gov/sites/default/files/2026-01/2026-25010-Loss-Adjustment-Standards-Handbook.pdf#page=186",
+      "family": "usda.gov",
+      "resource_key": "https://www.rma.usda.gov/sites/default/files/2026-01/2026-25010-Loss-Adjustment-Standards-Handbook.pdf",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 54,
+          "heading": "The unit problem",
+          "anchor": "the-unit-problem",
+          "label": "USDA's 2026 loss adjustment manual, §1003",
+          "url": "https://www.rma.usda.gov/sites/default/files/2026-01/2026-25010-Loss-Adjustment-Standards-Handbook.pdf#page=260",
+          "context": ""
+        },
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 96,
+          "heading": "Similar records can face different evidence rules",
+          "anchor": "similar-records-can-face-different-evidence-rules",
+          "label": "2026 Loss Adjustment Manual, §831",
+          "url": "https://www.rma.usda.gov/sites/default/files/2026-01/2026-25010-Loss-Adjustment-Standards-Handbook.pdf#page=185",
+          "context": ""
+        },
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 96,
+          "heading": "Similar records can face different evidence rules",
+          "anchor": "similar-records-can-face-different-evidence-rules",
+          "label": "precision technology provisions on the next pages",
+          "url": "https://www.rma.usda.gov/sites/default/files/2026-01/2026-25010-Loss-Adjustment-Standards-Handbook.pdf#page=186",
+          "context": ""
+        },
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 98,
+          "heading": "Similar records can face different evidence rules",
+          "anchor": "similar-records-can-face-different-evidence-rules",
+          "label": "Manual §901",
+          "url": "https://www.rma.usda.gov/sites/default/files/2026-01/2026-25010-Loss-Adjustment-Standards-Handbook.pdf#page=202",
           "context": ""
         }
       ]
@@ -4223,7 +5544,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 105,
+          "line": 111,
           "heading": "Insurance and reinsurance",
           "anchor": "insurance-and-reinsurance",
           "label": "prevented planting",
@@ -4240,7 +5561,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 225,
+          "line": 231,
           "heading": "9. How to falsify this design",
           "anchor": "9-how-to-falsify-this-design",
           "label": "reported late-vegetative treatment response",
@@ -4249,7 +5570,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 57,
+          "line": 63,
           "heading": "A reproducible field check before training",
           "anchor": "a-reproducible-field-check-before-training",
           "label": "published treatment contrast",
@@ -4266,11 +5587,37 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 201,
+          "line": 207,
           "heading": "Evidence and falsification",
           "anchor": "evidence-and-falsification",
           "label": "RMA's Summary of Business",
           "url": "https://www.rma.usda.gov/summary-business",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA acreage reporting pilot",
+      "url": "https://www.fsa.usda.gov/news-events/news/06-29-2026/usda-modernizes-crop-reporting-save-farmers-time-reduce-paperwork",
+      "family": "usda.gov",
+      "resource_key": "https://www.fsa.usda.gov/news-events/news/06-29-2026/usda-modernizes-crop-reporting-save-farmers-time-reduce-paperwork",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 91,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "USDA acreage reporting pilot",
+          "url": "https://www.fsa.usda.gov/news-events/news/06-29-2026/usda-modernizes-crop-reporting-save-farmers-time-reduce-paperwork",
+          "context": ""
+        },
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 85,
+          "heading": "3. What a farm office actually submits",
+          "anchor": "3-what-a-farm-office-actually-submits",
+          "label": "USDA's reporting update",
+          "url": "https://www.fsa.usda.gov/news-events/news/06-29-2026/usda-modernizes-crop-reporting-save-farmers-time-reduce-paperwork",
           "context": ""
         }
       ]
@@ -4283,7 +5630,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 124,
+          "line": 130,
           "heading": "5. A market where a player can win without farmland",
           "anchor": "5-a-market-where-a-player-can-win-without-farmland",
           "label": "USDA AMS origin-destination rate data",
@@ -4292,7 +5639,7 @@
         },
         {
           "file": "research/designs/03-spatial.md",
-          "line": 210,
+          "line": 216,
           "heading": "Test the spatial mechanism independently",
           "anchor": "test-the-spatial-mechanism-independently",
           "label": "refrigerated trucking series",
@@ -4301,7 +5648,7 @@
         },
         {
           "file": "research/designs/05-network.md",
-          "line": 218,
+          "line": 224,
           "heading": "An explicit evidence hierarchy",
           "anchor": "an-explicit-evidence-hierarchy",
           "label": "USDA refrigerated trucking datasets",
@@ -4310,7 +5657,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 205,
+          "line": 211,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "USDA AMS lane-specific freight data",
@@ -4327,7 +5674,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 48,
+          "line": 54,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "USDA AMS reports API",
@@ -4344,11 +5691,28 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 142,
+          "line": 148,
           "heading": "Price is a tuple",
           "anchor": "price-is-a-tuple",
           "label": "USDA AMS's specialty crops market guide",
           "url": "https://mymarketnews.ams.usda.gov/sites/default/files/resources/2025-04/SCMN-Help-Section.pdf#page=23",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA electronic trade documents",
+      "url": "https://www.ams.usda.gov/services/imports-exports/etde",
+      "family": "usda.gov",
+      "resource_key": "https://www.ams.usda.gov/services/imports-exports/etde",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 89,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "USDA electronic trade documents",
+          "url": "https://www.ams.usda.gov/services/imports-exports/etde",
           "context": ""
         }
       ]
@@ -4361,7 +5725,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 215,
+          "line": 221,
           "heading": "8. Turning physical outcomes into an economy",
           "anchor": "8-turning-physical-outcomes-into-an-economy",
           "label": "USDA ERS commodity costs and returns",
@@ -4370,7 +5734,7 @@
         },
         {
           "file": "research/designs/03-spatial.md",
-          "line": 204,
+          "line": 210,
           "heading": "Reconcile quantities before estimating responses",
           "anchor": "reconcile-quantities-before-estimating-responses",
           "label": "USDA ERS commodity costs and returns",
@@ -4387,7 +5751,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 221,
+          "line": 227,
           "heading": "An explicit evidence hierarchy",
           "anchor": "an-explicit-evidence-hierarchy",
           "label": "USDA ERS concentration research",
@@ -4404,7 +5768,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 71,
+          "line": 77,
           "heading": "Seasonal credit and fixed assets",
           "anchor": "seasonal-credit-and-fixed-assets",
           "label": "USDA Farm Service Agency's operating loan description",
@@ -4421,7 +5785,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 210,
+          "line": 216,
           "heading": "Test the spatial mechanism independently",
           "anchor": "test-the-spatial-mechanism-independently",
           "label": "USDA Grain Transportation Report",
@@ -4430,7 +5794,7 @@
         },
         {
           "file": "research/validation.md",
-          "line": 111,
+          "line": 117,
           "heading": "River levels, freight and farm-gate bids",
           "anchor": "river-levels-freight-and-farm-gate-bids",
           "label": "USDA Grain Transportation Reports",
@@ -4447,7 +5811,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 203,
+          "line": 209,
           "heading": "7. How other businesses fit",
           "anchor": "7-how-other-businesses-fit",
           "label": "USDA Integrated Farm System Model",
@@ -4456,11 +5820,28 @@
         },
         {
           "file": "research/models.md",
-          "line": 44,
+          "line": 50,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "USDA Integrated Farm System Model",
           "url": "https://www.ars.usda.gov/research/software/download/?softwareid=5",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA Market News API",
+      "url": "https://mymarketnews.ams.usda.gov/mymarketnews-api",
+      "family": "usda.gov",
+      "resource_key": "https://mymarketnews.ams.usda.gov/mymarketnews-api",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 53,
+          "heading": "Finance, trade and the back office",
+          "anchor": "finance-trade-and-the-back-office",
+          "label": "USDA Market News API",
+          "url": "https://mymarketnews.ams.usda.gov/mymarketnews-api",
           "context": ""
         }
       ]
@@ -4473,11 +5854,28 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 201,
+          "line": 207,
           "heading": "Dairy collection and collective pricing",
           "anchor": "dairy-collection-and-collective-pricing",
           "label": "USDA milk marketing order statistics",
           "url": "https://www.ams.usda.gov/resources/marketing-order-statistics",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA organic system plans",
+      "url": "https://www.ams.usda.gov/services/organic-certification/organic-system-plan",
+      "family": "usda.gov",
+      "resource_key": "https://www.ams.usda.gov/services/organic-certification/organic-system-plan",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 90,
+          "heading": "Storage, processing, logistics and institutions",
+          "anchor": "storage-processing-logistics-and-institutions",
+          "label": "USDA organic system plans",
+          "url": "https://www.ams.usda.gov/services/organic-certification/organic-system-plan",
           "context": ""
         }
       ]
@@ -4490,11 +5888,28 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 89,
+          "line": 95,
           "heading": "Trade credit, agency and invoice finance",
           "anchor": "trade-credit-agency-and-invoice-finance",
           "label": "USDA PACA trust description",
           "url": "https://www.ams.usda.gov/rules-regulations/paca/paca-trust",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA Risk Management Agency's insurance cycle",
+      "url": "https://www.rma.usda.gov/about-crop-insurance/managing-your-farm-risk/insurance-cycle",
+      "family": "usda.gov",
+      "resource_key": "https://www.rma.usda.gov/about-crop-insurance/managing-your-farm-risk/insurance-cycle",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 80,
+          "heading": "3. What a farm office actually submits",
+          "anchor": "3-what-a-farm-office-actually-submits",
+          "label": "USDA Risk Management Agency's insurance cycle",
+          "url": "https://www.rma.usda.gov/about-crop-insurance/managing-your-farm-risk/insurance-cycle",
           "context": ""
         }
       ]
@@ -4507,7 +5922,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 105,
+          "line": 111,
           "heading": "Insurance and reinsurance",
           "anchor": "insurance-and-reinsurance",
           "label": "USDA Risk Management Agency's Revenue Protection description",
@@ -4523,8 +5938,17 @@
       "resource_key": "https://www.rma.usda.gov/about-crop-insurance/managing-farm-risk/insurance-plans",
       "occurrences": [
         {
+          "file": "research/harvest-instruments.md",
+          "line": 113,
+          "heading": "4. Run one case through the books",
+          "anchor": "4-run-one-case-through-the-books",
+          "label": "USDA's range of plans",
+          "url": "https://www.rma.usda.gov/about-crop-insurance/managing-farm-risk/insurance-plans",
+          "context": "Model boundary."
+        },
+        {
           "file": "research/operations.md",
-          "line": 165,
+          "line": 171,
           "heading": "Finance and failure modes",
           "anchor": "finance-and-failure-modes",
           "label": "USDA RMA's plan descriptions",
@@ -4541,7 +5965,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 219,
+          "line": 225,
           "heading": "An explicit evidence hierarchy",
           "anchor": "an-explicit-evidence-hierarchy",
           "label": "USDA specialty crop reports",
@@ -4550,7 +5974,7 @@
         },
         {
           "file": "research/telemetry.md",
-          "line": 32,
+          "line": 38,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "USDA Market News",
@@ -4567,7 +5991,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 46,
+          "line": 52,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "USDA SSURGO",
@@ -4584,7 +6008,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 46,
+          "line": 52,
           "heading": "Contract terms that change the optimal action",
           "anchor": "contract-terms-that-change-the-optimal-action",
           "label": "USDA's 2022 Census series",
@@ -4601,7 +6025,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 43,
+          "line": 49,
           "heading": "2. The economic unit",
           "anchor": "2-the-economic-unit",
           "label": "USDA's production and marketing contract distinctions",
@@ -4610,7 +6034,7 @@
         },
         {
           "file": "research/designs/05-network.md",
-          "line": 205,
+          "line": 211,
           "heading": "Contract production, fishing and equipment services",
           "anchor": "contract-production-fishing-and-equipment-services",
           "label": "USDA ERS distinguishes these arrangements",
@@ -4619,7 +6043,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 9,
+          "line": 15,
           "heading": "Pick a population before picking an average farm",
           "anchor": "pick-a-population-before-picking-an-average-farm",
           "label": "USDA's 2024 Agricultural Resource Management Survey analysis",
@@ -4628,7 +6052,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 29,
+          "line": 35,
           "heading": "Who can do what",
           "anchor": "who-can-do-what",
           "label": "USDA ERS",
@@ -4637,7 +6061,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 118,
+          "line": 124,
           "heading": "5. Livestock under a production contract",
           "anchor": "5-livestock-under-a-production-contract",
           "label": "USDA production-contract distinction",
@@ -4654,7 +6078,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 61,
+          "line": 67,
           "heading": "Work has duration, place and prerequisites",
           "anchor": "work-has-duration-place-and-prerequisites",
           "label": "USDA's 2024 US cash expenses",
@@ -4671,7 +6095,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 73,
+          "line": 79,
           "heading": "3.2 Cash and solvency",
           "anchor": "32-cash-and-solvency",
           "label": "USDA's cost-and-return definitions",
@@ -4680,11 +6104,37 @@
         },
         {
           "file": "research/operations.md",
-          "line": 86,
+          "line": 92,
           "heading": "1. Annual grains and oilseeds in central Illinois",
           "anchor": "1-annual-grains-and-oilseeds-in-central-illinois",
           "label": "USDA's commodity cost methodology",
           "url": "https://www.ers.usda.gov/data-products/commodity-costs-and-returns/documentation",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA's Document and Supplemental Standards Handbook, Exhibit 85",
+      "url": "https://www.rma.usda.gov/sites/default/files/2025-06/Document%20and%20Supplemental%20Standards%20Handbook.pdf#page=214",
+      "family": "usda.gov",
+      "resource_key": "https://www.rma.usda.gov/sites/default/files/2025-06/Document%20and%20Supplemental%20Standards%20Handbook.pdf",
+      "occurrences": [
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 87,
+          "heading": "3. What a farm office actually submits",
+          "anchor": "3-what-a-farm-office-actually-submits",
+          "label": "USDA's Document and Supplemental Standards Handbook, Exhibit 85",
+          "url": "https://www.rma.usda.gov/sites/default/files/2025-06/Document%20and%20Supplemental%20Standards%20Handbook.pdf#page=214",
+          "context": ""
+        },
+        {
+          "file": "research/harvest-instruments.md",
+          "line": 88,
+          "heading": "3. What a farm office actually submits",
+          "anchor": "3-what-a-farm-office-actually-submits",
+          "label": "The same handbook's delegated authorities",
+          "url": "https://www.rma.usda.gov/sites/default/files/2025-06/Document%20and%20Supplemental%20Standards%20Handbook.pdf#page=95",
           "context": ""
         }
       ]
@@ -4697,7 +6147,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 13,
+          "line": 19,
           "heading": "1. The economy starts with a set of opening books",
           "anchor": "1-the-economy-starts-with-a-set-of-opening-books",
           "label": "USDA's farm finance accounts",
@@ -4714,7 +6164,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 201,
+          "line": 207,
           "heading": "Evidence and falsification",
           "anchor": "evidence-and-falsification",
           "label": "USDA's farm income and finance series",
@@ -4731,7 +6181,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 123,
+          "line": 129,
           "heading": "5. A market where a player can win without farmland",
           "anchor": "5-a-market-where-a-player-can-win-without-farmland",
           "label": "USDA's food hub scenarios",
@@ -4740,7 +6190,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 204,
+          "line": 210,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "USDA's food hub operating models",
@@ -4749,7 +6199,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 209,
+          "line": 215,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "USDA direct-to-consumer model",
@@ -4758,7 +6208,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 215,
+          "line": 221,
           "heading": "What these businesses actually earn",
           "anchor": "what-these-businesses-actually-earn",
           "label": "USDA study's Table 13",
@@ -4775,7 +6225,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 122,
+          "line": 128,
           "heading": "5. A market where a player can win without farmland",
           "anchor": "5-a-market-where-a-player-can-win-without-farmland",
           "label": "USDA's growers' agent examples",
@@ -4784,7 +6234,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 203,
+          "line": 209,
           "heading": "A complete economy for businesses with no farmland",
           "anchor": "a-complete-economy-for-businesses-with-no-farmland",
           "label": "USDA's growers' agent examples",
@@ -4801,7 +6251,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 104,
+          "line": 110,
           "heading": "Simulating information failures",
           "anchor": "simulating-information-failures",
           "label": "USDA’s 2025 technology survey",
@@ -4818,7 +6268,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 155,
+          "line": 161,
           "heading": "A physical failure becomes a contest over time",
           "anchor": "a-physical-failure-becomes-a-contest-over-time",
           "label": "USDA’s delivery guidelines",
@@ -4835,7 +6285,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 201,
+          "line": 207,
           "heading": "Dairy collection and collective pricing",
           "anchor": "dairy-collection-and-collective-pricing",
           "label": "USDA’s illustrations of pooling and depooling",
@@ -4852,7 +6302,7 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 200,
+          "line": 206,
           "heading": "Reconcile quantities before estimating responses",
           "anchor": "reconcile-quantities-before-estimating-responses",
           "label": "USDA’s outlook process",
@@ -4869,7 +6319,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 111,
+          "line": 117,
           "heading": "River levels, freight and farm-gate bids",
           "anchor": "river-levels-freight-and-farm-gate-bids",
           "label": "Memphis river-stage records",
@@ -4886,7 +6336,7 @@
       "occurrences": [
         {
           "file": "research/validation.md",
-          "line": 159,
+          "line": 165,
           "heading": "6. Evidence requirements before claiming realism",
           "anchor": "6-evidence-requirements-before-claiming-realism",
           "label": "pattern-oriented modeling",
@@ -4903,7 +6353,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 109,
+          "line": 115,
           "heading": "Price pumping as physical work",
           "anchor": "price-pumping-as-physical-work",
           "label": "USGS MODFLOW 6",
@@ -4912,7 +6362,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 46,
+          "line": 52,
           "heading": "Choosing independent reference models",
           "anchor": "choosing-independent-reference-models",
           "label": "USGS MODFLOW 6",
@@ -4929,11 +6379,28 @@
       "occurrences": [
         {
           "file": "research/designs/03-spatial.md",
-          "line": 93,
+          "line": 99,
           "heading": "3. Substitution in production, consumption and trade",
           "anchor": "3-substitution-in-production-consumption-and-trade",
           "label": "US International Trade Commission research on Armington elasticities",
           "url": "https://www.usitc.gov/publications/332/ec200201a.pdf",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Western Australia water entitlements",
+      "url": "https://www.wa.gov.au/service/building-utilities-and-essential-services/integrated-essential-services/water-entitlement-transfers-trades-and-agreements",
+      "family": "wa.gov.au",
+      "resource_key": "https://www.wa.gov.au/service/building-utilities-and-essential-services/integrated-essential-services/water-entitlement-transfers-trades-and-agreements",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 71,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "Western Australia water entitlements",
+          "url": "https://www.wa.gov.au/service/building-utilities-and-essential-services/integrated-essential-services/water-entitlement-transfers-trades-and-agreements",
           "context": ""
         }
       ]
@@ -4946,7 +6413,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 45,
+          "line": 51,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "California CIMIS",
@@ -4963,7 +6430,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 45,
+          "line": 51,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "quality flags",
@@ -4980,7 +6447,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 174,
+          "line": 180,
           "heading": "7. Common stress test A · A 30% midseason irrigation cut",
           "anchor": "7-common-stress-test-a--a-30-midseason-irrigation-cut",
           "label": "California's agricultural water models",
@@ -4997,7 +6464,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 15,
+          "line": 21,
           "heading": "1. Why mathematical programming belongs at the center",
           "anchor": "1-why-mathematical-programming-belongs-at-the-center",
           "label": "California's Department of Water Resources",
@@ -5014,11 +6481,28 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 124,
+          "line": 130,
           "heading": "A drought becomes an allocation problem",
           "anchor": "a-drought-becomes-an-allocation-problem",
           "label": "Victoria’s seasonal allocation explanation",
           "url": "https://www.water.vic.gov.au/our-programs/water-monitoring-and-reporting/current-water-snapshot",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "WaterNSW water ordering",
+      "url": "https://www.waternsw.com.au/customer-services/ordering-and-trading/ordering-water",
+      "family": "waternsw.com.au",
+      "resource_key": "https://www.waternsw.com.au/customer-services/ordering-and-trading/ordering-water",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 70,
+          "heading": "Field work, people, assets and utilities",
+          "anchor": "field-work-people-assets-and-utilities",
+          "label": "WaterNSW water ordering",
+          "url": "https://www.waternsw.com.au/customer-services/ordering-and-trading/ordering-water",
           "context": ""
         }
       ]
@@ -5031,7 +6515,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 220,
+          "line": 226,
           "heading": "An explicit evidence hierarchy",
           "anchor": "an-explicit-evidence-hierarchy",
           "label": "Victorian allocation trade prices",
@@ -5048,7 +6532,7 @@
       "occurrences": [
         {
           "file": "research/designs/05-network.md",
-          "line": 124,
+          "line": 130,
           "heading": "A drought becomes an allocation problem",
           "anchor": "a-drought-becomes-an-allocation-problem",
           "label": "Victorian Water Register’s trading opportunities",
@@ -5065,7 +6549,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 44,
+          "line": 50,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "NWS API",
@@ -5082,7 +6566,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 91,
+          "line": 97,
           "heading": "4. The household can change the production plan",
           "anchor": "4-the-household-can-change-the-production-plan",
           "label": "LaFave and Thomas's empirical study",
@@ -5099,7 +6583,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 65,
+          "line": 71,
           "heading": "Interoperability without building a universal device driver",
           "anchor": "interoperability-without-building-a-universal-device-driver",
           "label": "ICAR Animal Data Exchange",
@@ -5116,7 +6600,7 @@
       "occurrences": [
         {
           "file": "research/designs/04-finance.md",
-          "line": 107,
+          "line": 113,
           "heading": "Insurance and reinsurance",
           "anchor": "insurance-and-reinsurance",
           "label": "The World Bank's agricultural insurance material",
@@ -5133,7 +6617,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 91,
+          "line": 97,
           "heading": "4. The household can change the production plan",
           "anchor": "4-the-household-can-change-the-production-plan",
           "label": "World Bank's cross-country analysis of agricultural factor markets",
@@ -5150,7 +6634,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 108,
+          "line": 114,
           "heading": "A hand-checkable household decision",
           "anchor": "a-hand-checkable-household-decision",
           "label": "LSMS-ISA survey design guidance",
@@ -5159,7 +6643,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 23,
+          "line": 29,
           "heading": "Pick a population before picking an average farm",
           "anchor": "pick-a-population-before-picking-an-average-farm",
           "label": "World Bank's LSMS-ISA survey design guide",
@@ -5176,7 +6660,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 146,
+          "line": 152,
           "heading": "6. Different production systems, different feasible sets",
           "anchor": "6-different-production-systems-different-feasible-sets",
           "label": "WSU's Washington Gala budget",
@@ -5185,7 +6669,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 94,
+          "line": 100,
           "heading": "2. Perennial orchards in Washington",
           "anchor": "2-perennial-orchards-in-washington",
           "label": "Washington State University's Gala budget",
@@ -5202,7 +6686,7 @@
       "occurrences": [
         {
           "file": "research/operations.md",
-          "line": 96,
+          "line": 102,
           "heading": "2. Perennial orchards in Washington",
           "anchor": "2-perennial-orchards-in-washington",
           "label": "WSU budget collection",
@@ -5219,7 +6703,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 30,
+          "line": 36,
           "heading": "Controlled environments and real agent trials",
           "anchor": "controlled-environments-and-real-agent-trials",
           "label": "first cucumber data",
@@ -5236,7 +6720,7 @@
       "occurrences": [
         {
           "file": "research/designs/01-process.md",
-          "line": 203,
+          "line": 209,
           "heading": "7. How other businesses fit",
           "anchor": "7-how-other-businesses-fit",
           "label": "second Wageningen Autonomous Greenhouse Challenge data",
@@ -5245,7 +6729,7 @@
         },
         {
           "file": "research/models.md",
-          "line": 30,
+          "line": 36,
           "heading": "Controlled environments and real agent trials",
           "anchor": "controlled-environments-and-real-agent-trials",
           "label": "second data",
@@ -5262,7 +6746,7 @@
       "occurrences": [
         {
           "file": "research/models.md",
-          "line": 21,
+          "line": 27,
           "heading": "Nutrients, active observation and long memory",
           "anchor": "nutrients-active-observation-and-long-memory",
           "label": "Wageningen publication record",
@@ -5279,7 +6763,7 @@
       "occurrences": [
         {
           "file": "research/designs/02-enterprise.md",
-          "line": 147,
+          "line": 153,
           "heading": "6. Different production systems, different feasible sets",
           "anchor": "6-different-production-systems-different-feasible-sets",
           "label": "Wageningen's remote greenhouse challenge",
@@ -5288,7 +6772,7 @@
         },
         {
           "file": "research/operations.md",
-          "line": 104,
+          "line": 110,
           "heading": "3. Protected vegetables",
           "anchor": "3-protected-vegetables",
           "label": "Wageningen's first autonomous greenhouse challenge",
@@ -5305,7 +6789,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 27,
+          "line": 33,
           "heading": "Decisions, instruments and software",
           "anchor": "decisions-instruments-and-software",
           "label": "Wageningen’s greenhouse challenge",
@@ -5314,7 +6798,7 @@
         },
         {
           "file": "research/telemetry.md",
-          "line": 49,
+          "line": 55,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "WUR 2024 challenge data",
@@ -5331,7 +6815,7 @@
       "occurrences": [
         {
           "file": "research/telemetry.md",
-          "line": 50,
+          "line": 56,
           "heading": "Building a replayable data library",
           "anchor": "building-a-replayable-data-library",
           "label": "Swiss barn activity and area use",

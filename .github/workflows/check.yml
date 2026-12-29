@@ -49,3 +49,7 @@ jobs:
           python-version: "3.13"
       - run: uv run --locked ruff check studies
       - run: uv run --locked mypy studies
+      - name: Verify derived research citations
+        run: |
+          uv run --locked python studies/sources.py
+          git diff --exit-code -- research/sources.md data/sources.json

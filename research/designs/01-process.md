@@ -1,3 +1,9 @@
+---
+type: design
+title: "Design 1 · A process model for the agricultural economy"
+status: draft
+generated: {by: "process:codex"}
+---
 # Design 1 · A process model for the agricultural economy
 
 A grower promises 460 tonnes of grain to a mill. A drought cuts the water left on the grower's permit. The grower can still meet the contract by protecting the right field at the right developmental stage. Whether it pays to do that depends on pump hours, the price of electricity, a second crop's response to stress, and what it costs to disappoint the mill. A trader with no land can earn a return by securing a backup delivery. A sensor company can earn one by revealing which field has enough water left to wait.

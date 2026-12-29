@@ -1,3 +1,9 @@
+---
+type: study
+title: "From a combine reading to an insurance claim"
+status: draft
+generated: {by: "process:codex"}
+---
 # From a combine reading to an insurance claim
 
 Research and design record for Acreworld's farm office, 15 December 2026. The example policy and machine are fictional. The references below describe particular equipment, software versions and United States crop insurance procedures. They motivate simulation choices. They provide neither a calibration for Acreworld's economy nor instructions for filing a real claim. The insurance examples use a fixed 2026 crop-year reference set so later policy revisions cannot silently change a replay.

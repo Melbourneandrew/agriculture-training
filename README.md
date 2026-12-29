@@ -1,6 +1,8 @@
-# Acreworld
+# agriculture.training
 
-A persistent agricultural economy for people, programs and learning agents. The clock runs even when nobody acts. Each tick changes the world and produces receipts. The experimenter supplies any objective, reward or stopping rule.
+A simulation platform for training AI agents to operate agricultural businesses. The goal is to help people produce more food at lower cost. The clock runs even when nobody acts. Each tick changes the world and produces receipts. The experimenter supplies any objective, reward or stopping rule.
+
+Browse the [public research index](research/index.md) or the [factory runbook](factory/README.md).
 
 **Start with [the combined design](research/synthesis.md)** or run the three-firm example below. The headless engine and embedded Farm Office are research prototypes using Effect TypeScript, Cloudflare Workers, a SQLite-backed Durable Object per world and MCP over HTTP. All economic and physical coefficients in the pilot are synthetic. The historical studies inform design and scenarios. No model has been fit to those data.
 
@@ -107,7 +109,7 @@ Keep the world private to the environment. Pass only `observe` results to a part
 
 ## Research edition 1
 
-The three volumes total **1,073 pages** in this edition. The first is the written study. The remaining pages are generated empirical case sheets with charts, local calculations and source links. The [source register](research/sources.md) traces 271 cited resources and 358 individual county reports with one overlap, 628 combined. They include manuals, papers, datasets, technical documentation and preprints. The county reports share one Census programme.
+The three volumes total **1,073 pages** in this edition. The first is the written study. The remaining pages are generated empirical case sheets with charts, local calculations and source links. The [source register](research/sources.md) tracks the evolving collection, including 358 county reports. They include manuals, papers, datasets, technical documentation and preprints. The county reports share one Census programme.
 
 | Volume | Pages | Contents |
 |---|---:|---|

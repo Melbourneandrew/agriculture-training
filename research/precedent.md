@@ -1,3 +1,9 @@
+---
+type: study
+title: "What to carry forward from Space Race"
+status: draft
+generated: {by: "process:codex"}
+---
 # What to carry forward from Space Race
 
 ## Method of comparison

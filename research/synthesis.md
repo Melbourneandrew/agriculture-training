@@ -1,3 +1,9 @@
+---
+type: study
+title: "Acreworld · A clock for agricultural economies"
+status: draft
+generated: {by: "process:codex"}
+---
 # Acreworld · A clock for agricultural economies
 
 ## Abstract

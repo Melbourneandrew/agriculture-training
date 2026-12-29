@@ -1,3 +1,9 @@
+---
+type: study
+title: "What the operator can see and prove"
+status: draft
+generated: {by: "process:codex"}
+---
 # What the operator can see and prove
 
 Interface atlas · 15 December 2026 · Desktop study

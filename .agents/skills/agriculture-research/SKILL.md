@@ -1,16 +1,14 @@
 ---
 name: agriculture-research
-description: Investigate an agricultural business decision, verify evidence and design the smallest experiment that could change a simulation rule. Use for research tickets, calibration and coverage audits.
+description: Check an agricultural operating decision against field evidence before changing a simulation rule, parameter or scenario.
 ---
 
-# Investigate a decision
+Start at [the research index](../../../research/index.md). Who decides, what can they observe, and what changes if we're wrong? Read the current rule and update its existing record.
 
-Start with the operator, the decision, what they knew at the time and what could go wrong. Read the shared knowledge index and the mechanism in code. Drop the proposed solution from the initial search.
+Search the problem under a second name. Try another region, older practice or adjacent industry. For broad questions divide independent searches, follow one unusual lead and look for failure cases.
 
-Use a single investigation by default. For a genuinely broad question, split independent searches by geography, era, vocabulary or discipline. Try an older manual, a field dataset, failure reports and a neighboring industry. Let an unexpected result change the second search. Follow one rare lead even when other searches disagree. Stop when another search cannot change the decision within the task budget.
+Trace claims to the original table, instrument manual or policy section. Cite the edition, population, units and limits. Count shared datasets once. Separate observations, calculations and assumptions. Preserve disagreement.
 
-Verify a lead against the original table, policy edition, measurement or operating manual. Record units, population, date, counterevidence and applicability. Distinguish what a person sees from how the software may work internally. Multiple reports derived from one dataset count as one observation.
+Specify the smallest comparison that could overturn the claim. Hold other inputs fixed. A replay proves repeatability only. Record a negative result when appropriate.
 
-Return 3–5 linked precedents when available, the important disagreement and the smallest experiment that could distinguish the claims. Say when evidence falls short. Update a shared knowledge record following factory/README.md. Preserve a null result. Never infer field accuracy from passing a replay.
-
-Record a potential reviewer's public professional name and relevant component only, with attribution in the sources. Never initiate contact or queue outreach. A human must personally send any message. Keep names off the public Board.
+Use [precedent research](../precedent-research/SKILL.md) for implementation choices. Record public reviewer names and components only. Only humans contact people.
