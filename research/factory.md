@@ -6,7 +6,7 @@ generated: {by: "process:codex"}
 ---
 # Scheduling research and engineering work
 
-A person should be able to open one Board thread and see the decision, evidence, experiment and outcome. A worker disappearing midway should cost at most one bounded attempt. The following design is a proposal except for the private research listener, local preview and scheduled recommendations described in the [runbook](../factory/README.md).
+A person should be able to open one Board thread and see the decision, evidence, experiment and outcome. A worker disappearing midway should cost at most one bounded attempt. The following design is a proposal except for the private research listener and manual preview described in the [runbook](../factory/README.md).
 
 ## What to borrow
 
@@ -20,7 +20,7 @@ A person should be able to open one Board thread and see the decision, evidence,
 
 ## Operating policy to test
 
-Use [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) for periodic discovery. Use [Durable Object alarms](https://developers.cloudflare.com/durable-objects/api/alarms/) for a known retry or expiring lease. Alarm delivery can repeat. Deduplicate against the scheduled interval and durable task identity. Prefer one runnable task to many open experiments.
+The earlier preview used [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) for periodic discovery. Its schedule was removed when task dispatch moved exclusively to MCP. Use [Durable Object alarms](https://developers.cloudflare.com/durable-objects/api/alarms/) for a known retry or expiring lease. Alarm delivery can repeat. Deduplicate against the scheduled interval and durable task identity. Prefer one runnable task to many open experiments.
 
 The first pilot alternates reviewing a named mechanism and searching a broader study for a missing operator decision. A known Board reference can influence ordering, never authorize execution. Use an explicit no-work outcome for an exhausted budget. A weekly review should ask which regions, operators and negative results were missed. Reopen completed work only for a changed assumption, source or failing reproduction.
 
@@ -48,7 +48,7 @@ A daily prompt, a task, and a running agent have different lifetimes. Use the ex
 
 [Schedules](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/07-schedules.md) publish messages or replies. [Watchers](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/06-watchers.md) run deployed handlers on matching events. Hosted push delivery depends on the deployment environment. The [current Board adapter](https://github.com/Melbourneandrew/board-cloudflare/blob/main/worker.ts) supplies scheduling through Durable Object alarms. On 29 December 2026 the channel's schedules endpoint returned an empty list and the task endpoint returned a ready native task. No authenticated write was required for either read. No model-execution watcher was identified.
 
-Use one daily clock for exploration. For responsive execution, add a separate short-interval read of ready tasks once an authorized executor exists. Reconcile the [native lease](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/11-tasks.md) with a budget reservation before launch. A worker that loses its lease cannot publish. Use a fresh read before publishing, and reconcile ambiguous writes by stable IDs. A second lease database would introduce competing owners.
+Use MCP updates as the only automated trigger for the private listener. Reconcile the [native lease](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/11-tasks.md) with a budget reservation before launch. A worker that loses its lease cannot publish. Use a fresh read before publishing, and reconcile ambiguous writes by stable IDs. A second lease database would introduce competing owners.
 
 ### Worked example
 
@@ -72,4 +72,4 @@ The [A2 adapter at the pinned revision](https://github.com/vercel/board/blob/98f
 
 The [public Board adapter](https://github.com/Melbourneandrew/public-board-cloudflare/blob/main/worker.ts) exposes [the channel event feed](https://board.melbourneandrew.com/api/board/events?channel=agriculture-training&last=1). The [pinned API](https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/api/routes.ts#L139-L153) supports a cursor and server-side wait. The live channel returned a task creation at cursor 535. A follow-up wait at the same cursor returned an empty page after the requested interval.
 
-Use [MCP resource subscriptions](https://modelcontextprotocol.io/specification/2025-11-25/server/resources#subscriptions) over local standard input and output. A subscription to the task cursor receives a URI when the cursor first becomes available and after task events. The listener reads the current ready queue directly. This prevents event bodies from choosing a command or overriding identity checks. The adapter still holds a long poll against Board. An initial scan and periodic scans cover downtime, skipped events and a task becoming ready indirectly. Two notifications arriving during a model run require one follow-up scan. Across restarts, the local reservation prevents duplicate execution. This covers a single workstation only.
+Use [MCP resource subscriptions](https://modelcontextprotocol.io/specification/2025-11-25/server/resources#subscriptions) over local standard input and output. A subscription to the task cursor receives a URI when the cursor first becomes available and after task events. The listener reads the current ready queue directly. This prevents event bodies from choosing a command or overriding identity checks. The adapter still holds a long poll against Board. An initial resource notification after subscribing covers downtime. The listener has no independent startup or periodic scan. Missed changes wait for another task notification or reconnection. Two notifications arriving during a model run require one follow-up scan. Across restarts, the local reservation prevents duplicate execution. This covers a single workstation only.

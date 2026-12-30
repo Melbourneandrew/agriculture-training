@@ -4,10 +4,9 @@ import { ResourceUpdatedNotificationSchema } from "@modelcontextprotocol/sdk/typ
 import { resolve } from "node:path"
 
 const uri = "board://agriculture-training/tasks"
-type Trigger = "startup" | "reconcile" | "mcp"
-export async function listen(scan: (trigger: Trigger) => Promise<void>) {
+export async function listen(scan: () => Promise<void>) {
   const client = new Client({ name: "agriculture-research", version: "1.0.0" })
-  let pending: Trigger | undefined
+  let pending = false
   let running = false
   let closed = false
   // One active scan and one coalesced wake. Never enqueue the event payload.
@@ -15,17 +14,12 @@ export async function listen(scan: (trigger: Trigger) => Promise<void>) {
     running = true
     try {
       while (pending && !closed) {
-        const reason = pending
-        pending = undefined
-        await scan(reason)
+        pending = false
+        await scan()
       }
     } finally {
       running = false
     }
-  }
-  function wake(reason: Trigger) {
-    if (pending !== "mcp") pending = reason
-    if (!running) void drain()
   }
   const end = Promise.withResolvers<undefined>()
   client.onclose = () => {
@@ -33,7 +27,9 @@ export async function listen(scan: (trigger: Trigger) => Promise<void>) {
     end.resolve(undefined)
   }
   client.setNotificationHandler(ResourceUpdatedNotificationSchema, ({ params }) => {
-    if (params.uri === uri) wake("mcp")
+    if (params.uri !== uri) return
+    pending = true
+    if (!running) void drain()
   })
   const transport = new StdioClientTransport({
     command: process.execPath,
@@ -43,10 +39,5 @@ export async function listen(scan: (trigger: Trigger) => Promise<void>) {
   })
   await client.connect(transport)
   await client.subscribeResource({ uri })
-  wake("startup")
-  const recovery = setInterval(() => {
-    wake("reconcile")
-  }, 300000)
   await end.promise
-  clearInterval(recovery)
 }

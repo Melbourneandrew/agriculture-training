@@ -12,8 +12,7 @@ const owner = process.env.BOARD_OWNER
 if (!owner || !/^cloudflare:user:[a-f0-9-]{36}$/u.test(owner))
   throw new Error("Configure the private Board owner")
 const db = new DatabaseSync("runs.sqlite")
-db.exec(`CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, day TEXT NOT NULL, status TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS scan(page INTEGER PRIMARY KEY, cursor TEXT NOT NULL);`)
+db.exec(`CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, day TEXT NOT NULL, status TEXT NOT NULL);`)
 
 const exec = promisify(execFile)
 const env = { HOME: process.env.HOME, PATH: process.env.PATH, CODEX_HOME: process.env.CODEX_HOME }
@@ -26,20 +25,21 @@ const login = Effect.tryPromise(async () => {
 
 const discover = Effect.fn("Factory.discover")(function* (principal: string) {
   const params = new URLSearchParams({ owner: principal })
-  const cursor = db.prepare("SELECT cursor FROM scan WHERE page=1").get()?.cursor
-  if (typeof cursor === "string" && cursor) params.set("after", cursor)
-  const data = yield* Effect.tryPromise(() => readPage("tasks", params))
-  const page = yield* Schema.decodeUnknownEffect(queue)(data)
-  const jobs = page.tasks.flatMap(({ message }) => {
-    const job = admit(message, principal)
-    return job && !db.prepare("SELECT id FROM runs WHERE id=?").get(job.id) ? [job] : []
-  })
-  // Stay on this page until the eligible backlog is drained.
-  const next = page.tasks.length === 25 && jobs.length === 0 ? page.cursor : null
-  db.prepare("INSERT OR REPLACE INTO scan VALUES(1,?)").run(
-    next && /^[0-9]{1,20}$/u.test(next) ? next : "",
-  )
-  return jobs.slice(0, 2)
+  // A burst may collapse into one update. Drain up to the daily cap from that wake.
+  const batch = new Map<string, { id: string; text: string }>()
+  for (let pageNumber = 0; pageNumber < 8; pageNumber++) {
+    const data = yield* Effect.tryPromise(() => readPage("tasks", params))
+    const page = yield* Schema.decodeUnknownEffect(queue)(data)
+    const jobs = page.tasks.flatMap(({ message }) => {
+      const job = admit(message, principal)
+      return job && !db.prepare("SELECT id FROM runs WHERE id=?").get(job.id) ? [job] : []
+    })
+    for (const job of jobs) batch.set(job.id, job)
+    if (batch.size >= 8 || page.tasks.length < 25 || !page.cursor || !/^[0-9]{1,20}$/u.test(page.cursor))
+      break
+    params.set("after", page.cursor)
+  }
+  return Array.from(batch.values()).slice(0, 8)
 })
 
 function reserve(id: string) {
@@ -123,10 +123,10 @@ const main = Effect.gen(function* () {
   yield* login
   yield* Effect.forEach(jobs, review, { concurrency: 2, discard: true })
 })
-await listen(async (trigger) => {
+await listen(async () => {
   const outcome = await Effect.runPromiseExit(main)
   writeFileSync(
     "status.json",
-    JSON.stringify({ checked: new Date().toISOString(), trigger, scan: outcome._tag }),
+    JSON.stringify({ checked: new Date().toISOString(), trigger: "mcp", scan: outcome._tag }),
   )
 })

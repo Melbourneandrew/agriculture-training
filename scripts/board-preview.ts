@@ -44,15 +44,6 @@ const preview = Effect.gen(function* () {
   }
 })
 export default {
-  async scheduled(controller: ScheduledController) {
-    const state = await Effect.runPromise(preview)
-    console.log(
-      JSON.stringify({
-        board: state.board,
-        ...recommend(index, controller.scheduledTime, state.references, state.ready),
-      }),
-    )
-  },
   async fetch(request: Request) {
     if (request.method !== "GET" || new URL(request.url).pathname !== "/preview")
       return new Response(null, { status: 404 })

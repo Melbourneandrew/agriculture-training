@@ -2,7 +2,7 @@
   "name": "agriculture-training-intake-preview",
   "main": "../scripts/board-preview.ts",
   "rules": [{"type":"Text","globs":["**/*.md"],"fallthrough":true}],
-  "triggers": {"crons":["0 8 * * *"]},
+  "triggers": {"crons":[]},
   "observability": {"enabled":true},
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
