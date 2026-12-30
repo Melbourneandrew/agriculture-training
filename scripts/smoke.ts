@@ -231,6 +231,37 @@ async function run(first: Client, second: Client) {
   const [left, right] = await Promise.all([inspectHistory(first, 0), inspectHistory(second, 1)])
   assert.deepEqual(left, right, "Published events differ by seat")
   await replay(root, [first, second])
+  await branches(root, a, first)
+}
+
+async function branches(root: string, token: string, source: Client) {
+  const log = await admin(root + "/log")
+  await denied("/worlds/import", token, { log })
+  await denied(root + "/fork", token, {})
+  await admin(root + "/fork", { cursor: { tick: 2, seat: 0, index: 0 } }, 400)
+  await admin("/worlds/import", { log, cursor: { tick: 0, seat: 0 } }, 400)
+  const imported = created.parse(await admin("/worlds/import", { log }, 201))
+  const branch = "/worlds/" + imported.id
+  await denied(branch + "/mcp", token, { jsonrpc: "2.0", id: 1, method: "tools/list" })
+  assert.deepEqual(await admin(branch + "/log"), log)
+  const child = new Client({ name: "resumed", version: "1" })
+  try {
+    await connect(child, branch, imported.tokens[0])
+    await inspectHistory(child, 0)
+    await read(child, 0, 2)
+    await call(child, "submit_plan", { tick: 2, actions: [loan, loan] })
+    await step(branch, 2)
+    const cut = created.parse(
+      await admin(branch + "/fork", { cursor: { tick: 2, seat: 0, index: 0 } }, 201),
+    )
+    const shortened = journal.parse(await admin("/worlds/" + cut.id + "/log"))
+    assert.equal(shortened.tick, 3)
+    assert.deepEqual(shortened.steps[2], [{ seat: 0, tick: 2, actions: [loan] }])
+    await read(source, 0, 2)
+    assert.deepEqual(await admin(root + "/log"), log)
+  } finally {
+    await child.close()
+  }
 }
 
 async function scenarioSmoke() {

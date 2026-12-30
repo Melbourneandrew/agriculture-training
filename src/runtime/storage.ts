@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers"
+import { reconstruct } from "./restore.ts"
 import { Effect, Result } from "effect"
 import {
   advance,
@@ -128,15 +129,37 @@ export class WorldStore extends DurableObject<Env> {
       const result = Effect.runSync(Effect.result(createWorld(manifest)))
       if (Result.isFailure(result)) return reject(-1, "Invalid starting conditions")
       const world = result.success
-      this.#db.exec(
-        "INSERT INTO district VALUES (1, ?, ?, ?, ?)",
-        world.tick,
-        seed,
-        keys.length,
-        JSON.stringify(world),
-      )
-      keys.forEach((key, seat) => this.#db.exec("INSERT INTO credentials VALUES (?, ?)", seat, key))
+      this.#saveWorld(world, keys)
       this.#append(world)
+      return { ok: true, tick: world.tick, participants: keys.length }
+    })
+  }
+
+  #saveWorld(world: World, keys: string[]) {
+    this.#db.exec(
+      "INSERT INTO district VALUES (1, ?, ?, ?, ?)",
+      world.tick,
+      world.initial.seed,
+      keys.length,
+      JSON.stringify(world),
+    )
+    keys.forEach((key, seat) => this.#db.exec("INSERT INTO credentials VALUES (?, ?)", seat, key))
+  }
+
+  restore(log: unknown, cursor: unknown, keys: string[]): Reply<{ participants: number }> {
+    const rebuilt = reconstruct(log, cursor)
+    if (!rebuilt) return reject(-1, "Invalid or unsupported replay")
+    const { world, steps, frames } = rebuilt
+    if (!validSeats(keys) || keys.length !== world.firms.length) return reject(-1, "Seat count mismatch")
+    return this.ctx.storage.transactionSync(() => {
+      if (this.#header()) return reject(-1, "District already exists")
+      this.#saveWorld(world, keys)
+      for (const batch of steps) {
+        for (const plan of batch) {
+          this.#db.exec("INSERT INTO plans VALUES (?,?,?)", plan.tick, plan.seat, canonical(plan))
+        }
+      }
+      frames.forEach((events, tick) => this.#db.exec("INSERT INTO frames VALUES (?, ?)", tick, events))
       return { ok: true, tick: world.tick, participants: keys.length }
     })
   }

@@ -88,6 +88,20 @@ import { replay } from "./src/engine.ts"
 const state = Effect.runSync(replay(log))
 ```
 
+### Resume in a new environment
+
+Both routes require the admin bearer and return HTTP 201 with `{ id, tick, tokens }`. Store the new seat tokens privately. Every request creates a new district, including repeated requests. The original district and its pending submissions remain untouched.
+
+| Request | Body | Result |
+| --- | --- | --- |
+| POST `/worlds/import` | `{ "log": <parsed log> }` | Rebuild the exported boundary, all committed inputs and seat-filtered event history. |
+| POST `/worlds/<id>/fork` | `{ "cursor": { "tick": 12 } }` | Rebuild the source after 12 commits. Plans for tick 12 may now be submitted. |
+| POST `/worlds/<id>/fork` | `{ "cursor": { "tick": 12, "seat": 2, "index": 0 } }` | Keep actions through seat 2’s first action at tick 12 in dispatch order. Finish all tick phases and resume at 13. |
+
+Both routes accept either cursor. Omit it to use the latest committed boundary in the log or send `{}` to fork the current committed world. An action cursor cuts inputs. Markets clear again with the retained orders, so even earlier orders may settle differently. An empty plan has no action cursor. Submitted plans awaiting a step are excluded. The destination runs the original rules and regenerates the snapshot and receipts. Imported data is operator-supplied scenario material and does not attest to the source of the actions.
+
+The bounded Worker paths accept an import body up to 1 MiB and a source of at most 1,024 ticks, or the corresponding committed prefix on a direct fork. Restored history is limited to 8 MiB of encoded event arrays. For larger runs export and replay locally. Keep every export and private credential out of participant context.
+
 **Compatibility.** Earlier worlds are read-only under 0.6.0. History and privileged log export remain available. To continue or exactly replay them, use `e4318c6` for 0.5.0, `f1e3cd7` for 0.4.0, `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
 
 ## Order within a boundary
