@@ -15,6 +15,12 @@ The control endpoint checks a random bearer secret on every request. Treat the p
 
 Build from the repository root with `factory/cloud/build.sh`, then deploy with `node_modules/.bin/wrangler deploy --config factory/cloud/wrangler.jsonc`. Existing secrets persist on redeploy. Fresh installations need CONTROL and BOARD_OWNER in a private Wrangler secrets file. The Mac helper reads those keys from cloud.json and the HTTPS Worker origin from origin in the operator directory. Never run the Mac and cloud executors simultaneously. The remote service incurs Cloudflare usage while waiting for events and during container runs.
 
+### Reviewed study queue
+
+The hosted [campaign](../scripts/campaign.ts) pairs ten agriculture modules with ten different investigations. A task ID such as `study-weather-3` identifies a candidate diff. Read the private draft with `factory/cloud.sh report study-weather-3`. Preserve traceable evidence in research/ and apply only independently checked changes on a review branch. The container receives the selected TypeScript source, a fixed context and the task. It cannot push code or merge.
+
+A full batch occupies up to ten parallel CLI slots in one standard-1 container. Each completed full batch reconnects to the MCP feed to pick up remaining work. The next batch waits for the previous one to end. Trusted Board tasks come first. The compiled backlog fills spare slots. No chat message can add a campaign item. Each ID is reserved once, with a total cap of 100 starts per UTC day across both sources. The cap counts attempts even if the model times out. A whole batch of empty results pauses the listener for inspection. This is finite work. Add reviewed questions with fresh IDs to replenish it after completion. Subscription throttling and container capacity may reduce throughput.
+
 ## Manual preview
 
 From the repository root with Node 24+ and `npm ci`:

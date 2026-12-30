@@ -1,3 +1,4 @@
+import { campaign, slots } from "./campaign.ts"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
@@ -50,10 +51,22 @@ async function eligible(s: DurableObjectStorage, owner: string) {
       const job = admit(row.message, owner)
       if (job && !(await s.get("job:" + job.id))) found.set(job.id, job)
     }
-    if (found.size >= 2 || data.tasks.length < 25 || !data.cursor) break
+    if (found.size >= slots || data.tasks.length < 25 || !data.cursor) break
     params.set("after", data.cursor)
   }
-  return Array.from(found.values()).slice(0, 2)
+  return fill(s, found)
+}
+async function fill(s: DurableObjectStorage, found: Map<string, { id: string; text: string }>) {
+  const jobs: { id: string; text: string; module?: string }[] = Array.from(found.values()).slice(
+    0,
+    slots,
+  )
+  const seen = await s.list({ prefix: "job:study-", limit: campaign.length })
+  for (const topic of campaign) {
+    if (jobs.length === slots) break
+    if (!seen.has("job:" + topic.id)) jobs.push(topic)
+  }
+  return jobs
 }
 export async function pump(s: DurableObjectStorage, owner: string, probe: boolean) {
   const previous = probe ? "" : ((await s.get<string>("cursor")) ?? "")
@@ -74,9 +87,9 @@ export async function pump(s: DurableObjectStorage, owner: string, probe: boolea
   if (probe) return []
   const day = new Date().toISOString().slice(0, 10)
   const count = (await s.get<number>("quota:" + day)) ?? 0
-  const batch = jobs.slice(0, Math.max(0, 8 - count))
+  const batch = jobs.slice(0, Math.max(0, campaign.length - count))
   const writes: Record<string, string | number> = { ["quota:" + day]: count + batch.length }
-  if (batch.length < 2) writes.cursor = current.cursor
+  writes.cursor = batch.length === slots ? "" : current.cursor
   for (const job of batch) writes["job:" + job.id] = "started"
   await s.put(writes)
   return batch

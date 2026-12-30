@@ -38,13 +38,15 @@ case "${1:-status}" in
    echo "Starting Cloudflare Codex. Keep this terminal open while you sign in."
    code=$(call device | jq -er .code)
    printf 'Open https://auth.openai.com/codex/device and enter %s\n' "$code"
-   for ((i=0;i<175;i++)); do
+   for ((i=0;i<170;i++)); do
      sleep 5
-     if call finish | jq -e '.signedIn' >/dev/null; then activate; exit; fi
+     response=$(call finish) || continue
+     if jq -e '.signedIn' <<<"$response" >/dev/null; then activate; exit; fi
+     if jq -e '.state=="expired" or .state=="idle"' <<<"$response" >/dev/null; then break; fi
    done
    echo 'Device sign-in timed out.' >&2; exit 1 ;;
  start) call status | jq -e '.signedIn' >/dev/null && activate ;;
  status|health|probe|pause) call "$1" | jq ;;
- report) [[ "${2:-}" =~ ^[0-9]+$ ]] && call "report/$2" | jq -er '.report' ;;
+ report) [[ "${2:-}" =~ ^[a-z0-9-]{1,48}$ ]] && call "report/$2" | jq -er '.report' ;;
  *) echo 'Use login, status, report ID, pause, start, probe or health.' >&2; exit 2 ;;
 esac
