@@ -1,0 +1,198 @@
+.map {
+  min-height: 365px;
+  aspect-ratio: 2.04;
+  width: 100%;
+  align-self: stretch;
+  height: 100%;
+  isolation: isolate;
+  position: relative;
+  user-select: none;
+}
+.viewport,
+.terrain,
+.terrain > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.terrain {
+  background: url(/valley.webp) center / 100% 100%;
+  touch-action: pinch-zoom;
+  cursor: grab;
+}
+.terrain:active {
+  cursor: grabbing;
+}
+.terrain.hidden > * {
+  display: none;
+}
+.viewport {
+  background: #101911;
+  overflow: hidden;
+}
+.viewport::after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #06110c99, transparent 32%, transparent 74%, #060d0c80);
+}
+.terrain polygon {
+  stroke: #f4ffb9;
+  stroke-opacity: 0.9;
+  fill: #adde41;
+  fill-opacity: 0.05;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+.terrain polygon:hover {
+  fill-opacity: 0.33;
+  stroke: white;
+  stroke-width: 2;
+}
+.pin,
+.maphead button,
+.maphead strong,
+.zoom {
+  box-shadow: 0 2px 10px #0003;
+  border: 1px solid #ffffff40;
+  background: #111914e8;
+  color: white;
+  backdrop-filter: blur(10px);
+  border-radius: 9px;
+}
+.pin {
+  position: absolute;
+  padding: 8px 12px;
+  transform: translate(-50%, -50%) scale(var(--inverse));
+  font-size: 13px;
+  white-space: nowrap;
+  border-radius: 20px;
+}
+.pin:hover,
+.maphead button:hover,
+.zoom button:hover {
+  background: #323f33;
+}
+.pin em,
+.dot::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 8px #bdff6655;
+}
+.maphead {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  gap: 8px;
+  pointer-events: none;
+}
+.maphead strong {
+  margin-right: auto;
+  gap: 9px;
+  padding: 10px 13px;
+  font-weight: 540;
+}
+.maphead button {
+  pointer-events: auto;
+  width: 38px;
+  height: 38px;
+}
+.maphead button[aria-pressed="true"] {
+  color: var(--lime);
+}
+.zoom {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  overflow: hidden;
+}
+.zoom button {
+  color: white;
+  border-radius: 0;
+  width: 36px;
+  height: 36px;
+}
+.zoom button + button {
+  border-top: 1px solid #ffffff30;
+}
+.compass {
+  display: grid;
+  justify-items: center;
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  font:
+    13px Plex,
+    monospace;
+  text-shadow: 0 1px 4px black;
+  gap: 4px;
+}
+.map.expanded {
+  position: fixed;
+  inset: 0;
+  background: #0c110f;
+  z-index: 5;
+  aspect-ratio: auto;
+  border-radius: 0;
+  min-height: 0;
+}
+.expanded .viewport {
+  width: min(100vw, 200vh);
+  height: min(100vh, 50vw);
+  margin: auto;
+}
+body:has(.expanded) {
+  overflow: hidden;
+}
+@media (max-width: 960px) {
+  .map:not(.expanded) {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1.8;
+  }
+}
+@media (max-width: 580px) {
+  .map:not(.expanded) {
+    aspect-ratio: 1.25;
+  }
+  .pin {
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 11px;
+  }
+  .maphead {
+    top: 9px;
+    left: 9px;
+    right: 9px;
+    gap: 5px;
+  }
+  .maphead strong {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .maphead button,
+  .zoom button {
+    width: 30px;
+    height: 30px;
+  }
+  .zoom {
+    right: 8px;
+    bottom: 8px;
+  }
+  .compass {
+    left: 11px;
+    bottom: 9px;
+  }
+  .expanded .viewport {
+    height: 72vh;
+  }
+}

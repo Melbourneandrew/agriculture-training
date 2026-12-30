@@ -24,7 +24,8 @@ node_modules/.bin/wrangler dev --local --config site/wrangler.jsonc
    [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
    once. Verify the hostname is free in the intended zone first. From a
    trusted build, the bootstrap command is
-   `node_modules/.bin/wrangler deploy --config site/wrangler.jsonc`.
+   `node_modules/.bin/wrangler deploy --config site/wrangler.jsonc --domain agriculture-training.melbourneandrew.com`.
+   Keep routes out of the regular release so it never needs DNS privileges.
    This command publishes immediately.
 2. Protect `main` with required reviews and successful engine, studies and
    console checks. Restrict the GitHub environment `console-production` to
@@ -45,17 +46,17 @@ dependencies with lifecycle scripts disabled. The publish step alone gets
 the token. A stale revision skips publication if main has advanced.
 To roll back, revert the change on main through a reviewed PR.
 
-## Alternative with Cloudflare Git integration
+## Operator notes
 
-Choose one publisher. Leave the GitHub variable unset when using
-[Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/).
-Under the existing Worker's Settings → Builds, connect only the intended
-repository via the Cloudflare GitHub App. Use `site` as root so the Worker
-name matches, Node 24, production branch `main` and disable nonproduction
-branch builds. Require CI before merging because this path runs separately.
+The production environment accepts main only. Rotate its 90-day token before expiry
+in the Worker settings and GitHub environment. Select Individual Workers Editor
+on agriculture-training only and remove the zone from the token scope.
 
-- Build command — `cd .. && npm ci && npm run build:console && test -s dist/console/index.html`
-- Deploy command — `cd .. && node_modules/.bin/wrangler deploy --config site/wrangler.jsonc`
-
-Use a dedicated Cloudflare build token. No personal OAuth file or GitHub
-deployment secret needs to be transferred.
+The console starts paused after 24 scripted ticks. Each action advances six
+simulated hours. Browser storage retains the run on this device. A journal
+rewind replaces the current timeline. Export first to keep both branches.
+The local sandbox contains all seats of imported logs and has no authentication
+boundary. Never share an operator log with a participant in a live experiment.
+The generated aerial image illustrates the example plots. It is not a surveyed map.
+Inter and IBM Plex Mono are distributed under OFL terms and Lucide icons under
+the licenses bundled in the public directory.
