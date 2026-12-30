@@ -1,16 +1,16 @@
 {
   "counts": {
     "studies": 19,
-    "mentions": 474,
-    "distinct_cited_urls": 375,
-    "cited_resources": 366,
-    "host_families": 125,
+    "mentions": 480,
+    "distinct_cited_urls": 379,
+    "cited_resources": 370,
+    "host_families": 126,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 732,
-    "combined_resources": 723
+    "combined_distinct_urls": 736,
+    "combined_resources": 727
   },
   "citations": [
     {
@@ -1319,12 +1319,38 @@
           "context": ""
         },
         {
+          "file": "research/factory.md",
+          "line": 81,
+          "heading": "Cloud execution and recovery",
+          "anchor": "cloud-execution-and-recovery",
+          "label": "Durable Object alarm",
+          "url": "https://developers.cloudflare.com/durable-objects/api/alarms/",
+          "context": ""
+        },
+        {
           "file": "research/synthesis.md",
           "line": 95,
           "heading": "7. A research environment with no mandatory experiment",
           "anchor": "7-a-research-environment-with-no-mandatory-experiment",
           "label": "alarm retries",
           "url": "https://developers.cloudflare.com/durable-objects/api/alarms/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Cloudflare container",
+      "url": "https://developers.cloudflare.com/containers/",
+      "family": "developers.cloudflare.com",
+      "resource_key": "https://developers.cloudflare.com/containers/",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 81,
+          "heading": "Cloud execution and recovery",
+          "anchor": "cloud-execution-and-recovery",
+          "label": "Cloudflare container",
+          "url": "https://developers.cloudflare.com/containers/",
           "context": ""
         }
       ]
@@ -1461,6 +1487,40 @@
       ]
     },
     {
+      "title": "idle resource costs",
+      "url": "https://developers.cloudflare.com/containers/platform/pricing/",
+      "family": "developers.cloudflare.com",
+      "resource_key": "https://developers.cloudflare.com/containers/platform/pricing/",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 81,
+          "heading": "Cloud execution and recovery",
+          "anchor": "cloud-execution-and-recovery",
+          "label": "idle resource costs",
+          "url": "https://developers.cloudflare.com/containers/platform/pricing/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "migration",
+      "url": "https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/",
+      "family": "developers.cloudflare.com",
+      "resource_key": "https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 81,
+          "heading": "Cloud execution and recovery",
+          "anchor": "cloud-execution-and-recovery",
+          "label": "migration",
+          "url": "https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Sandbox containers",
       "url": "https://developers.cloudflare.com/sandbox/concepts/architecture/",
       "family": "developers.cloudflare.com",
@@ -1521,6 +1581,32 @@
       ]
     },
     {
+      "title": "Codex credentials",
+      "url": "https://developers.openai.com/codex/auth/",
+      "family": "developers.openai.com",
+      "resource_key": "https://developers.openai.com/codex/auth/",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 61,
+          "heading": "Who runs the agent?",
+          "anchor": "who-runs-the-agent",
+          "label": "Device login",
+          "url": "https://developers.openai.com/codex/auth/",
+          "context": ""
+        },
+        {
+          "file": "research/factory.md",
+          "line": 83,
+          "heading": "Cloud execution and recovery",
+          "anchor": "cloud-execution-and-recovery",
+          "label": "Codex credentials",
+          "url": "https://developers.openai.com/codex/auth/",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Codex security controls",
       "url": "https://developers.openai.com/codex/security/",
       "family": "developers.openai.com",
@@ -1533,23 +1619,6 @@
           "anchor": "where-the-trust-boundary-belongs",
           "label": "Codex security controls",
           "url": "https://developers.openai.com/codex/security/",
-          "context": ""
-        }
-      ]
-    },
-    {
-      "title": "Device login",
-      "url": "https://developers.openai.com/codex/auth/",
-      "family": "developers.openai.com",
-      "resource_key": "https://developers.openai.com/codex/auth/",
-      "occurrences": [
-        {
-          "file": "research/factory.md",
-          "line": 61,
-          "heading": "Who runs the agent?",
-          "anchor": "who-runs-the-agent",
-          "label": "Device login",
-          "url": "https://developers.openai.com/codex/auth/",
           "context": ""
         }
       ]
@@ -4603,6 +4672,23 @@
           "label": "NeurIPS benchmark",
           "url": "https://papers.neurips.cc/paper_files/paper/2022/hash/4a22ceafe2dd6e0d32df1f7c0a69ab68-Abstract-Datasets_and_Benchmarks.html",
           "context": "CyclesGym"
+        }
+      ]
+    },
+    {
+      "title": "Effective Swarm Riding for Engineers",
+      "url": "https://www.paradigm.xyz/writing/swarms",
+      "family": "paradigm.xyz",
+      "resource_key": "https://www.paradigm.xyz/writing/swarms",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 79,
+          "heading": "Cloud execution and recovery",
+          "anchor": "cloud-execution-and-recovery",
+          "label": "Effective Swarm Riding for Engineers",
+          "url": "https://www.paradigm.xyz/writing/swarms",
+          "context": ""
         }
       ]
     },

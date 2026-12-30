@@ -2,7 +2,20 @@
 
 The factory improves the simulation from outside the game. It has no privileged player, reward function or role in tick execution. An experiment can show that a change makes a decision more realistic. That alone cannot demonstrate lower food costs.
 
-## What runs today
+## Cloudflare Codex runner
+
+Run `factory/cloud.sh login` in a private Terminal on the configured operator Mac. The CLI in the Cloudflare container requests a fresh device code. Enter it at [OpenAI device sign-in](https://auth.openai.com/codex/device). Leave Terminal open until it confirms activation. This uses a separate ChatGPT session and shares subscription limits. The operator command imports up to 500 local task IDs to suppress duplicates, unloads the local LaunchAgent, then starts the cloud listener. Avoid creating tasks during cutover. If interrupted after login, check status before running `factory/cloud.sh start`.
+
+- `factory/cloud.sh status` shows activation, last MCP update and recent task IDs. Signed in means a credential exists. Confirm inference with a completed memo.
+- `factory/cloud.sh report 534` reads a cloud memo. Previously completed local reports remain on the Mac.
+- `factory/cloud.sh probe` checks the Board feed and MCP admission path without starting Codex.
+- `factory/cloud.sh pause` stops the listener between runs. Revoke the separate login in ChatGPT when retiring the service. Pause retains stored session data and reports.
+
+The control endpoint checks a random bearer secret on every request. Treat the private operator directory under `~/Library/Application Support/agriculture.training/` as sensitive. Never put its contents in Git or share the device code. The Worker holds the operator secret and owner ID as Cloudflare secrets. The single Durable Object stores the refreshable login, private memos, task reservations, daily counts and cursor. Anyone able to change this Worker can potentially access the session. Deploy only reviewed revisions from the trusted operator account. No checkout or source credentials enter the container.
+
+Build from the repository root with `factory/cloud/build.sh`, then deploy with `node_modules/.bin/wrangler deploy --config factory/cloud/wrangler.jsonc`. Existing secrets persist on redeploy. Fresh installations need CONTROL and BOARD_OWNER in a private Wrangler secrets file. The Mac helper reads those keys from cloud.json and the HTTPS Worker origin from origin in the operator directory. Never run the Mac and cloud executors simultaneously. The remote service incurs Cloudflare usage while waiting for events and during container runs.
+
+## Manual preview
 
 From the repository root with Node 24+ and `npm ci`:
 
@@ -16,7 +29,7 @@ curl -fsS http://127.0.0.1:8987/preview
 
 The [read-only Worker](../scripts/board-preview.ts) reads up to 25 messages and 25 ready tasks from the public agriculture-training channel. Each request has a five-second timeout and a 256 KiB, 256-chunk limit. On Tuesday, Thursday and Saturday it prefers ready task IDs, then exact topic references such as `factory notice-of-loss`. A task contributes only its numeric ID. Monday is a coverage review. Other slots rotate through indexed topics. If one feed fails, the other still works. If both fail the preview returns 502 and no recommendation runs automatically. The preview is manual. No model, claim or write credential is configured. Redeploy to refresh the bundled index.
 
-## Private Codex listener on macOS
+## Alternate private listener on macOS
 
 Create a ready, unassigned native task in `agriculture-training` from the configured Cloudflare account or its `codex` profile. Use an original top-level task of at most 8,192 characters. A normal post, reply, edited task or matching display name cannot start a run. Every eligible task is treated as a research question. The runner never changes Board state.
 

@@ -6,11 +6,11 @@ generated: {by: "process:codex"}
 ---
 # Research source register
 
-Across **19 studies**, 474 external references point to 375 distinct URLs and **366 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **723 resources** (732 distinct URLs).
+Across **19 studies**, 480 external references point to 379 distinct URLs and **370 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **727 resources** (736 distinct URLs).
 
 A resource can be a dataset, manual, paper, preprint, product page, policy or code repository. The totals measure links. They establish neither peer review nor independent replications. Pages of one linked document share an entry, as do arXiv PDF and abstract links to the same identifier. Dataset selectors and other distinct URLs remain separate, even when two hosts describe the same work.
 
-The 125 host families group related domains for navigation. Link labels describe how the studies cite a resource. Study links open the first citing section and × indicates multiple mentions in that file. The [machine-readable register](../data/sources.json) keeps every original destination, label, section and starting line of the citing block.
+The 126 host families group related domains for navigation. Link labels describe how the studies cite a resource. Study links open the first citing section and × indicates multiple mentions in that file. The [machine-readable register](../data/sources.json) keeps every original destination, label, section and starting line of the citing block.
 
 [Fresno County, California](https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/California/cp06019.pdf) is cited in the studies and appears on [atlas page 31](../output/pdf/03-county-atlas.pdf#page=31).
 
@@ -87,16 +87,19 @@ The 125 host families group related domains for navigation. Link labels describe
 | developer.deere.com | [Deere Operations Center, Field Operations](https://developer.deere.com/dev-docs/field-operations) | [Harvest Instruments](harvest-instruments.md#2-moving-records-from-field-to-office) · [Telemetry](telemetry.md#decisions-instruments-and-software) |
 | developer.deere.com | [Deere work plans](https://developer.deere.com/dev-docs/work-plans) | [Business Software](business-software.md#field-work-people-assets-and-utilities) |
 | developer.deere.com | [Deere’s authorization model](https://developer.deere.com/dev-docs/notifications) | [Telemetry](telemetry.md#interoperability-without-building-a-universal-device-driver) |
-| developers.cloudflare.com | [Alarms can execute more than once](https://developers.cloudflare.com/durable-objects/api/alarms/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [05 Network](designs/05-network.md#9-a-feasible-acreworld-implementation) · [Factory](factory.md#operating-policy-to-test) · [Synthesis](synthesis.md#7-a-research-environment-with-no-mandatory-experiment) |
+| developers.cloudflare.com | [Alarms can execute more than once](https://developers.cloudflare.com/durable-objects/api/alarms/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [05 Network](designs/05-network.md#9-a-feasible-acreworld-implementation) · [Factory](factory.md#operating-policy-to-test) ×2 · [Synthesis](synthesis.md#7-a-research-environment-with-no-mandatory-experiment) |
+| developers.cloudflare.com | [Cloudflare container](https://developers.cloudflare.com/containers/) | [Factory](factory.md#cloud-execution-and-recovery) |
 | developers.cloudflare.com | [Cloudflare documents the storage boundary](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [03 Spatial](designs/03-spatial.md#8-operating-the-exchange-in-a-persistent-world) · [05 Network](designs/05-network.md#9-a-feasible-acreworld-implementation) · [Synthesis](synthesis.md#7-a-research-environment-with-no-mandatory-experiment) |
 | developers.cloudflare.com | [Cloudflare's Durable Object limits](https://developers.cloudflare.com/durable-objects/platform/limits/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [02 Enterprise](designs/02-enterprise.md#10-execution-on-effect-typescript-workers-and-mcp) · [04 Finance](designs/04-finance.md#8-implementation-boundary) · [05 Network](designs/05-network.md#9-a-feasible-acreworld-implementation) |
 | developers.cloudflare.com | [Cloudflare's storage guidance](https://developers.cloudflare.com/workers/platform/storage-options/) | [02 Enterprise](designs/02-enterprise.md#10-execution-on-effect-typescript-workers-and-mcp) · [04 Finance](designs/04-finance.md#8-implementation-boundary) |
 | developers.cloudflare.com | [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) | [Factory](factory.md#operating-policy-to-test) |
+| developers.cloudflare.com | [idle resource costs](https://developers.cloudflare.com/containers/platform/pricing/) | [Factory](factory.md#cloud-execution-and-recovery) |
+| developers.cloudflare.com | [migration](https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/) | [Factory](factory.md#cloud-execution-and-recovery) |
 | developers.cloudflare.com | [Sandbox containers](https://developers.cloudflare.com/sandbox/concepts/architecture/) | [Factory](factory.md#who-runs-the-agent) |
 | developers.cloudflare.com | [Worker isolates have a 128 MB memory limit](https://developers.cloudflare.com/workers/platform/limits/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [02 Enterprise](designs/02-enterprise.md#10-execution-on-effect-typescript-workers-and-mcp) |
 | developers.google.com | [NASS Cropland Data Layer](https://developers.google.com/earth-engine/datasets/catalog/USDA_NASS_CDL) | [Telemetry](telemetry.md#building-a-replayable-data-library) |
+| developers.openai.com | [Codex credentials](https://developers.openai.com/codex/auth/) | [Factory](factory.md#who-runs-the-agent) ×2 |
 | developers.openai.com | [Codex security controls](https://developers.openai.com/codex/security/) | [Factory](factory.md#where-the-trust-boundary-belongs) |
-| developers.openai.com | [Device login](https://developers.openai.com/codex/auth/) | [Factory](factory.md#who-runs-the-agent) |
 | developers.openai.com | [OpenAI’s automation guidance](https://developers.openai.com/codex/noninteractive/) | [Factory](factory.md#who-runs-the-agent) ×2 |
 | dises-pychamp.readthedocs.io | [PyCHAMP](https://dises-pychamp.readthedocs.io/en/latest/general_intro.html) | [Models](models.md#what-remains-open) |
 | docs.frappe.io | [ERPNext asset movement](https://docs.frappe.io/erpnext/asset-movement) | [Business Software](business-software.md#field-work-people-assets-and-utilities) |
@@ -258,6 +261,7 @@ The 125 host families group related domains for navigation. Link labels describe
 | openreview.net | [CyclesGym · results, Table 1](https://openreview.net/pdf?id=Zx5qJzNesn0#page=7) | [Models](models.md#nutrients-active-observation-and-long-memory) |
 | osqp.org | [OSQP description of primal and dual residuals](https://osqp.org/docs/solver/) | [03 Spatial](designs/03-spatial.md#8-operating-the-exchange-in-a-persistent-world) |
 | papers.neurips.cc | [CyclesGym · NeurIPS benchmark](https://papers.neurips.cc/paper_files/paper/2022/hash/4a22ceafe2dd6e0d32df1f7c0a69ab68-Abstract-Datasets_and_Benchmarks.html) | [Models](models.md#nutrients-active-observation-and-long-memory) |
+| paradigm.xyz | [Effective Swarm Riding for Engineers](https://www.paradigm.xyz/writing/swarms) | [Factory](factory.md#cloud-execution-and-recovery) |
 | pcse.readthedocs.io | [PCSE](https://pcse.readthedocs.io/en/latest/) | [01 Process](designs/01-process.md#convert-transpiration-to-output) · [Models](models.md#choosing-independent-reference-models) |
 | pettingzoo.farama.org | [simultaneous-action interface](https://pettingzoo.farama.org/api/parallel/) | [Models](models.md#a-league-that-can-disprove-its-own-claims) |
 | pmc.ncbi.nlm.nih.gov | [Hudgens and Halloran](https://pmc.ncbi.nlm.nih.gov/articles/PMC2600548/) | [Validation](validation.md#liquidity-storage-and-price-spillovers) |
