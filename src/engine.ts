@@ -13,7 +13,13 @@ export {
 export { publicCatalog } from "./domain/reference.ts"
 export { rulesVersion, scenarioSchema, type Scenario, type Action, type Plan } from "./domain/catalog.ts"
 export type { World } from "./domain/world.ts"
-export { replay } from "./domain/replay.ts"
+export {
+  replay,
+  resume,
+  resumeCursorSchema,
+  type ReplayLog,
+  type ReplayCursor,
+} from "./domain/replay.ts"
 export { pages } from "./domain/office/screens.ts"
 export {
   officeScreen,

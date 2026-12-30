@@ -90,9 +90,13 @@ const admit = Effect.fn("World.admit")(function* (w: World, inputs: readonly Pla
     seen.add(p.seat)
     plans.push(p)
   }
-  const priority = (p: Plan) => draw(w, "priority/" + String(p.seat))
-  return plans.sort((a, b) => priority(a) - priority(b) || a.seat - b.seat)
+  return dispatchOrder(w, plans)
 })
+
+export function dispatchOrder(w: World, plans: readonly Plan[]) {
+  const priority = (p: Plan) => draw(w, "priority/" + String(p.seat))
+  return [...plans].sort((a, b) => priority(a) - priority(b) || a.seat - b.seat)
+}
 
 /** No network, wall clock, policies, score, terminal state or mutations of prior snapshots. */
 export const advance = transition<World, readonly Plan[], Plan[], RuleError>({
