@@ -92,6 +92,9 @@ export class Research extends DurableObject<Env> {
       if (!(await s.get(key))) await s.put(key, "local")
       return { imported: true }
     }
+    return this.withLock(path)
+  }
+  private async withLock(path: string) {
     this.busy = true
     try {
       return await this.command(path)
