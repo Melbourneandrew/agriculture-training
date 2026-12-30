@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=./world.schema.json
+# An unannounced two-tick storm and a possible later heatwave.
+version: 1
+ruleset: acreworld/0.6.0
+seed: 82
+setup:
+  climate:
+    seed: 17
+    rainBps: 0
+    heatBps: 0
+    roadDelayBps: 0
+    outageBps: 0
+    episodes:
+      - {type: storm, startTick: 1, durationTicks: 2}
+      - {type: heatwave, startTick: 5, latestStartTick: 8, durationTicks: 4, chanceBps: 7000}
+  water: {initial: 0, capacity: 15, catchment: 2}
+  sites: [{id: farm}, {id: town}]
+  routes:
+    - {from: farm, to: town, transitTicks: 2, capacity: 20, baseCents: 50, unitCents: 3}
+  firms:
+    - cashCents: 30000
+      depots:
+        - site: farm
+          stock: [{good: grain, quantity: 10}]
+          assets: [{asset: field, count: 1}, {asset: truck, count: 1}]

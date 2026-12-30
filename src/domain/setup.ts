@@ -18,7 +18,17 @@ const range = (min: number, max: number) =>
   Schema.Int.check(Schema.isBetween({ minimum: min, maximum: max }))
 const c = range(0, 100_000_000)
 const risk = Schema.optionalKey(range(0, 10000))
+const episode = Schema.Struct({
+  type: Schema.Literals(["storm", "drySpell", "heatwave"]),
+  startTick: range(0, 1_000_000),
+  latestStartTick: Schema.optionalKey(range(0, 1_000_000)),
+  durationTicks: range(1, 1460),
+  chanceBps: risk,
+})
+export type Episode = typeof episode.Type
 const climate = Schema.Struct({
+  seed: Schema.optionalKey(Schema.Int.check(Schema.isUint32())),
+  episodes: Schema.optionalKey(Schema.Array(episode).check(Schema.isMaxLength(64))),
   startDay: Schema.optionalKey(range(1, 365)),
   startQuarter: Schema.optionalKey(range(0, 3)),
   dryDays: Schema.optionalKey(range(0, 365)),
@@ -180,12 +190,24 @@ function unique(keys: readonly string[], label: string) {
   return undefined
 }
 
+function episodeIssue(episodes: readonly Episode[] = []) {
+  let end = 0
+  for (const e of episodes.toSorted((a, b) => a.startTick - b.startTick)) {
+    const latest = e.latestStartTick ?? e.startTick
+    if (latest < e.startTick) return "Weather onset window is reversed"
+    if (e.startTick < end) return "Possible weather episodes overlap"
+    end = latest + e.durationTicks
+  }
+  return undefined
+}
+
 function problem(s: Setup): string | undefined {
   const ids = s.sites.map((x) => x.id)
   if (ids.includes("constructor")) return "Reserved site name"
   if (s.water.initial > s.water.capacity) return "Initial water exceeds capacity"
   return (
     (s.office && termsIssue(s.office, recipe("cereal").ticks)) ??
+    episodeIssue(s.climate?.episodes) ??
     checkMarkets(s) ??
     checkSites(s, ids) ??
     checkFirms(s, ids)

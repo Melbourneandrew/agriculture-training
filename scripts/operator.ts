@@ -28,8 +28,12 @@ async function post(route: string, body: unknown): Promise<unknown> {
 function definition(path: string) {
   const spec = readWorld(path)
   if (second === undefined) return spec
+  if (second === "--random-weather" && third === undefined) {
+    const climate = { ...spec.setup.climate, seed: randomInt(0x100000000) }
+    return { ...spec, setup: { ...spec.setup, climate } }
+  }
   if (second !== "--random-seed" || third !== undefined)
-    throw new Error("Use a YAML path and optionally --random-seed")
+    throw new Error("Use a YAML path and optionally --random-seed or --random-weather")
   return { ...spec, seed: randomInt(0x100000000) }
 }
 function opening() {

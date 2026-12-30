@@ -6,7 +6,7 @@ generated: {by: "process:codex"}
 ---
 # Research source register
 
-Across **19 studies**, 480 external references point to 379 distinct URLs and **370 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **727 resources** (736 distinct URLs).
+Across **19 studies**, 482 external references point to 379 distinct URLs and **370 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **727 resources** (736 distinct URLs).
 
 A resource can be a dataset, manual, paper, preprint, product page, policy or code repository. The totals measure links. They establish neither peer review nor independent replications. Pages of one linked document share an entry, as do arXiv PDF and abstract links to the same identifier. Dataset selectors and other distinct URLs remain separate, even when two hosts describe the same work.
 
@@ -290,9 +290,9 @@ The 126 host families group related domains for navigation. Link labels describe
 | space-race.durableintel.com | [engineering guide](https://space-race.durableintel.com/SKILL.md) | [Precedent](precedent.md#commands-and-receipts) |
 | space-race.durableintel.com | [Game overview](https://space-race.durableintel.com/) | [Console](interface/console.md#space-race-operator-interface-field-notes) |
 | space-race.durableintel.com | [Live scene](https://space-race.durableintel.com/#/live) | [Console](interface/console.md#space-race-operator-interface-field-notes) |
-| space-race.durableintel.com | [local program specification](https://space-race.durableintel.com/docs/flight-vm) | [Atlas](interface/atlas.md#which-facts-can-be-trusted) · [Precedent](precedent.md#method-of-comparison) |
 | space-race.durableintel.com | [machine-readable schema](https://space-race.durableintel.com/v1/schema) | [Precedent](precedent.md#method-of-comparison) |
-| space-race.durableintel.com | [physics reference](https://space-race.durableintel.com/docs/physics) | [Precedent](precedent.md#method-of-comparison) |
+| space-race.durableintel.com | [onboard program specification](https://space-race.durableintel.com/docs/flight-vm) | [Atlas](interface/atlas.md#which-facts-can-be-trusted) · [Precedent](precedent.md#method-of-comparison) ×2 |
+| space-race.durableintel.com | [physics reference](https://space-race.durableintel.com/docs/physics) | [Precedent](precedent.md#method-of-comparison) ×2 |
 | space-race.durableintel.com | [Protocol, telemetry and streams](https://space-race.durableintel.com/docs/protocol) | [Atlas](interface/atlas.md#which-facts-can-be-trusted) ×2 · [Precedent](precedent.md#method-of-comparison) |
 | space-race.durableintel.com | [Space Race console](https://space-race.durableintel.com/#/console) | [Atlas](interface/atlas.md#how-to-read-this-record) · [Console](interface/console.md#space-race-operator-interface-field-notes) |
 | store.extension.iastate.edu | [the National Corn Handbook on drying shrink](https://store.extension.iastate.edu/Product/nch61-pdf#page=1) | [Harvest Instruments](harvest-instruments.md#the-unit-problem) · [Operations](operations.md#two-lot-level-checks) |

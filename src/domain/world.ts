@@ -4,7 +4,7 @@ import type { Plot } from "./plot-state.ts"
 import type { WaterBudget } from "./hydrology.ts"
 import type { Truck } from "./fleet.ts"
 import type { Machine } from "./equipment.ts"
-import type { Manifest } from "./setup.ts"
+import type { Episode, Manifest } from "./setup.ts"
 import { goods, life, type Asset, type Good, type Recipe, type Site } from "./catalog.ts"
 export interface Lot {
   originJob?: number
@@ -84,6 +84,7 @@ export interface Trade {
   quantity: number
 }
 export interface Climate {
+  episode?: Episode["type"]
   rain: number
   heat: boolean
   outage: boolean

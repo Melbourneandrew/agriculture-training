@@ -19,7 +19,7 @@ okf_version: "0.2"
 * [Which farm decisions can a simulator credibly evaluate?](models.md)
 * [Notice of loss](notice-of-loss.md)
 * [What a farm business actually controls](operations.md)
-* [What to carry forward from Space Race](precedent.md)
+* [What to carry forward from Space Race](precedent.md) including weather and dispatch
 * [Research source register](sources.md)
 * [Acreworld · A clock for agricultural economies](synthesis.md)
 * [What a farm agent can actually know](telemetry.md)
