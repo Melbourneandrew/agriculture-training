@@ -53,3 +53,11 @@ Use one daily clock for exploration. For responsive execution, add a separate sh
 ### Worked example
 
 For the optional economy layer, first specify a simulation without firms or money and preserve its replay. In parallel specify a cash reservation released on cancellation and a delivery paid two ticks later. Each statement gets a separate acceptance example. A comparison can depend on all three. Keep the clock unaware of accounts. Compare the same economic traces with the existing checks and with an optional journal. Reject the abstraction if the neutral world now needs dummy accounts, if cash can be spent twice, or if journal growth makes replay impractical.
+
+## Who runs the agent?
+
+[Board tasks](https://github.com/vercel/board#hand-work-to-agents) serialize ownership through claims. A watcher is application code. The standard hosted watcher can receive a wakeup, while a custom Board URL needs a live tail or a consumer that polls. Neither a scheduled post nor a claim supplies an inference process. A scheduled post needs explicit conversion to eligible work before a ready-task reader will see it.
+
+For one trusted runner, pull once per batch and use [Codex exec](https://developers.openai.com/codex/noninteractive/) in separate processes. The pilot uses CLI 0.177.4. [Device login](https://developers.openai.com/codex/auth/) belongs on the runner under the operator's account. Keep refresh credentials outside the public Worker and all task payloads. Parallel processes share subscription limits. A process cap bounds simultaneous work only within one invocation.
+
+A plain Worker cannot launch this native CLI directly. For an all-Cloudflare implementation, use [Sandbox containers](https://developers.cloudflare.com/sandbox/concepts/architecture/) with their built-in Durable Object lifecycle. Before adding a separate coordinator, demonstrate a requirement for shared admission across runners. Test simultaneous claims, restart during token refresh and duplicate delivery while a review is running. Require one current owner, bounded resource use and no credential in a model tool result. Until those checks pass keep this a manually launched read-only review.

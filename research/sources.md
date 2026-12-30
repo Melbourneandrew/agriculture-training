@@ -6,11 +6,11 @@ generated: {by: "process:codex"}
 ---
 # Research source register
 
-Across **19 studies**, 461 external references point to 363 distinct URLs and **354 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **711 resources** (720 distinct URLs).
+Across **19 studies**, 465 external references point to 367 distinct URLs and **358 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **715 resources** (724 distinct URLs).
 
 A resource can be a dataset, manual, paper, preprint, product page, policy or code repository. The totals measure links. They establish neither peer review nor independent replications. Pages of one linked document share an entry, as do arXiv PDF and abstract links to the same identifier. Dataset selectors and other distinct URLs remain separate, even when two hosts describe the same work.
 
-The 123 host families group related domains for navigation. Link labels describe how the studies cite a resource. Study links open the first citing section and × indicates multiple mentions in that file. The [machine-readable register](../data/sources.json) keeps every original destination, label, section and starting line of the citing block.
+The 124 host families group related domains for navigation. Link labels describe how the studies cite a resource. Study links open the first citing section and × indicates multiple mentions in that file. The [machine-readable register](../data/sources.json) keeps every original destination, label, section and starting line of the citing block.
 
 [Fresno County, California](https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/California/cp06019.pdf) is cited in the studies and appears on [atlas page 31](../output/pdf/03-county-atlas.pdf#page=31).
 
@@ -91,8 +91,11 @@ The 123 host families group related domains for navigation. Link labels describe
 | developers.cloudflare.com | [Cloudflare's Durable Object limits](https://developers.cloudflare.com/durable-objects/platform/limits/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [02 Enterprise](designs/02-enterprise.md#10-execution-on-effect-typescript-workers-and-mcp) · [04 Finance](designs/04-finance.md#8-implementation-boundary) · [05 Network](designs/05-network.md#9-a-feasible-acreworld-implementation) |
 | developers.cloudflare.com | [Cloudflare's storage guidance](https://developers.cloudflare.com/workers/platform/storage-options/) | [02 Enterprise](designs/02-enterprise.md#10-execution-on-effect-typescript-workers-and-mcp) · [04 Finance](designs/04-finance.md#8-implementation-boundary) |
 | developers.cloudflare.com | [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) | [Factory](factory.md#operating-policy-to-test) |
+| developers.cloudflare.com | [Sandbox containers](https://developers.cloudflare.com/sandbox/concepts/architecture/) | [Factory](factory.md#who-runs-the-agent) |
 | developers.cloudflare.com | [Worker isolates have a 128 MB memory limit](https://developers.cloudflare.com/workers/platform/limits/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [02 Enterprise](designs/02-enterprise.md#10-execution-on-effect-typescript-workers-and-mcp) |
 | developers.google.com | [NASS Cropland Data Layer](https://developers.google.com/earth-engine/datasets/catalog/USDA_NASS_CDL) | [Telemetry](telemetry.md#building-a-replayable-data-library) |
+| developers.openai.com | [Codex exec](https://developers.openai.com/codex/noninteractive/) | [Factory](factory.md#who-runs-the-agent) |
+| developers.openai.com | [Device login](https://developers.openai.com/codex/auth/) | [Factory](factory.md#who-runs-the-agent) |
 | dises-pychamp.readthedocs.io | [PyCHAMP](https://dises-pychamp.readthedocs.io/en/latest/general_intro.html) | [Models](models.md#what-remains-open) |
 | docs.frappe.io | [ERPNext asset movement](https://docs.frappe.io/erpnext/asset-movement) | [Business Software](business-software.md#field-work-people-assets-and-utilities) |
 | docs.frappe.io | [ERPNext stock reconciliation](https://docs.frappe.io/erpnext/stock-reconciliation) | [Business Software](business-software.md#storage-processing-logistics-and-institutions) |
@@ -169,6 +172,7 @@ The 123 host families group related domains for navigation. Link labels describe
 | gams.com | [GAMS spatial example](https://www.gams.com/55/gamslib_ml/libhtml/gamslib_spatequ.html) | [03 Spatial](designs/03-spatial.md#related-models-and-the-design-choices-they-support) |
 | github.com | [AquaCrop-Gym · code](https://github.com/aquacropos/aquacrop-gym) | [Models](models.md#water-decisions) |
 | github.com | [AquaCrop-OSPy](https://github.com/aquacropos/aquacrop) | [01 Process](designs/01-process.md#convert-transpiration-to-output) · [Models](models.md#choosing-independent-reference-models) |
+| github.com | [Board tasks](https://github.com/vercel/board#hand-work-to-agents) | [Factory](factory.md#who-runs-the-agent) |
 | github.com | [Boardwalk](https://github.com/andrew-bierman/boardwalk/tree/72c7b053b11ffaecad7d7cc6f68f3638bbd25b00) | [Factory](factory.md#coordination-precedents) |
 | github.com | [Bordeaux](https://github.com/dosu-ai/bordeaux/tree/d356217b7080c32604f894f6c5decae0d7126570) | [Factory](factory.md#coordination-precedents) |
 | github.com | [CropGym · PCSE-Gym code](https://github.com/WUR-AI/PCSE-Gym) | [Models](models.md#nutrients-active-observation-and-long-memory) |

@@ -1,16 +1,16 @@
 {
   "counts": {
     "studies": 19,
-    "mentions": 461,
-    "distinct_cited_urls": 363,
-    "cited_resources": 354,
-    "host_families": 123,
+    "mentions": 465,
+    "distinct_cited_urls": 367,
+    "cited_resources": 358,
+    "host_families": 124,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 720,
-    "combined_resources": 711
+    "combined_distinct_urls": 724,
+    "combined_resources": 715
   },
   "citations": [
     {
@@ -1444,6 +1444,23 @@
       ]
     },
     {
+      "title": "Sandbox containers",
+      "url": "https://developers.cloudflare.com/sandbox/concepts/architecture/",
+      "family": "developers.cloudflare.com",
+      "resource_key": "https://developers.cloudflare.com/sandbox/concepts/architecture/",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 63,
+          "heading": "Who runs the agent?",
+          "anchor": "who-runs-the-agent",
+          "label": "Sandbox containers",
+          "url": "https://developers.cloudflare.com/sandbox/concepts/architecture/",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Worker isolates have a 128 MB memory limit",
       "url": "https://developers.cloudflare.com/workers/platform/limits/",
       "family": "developers.cloudflare.com",
@@ -1482,6 +1499,40 @@
           "anchor": "building-a-replayable-data-library",
           "label": "NASS Cropland Data Layer",
           "url": "https://developers.google.com/earth-engine/datasets/catalog/USDA_NASS_CDL",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Codex exec",
+      "url": "https://developers.openai.com/codex/noninteractive/",
+      "family": "developers.openai.com",
+      "resource_key": "https://developers.openai.com/codex/noninteractive/",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 61,
+          "heading": "Who runs the agent?",
+          "anchor": "who-runs-the-agent",
+          "label": "Codex exec",
+          "url": "https://developers.openai.com/codex/noninteractive/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Device login",
+      "url": "https://developers.openai.com/codex/auth/",
+      "family": "developers.openai.com",
+      "resource_key": "https://developers.openai.com/codex/auth/",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 61,
+          "heading": "Who runs the agent?",
+          "anchor": "who-runs-the-agent",
+          "label": "Device login",
+          "url": "https://developers.openai.com/codex/auth/",
           "context": ""
         }
       ]
@@ -2954,6 +3005,23 @@
           "anchor": "choosing-independent-reference-models",
           "label": "AquaCrop-OSPy",
           "url": "https://github.com/aquacropos/aquacrop",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Board tasks",
+      "url": "https://github.com/vercel/board#hand-work-to-agents",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel/board#hand-work-to-agents",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 59,
+          "heading": "Who runs the agent?",
+          "anchor": "who-runs-the-agent",
+          "label": "Board tasks",
+          "url": "https://github.com/vercel/board#hand-work-to-agents",
           "context": ""
         }
       ]

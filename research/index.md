@@ -11,7 +11,7 @@ okf_version: "0.2"
 * [Design 4 · Follow the money through the harvest](designs/04-finance.md)
 * [Design 5 · A network of agricultural businesses under uncertainty](designs/05-network.md)
 * [What historical aggregates constrain](empirical.md)
-* [Scheduling research and engineering work](factory.md)
+* [Scheduling research and engineering work](factory.md) including Board leases and parallel Codex reviews
 * [Grain settlement](grain-settlement.md)
 * [From a combine reading to an insurance claim](harvest-instruments.md)
 * [What the operator can see and prove](interface/atlas.md)
