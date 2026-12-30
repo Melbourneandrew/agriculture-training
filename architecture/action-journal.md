@@ -49,3 +49,12 @@ const next = Effect.runSync(advance(world, []))
 ```
 
 The optional observer receives a detached opening snapshot and each committed frame reconstructed so far. Stage output privately and publish only after successful return. A later malformed action cursor can still invalidate the operation. `log` contains exactly the retained inputs through `world.tick`. To persist subsequent ticks, append each successful batch, including empty batches, and update the log tick after verification.
+
+## Compare two financing decisions in the same storm
+
+With [local Wrangler running](../README.md#run-mcp-locally), run `node --env-file=.dev.vars scripts/storm-branch.ts`.
+The experiment imports [the storm scenario](../worlds/storm.yaml) with a grain shipment and loan at tick 1,
+forks after shipment but before borrowing, then advances the child to tick 13. Both exports must reproduce the
+same weather, delayed delivery date and reservoir overflow. Compare the cash and debt balances in cents and
+inspect the two replay files (`.json`) and receipt journals (`.jsonl`) in the printed private directory.
+The experiment leaves the operator's current world selection unchanged.

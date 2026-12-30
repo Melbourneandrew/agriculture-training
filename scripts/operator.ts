@@ -6,27 +6,14 @@ import { download, journal, position, readLog, prefix } from "./journal.ts"
 import { readWorld } from "./definition.ts"
 import { z } from "zod"
 
-const root = new URL(process.env.BASE_URL ?? "http://127.0.0.1:8787")
-if (!["localhost", "127.0.0.1", "[::1]"].includes(root.hostname)) throw new Error("Use a local Worker")
-const key = () => z.string().min(1).parse(process.env.ADMIN_KEY)
+import { root, key, post } from "./local-worker.ts"
+
 const idSchema = z.string().regex(/^[a-f0-9]{64}$/)
 const integer = z.coerce.number().int().positive()
 const file = "tmp/current-world"
 const [cmd, first, second, third, ...extra] = process.argv.slice(2)
 const worldId = () => idSchema.parse(process.env.WORLD_ID ?? readFileSync(file, "utf8"))
 if (extra.length) throw new Error("Unexpected arguments")
-
-async function post(route: string, body: unknown): Promise<unknown> {
-  const r = await fetch(new URL("/worlds" + route, root), {
-    method: "POST",
-    headers: { Authorization: "Bearer " + key(), "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    redirect: "error",
-    signal: AbortSignal.timeout(15000),
-  })
-  if (!r.ok) throw new Error("Worker rejected operation, HTTP " + String(r.status))
-  return r.json()
-}
 
 function definition(path: string) {
   const spec = readWorld(path)
