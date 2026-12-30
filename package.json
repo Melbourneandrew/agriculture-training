@@ -14,6 +14,7 @@
     "test": "node --test test/*.test.ts",
     "smoke": "node --env-file-if-exists=.dev.vars scripts/smoke.ts",
     "simulate": "node scripts/simulate.ts",
+    "operator": "node --env-file-if-exists=.dev.vars scripts/operator.ts",
     "open": "node --env-file=.dev.vars scripts/operator.ts open",
     "clock": "node --env-file=.dev.vars scripts/operator.ts clock",
     "research": "uv run ruff check studies && uv run mypy studies",

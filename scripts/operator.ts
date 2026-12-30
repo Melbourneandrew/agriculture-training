@@ -2,21 +2,24 @@
 import { randomInt } from "node:crypto"
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs"
 import { setTimeout as wait } from "node:timers/promises"
+import { download, journal, position, readLog, prefix } from "./journal.ts"
 import { readWorld } from "./definition.ts"
 import { z } from "zod"
 
 const root = new URL(process.env.BASE_URL ?? "http://127.0.0.1:8787")
 if (!["localhost", "127.0.0.1", "[::1]"].includes(root.hostname)) throw new Error("Use a local Worker")
-const key = z.string().min(1).parse(process.env.ADMIN_KEY)
+const key = () => z.string().min(1).parse(process.env.ADMIN_KEY)
 const idSchema = z.string().regex(/^[a-f0-9]{64}$/)
 const integer = z.coerce.number().int().positive()
 const file = "tmp/current-world"
-const [cmd, first, second, third] = process.argv.slice(2)
+const [cmd, first, second, third, ...extra] = process.argv.slice(2)
+const worldId = () => idSchema.parse(process.env.WORLD_ID ?? readFileSync(file, "utf8"))
+if (extra.length) throw new Error("Unexpected arguments")
 
 async function post(route: string, body: unknown): Promise<unknown> {
   const r = await fetch(new URL("/worlds" + route, root), {
     method: "POST",
-    headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+    headers: { Authorization: "Bearer " + key(), "Content-Type": "application/json" },
     body: JSON.stringify(body),
     redirect: "error",
     signal: AbortSignal.timeout(15000),
@@ -47,10 +50,14 @@ function opening() {
     .parse(second ?? 73)
   return { participants, seed }
 }
-async function create() {
+async function create(route: string, body: unknown) {
   const world = z
-    .object({ id: idSchema, tokens: z.array(z.string().regex(/^[a-f0-9]{64}$/)) })
-    .parse(await post("", opening()))
+    .object({
+      id: idSchema,
+      tick: z.number().optional(),
+      tokens: z.array(z.string().regex(/^[a-f0-9]{64}$/)),
+    })
+    .parse(await post(route, body))
   const dir = "tmp/" + world.id
   mkdirSync(dir, { recursive: true, mode: 0o700 })
   for (const [seat, token] of world.tokens.entries()) {
@@ -60,12 +67,13 @@ async function create() {
     })
   }
   writeFileSync(file, world.id, { mode: 0o600 })
+  console.log("Current tick", world.tick ?? 0)
   console.log("MCP URL", root.origin + "/worlds/" + world.id + "/mcp")
   console.log("Private seat files", dir + "/seat-N.env")
 }
 
 async function clock() {
-  const id = idSchema.parse(process.env.WORLD_ID ?? readFileSync(file, "utf8"))
+  const id = worldId()
   const n = integer.max(1_000_000).parse(first ?? 1)
   const delay = z.coerce
     .number()
@@ -92,6 +100,36 @@ async function clock() {
   }
 }
 
-if (cmd === "open") await create()
-else if (cmd === "clock") await clock()
-else throw new Error("Choose open or clock")
+function noExtra(value: string | undefined) {
+  if (value !== undefined) throw new Error("Unexpected arguments")
+}
+
+switch (cmd) {
+  case "open":
+    await create("", opening())
+    break
+  case "clock":
+    await clock()
+    break
+  case "export":
+    noExtra(second)
+    await download(new URL("/worlds/" + worldId() + "/log", root), key(), first)
+    break
+  case "journal":
+    noExtra(third)
+    journal(first, second)
+    break
+  case "prefix":
+    prefix(first, second, third)
+    break
+  case "import":
+    noExtra(third)
+    await create("/import", { log: readLog(first), cursor: position(second) })
+    break
+  case "fork":
+    noExtra(second)
+    await create("/" + worldId() + "/fork", { cursor: position(first) })
+    break
+  default:
+    throw new Error("Choose open, clock, export, journal, prefix, import or fork")
+}
