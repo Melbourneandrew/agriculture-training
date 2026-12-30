@@ -2,7 +2,7 @@
 
 ## Decision
 
-Keep one authoritative process per connected economy and one ordered transition per tick. The kernel is small enough to run a second premise. The [reservoir counterexample](../test/boundaries.test.ts) imports only the core and Effect, has no firms, crop, assets, markets or score, and can reject a withdrawal without mutating the previous branch. That proves a narrow property of the interface. It does not establish that the agricultural rules can be reused wholesale in a second industry.
+Keep one authoritative process per connected economy and one ordered transition per tick. The [import check](../.dependency-cruiser.cjs) keeps the tick kernel independent of accounting and domain code. The [rollback test](../test/boundaries.test.ts) checks that a rejected tick leaves the saved world intact even when verification modifies nested state.
 
 The part that needs the most care is coordination **inside** the domain. Harvest touches a plot, machine, job, water store, nitrogen pools, custody ledger and private event history. Letting modules react to each other in unspecified order would make those interactions hard to replay. Keep static imports, an explicit schedule and one commit point. If the next industry needs the same contracts, extract those contracts from two working consumers.
 

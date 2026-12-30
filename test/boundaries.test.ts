@@ -4,23 +4,21 @@ import { Effect } from "effect"
 import { transition } from "../src/core/kernel.ts"
 import { classic, createWorld, observe, publicCatalog, replay, visibleEvents } from "../src/engine.ts"
 
-await test("An unrelated reservoir can use the kernel and failed steps cannot corrupt a prior branch", () => {
-  const initial = { tick: 0, seed: 4, basin: { litres: 35 } }
-  const step = transition<typeof initial, number, number, "overdraw">({
-    admit: (_w, n) => Effect.succeed(n),
-    execute: (w, n) => {
-      w.basin.litres -= n
+await test("A rejected tick isolates both draft writes and verifier mutations from the saved world", () => {
+  const saved = Effect.runSync(createWorld(classic(5, 1)))
+  const before = structuredClone(saved)
+  const reject = transition<typeof saved, undefined, undefined, "rejected">({
+    admit: () => Effect.succeed(undefined),
+    execute: (draft) => {
+      draft.firms.length = 0
     },
-    verify: (prior, next) => {
-      if (next.basin.litres >= 0) return Effect.void
-      // Simulate a badly behaved verifier retaining and mutating a nested reference.
-      prior.basin.litres = 0
-      return Effect.fail("overdraw" as const)
+    verify: (prior) => {
+      prior.firms.length = 0
+      return Effect.fail("rejected" as const)
     },
   })
-  assert.equal(Effect.runSync(Effect.flip(step(initial, 40))), "overdraw")
-  assert.equal(initial.basin.litres, 35)
-  assert.deepEqual(Effect.runSync(step(initial, 12)), { ...initial, tick: 1, basin: { litres: 23 } })
+  assert.equal(Effect.runSync(Effect.flip(reject(saved, undefined))), "rejected")
+  assert.deepEqual(saved, before)
 })
 
 await test("Public snapshots detach and replay rejects stale rules, incomplete logs and unknown nested fields", () => {
