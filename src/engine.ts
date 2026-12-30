@@ -30,3 +30,4 @@ export {
 } from "./domain/software/registry.ts"
 export type { Request as OfficeRequest } from "./domain/software/contract.ts"
 export type { Page } from "./domain/office/types.ts"
+export { actionFrame } from "./domain/journal.ts"

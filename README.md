@@ -85,6 +85,8 @@ npm run clock -- 96 2500
 
 Clock requests do not wait for every seat. Stopping the driver pauses this instance. To change local port, set `BASE_URL` for open, clock and smoke. `WORLD_ID` overrides the current-world pointer for the clock. The tools restrict these helpers to loopback addresses.
 
+[Inspect and resume a world](architecture/action-journal.md) explains private export, action receipts, replay from a tick and branching after a selected command.
+
 ## Use the local environment directly
 
 ```ts
