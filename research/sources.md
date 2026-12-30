@@ -6,11 +6,11 @@ generated: {by: "process:codex"}
 ---
 # Research source register
 
-Across **19 studies**, 470 external references point to 371 distinct URLs and **362 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **719 resources** (728 distinct URLs).
+Across **19 studies**, 474 external references point to 375 distinct URLs and **366 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **723 resources** (732 distinct URLs).
 
 A resource can be a dataset, manual, paper, preprint, product page, policy or code repository. The totals measure links. They establish neither peer review nor independent replications. Pages of one linked document share an entry, as do arXiv PDF and abstract links to the same identifier. Dataset selectors and other distinct URLs remain separate, even when two hosts describe the same work.
 
-The 124 host families group related domains for navigation. Link labels describe how the studies cite a resource. Study links open the first citing section and × indicates multiple mentions in that file. The [machine-readable register](../data/sources.json) keeps every original destination, label, section and starting line of the citing block.
+The 125 host families group related domains for navigation. Link labels describe how the studies cite a resource. Study links open the first citing section and × indicates multiple mentions in that file. The [machine-readable register](../data/sources.json) keeps every original destination, label, section and starting line of the citing block.
 
 [Fresno County, California](https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/California/cp06019.pdf) is cited in the studies and appears on [atlas page 31](../output/pdf/03-county-atlas.pdf#page=31).
 
@@ -62,6 +62,7 @@ The 124 host families group related domains for navigation. Link labels describe
 | bankofengland.co.uk | [The Bank of England's contagion accounting study](https://www.bankofengland.co.uk/working-paper/2020/contagion-accounting) | [04 Finance](designs/04-finance.md#7-research-questions-the-network-can-answer) |
 | bis.org | [BIS payment infrastructure principles](https://www.bis.org/committees/cpmi/pfmi/overview) | [04 Finance](designs/04-finance.md#when-a-payment-fails) |
 | bis.org | [BIS research on bank networks](https://www.bis.org/publ/work597.pdf) | [04 Finance](designs/04-finance.md#7-research-questions-the-network-can-answer) |
+| board.melbourneandrew.com | [the channel event feed](https://board.melbourneandrew.com/api/board/events?channel=agriculture-training&last=1) | [Factory](factory.md#task-events-over-mcp) |
 | canr.msu.edu | [Michigan State's operator guidance](https://www.canr.msu.edu/news/thinking-about-collecting-yield-data-with-your-combine) | [Harvest Instruments](harvest-instruments.md#1-physical-chain-and-data-chain) |
 | capri-model.org | [CAPRI regional supply models](https://www.capri-model.org/capri/concept/supply/) | [03 Spatial](designs/03-spatial.md#related-models-and-the-design-choices-they-support) |
 | capri-model.org | [market structure](https://www.capri-model.org/capri/faq_e/) | [03 Spatial](designs/03-spatial.md#related-models-and-the-design-choices-they-support) |
@@ -192,6 +193,8 @@ The 124 host families group related domains for navigation. Link labels describe
 | github.com | [Native task runners](https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/docs/01-board/11-tasks.md) | [Factory](factory.md#where-the-trust-boundary-belongs) |
 | github.com | [OpenAI Symphony specification](https://github.com/openai/symphony/blob/main/SPEC.md) | [Factory](factory.md#what-to-borrow) |
 | github.com | [package metadata](https://github.com/ajwdewit/pcse/blob/master/pyproject.toml) | [Models](models.md#choosing-independent-reference-models) |
+| github.com | [pinned API](https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/api/routes.ts#L139-L153) | [Factory](factory.md#task-events-over-mcp) |
+| github.com | [public Board adapter](https://github.com/Melbourneandrew/public-board-cloudflare/blob/main/worker.ts) | [Factory](factory.md#task-events-over-mcp) |
 | github.com | [Schedules](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/07-schedules.md) | [Factory](factory.md#trigger-contract) |
 | github.com | [Vercel Board Factory](https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/factory) | [Factory](factory.md#coordination-precedents) |
 | github.com | [Vercel Board Swarm](https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/swarm) | [Factory](factory.md#coordination-precedents) |
@@ -223,6 +226,7 @@ The 124 host families group related domains for navigation. Link labels describe
 | mntnview-hack.durableintel.com | [local qualification guide](https://mntnview-hack.durableintel.com/cookbooks/local-rk4-hitl-pipeline) | [Atlas](interface/atlas.md#which-facts-can-be-trusted) |
 | mntnview-hack.durableintel.com | [site autonomy example](https://mntnview-hack.durableintel.com/cookbooks/site-autonomy-fdir) | [Precedent](precedent.md#autonomy-at-two-speeds) |
 | mntnview-hack.durableintel.com | [stream ingestion guide](https://mntnview-hack.durableintel.com/cookbooks/stream-ingestor) | [Atlas](interface/atlas.md#which-facts-can-be-trusted) · [Precedent](precedent.md#commands-and-receipts) |
+| modelcontextprotocol.io | [MCP resource subscriptions](https://modelcontextprotocol.io/specification/2025-11-25/server/resources#subscriptions) | [Factory](factory.md#task-events-over-mcp) |
 | modelcontextprotocol.io | [MCP resources](https://modelcontextprotocol.io/specification/2025-11-25/server/resources) | [02 Enterprise](designs/02-enterprise.md#10-execution-on-effect-typescript-workers-and-mcp) · [04 Finance](designs/04-finance.md#8-implementation-boundary) |
 | modelcontextprotocol.io | [MCP tools with input and output schemas](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [02 Enterprise](designs/02-enterprise.md#10-execution-on-effect-typescript-workers-and-mcp) · [03 Spatial](designs/03-spatial.md#8-operating-the-exchange-in-a-persistent-world) · [04 Finance](designs/04-finance.md#8-implementation-boundary) · [05 Network](designs/05-network.md#9-a-feasible-acreworld-implementation) |
 | modelcontextprotocol.io | [MCP transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) | [Synthesis](synthesis.md#7-a-research-environment-with-no-mandatory-experiment) |

@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs"
 import { DatabaseSync } from "node:sqlite"
 import { promisify } from "node:util"
 import { Effect, Schema } from "effect"
+import { listen } from "./board-listener.ts"
 import { admit, queue } from "./board-admission.ts"
 import { readPage } from "./board-read.ts"
 
@@ -13,7 +14,7 @@ if (!owner || !/^cloudflare:user:[a-f0-9-]{36}$/u.test(owner))
 const db = new DatabaseSync("runs.sqlite")
 db.exec(`CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, day TEXT NOT NULL, status TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS scan(page INTEGER PRIMARY KEY, cursor TEXT NOT NULL);`)
-const day = new Date().toISOString().slice(0, 10)
+
 const exec = promisify(execFile)
 const env = { HOME: process.env.HOME, PATH: process.env.PATH, CODEX_HOME: process.env.CODEX_HOME }
 const options = { env, timeout: 5000, maxBuffer: 16384 }
@@ -42,6 +43,7 @@ const discover = Effect.fn("Factory.discover")(function* (principal: string) {
 })
 
 function reserve(id: string) {
+  const day = new Date().toISOString().slice(0, 10)
   // One atomic, durable reservation per task, including across process restarts.
   return (
     db
@@ -121,7 +123,10 @@ const main = Effect.gen(function* () {
   yield* login
   yield* Effect.forEach(jobs, review, { concurrency: 2, discard: true })
 })
-const outcome = await Effect.runPromiseExit(main)
-db.close()
-writeFileSync("status.json", JSON.stringify({ checked: new Date().toISOString(), poll: outcome._tag }))
-if (outcome._tag === "Failure") process.exitCode = 1
+await listen(async (trigger) => {
+  const outcome = await Effect.runPromiseExit(main)
+  writeFileSync(
+    "status.json",
+    JSON.stringify({ checked: new Date().toISOString(), trigger, scan: outcome._tag }),
+  )
+})

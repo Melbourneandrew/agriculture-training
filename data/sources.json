@@ -1,16 +1,16 @@
 {
   "counts": {
     "studies": 19,
-    "mentions": 470,
-    "distinct_cited_urls": 371,
-    "cited_resources": 362,
-    "host_families": 124,
+    "mentions": 474,
+    "distinct_cited_urls": 375,
+    "cited_resources": 366,
+    "host_families": 125,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 728,
-    "combined_resources": 719
+    "combined_distinct_urls": 732,
+    "combined_resources": 723
   },
   "citations": [
     {
@@ -811,6 +811,23 @@
           "anchor": "7-research-questions-the-network-can-answer",
           "label": "BIS research on bank networks",
           "url": "https://www.bis.org/publ/work597.pdf",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "the channel event feed",
+      "url": "https://board.melbourneandrew.com/api/board/events?channel=agriculture-training&last=1",
+      "family": "board.melbourneandrew.com",
+      "resource_key": "https://board.melbourneandrew.com/api/board/events?channel=agriculture-training&last=1",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 73,
+          "heading": "Task events over MCP",
+          "anchor": "task-events-over-mcp",
+          "label": "the channel event feed",
+          "url": "https://board.melbourneandrew.com/api/board/events?channel=agriculture-training&last=1",
           "context": ""
         }
       ]
@@ -3395,6 +3412,40 @@
       ]
     },
     {
+      "title": "pinned API",
+      "url": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/api/routes.ts#L139-L153",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/api/routes.ts#L139-L153",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 73,
+          "heading": "Task events over MCP",
+          "anchor": "task-events-over-mcp",
+          "label": "pinned API",
+          "url": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/api/routes.ts#L139-L153",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "public Board adapter",
+      "url": "https://github.com/Melbourneandrew/public-board-cloudflare/blob/main/worker.ts",
+      "family": "github.com",
+      "resource_key": "https://github.com/Melbourneandrew/public-board-cloudflare/blob/main/worker.ts",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 73,
+          "heading": "Task events over MCP",
+          "anchor": "task-events-over-mcp",
+          "label": "public Board adapter",
+          "url": "https://github.com/Melbourneandrew/public-board-cloudflare/blob/main/worker.ts",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Schedules",
       "url": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/07-schedules.md",
       "family": "github.com",
@@ -3944,6 +3995,23 @@
           "anchor": "commands-and-receipts",
           "label": "ingestion cookbook",
           "url": "https://mntnview-hack.durableintel.com/cookbooks/stream-ingestor",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "MCP resource subscriptions",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/resources#subscriptions",
+      "family": "modelcontextprotocol.io",
+      "resource_key": "https://modelcontextprotocol.io/specification/2025-11-25/server/resources#subscriptions",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 75,
+          "heading": "Task events over MCP",
+          "anchor": "task-events-over-mcp",
+          "label": "MCP resource subscriptions",
+          "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/resources#subscriptions",
           "context": ""
         }
       ]

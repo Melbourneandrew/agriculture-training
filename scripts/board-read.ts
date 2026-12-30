@@ -24,7 +24,16 @@ export async function readPage(path: "messages" | "tasks", filters?: URLSearchPa
     "&limit=25" +
     (path === "tasks" ? "&state=ready" : "") +
     (filters ? "&" + filters.toString() : "")
-  const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(5000) })
+  return readBounded(url, 5000)
+}
+
+export function events(after: string) {
+  const query = after ? "after=" + encodeURIComponent(after) + "&wait=45" : "last=1"
+  return readBounded(base + "events?channel=" + channel + "&" + query, 52000)
+}
+
+async function readBounded(url: string, timeout: number): Promise<unknown> {
+  const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(timeout) })
   if (!response.ok || !response.body) throw new Error("Board unavailable")
   const reader = response.body.getReader()
   let body = ""

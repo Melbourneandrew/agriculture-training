@@ -22,7 +22,14 @@ cd "$(dirname "$0")/.."
 [[ "$BOARD_OWNER" =~ ^cloudflare:user:[0-9a-f-]{36}$ ]] || exit 2
 mkdir -p "$path/reports" "$HOME/Library/LaunchAgents"
 chmod 700 "$path" "$path/reports"
-node_modules/.bin/esbuild scripts/board-codex.ts --bundle --format=esm --platform=node --target=node24 --outfile="$path/runner.mjs.new"
+bundle() {
+  node_modules/.bin/esbuild "scripts/$1.ts" --bundle --format=esm --platform=node --target=node24 \
+    --banner:js='import {createRequire} from "node:module";const require=createRequire(import.meta.url);' \
+    --outfile="$path/$2.mjs.new"
+}
+bundle board-codex runner
+bundle board-events events
+mv "$path/events.mjs.new" "$path/events.mjs"
 mv "$path/runner.mjs.new" "$path/runner.mjs"
 for file in .agents/skills/research/SKILL.md .agents/skills/research/references/*.md research/index.md architecture/README.md src/core/balance.ts src/domain/finance.ts; do
   printf '\n## %s\n' "$file"
@@ -41,7 +48,8 @@ cat > "$plist" <<PLIST
 <key>PATH</key><string>$(dirname "$(command -v codex)"):$(dirname "$(command -v node)"):/usr/bin:/bin</string>
 <key>BOARD_OWNER</key><string>$BOARD_OWNER</string>
 </dict>
-<key>StartInterval</key><integer>60</integer>
+<key>KeepAlive</key><true/>
+<key>ThrottleInterval</key><integer>30</integer>
 <key>RunAtLoad</key><true/>
 </dict></plist>
 PLIST
