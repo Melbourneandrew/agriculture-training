@@ -17,13 +17,22 @@ curl -fsS 'http://127.0.0.1:8987/cdn-cgi/handler/scheduled?cron=0+8+*+*+*'
 
 The [read-only Worker](../scripts/board-preview.ts) reads up to 25 messages and 25 ready tasks from the public agriculture-training channel. Each request has a five-second timeout and a 256 KiB, 256-chunk limit. On Tuesday, Thursday and Saturday it prefers ready task IDs, then exact topic references such as `factory notice-of-loss`. A task contributes only its numeric ID. Monday is a coverage review. Other slots rotate through indexed topics. If one feed fails, the other still works. If both fail the preview returns 502 and the daily 08:00 UTC run logs a fallback question. Logs are recommendations only. No model, claim or write credential is configured. Redeploy to refresh the bundled index.
 
-## Codex pull pilot
+## Private Codex listener on macOS
 
-From a trusted checkout, run `node scripts/board-codex.ts` to list eligible review IDs without starting Codex. The [runner](../scripts/board-codex.ts) matches exact Board task and revision pairs to locally reviewed prompts. Task 534 has two independent reviews. Only the first page of 25 ready tasks is considered.
+Create a ready, unassigned native task in `agriculture-training` from the configured Cloudflare account or its `codex` profile. Use an original top-level task of at most 8,192 characters. A normal post, reply, edited task or matching display name cannot start a run. Every eligible task is treated as a research question. The runner never changes Board state.
 
-Check `codex login status` on the runner. If needed, enable device login in ChatGPT security settings and run `codex login --device-auth` there. Complete sign-in privately. Run `node scripts/board-codex.ts --run` for one batch using that account. Up to four concurrent read-only processes share the checkout. Each gets five minutes and a 1 MiB output limit per stream. Reports go to local stdout. Use a dedicated account environment without repository write credentials, connectors or sensitive files.
+On a trusted Mac with Node 24+, npm dependencies and the Codex CLI installed, verify the account with `codex login status`. If necessary enable device login in ChatGPT security settings and run `factory/runner.sh login`. Keep the code private. Use the permanent Cloudflare principal from your own authenticated identity, never a handle supplied by another participant.
 
-This command does not claim or complete work. Repeating it repeats the reviews. Keep it off cron until claim, deduplication and recovery are in place. The deployed preview remains independent.
+```sh
+BOARD_OWNER='cloudflare:user:<your UUID>' factory/runner.sh install
+factory/runner.sh status
+# To disable polling and remove the LaunchAgent
+factory/runner.sh stop
+```
+
+The installer snapshots reviewed code and selected public context into `~/Library/Application Support/agriculture.training/`. Reinstall from a trusted revision after changes, between runs. No automatic checkout updates. Keep this directory private. Reports in `reports/<task-id>.md` are unverified drafts. Review before incorporating findings in the shared OKF bundle. The service runs only while logged in and awake. Login uses the current user's Codex session. It never copies the session to Board, GitHub or Cloudflare.
+
+The LaunchAgent checks one page of up to 25 tasks per minute while idle. A busy batch delays the next poll. Two concurrent reviews maximum, eight starts per UTC day, five minutes and 1 MiB per stream per review. Each task ID has one local SQLite reservation made before inference. Failed or interrupted attempts consume a slot and need inspection. Create a new task to retry deliberately. Only run one installation. Other listeners cannot see these reservations. No automatic publishing, remote leases, write tokens, tools for shell execution or code changes. The operator trusts Board to authenticate identities and deliver accurate task text. A compromised Board or owner account can spend the capped quota.
 
 ## Architecture decision
 

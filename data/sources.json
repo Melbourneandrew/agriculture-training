@@ -1,16 +1,16 @@
 {
   "counts": {
     "studies": 19,
-    "mentions": 465,
-    "distinct_cited_urls": 367,
-    "cited_resources": 358,
+    "mentions": 470,
+    "distinct_cited_urls": 371,
+    "cited_resources": 362,
     "host_families": 124,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 724,
-    "combined_resources": 715
+    "combined_distinct_urls": 728,
+    "combined_resources": 719
   },
   "citations": [
     {
@@ -1504,18 +1504,18 @@
       ]
     },
     {
-      "title": "Codex exec",
-      "url": "https://developers.openai.com/codex/noninteractive/",
+      "title": "Codex security controls",
+      "url": "https://developers.openai.com/codex/security/",
       "family": "developers.openai.com",
-      "resource_key": "https://developers.openai.com/codex/noninteractive/",
+      "resource_key": "https://developers.openai.com/codex/security/",
       "occurrences": [
         {
           "file": "research/factory.md",
-          "line": 61,
-          "heading": "Who runs the agent?",
-          "anchor": "who-runs-the-agent",
-          "label": "Codex exec",
-          "url": "https://developers.openai.com/codex/noninteractive/",
+          "line": 69,
+          "heading": "Where the trust boundary belongs",
+          "anchor": "where-the-trust-boundary-belongs",
+          "label": "Codex security controls",
+          "url": "https://developers.openai.com/codex/security/",
           "context": ""
         }
       ]
@@ -1533,6 +1533,32 @@
           "anchor": "who-runs-the-agent",
           "label": "Device login",
           "url": "https://developers.openai.com/codex/auth/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "OpenAI’s automation guidance",
+      "url": "https://developers.openai.com/codex/noninteractive/",
+      "family": "developers.openai.com",
+      "resource_key": "https://developers.openai.com/codex/noninteractive/",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 61,
+          "heading": "Who runs the agent?",
+          "anchor": "who-runs-the-agent",
+          "label": "Codex exec",
+          "url": "https://developers.openai.com/codex/noninteractive/",
+          "context": ""
+        },
+        {
+          "file": "research/factory.md",
+          "line": 69,
+          "heading": "Where the trust boundary belongs",
+          "anchor": "where-the-trust-boundary-belongs",
+          "label": "OpenAI’s automation guidance",
+          "url": "https://developers.openai.com/codex/noninteractive/",
           "context": ""
         }
       ]
@@ -2967,6 +2993,23 @@
       ]
     },
     {
+      "title": "A2 adapter at the pinned revision",
+      "url": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/server/a2.ts#L773-L780",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/server/a2.ts#L773-L780",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 67,
+          "heading": "Where the trust boundary belongs",
+          "anchor": "where-the-trust-boundary-belongs",
+          "label": "A2 adapter at the pinned revision",
+          "url": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/server/a2.ts#L773-L780",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "AquaCrop-Gym · code",
       "url": "https://github.com/aquacropos/aquacrop-gym",
       "family": "github.com",
@@ -3301,6 +3344,23 @@
       ]
     },
     {
+      "title": "Native task runners",
+      "url": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/docs/01-board/11-tasks.md",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/docs/01-board/11-tasks.md",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 67,
+          "heading": "Where the trust boundary belongs",
+          "anchor": "where-the-trust-boundary-belongs",
+          "label": "Native task runners",
+          "url": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/docs/01-board/11-tasks.md",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "OpenAI Symphony specification",
       "url": "https://github.com/openai/symphony/blob/main/SPEC.md",
       "family": "github.com",
@@ -3381,6 +3441,23 @@
           "anchor": "coordination-precedents",
           "label": "Vercel Board Swarm",
           "url": "https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/swarm",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "watcher design",
+      "url": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/docs/01-board/06-watchers.md",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/docs/01-board/06-watchers.md",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 67,
+          "heading": "Where the trust boundary belongs",
+          "anchor": "where-the-trust-boundary-belongs",
+          "label": "watcher design",
+          "url": "https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/docs/01-board/06-watchers.md",
           "context": ""
         }
       ]

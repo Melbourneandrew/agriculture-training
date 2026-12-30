@@ -15,9 +15,15 @@ const taskPage = Schema.Struct({
   ).check(Schema.isMaxLength(25)),
 })
 
-export async function readPage(path: "messages" | "tasks"): Promise<unknown> {
+export async function readPage(path: "messages" | "tasks", filters?: URLSearchParams): Promise<unknown> {
   const url =
-    base + path + "?channel=" + channel + "&limit=25" + (path === "tasks" ? "&state=ready" : "")
+    base +
+    path +
+    "?channel=" +
+    channel +
+    "&limit=25" +
+    (path === "tasks" ? "&state=ready" : "") +
+    (filters ? "&" + filters.toString() : "")
   const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(5000) })
   if (!response.ok || !response.body) throw new Error("Board unavailable")
   const reader = response.body.getReader()

@@ -6,7 +6,7 @@ generated: {by: "process:codex"}
 ---
 # Research source register
 
-Across **19 studies**, 465 external references point to 367 distinct URLs and **358 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **715 resources** (724 distinct URLs).
+Across **19 studies**, 470 external references point to 371 distinct URLs and **362 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **719 resources** (728 distinct URLs).
 
 A resource can be a dataset, manual, paper, preprint, product page, policy or code repository. The totals measure links. They establish neither peer review nor independent replications. Pages of one linked document share an entry, as do arXiv PDF and abstract links to the same identifier. Dataset selectors and other distinct URLs remain separate, even when two hosts describe the same work.
 
@@ -94,8 +94,9 @@ The 124 host families group related domains for navigation. Link labels describe
 | developers.cloudflare.com | [Sandbox containers](https://developers.cloudflare.com/sandbox/concepts/architecture/) | [Factory](factory.md#who-runs-the-agent) |
 | developers.cloudflare.com | [Worker isolates have a 128 MB memory limit](https://developers.cloudflare.com/workers/platform/limits/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [02 Enterprise](designs/02-enterprise.md#10-execution-on-effect-typescript-workers-and-mcp) |
 | developers.google.com | [NASS Cropland Data Layer](https://developers.google.com/earth-engine/datasets/catalog/USDA_NASS_CDL) | [Telemetry](telemetry.md#building-a-replayable-data-library) |
-| developers.openai.com | [Codex exec](https://developers.openai.com/codex/noninteractive/) | [Factory](factory.md#who-runs-the-agent) |
+| developers.openai.com | [Codex security controls](https://developers.openai.com/codex/security/) | [Factory](factory.md#where-the-trust-boundary-belongs) |
 | developers.openai.com | [Device login](https://developers.openai.com/codex/auth/) | [Factory](factory.md#who-runs-the-agent) |
+| developers.openai.com | [OpenAI’s automation guidance](https://developers.openai.com/codex/noninteractive/) | [Factory](factory.md#who-runs-the-agent) ×2 |
 | dises-pychamp.readthedocs.io | [PyCHAMP](https://dises-pychamp.readthedocs.io/en/latest/general_intro.html) | [Models](models.md#what-remains-open) |
 | docs.frappe.io | [ERPNext asset movement](https://docs.frappe.io/erpnext/asset-movement) | [Business Software](business-software.md#field-work-people-assets-and-utilities) |
 | docs.frappe.io | [ERPNext stock reconciliation](https://docs.frappe.io/erpnext/stock-reconciliation) | [Business Software](business-software.md#storage-processing-logistics-and-institutions) |
@@ -170,6 +171,7 @@ The 124 host families group related domains for navigation. Link labels describe
 | fmh.com | [FMH's planting and harvest checklist](https://www.fmh.com/docs/librariesprovider79/resources/precision-solutions/pcischecklist_plantingharvestsetup.pdf#page=2) | [Harvest Instruments](harvest-instruments.md#3-what-a-farm-office-actually-submits) |
 | fmh.com | [production reporting page](https://www.fmh.com/fmh-precision-solutions/harvest) | [Harvest Instruments](harvest-instruments.md#the-case-for-one-connected-workflow) |
 | gams.com | [GAMS spatial example](https://www.gams.com/55/gamslib_ml/libhtml/gamslib_spatequ.html) | [03 Spatial](designs/03-spatial.md#related-models-and-the-design-choices-they-support) |
+| github.com | [A2 adapter at the pinned revision](https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/server/a2.ts#L773-L780) | [Factory](factory.md#where-the-trust-boundary-belongs) |
 | github.com | [AquaCrop-Gym · code](https://github.com/aquacropos/aquacrop-gym) | [Models](models.md#water-decisions) |
 | github.com | [AquaCrop-OSPy](https://github.com/aquacropos/aquacrop) | [01 Process](designs/01-process.md#convert-transpiration-to-output) · [Models](models.md#choosing-independent-reference-models) |
 | github.com | [Board tasks](https://github.com/vercel/board#hand-work-to-agents) | [Factory](factory.md#who-runs-the-agent) |
@@ -187,11 +189,13 @@ The 124 host families group related domains for navigation. Link labels describe
 | github.com | [Kaggriculture](https://github.com/Kaggle/kaggle-environments/blob/master/kaggle_environments/envs/kaggriculture/AGENTS.md) | [Agent Evaluations](agent-evaluations.md#the-nearest-competition) |
 | github.com | [Nanocode on Cloudflare](https://github.com/nanocodexyz/durable-cloudflare/tree/4fce80733f14335b013c8c4d56cc90d1bac3fea8) | [Factory](factory.md#what-to-borrow) |
 | github.com | [native lease](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/11-tasks.md) | [Factory](factory.md#trigger-contract) |
+| github.com | [Native task runners](https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/docs/01-board/11-tasks.md) | [Factory](factory.md#where-the-trust-boundary-belongs) |
 | github.com | [OpenAI Symphony specification](https://github.com/openai/symphony/blob/main/SPEC.md) | [Factory](factory.md#what-to-borrow) |
 | github.com | [package metadata](https://github.com/ajwdewit/pcse/blob/master/pyproject.toml) | [Models](models.md#choosing-independent-reference-models) |
 | github.com | [Schedules](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/07-schedules.md) | [Factory](factory.md#trigger-contract) |
 | github.com | [Vercel Board Factory](https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/factory) | [Factory](factory.md#coordination-precedents) |
 | github.com | [Vercel Board Swarm](https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/swarm) | [Factory](factory.md#coordination-precedents) |
+| github.com | [watcher design](https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/docs/01-board/06-watchers.md) | [Factory](factory.md#where-the-trust-boundary-belongs) |
 | github.com | [Watchers](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/06-watchers.md) | [Factory](factory.md#trigger-contract) |
 | github.com | [WOFOSTGym · code](https://github.com/Intelligent-Reliable-Autonomous-Systems/WOFOSTGym) | [Models](models.md#nutrients-active-observation-and-long-memory) |
 | globiom.org | [IIASA GLOBIOM](https://globiom.org/introduction.html) | [03 Spatial](designs/03-spatial.md#related-models-and-the-design-choices-they-support) |
