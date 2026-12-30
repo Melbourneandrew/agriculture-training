@@ -35,6 +35,64 @@
         "climate": {
           "type": "object",
           "properties": {
+            "seed": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991,
+              "allOf": [
+                {
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "minimum": 0,
+                  "maximum": 4294967295
+                }
+              ]
+            },
+            "episodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "storm",
+                      "drySpell",
+                      "heatwave"
+                    ]
+                  },
+                  "startTick": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "latestStartTick": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "durationTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1460
+                  },
+                  "chanceBps": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  }
+                },
+                "required": [
+                  "type",
+                  "startTick",
+                  "durationTicks"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 64
+            },
             "startDay": {
               "type": "integer",
               "minimum": 1,

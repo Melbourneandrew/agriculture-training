@@ -1,6 +1,7 @@
 import { draw } from "../core/kernel.ts"
 import { fillBasin } from "./hydrology.ts"
-import type { World } from "./world.ts"
+import type { Episode } from "./setup.ts"
+import type { Climate, World } from "./world.ts"
 function interventions(w: World): void {
   for (const e of w.initial.setup.interventions ?? []) {
     if (e.tick !== w.tick) continue
@@ -35,17 +36,47 @@ function risks(w: World) {
   }
 }
 
+// Key by the earliest onset. Every tick in a window sees the same occurrence and start.
+function active(e: Episode, seed: number, tick: number): boolean {
+  const latest = e.latestStartTick ?? e.startTick
+  if (tick < e.startTick || tick >= latest + e.durationTicks) return false
+  const key = { seed, tick: e.startTick }
+  if (draw(key, "episode/occurrence") >= (e.chanceBps ?? 10000) / 10000) return false
+  const start = e.startTick + Math.floor(draw(key, "episode/onset") * (latest - e.startTick + 1))
+  return tick >= start && tick < start + e.durationTicks
+}
+
+function applyEpisode(weather: Climate, type: Episode["type"]) {
+  weather.episode = type
+  switch (type) {
+    case "storm":
+      weather.rain = 5
+      weather.roadDelay = true
+      break
+    case "drySpell":
+      weather.rain = 0
+      break
+    case "heatwave":
+      weather.heat = true
+      break
+  }
+}
+
 export function weather(w: World): void {
   const c = risks(w)
-  const rain = draw(w, "rain") < c.rain / 10000 ? 5 : 0
-  if (draw(w, "grid") < c.outage / 10000) w.outageUntil = Math.max(w.outageUntil, w.tick + 8)
+  const config = w.initial.setup.climate
+  const seed = config?.seed ?? w.seed
+  const clock = { seed, tick: w.tick }
+  if (draw(clock, "grid") < c.outage / 10000) w.outageUntil = Math.max(w.outageUntil, w.tick + 8)
   w.climate = {
-    rain,
-    heat: draw(w, "heat") < c.heat / 10000,
-    roadDelay: draw(w, "road") < c.road / 10000,
+    rain: draw(clock, "rain") < c.rain / 10000 ? 5 : 0,
+    heat: draw(clock, "heat") < c.heat / 10000,
+    roadDelay: draw(clock, "road") < c.road / 10000,
     outage: w.tick < w.outageUntil,
   }
-  const waterAdded = fillBasin(w, rain, c.dry)
+  const episode = config?.episodes?.find((e) => active(e, seed, w.tick))
+  if (episode) applyEpisode(w.climate, episode.type)
+  const waterAdded = fillBasin(w, w.climate.rain, c.dry)
   interventions(w)
   w.events.push({
     seat: null,

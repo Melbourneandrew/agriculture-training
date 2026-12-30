@@ -52,6 +52,50 @@ The farmer can build a field and start cereal production but has no customer. Ad
 
 A basis point is one part in 10,000. Zero really means zero. The simulator only applies a default to an omitted value. Climate is common to the region. A site's market and productive capacity are independent of that choice. To start on day 215 at 06:00 use startDay 215 and startQuarter 1. Tick zero remains the first decision window.
 
+### Weather episodes
+
+[Storm](storm.yaml) fixes the world seed at 82 and the weather seed at 17. In this example the storm affects decisions at ticks 1 and 2. A truck leaving at tick 1 arrives at tick 4 instead of 3. The basin gains ten water units in each storm interval, spills five and finishes with fifteen. The second event can start on any tick from 5 through 8. With seed 17 the heatwave occurs at ticks 8–11.
+
+```yaml
+# Inside setup.climate
+seed: 17
+episodes:
+  - {type: storm, startTick: 1, durationTicks: 2}
+  - {type: heatwave, startTick: 5, latestStartTick: 8, durationTicks: 4, chanceBps: 7000}
+```
+
+Each of up to 64 regional episodes has one chance to occur, defaulting to 10,000 basis points. Zero disables an episode. The onset is uniform across the inclusive window, defaulting to exactly `startTick`. Both start bounds are elapsed ticks from 0 to 1,000,000. The duration of 1–1,460 ticks includes the first affected tick. Possible intervals must be disjoint, even for disabled events. The next episode may start at `latestStartTick + durationTicks`. Reordering windows leaves draws unchanged.
+
+| Type | Override while active |
+|---|---|
+| `storm` | Set rain to five synthetic units and delay new dispatches one tick. Journeys already underway keep their schedule. |
+| `drySpell` | Suppress rain. The wet-season baseline inflow continues. |
+| `heatwave` | Set heat on, increasing crop water demand and slowing orchard recovery. |
+
+All other per-tick draws continue. A storm can coincide with a grid outage or an independently scheduled water cut. Participants learn the current episode type from the public weather receipt after the tick commits. Onset bounds, duration, probabilities and seeds stay in the private manifest. The office's separate hail case retains its own rules.
+
+Omit `climate.seed` to use the world seed. Set it to a 32-bit unsigned integer for independent rain, heat, road, grid and episode draws. Use `--random-weather` to replace that number once when opening a YAML world while preserving nonweather draws. Use `--random-seed` to draw a new world seed while preserving any explicit weather seed. Neither flag adds live entropy during a run.
+
+With the local Worker running and a private `.dev.vars`, generate weather once and replay the recorded seed and commands locally.
+
+```sh
+npm run open -- worlds/storm.yaml --random-weather
+npm run clock -- 13 0
+node --env-file=.dev.vars --input-type=module <<'JS'
+import { readFileSync } from "node:fs"
+import { Effect } from "effect"
+import { replay } from "./src/engine.ts"
+const id = readFileSync("tmp/current-world", "utf8").trim()
+const log = await fetch("http://127.0.0.1:8787/worlds/" + id + "/log", {
+  headers: { Authorization: "Bearer " + process.env.ADMIN_KEY },
+  redirect: "error",
+  signal: AbortSignal.timeout(5000)
+}).then(r => r.json())
+const w = Effect.runSync(replay(log))
+console.log({ tick: w.tick, weatherSeed: w.initial.setup.climate.seed, water: w.water })
+JS
+```
+
 ### Geography, trade and industry
 
 [Configure the markets](markets.md) for `setup.indices`, `setup.futures`, `setup.fertilizerSource` and per-product `market.books`. The [Harvest world](harvest.yaml) demonstrates fixed, scheduled and seeded references, one-way outlets and a financial hedge. For a fresh replayable draw, use `npm run open -- worlds/harvest.yaml --random-seed`.

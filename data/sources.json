@@ -1,7 +1,7 @@
 {
   "counts": {
     "studies": 19,
-    "mentions": 480,
+    "mentions": 482,
     "distinct_cited_urls": 379,
     "cited_resources": 370,
     "host_families": 126,
@@ -5250,7 +5250,24 @@
       ]
     },
     {
-      "title": "local program specification",
+      "title": "machine-readable schema",
+      "url": "https://space-race.durableintel.com/v1/schema",
+      "family": "space-race.durableintel.com",
+      "resource_key": "https://space-race.durableintel.com/v1/schema",
+      "occurrences": [
+        {
+          "file": "research/precedent.md",
+          "line": 11,
+          "heading": "Method of comparison",
+          "anchor": "method-of-comparison",
+          "label": "machine-readable schema",
+          "url": "https://space-race.durableintel.com/v1/schema",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "onboard program specification",
       "url": "https://space-race.durableintel.com/docs/flight-vm",
       "family": "space-race.durableintel.com",
       "resource_key": "https://space-race.durableintel.com/docs/flight-vm",
@@ -5272,22 +5289,14 @@
           "label": "local program specification",
           "url": "https://space-race.durableintel.com/docs/flight-vm",
           "context": ""
-        }
-      ]
-    },
-    {
-      "title": "machine-readable schema",
-      "url": "https://space-race.durableintel.com/v1/schema",
-      "family": "space-race.durableintel.com",
-      "resource_key": "https://space-race.durableintel.com/v1/schema",
-      "occurrences": [
+        },
         {
           "file": "research/precedent.md",
-          "line": 11,
-          "heading": "Method of comparison",
-          "anchor": "method-of-comparison",
-          "label": "machine-readable schema",
-          "url": "https://space-race.durableintel.com/v1/schema",
+          "line": 50,
+          "heading": "Weather as a shared constraint",
+          "anchor": "weather-as-a-shared-constraint",
+          "label": "onboard program specification",
+          "url": "https://space-race.durableintel.com/docs/flight-vm",
           "context": ""
         }
       ]
@@ -5303,6 +5312,15 @@
           "line": 11,
           "heading": "Method of comparison",
           "anchor": "method-of-comparison",
+          "label": "physics reference",
+          "url": "https://space-race.durableintel.com/docs/physics",
+          "context": ""
+        },
+        {
+          "file": "research/precedent.md",
+          "line": 50,
+          "heading": "Weather as a shared constraint",
+          "anchor": "weather-as-a-shared-constraint",
           "label": "physics reference",
           "url": "https://space-race.durableintel.com/docs/physics",
           "context": ""
