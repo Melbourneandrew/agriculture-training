@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { stripVTControlCharacters } from "node:util"
 import { Schema } from "effect"
 import { slots, themes } from "./campaign.ts"
-import { report } from "./codex-report.ts"
+import { implement, report } from "./codex-report.ts"
 
 process.umask(0o077)
 const home = "/home/node/.codex"
@@ -47,14 +47,36 @@ function begin() {
     })
   })
 }
-async function run(req: IncomingMessage) {
+async function body(req: IncomingMessage): Promise<unknown> {
   req.setEncoding("utf8")
   let raw = ""
   for await (const data of req) {
     raw += String(data)
     if (raw.length > 256000) throw new Error("Oversize request")
   }
-  const job = Schema.decodeUnknownSync(jobSchema)(JSON.parse(raw))
+  return JSON.parse(raw) as unknown
+}
+
+const implementation = Schema.Struct({
+  auth: Schema.String.check(Schema.isBetweenLength(1, 32768)),
+  path: Schema.String.check(Schema.isBetweenLength(1, 256)),
+  task: Schema.String.check(Schema.isBetweenLength(1, 1500)),
+  source: Schema.String.check(Schema.isBetweenLength(1, 24000)),
+})
+
+async function propose(req: IncomingMessage) {
+  if (req.method !== "POST") throw new Error("Expected POST")
+  const { auth, task, source, path } = Schema.decodeUnknownSync(implementation, {
+    onExcessProperty: "error",
+  })(await body(req))
+  writeFileSync(file, auth)
+  // Preserve a refreshed credential even if the reviewer fails or times out.
+  const result = await implement({ task, source, path }).catch(() => ({ approved: false, proposal: "" }))
+  return { ...result, auth: readFileSync(file, "utf8") }
+}
+
+async function run(req: IncomingMessage) {
+  const job = Schema.decodeUnknownSync(jobSchema)(await body(req))
   writeFileSync(file, job.auth)
   const results = await Promise.all(
     job.tasks.map(async ({ text, module }) => {
@@ -74,6 +96,8 @@ async function handle(req: IncomingMessage) {
       return { code: await begin() }
     case "/finish":
       return { state: loginState, auth: existsSync(file) ? readFileSync(file, "utf8") : null }
+    case "/implement":
+      return propose(req)
     case "/run":
       return run(req)
     default:
