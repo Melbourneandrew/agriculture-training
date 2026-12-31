@@ -150,8 +150,8 @@ export function works(scene: T.Scene) {
     if (fan && current.jobs.some((j) => j.recipe === "milling" || j.recipe === "blending"))
       fan.rotation.z = (current.tick - lag) * 18
   }
-  function follow() {
-    const i = state?.trucks.findIndex((t) => t.trip) ?? 0
+  function follow(index?: number) {
+    const i = index ?? state?.trucks.findIndex((t) => t.trip) ?? 0
     return lorries[Math.max(0, i)] ?? plant
   }
   function implement() {

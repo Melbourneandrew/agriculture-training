@@ -1,3 +1,4 @@
+import { openPicker } from "./scene/picker.ts"
 import { createView, supported, window3d } from "./scene/view.ts"
 import { createSimulation, type Snapshot } from "./simulation.ts"
 import { icon, type Icon } from "./icons.ts"
@@ -12,6 +13,8 @@ function get<T extends HTMLElement>(selector: string, ctor: new () => T): T {
 }
 const sim = createSimulation()
 let s = sim.snapshot()
+const interval = 500
+let preview = false
 let running = false,
   speed = 1,
   page = "Overview",
@@ -34,6 +37,7 @@ function restore() {
   try {
     const data = localStorage.getItem(storage)
     if (data) s = sim.importLog(data)
+    else preview = !matchMedia("(prefers-reduced-motion: reduce)").matches
   } catch {
     toast("Could not restore the saved simulation. Opened a fresh valley.")
   }
@@ -61,7 +65,7 @@ function world() {
     viewer ??= createView((name) => {
       camera = name
     })
-    return window3d(s, layers, expanded, camera)
+    return window3d(s, layers, expanded, camera, speed)
   } catch {
     expanded = false
     three = false
@@ -81,7 +85,7 @@ function render() {
   main.innerHTML = heading(s) + content()
   if (key && !dialog.open)
     document.querySelector<HTMLElement>(`[data-do="${CSS.escape(key)}"]`)?.focus({ preventScroll: true })
-  viewer?.mount(s, camera, running ? 2400 / speed : 650, running)
+  viewer?.mount(s, camera, running ? interval / speed : 650, running)
   position()
 }
 function clock(on: boolean) {
@@ -91,22 +95,30 @@ function clock(on: boolean) {
   if (on)
     timer = window.setInterval(() => {
       attempt(() => {
-        update(sim.step())
+        if (!document.hidden && !dialog.open) update(sim.step())
       })
-    }, 2400 / speed)
-  header()
+    }, interval / speed)
   if (expanded) render()
+  else header()
 }
 function update(next: Snapshot) {
   s = next
+  if (!preview) persist()
+  const tick = document.querySelector(".world.expanded .identity span")
+  if (running && tick && viewer && supported(s)) {
+    tick.textContent = "Tick " + String(s.tick)
+    viewer.advance(s, interval / speed)
+  } else render()
+}
+function persist() {
   try {
     localStorage.setItem(storage, sim.exportLog())
   } catch {
     toast("Storage unavailable. Export your run before leaving.")
   }
-  render()
 }
 function show(label: string, body: string) {
+  preview = false
   clock(false)
   dialog.innerHTML = `<h2>${label}${control("close", "X", "Close")}</h2><article>${body}</article>`
   if (!dialog.open) dialog.showModal()
@@ -242,6 +254,7 @@ function attempt(fn: () => void) {
 }
 const commands: Record<string, (i: number, v: string) => void> = {
   run: () => {
+    preview = false
     clock(!running)
     if (running) update(sim.step())
   },
@@ -332,14 +345,12 @@ const commands: Record<string, (i: number, v: string) => void> = {
     document.querySelector(".map")?.scrollIntoView({ block: "nearest" })
   },
   dimension: () => {
+    stopPreview()
     three = !three
     render()
   },
   view: (_, value) => {
-    viewer?.tour.hold()
-    camera = value
-    render()
-    viewer?.focus(value)
+    viewer?.select(value)
   },
   hold: () => {
     viewer?.tour.toggle()
@@ -347,30 +358,15 @@ const commands: Record<string, (i: number, v: string) => void> = {
   next: () => {
     viewer?.tour.next()
   },
-  inspect: () => {
-    if (camera.startsWith("Field")) {
-      plot(Number(camera.slice(5)))
-      return
-    }
-    if (camera === "Mill") {
-      const i = s.actions.findIndex((a) => a.id === "mill")
-      commands["prepare"]?.(i, "")
-      return
-    }
-    if (camera === "Tractor") {
-      show(
-        "Field pass",
-        "<p>The tractor illustrates the first 20 ticks of planting. The field job accounts for production costs and wear. Tillage is part of the job, with no separate tractor or fuel charge.</p>",
-      )
-      return
-    }
-    show("Fleet", operations(s))
+  find: () => {
+    openPicker(s, dialog)
   },
   layers: () => {
     layers = !layers
     render()
   },
   expand: () => {
+    stopPreview()
     expanded = !expanded
     render()
   },
@@ -437,6 +433,7 @@ document.addEventListener("click", (e) => {
 window.addEventListener("resize", position)
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && expanded && !dialog.open) {
+    stopPreview()
     expanded = false
     render()
   }
@@ -460,5 +457,15 @@ file.onchange = () => {
       toast("Could not read file")
     })
 }
-restore()
-render()
+function stopPreview() {
+  if (!preview) return
+  preview = false
+  clock(false)
+}
+function boot() {
+  restore()
+  render()
+  if (preview && expanded) clock(true)
+  else preview = false
+}
+boot()

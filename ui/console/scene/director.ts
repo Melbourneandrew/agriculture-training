@@ -5,8 +5,10 @@ const shots = ["Valley", "Tractor", "Mill", "Truck", "Field0", "Field3"]
 const seconds = 15
 
 export function overlay(tick: number) {
-  return `<div class="identity"><img src="/mark.svg" alt="" width="25" height="25">agriculture.training <span>Tick ${String(tick)}</span><button data-do="expand">${icon("LayoutDashboard", 16)}Console</button></div>
- <div class="director"><div><b>Auto-director</b><span></span></div><button data-do="hold">Hold</button><button data-do="next">Next ${icon("ArrowRight", 14)}</button></div>`
+  return `<div class="identity"><img src="/mark.svg" alt="" width="25" height="25"><strong>agriculture.training</strong> <span>Tick ${String(tick)}</span><button data-do="expand">${icon("LayoutDashboard", 16)}Console</button></div>`
+}
+export function directorBar() {
+  return `<div class="director"><button data-do="hold" title="Toggle automatic camera tour"><b>Auto</b><span></span></button><button data-do="next" aria-label="Next camera" title="Next camera">${icon("ArrowRight", 16)}</button></div>`
 }
 
 export function director(controls: OrbitControls, select: (name: string) => void) {
@@ -17,15 +19,18 @@ export function director(controls: OrbitControls, select: (name: string) => void
     last = 0,
     mode = "Valley"
   let panel: HTMLElement | null = null,
-    display = ""
+    display = "-"
   function paint() {
-    const value = auto ? "Next shot in " + String(Math.ceil(seconds - elapsed)) + "s" : "Manual camera"
+    const value = auto ? String(Math.ceil(seconds - elapsed)) + "s" : ""
     if (!panel || value === display) return
     display = value
     const status = panel.querySelector("span"),
       button = panel.querySelector("button")
     if (status) status.textContent = value
-    if (button) button.textContent = auto ? "Hold" : "Resume"
+    const label = panel.querySelector("b")
+    if (label) label.textContent = auto ? "Auto" : "Resume"
+    button?.setAttribute("aria-label", auto ? "Hold camera" : "Resume camera tour")
+    button?.setAttribute("aria-pressed", String(auto))
     panel.classList.toggle("held", !auto)
   }
   function hold() {
@@ -56,7 +61,7 @@ export function director(controls: OrbitControls, select: (name: string) => void
     enabled = !!panel
     if (mode !== name) elapsed = 0
     mode = name
-    display = ""
+    display = "-"
     paint()
   }
   function frame(now: number) {
