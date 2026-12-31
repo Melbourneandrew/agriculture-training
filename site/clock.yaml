@@ -1,0 +1,2 @@
+# Browser time between automatic ticks (125–60000 ms). Use null for action-only runs.
+tickIntervalMs: 500

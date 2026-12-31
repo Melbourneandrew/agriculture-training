@@ -22,7 +22,7 @@ const cameras = [
   ["Tractor", "Tractor"],
   ["Truck", "Truck"],
 ] as const
-export function window3d(s: Snapshot, layers: boolean, expanded: boolean, mode: string, speed: number) {
+export function window3d(s: Snapshot, layers: boolean, expanded: boolean, mode: string) {
   const buttons = cameras
     .map(
       ([label, glyph]) =>
@@ -32,7 +32,7 @@ export function window3d(s: Snapshot, layers: boolean, expanded: boolean, mode: 
   return `<section class="map world ${expanded ? "expanded" : ""}"><div class="canvas"></div><div class="tags" ${layers ? "" : "hidden"}>${plots.map((_, i) => `<button class="pin" data-do="plot:${String(i)}"><em></em>${plotInfo(s, i).name}</button>`).join("")}</div>
  ${expanded ? overlay(s.tick) : ""}<div class="maphead"><button class="switch" data-do="dimension">${icon("Map", 16)}2D map</button>${control("layers", "Layers", "Toggle plot labels", `aria-pressed="${String(layers)}"`)}${expanded ? "" : control("expand", "Maximize", "Toggle full map")}</div>
  <div class="dock"><div class="views">${buttons}</div>${control("find", "Search", "Find a resource")}${expanded ? directorBar() : ""}</div><div class="zoom">${control("in", "Plus", "Zoom in")}${control("out", "Minus", "Zoom out")}${control("center", "Crosshair", "Reset camera")}</div>
- ${expanded ? `<div class="playback">${control("run", "Play", "Run simulation")}<button title="Cycle simulation speed" data-do="speed">${String(speed)}×</button></div>` : ""}</section>`
+</section>`
 }
 const vec = (x: number, y: number, z: number) => new T.Vector3(x, y, z)
 function lights(scene: T.Scene) {
@@ -228,7 +228,7 @@ export function createView(onShot: (name: string) => void) {
     renderer.shadowMap.needsUpdate = true
     if (!duration) motion(0)
   }
-  function mount(s: Snapshot, next: string, ms: number, running: boolean) {
+  function mount(s: Snapshot, next: string, ms: number) {
     const host = document.querySelector(".world .canvas")
     active = !!host
     if (!host) return
@@ -241,20 +241,7 @@ export function createView(onShot: (name: string) => void) {
     if (duration) motion(1)
     if (mode !== next) focus(next)
     resize()
-    const run = document.querySelector('.world [data-do="run"]')
-    if (run) {
-      run.innerHTML = icon(running ? "Pause" : "Play")
-      const label = running ? "Pause simulation" : "Run simulation"
-      run.setAttribute("aria-label", label)
-      run.setAttribute("title", label)
-    }
     frame(begin)
-  }
-  function settle() {
-    if (!active) return
-    duration = 0
-    renderer.shadowMap.needsUpdate = true
-    motion(0)
   }
   function zoom(factor: number) {
     const v = camera.position.clone().sub(controls.target).multiplyScalar(factor)
@@ -262,5 +249,5 @@ export function createView(onShot: (name: string) => void) {
     controls.update()
   }
   renderer.setAnimationLoop(frame)
-  return { mount, advance, select, focus, zoom, settle, tour }
+  return { mount, advance, select, focus, zoom, tour }
 }

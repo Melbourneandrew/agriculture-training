@@ -52,8 +52,16 @@ The production environment accepts main only. Rotate its 90-day token before exp
 in the Worker settings and GitHub environment. Select Individual Workers Editor
 on agriculture-training only and remove the zone from the token scope.
 
-The console starts paused after 24 scripted ticks. Each action advances six
-simulated hours. Browser storage retains the run on this device. A journal
+## Sandbox clock
+
+Edit [clock.yaml](clock.yaml) and rebuild the console to change the cadence.
+The default is 500 ms per tick after 24 scripted ticks. Set `tickIntervalMs`
+to an integer from 125 to 60000 or `null` to advance only on actions.
+Each tick still represents six simulated hours. Hidden tabs and open dialogs
+suspend automatic ticks without catching up. This is a local sandbox clock.
+Browser storage checkpoints explicit actions, imports and resets. Watching
+the simulation run does not overwrite that checkpoint. Export to retain
+intervening idle ticks. A journal
 rewind replaces the current timeline. Export first to keep both branches.
 The local sandbox contains all seats of imported logs and has no authentication
 boundary. Never share an operator log with a participant in a live experiment.

@@ -1,6 +1,7 @@
 @import "./world.css";
 @import "./map.css";
 @import "./panels.css";
+@import "./picker.css";
 @font-face {
   font-family: Inter;
   src: url(/inter.woff2);
@@ -75,7 +76,6 @@ main {
 }
 .bar,
 .tools,
-.transport,
 .brand,
 nav,
 .heading,
@@ -104,8 +104,7 @@ h2 {
 .brand img {
   margin-right: 9px;
 }
-nav,
-.transport {
+nav {
   background: #0c100f;
   border: 1px solid #2d3430;
   border-radius: 12px;
@@ -133,14 +132,6 @@ button.active {
 .icon {
   width: 35px;
   padding: 0;
-}
-.tools button[data-do="run"] {
-  color: var(--lime);
-  background: #253026;
-}
-.tools button[data-do="run"] svg {
-  fill: currentColor;
-  width: 15px;
 }
 .tools button[data-do="settings"] {
   border: 1px solid var(--line);

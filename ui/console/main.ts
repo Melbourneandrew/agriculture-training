@@ -13,11 +13,9 @@ function get<T extends HTMLElement>(selector: string, ctor: new () => T): T {
 }
 const sim = createSimulation()
 let s = sim.snapshot()
-const interval = 500
-let preview = false
-let running = false,
-  speed = 1,
-  page = "Overview",
+declare const CONSOLE_TICK_MS: number | null
+const interval = CONSOLE_TICK_MS ?? 650
+let page = "Overview",
   layers = true,
   expanded = true
 const dialog = get("dialog", HTMLDialogElement)
@@ -37,7 +35,6 @@ function restore() {
   try {
     const data = localStorage.getItem(storage)
     if (data) s = sim.importLog(data)
-    else preview = !matchMedia("(prefers-reduced-motion: reduce)").matches
   } catch {
     toast("Could not restore the saved simulation. Opened a fresh valley.")
   }
@@ -51,7 +48,7 @@ const pages: [string, Icon][] = [
 function header() {
   get("header", HTMLElement).innerHTML =
     `<div class="bar"><a href="/" class="brand"><img src="/mark.svg" width="32" height="32" alt="">agriculture<span>.training</span></a><nav>${pages.map(([p, g]) => `<button data-do="page:${p}" class="${page === p ? "active" : ""}">${icon(g, 17)}${p}</button>`).join("")}</nav>
-<div class="tools"><div class="transport">${control("run", running ? "Pause" : "Play", running ? "Pause simulation" : "Run simulation")}${control("step", "StepForward", "Advance one tick")}<button title="Cycle simulation speed" data-do="speed">${String(speed)}×</button></div>${control("settings", "Settings", "Simulation settings")}</div></div>`
+<div class="tools">${control("settings", "Settings", "Simulation settings")}</div></div>`
 }
 let three = true,
   camera = "Valley"
@@ -65,7 +62,7 @@ function world() {
     viewer ??= createView((name) => {
       camera = name
     })
-    return window3d(s, layers, expanded, camera, speed)
+    return window3d(s, layers, expanded, camera)
   } catch {
     expanded = false
     three = false
@@ -85,29 +82,32 @@ function render() {
   main.innerHTML = heading(s) + content()
   if (key && !dialog.open)
     document.querySelector<HTMLElement>(`[data-do="${CSS.escape(key)}"]`)?.focus({ preventScroll: true })
-  viewer?.mount(s, camera, running ? interval / speed : 650, running)
+  viewer?.mount(s, camera, interval)
   position()
 }
-function clock(on: boolean) {
-  if (!on) viewer?.settle()
-  running = on
+function schedule() {
   clearInterval(timer)
-  if (on)
-    timer = window.setInterval(() => {
-      attempt(() => {
-        if (!document.hidden && !dialog.open) update(sim.step())
-      })
-    }, interval / speed)
-  if (expanded) render()
-  else header()
+  if (CONSOLE_TICK_MS === null) return
+  timer = window.setInterval(() => {
+    if (document.hidden || dialog.open) return
+    try {
+      update(sim.step(), true)
+    } catch (error) {
+      clearInterval(timer)
+      show(
+        "Simulation stopped",
+        "<p>" + safe(error instanceof Error ? error.message : "Tick failed") + "</p>",
+      )
+    }
+  }, interval)
 }
-function update(next: Snapshot) {
+function update(next: Snapshot, automatic = false) {
   s = next
-  if (!preview) persist()
+  if (!automatic) persist()
   const tick = document.querySelector(".world.expanded .identity span")
-  if (running && tick && viewer && supported(s)) {
+  if (automatic && tick && viewer && supported(s)) {
     tick.textContent = "Tick " + String(s.tick)
-    viewer.advance(s, interval / speed)
+    viewer.advance(s, interval)
   } else render()
 }
 function persist() {
@@ -118,8 +118,6 @@ function persist() {
   }
 }
 function show(label: string, body: string) {
-  preview = false
-  clock(false)
   dialog.innerHTML = `<h2>${label}${control("close", "X", "Close")}</h2><article>${body}</article>`
   if (!dialog.open) dialog.showModal()
 }
@@ -129,7 +127,7 @@ function details(o: unknown) {
 function settings() {
   show(
     "Simulation settings",
-    `<p>This sandbox runs in this browser and saves locally. One tick advances six simulated hours. The map is illustrative. Logs contain the full simulation, including hidden state.</p><p>Seed ${String(s.seed)} · ${safe(s.version)} · Tick ${String(s.tick)} / 4096</p>
+    `<p>This browser saves the last action, import or reset. Export to keep later ticks. One tick advances six simulated hours. The map is illustrative. Logs contain the full simulation, including hidden state.</p><p>Seed ${String(s.seed)} · ${safe(s.version)} · Tick ${String(s.tick)} / 4096</p>
  <button data-do="export">${icon("Download")}Export action log</button>
  <button data-do="import">${icon("Upload")}Import and replace run</button>
  <button data-do="reset">${icon("RotateCcw")}Reset valley</button>`,
@@ -239,13 +237,13 @@ function replace(next: Snapshot) {
   expanded = false
   resetZoom()
   update(next)
+  schedule()
   window.scrollTo(0, 0)
 }
 function attempt(fn: () => void) {
   try {
     fn()
   } catch (e) {
-    clock(false)
     show(
       "Could not complete request",
       "<p>" + safe(e instanceof Error ? e.message.slice(0, 320) : "Invalid request") + "</p>",
@@ -253,19 +251,6 @@ function attempt(fn: () => void) {
   }
 }
 const commands: Record<string, (i: number, v: string) => void> = {
-  run: () => {
-    preview = false
-    clock(!running)
-    if (running) update(sim.step())
-  },
-  speed: () => {
-    speed = speed === 4 ? 1 : speed * 2
-    clock(running)
-  },
-  step: () => {
-    clock(false)
-    update(sim.step())
-  },
   page: (_, v) => {
     page = v
     render()
@@ -345,7 +330,6 @@ const commands: Record<string, (i: number, v: string) => void> = {
     document.querySelector(".map")?.scrollIntoView({ block: "nearest" })
   },
   dimension: () => {
-    stopPreview()
     three = !three
     render()
   },
@@ -366,7 +350,6 @@ const commands: Record<string, (i: number, v: string) => void> = {
     render()
   },
   expand: () => {
-    stopPreview()
     expanded = !expanded
     render()
   },
@@ -433,7 +416,6 @@ document.addEventListener("click", (e) => {
 window.addEventListener("resize", position)
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && expanded && !dialog.open) {
-    stopPreview()
     expanded = false
     render()
   }
@@ -457,15 +439,6 @@ file.onchange = () => {
       toast("Could not read file")
     })
 }
-function stopPreview() {
-  if (!preview) return
-  preview = false
-  clock(false)
-}
-function boot() {
-  restore()
-  render()
-  if (preview && expanded) clock(true)
-  else preview = false
-}
-boot()
+restore()
+render()
+schedule()
