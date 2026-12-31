@@ -1,0 +1,103 @@
+/* Available before WebGL and the observer. All controls wait for the first snapshot. */
+.arrival {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden auto;
+  background:
+    radial-gradient(ellipse 49% 28% at 62% 62%, #ffbc6c 5%, #ffab6355 56%, transparent),
+    linear-gradient(180deg, #091613, #183634 26%, #4d7671 43%, #ebac75 59%, #172c24 72%);
+  color: #fcfff8;
+  text-align: center;
+}
+.arrival .vista {
+  position: absolute;
+  z-index: -1;
+  top: 46%;
+  left: 50%;
+  width: max(100%, 144dvh);
+  transform: translateX(-50%);
+}
+.arrival .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: clamp(14px, 4dvh, 48px) 0 0;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.7px;
+}
+.arrival h1 {
+  margin: clamp(24px, 17dvh, 240px) 0 12px;
+  font-size: clamp(32px, min(7.8vw, 8dvh), 78px);
+  line-height: 1.07;
+  font-weight: 570;
+  letter-spacing: -0.06em;
+  text-shadow: 0 3px 18px #15272233;
+}
+.arrival .link-state {
+  margin: 0 12px;
+  font:
+    500 13px/1.6 Plex,
+    monospace;
+  text-shadow: 0 1px 4px #143733;
+}
+.arrival .link-state::after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: min(216px, 60vw);
+  border-radius: 4px;
+  margin: 18px auto 0;
+  background:
+    linear-gradient(90deg, transparent, var(--lime), transparent) center / 54% 100% no-repeat,
+    #ffffff36;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrival .link-state::after {
+    animation: sweep 1.75s -0.65s ease-in-out infinite;
+  }
+  @keyframes sweep {
+    from {
+      background-position: -120% 0;
+    }
+    to {
+      background-position: 220% 0;
+    }
+  }
+}
+@media (max-height: 520px) {
+  .arrival h1 {
+    margin: 5dvh 0 5px;
+  }
+  .arrival .link-state::after {
+    margin-top: 6px;
+  }
+}
+
+/* The module or the observer may be unreachable before the app can report it. */
+.arrival .reload {
+  position: absolute;
+  top: max(205px, calc(100% - 80px));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 12px 20px;
+  border-radius: 28px;
+  border: 1px solid #ffffff38;
+  background-color: #101a16ed;
+  color: var(--lime);
+  font-weight: 550;
+  animation: await-connection 10s step-end;
+}
+.arrival [data-offline] + .reload {
+  animation: none;
+}
+@keyframes await-connection {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}

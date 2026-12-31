@@ -73,6 +73,18 @@ function render() {
   position()
 }
 let connected = false
+function reconnecting() {
+  const waiting = main.querySelector(".link-state")
+  if (waiting) {
+    if (!waiting.hasAttribute("data-offline")) {
+      waiting.setAttribute("data-offline", "true")
+      waiting.textContent = "Connection delayed · Retrying…"
+    }
+  } else {
+    toast("Waiting for Riverbend · Reconnecting…")
+    get("[role=status]", HTMLElement).setAttribute("data-offline", "true")
+  }
+}
 async function follow() {
   let delay = interval
   try {
@@ -97,8 +109,7 @@ async function follow() {
     status.removeAttribute("data-offline")
   } catch {
     delay = 3000
-    toast("Waiting for Riverbend · Reconnecting…")
-    get("[role=status]", HTMLElement).setAttribute("data-offline", "true")
+    reconnecting()
   } finally {
     window.setTimeout(() => {
       void follow()
@@ -317,5 +328,4 @@ window.addEventListener("keydown", (e) => {
     render()
   }
 })
-main.textContent = "Connecting to Riverbend…"
 void follow()
