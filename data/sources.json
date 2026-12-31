@@ -1,16 +1,16 @@
 {
   "counts": {
     "studies": 21,
-    "mentions": 622,
-    "distinct_cited_urls": 493,
-    "cited_resources": 482,
-    "host_families": 168,
+    "mentions": 654,
+    "distinct_cited_urls": 523,
+    "cited_resources": 512,
+    "host_families": 179,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 850,
-    "combined_resources": 839
+    "combined_distinct_urls": 880,
+    "combined_resources": 869
   },
   "citations": [
     {
@@ -960,7 +960,7 @@
       "occurrences": [
         {
           "file": "research/disruption-decisions.md",
-          "line": 244,
+          "line": 277,
           "heading": "Architecture audit against 8e748ff",
           "anchor": "architecture-audit-against-8e748ff",
           "label": "Bevy",
@@ -1016,6 +1016,23 @@
           "anchor": "task-events-over-mcp",
           "label": "the channel event feed",
           "url": "https://board.melbourneandrew.com/api/board/events?channel=agriculture-training&last=1",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Bushel",
+      "url": "https://www.bushelpowered.com/farmers/pricing",
+      "family": "bushelpowered.com",
+      "resource_key": "https://www.bushelpowered.com/farmers/pricing",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 138,
+          "heading": "What a farm can buy and what that changes",
+          "anchor": "what-a-farm-can-buy-and-what-that-changes",
+          "label": "Bushel",
+          "url": "https://www.bushelpowered.com/farmers/pricing",
           "context": ""
         }
       ]
@@ -1174,6 +1191,23 @@
       ]
     },
     {
+      "title": "CME's grain basis example",
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-agriculture/grains-oilseeds/learn-about-basis-grains",
+      "family": "cmegroup.com",
+      "resource_key": "https://www.cmegroup.com/education/courses/introduction-to-agriculture/grains-oilseeds/learn-about-basis-grains",
+      "occurrences": [
+        {
+          "file": "research/validation.md",
+          "line": 216,
+          "heading": "Market integrity and useful price signals",
+          "anchor": "market-integrity-and-useful-price-signals",
+          "label": "CME's grain basis example",
+          "url": "https://www.cmegroup.com/education/courses/introduction-to-agriculture/grains-oilseeds/learn-about-basis-grains",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "CME's performance bond guidance",
       "url": "https://www.cmegroup.com/solutions/risk-management/performance-bonds-margins/faq-performance-bonds-margins.html",
       "family": "cmegroup.com",
@@ -1248,6 +1282,23 @@
           "label": "CME's benchmark soybean spread",
           "url": "https://www.cmegroup.com/trading/agricultural/grain-and-oilseed/soybean-crush-spreads.html",
           "context": "Processing."
+        }
+      ]
+    },
+    {
+      "title": "CME's wash-trade guidance",
+      "url": "https://www.cmegroup.com/education/courses/market-regulation/wash-trades/definition-of-a-wash-trade",
+      "family": "cmegroup.com",
+      "resource_key": "https://www.cmegroup.com/education/courses/market-regulation/wash-trades/definition-of-a-wash-trade",
+      "occurrences": [
+        {
+          "file": "research/validation.md",
+          "line": 216,
+          "heading": "Market integrity and useful price signals",
+          "anchor": "market-integrity-and-useful-price-signals",
+          "label": "CME's wash-trade guidance",
+          "url": "https://www.cmegroup.com/education/courses/market-regulation/wash-trades/definition-of-a-wash-trade",
+          "context": ""
         }
       ]
     },
@@ -1375,6 +1426,23 @@
           "anchor": "1-physical-chain-and-data-chain",
           "label": "Iowa State's calibration discussion",
           "url": "https://crops.extension.iastate.edu/post/tips-calibrating-your-combines-yield-monitor",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Croptracker",
+      "url": "https://www.croptracker.com/pricing.html",
+      "family": "croptracker.com",
+      "resource_key": "https://www.croptracker.com/pricing.html",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 141,
+          "heading": "What a farm can buy and what that changes",
+          "anchor": "what-a-farm-can-buy-and-what-that-changes",
+          "label": "Croptracker",
+          "url": "https://www.croptracker.com/pricing.html",
           "context": ""
         }
       ]
@@ -1593,7 +1661,7 @@
         },
         {
           "file": "research/disruption-decisions.md",
-          "line": 244,
+          "line": 277,
           "heading": "Architecture audit against 8e748ff",
           "anchor": "architecture-audit-against-8e748ff",
           "label": "Cloudflare alarm lifecycle",
@@ -2734,7 +2802,7 @@
       "occurrences": [
         {
           "file": "research/disruption-decisions.md",
-          "line": 206,
+          "line": 239,
           "heading": "Market depth",
           "anchor": "market-depth",
           "label": "Iowa State's grain basis material",
@@ -2842,6 +2910,23 @@
           "anchor": "3-protected-vegetables",
           "label": "High tunnels in Pennsylvania",
           "url": "https://extension.psu.edu/high-tunnel-production",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Penn State Extension's December 2025 DHIA 202 review",
+      "url": "https://extension.psu.edu/dairy-sense-reviewing-the-dhia-202-sheet",
+      "family": "extension.psu.edu",
+      "resource_key": "https://extension.psu.edu/dairy-sense-reviewing-the-dhia-202-sheet",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 142,
+          "heading": "What a farm can buy and what that changes",
+          "anchor": "what-a-farm-can-buy-and-what-that-changes",
+          "label": "Penn State Extension's December 2025 DHIA 202 review",
+          "url": "https://extension.psu.edu/dairy-sense-reviewing-the-dhia-202-sheet",
           "context": ""
         }
       ]
@@ -3678,6 +3763,74 @@
       ]
     },
     {
+      "title": "FMG New Zealand Farm Contents, July 2024, §§3.1–3.2 and 10.3",
+      "url": "https://www.fmg.co.nz/__data/assets/pdf_file/0015/110184/farm-contents-policy-wording-July-2024.pdf#page=11",
+      "family": "fmg.co.nz",
+      "resource_key": "https://www.fmg.co.nz/__data/assets/pdf_file/0015/110184/farm-contents-policy-wording-July-2024.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 215,
+          "heading": "Contract evidence",
+          "anchor": "contract-evidence",
+          "label": "FMG New Zealand Farm Contents, July 2024, §§3.1–3.2 and 10.3",
+          "url": "https://www.fmg.co.nz/__data/assets/pdf_file/0015/110184/farm-contents-policy-wording-July-2024.pdf#page=11",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "FMG's flood guide, milk section",
+      "url": "https://www.fmg.co.nz/globalassets/what-we-cover/claim-guides/Flood-claim-guide.pdf#page=11",
+      "family": "fmg.co.nz",
+      "resource_key": "https://www.fmg.co.nz/globalassets/what-we-cover/claim-guides/Flood-claim-guide.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 231,
+          "heading": "What the participant could do through MCP",
+          "anchor": "what-the-participant-could-do-through-mcp",
+          "label": "FMG's flood guide, milk section",
+          "url": "https://www.fmg.co.nz/globalassets/what-we-cover/claim-guides/Flood-claim-guide.pdf#page=11",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "calibration procedure",
+      "url": "https://www.fmh.com/calibration",
+      "family": "fmh.com",
+      "resource_key": "https://www.fmh.com/calibration",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 148,
+          "heading": "Follow the evidence across three systems",
+          "anchor": "follow-the-evidence-across-three-systems",
+          "label": "calibration procedure",
+          "url": "https://www.fmh.com/calibration",
+          "context": "Farm to crop insurer."
+        }
+      ]
+    },
+    {
+      "title": "Farmers Mutual Hail's FieldView documentation",
+      "url": "https://www.fmh.com/fieldview",
+      "family": "fmh.com",
+      "resource_key": "https://www.fmh.com/fieldview",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 148,
+          "heading": "Follow the evidence across three systems",
+          "anchor": "follow-the-evidence-across-three-systems",
+          "label": "Farmers Mutual Hail's FieldView documentation",
+          "url": "https://www.fmh.com/fieldview",
+          "context": "Farm to crop insurer."
+        }
+      ]
+    },
+    {
       "title": "Farmers Mutual Hail's policyholder portal",
       "url": "https://www.fmh.com/policyholders",
       "family": "fmh.com",
@@ -3717,6 +3870,23 @@
           "label": "FMH's planting and harvest checklist",
           "url": "https://www.fmh.com/docs/librariesprovider79/resources/precision-solutions/pcischecklist_plantingharvestsetup.pdf#page=2",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "insurer's FAQ",
+      "url": "https://www.fmh.com/about/news/2024/02/26/fmh-precision-solutions-faqs",
+      "family": "fmh.com",
+      "resource_key": "https://www.fmh.com/about/news/2024/02/26/fmh-precision-solutions-faqs",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 148,
+          "heading": "Follow the evidence across three systems",
+          "anchor": "follow-the-evidence-across-three-systems",
+          "label": "insurer's FAQ",
+          "url": "https://www.fmh.com/about/news/2024/02/26/fmh-precision-solutions-faqs",
+          "context": "Farm to crop insurer."
         }
       ]
     },
@@ -4251,6 +4421,32 @@
       ]
     },
     {
+      "title": "reviewed change",
+      "url": "https://github.com/Melbourneandrew/agriculture-training/commit/f3e521a",
+      "family": "github.com",
+      "resource_key": "https://github.com/Melbourneandrew/agriculture-training/commit/f3e521a",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 221,
+          "heading": "Matched local probes",
+          "anchor": "matched-local-probes",
+          "label": "f3e521a",
+          "url": "https://github.com/Melbourneandrew/agriculture-training/commit/f3e521a",
+          "context": ""
+        },
+        {
+          "file": "research/validation.md",
+          "line": 206,
+          "heading": "Industry check on the 0.7.3 economic changes",
+          "anchor": "industry-check-on-the-073-economic-changes",
+          "label": "reviewed change",
+          "url": "https://github.com/Melbourneandrew/agriculture-training/commit/f3e521a",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Schedules",
       "url": "https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/07-schedules.md",
       "family": "github.com",
@@ -4583,6 +4779,23 @@
       ]
     },
     {
+      "title": "Integrity Systems eNVD mobile guide, page 8",
+      "url": "https://www.integritysystems.com.au/globalassets/isc/pdf-files/envd/envd---user-guide.pdf#page=8",
+      "family": "integritysystems.com.au",
+      "resource_key": "https://www.integritysystems.com.au/globalassets/isc/pdf-files/envd/envd---user-guide.pdf",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 155,
+          "heading": "Three failure cases worth exposing through MCP",
+          "anchor": "three-failure-cases-worth-exposing-through-mcp",
+          "label": "Integrity Systems eNVD mobile guide, page 8",
+          "url": "https://www.integritysystems.com.au/globalassets/isc/pdf-files/envd/envd---user-guide.pdf#page=8",
+          "context": "Offline edit."
+        }
+      ]
+    },
+    {
       "title": "Evidence · Iowa DOT",
       "url": "https://iowadot.gov/travel-tools/iowa-511/website-and-apps",
       "family": "iowadot.gov",
@@ -4902,6 +5115,23 @@
           "anchor": "decisions-instruments-and-software",
           "label": "Lely’s farm example",
           "url": "https://www.lely.com/gb/centers/eglish/farmer-stories/Kieran-McCullugh/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Levno for Milk",
+      "url": "https://www.levno.com/pricing",
+      "family": "levno.com",
+      "resource_key": "https://www.levno.com/pricing",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 230,
+          "heading": "What the participant could do through MCP",
+          "anchor": "what-the-participant-could-do-through-mcp",
+          "label": "Levno for Milk",
+          "url": "https://www.levno.com/pricing",
           "context": ""
         }
       ]
@@ -5423,6 +5653,23 @@
       ]
     },
     {
+      "title": "North Dakota agriculture department's grain presentation, slide 15",
+      "url": "https://www.ndda.nd.gov/sites/www/files/documents/files/Town%20Hall%20Presentation_Grain.pdf#page=15",
+      "family": "ndda.nd.gov",
+      "resource_key": "https://www.ndda.nd.gov/sites/www/files/documents/files/Town%20Hall%20Presentation_Grain.pdf",
+      "occurrences": [
+        {
+          "file": "research/validation.md",
+          "line": 212,
+          "heading": "Cash and credit",
+          "anchor": "cash-and-credit",
+          "label": "North Dakota agriculture department's grain presentation, slide 15",
+          "url": "https://www.ndda.nd.gov/sites/www/files/documents/files/Town%20Hall%20Presentation_Grain.pdf#page=15",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "North Dakota State University's pump guide",
       "url": "https://www.ndsu.edu/agriculture/extension/publications/irrigation-water-pumps",
       "family": "ndsu.edu",
@@ -5840,6 +6087,23 @@
       ]
     },
     {
+      "title": "myDFA",
+      "url": "https://play.google.com/store/apps/details?id=com.dfa.mydfaapp",
+      "family": "play.google.com",
+      "resource_key": "https://play.google.com/store/apps/details?id=com.dfa.mydfaapp",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 231,
+          "heading": "What the participant could do through MCP",
+          "anchor": "what-the-participant-could-do-through-mcp",
+          "label": "myDFA",
+          "url": "https://play.google.com/store/apps/details?id=com.dfa.mydfaapp",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Hudgens and Halloran",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2600548/",
       "family": "pmc.ncbi.nlm.nih.gov",
@@ -6020,6 +6284,23 @@
       ]
     },
     {
+      "title": "QBE Australia Farm Pack §11, p. 81",
+      "url": "https://qmdocumentlibrary.qbe.com/getfile?revision=CEDA4C5A-7E9F-4E00-BD3E-F9C95BC3E112#page=81",
+      "family": "qmdocumentlibrary.qbe.com",
+      "resource_key": "https://qmdocumentlibrary.qbe.com/getfile?revision=CEDA4C5A-7E9F-4E00-BD3E-F9C95BC3E112",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 216,
+          "heading": "Contract evidence",
+          "anchor": "contract-evidence",
+          "label": "QBE Australia Farm Pack §11, p. 81",
+          "url": "https://qmdocumentlibrary.qbe.com/getfile?revision=CEDA4C5A-7E9F-4E00-BD3E-F9C95BC3E112#page=81",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Evidence · GS1 EPCIS/CBV Table 4-3",
       "url": "https://ref.gs1.org/guidelines/epcis-cbv/2.0.0/#page=39",
       "family": "ref.gs1.org",
@@ -6171,6 +6452,23 @@
           "label": "Reinforcement Learning Journal",
           "url": "https://rlj.cs.umass.edu/2025/papers/Paper55.html",
           "context": "WOFOSTGym"
+        }
+      ]
+    },
+    {
+      "title": "Sauk Valley Bank lists automatic advances by sweep",
+      "url": "https://www.saukvalleybank.com/agricultural/lines-of-credit/",
+      "family": "saukvalleybank.com",
+      "resource_key": "https://www.saukvalleybank.com/agricultural/lines-of-credit/",
+      "occurrences": [
+        {
+          "file": "research/validation.md",
+          "line": 210,
+          "heading": "Cash and credit",
+          "anchor": "cash-and-credit",
+          "label": "Sauk Valley Bank lists automatic advances by sweep",
+          "url": "https://www.saukvalleybank.com/agricultural/lines-of-credit/",
+          "context": ""
         }
       ]
     },
@@ -6440,6 +6738,40 @@
       ]
     },
     {
+      "title": "cold-storage guide",
+      "url": "https://sensaphone.com/pages/industries/food-beverage-cold-storage",
+      "family": "sensaphone.com",
+      "resource_key": "https://sensaphone.com/pages/industries/food-beverage-cold-storage",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 139,
+          "heading": "What a farm can buy and what that changes",
+          "anchor": "what-a-farm-can-buy-and-what-that-changes",
+          "label": "cold-storage guide",
+          "url": "https://sensaphone.com/pages/industries/food-beverage-cold-storage",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Sensaphone's cellular Sentinel",
+      "url": "https://sensaphone.com/products/sensaphone-sentinel-monitoring-system-with-cellular-modem",
+      "family": "sensaphone.com",
+      "resource_key": "https://sensaphone.com/products/sensaphone-sentinel-monitoring-system-with-cellular-modem",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 139,
+          "heading": "What a farm can buy and what that changes",
+          "anchor": "what-a-farm-can-buy-and-what-that-changes",
+          "label": "Sensaphone's cellular Sentinel",
+          "url": "https://sensaphone.com/products/sensaphone-sentinel-monitoring-system-with-cellular-modem",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "SimPy",
       "url": "https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html",
       "family": "simpy.readthedocs.io",
@@ -6447,7 +6779,7 @@
       "occurrences": [
         {
           "file": "research/disruption-decisions.md",
-          "line": 244,
+          "line": 277,
           "heading": "Architecture audit against 8e748ff",
           "anchor": "architecture-audit-against-8e748ff",
           "label": "SimPy",
@@ -6733,6 +7065,23 @@
       ]
     },
     {
+      "title": "Ambrook's receipt workflow",
+      "url": "https://support.ambrook.com/en/articles/10222947-managing-receipts-in-ambrook",
+      "family": "support.ambrook.com",
+      "resource_key": "https://support.ambrook.com/en/articles/10222947-managing-receipts-in-ambrook",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 143,
+          "heading": "What a farm can buy and what that changes",
+          "anchor": "what-a-farm-can-buy-and-what-that-changes",
+          "label": "Ambrook's receipt workflow",
+          "url": "https://support.ambrook.com/en/articles/10222947-managing-receipts-in-ambrook",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Bushel grain elevator portal",
       "url": "https://support.bushelpowered.com/hc/en-us/articles/43869539124499-How-to-see-contracts-settlements-and-or-tickets-in-my-grain-elevator-s-customer-portal",
       "family": "support.bushelpowered.com",
@@ -6746,6 +7095,40 @@
           "label": "Bushel grain elevator portal",
           "url": "https://support.bushelpowered.com/hc/en-us/articles/43869539124499-How-to-see-contracts-settlements-and-or-tickets-in-my-grain-elevator-s-customer-portal",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Bushel's contract guide",
+      "url": "https://support.bushelpowered.com/hc/en-us/articles/43860197343763-Differences-between-automated-and-manually-entered-Contracts",
+      "family": "support.bushelpowered.com",
+      "resource_key": "https://support.bushelpowered.com/hc/en-us/articles/43860197343763-Differences-between-automated-and-manually-entered-Contracts",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 149,
+          "heading": "Follow the evidence across three systems",
+          "anchor": "follow-the-evidence-across-three-systems",
+          "label": "Bushel's contract guide",
+          "url": "https://support.bushelpowered.com/hc/en-us/articles/43860197343763-Differences-between-automated-and-manually-entered-Contracts",
+          "context": "Buyer to farm."
+        }
+      ]
+    },
+    {
+      "title": "Bushel's Deere connection guide",
+      "url": "https://support.bushelpowered.com/hc/en-us/articles/43856334487059-Connecting-your-Bushel-account-to-your-John-Deere-Operations-Center-account",
+      "family": "support.bushelpowered.com",
+      "resource_key": "https://support.bushelpowered.com/hc/en-us/articles/43856334487059-Connecting-your-Bushel-account-to-your-John-Deere-Operations-Center-account",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 147,
+          "heading": "Follow the evidence across three systems",
+          "anchor": "follow-the-evidence-across-three-systems",
+          "label": "Bushel's Deere connection guide",
+          "url": "https://support.bushelpowered.com/hc/en-us/articles/43856334487059-Connecting-your-Bushel-account-to-your-John-Deere-Operations-Center-account",
+          "context": "Machine to farm."
         }
       ]
     },
@@ -7751,6 +8134,23 @@
       ]
     },
     {
+      "title": "Form SC-237",
+      "url": "https://www.ams.usda.gov/sites/default/files/media/SC237.pdf#page=1",
+      "family": "usda.gov",
+      "resource_key": "https://www.ams.usda.gov/sites/default/files/media/SC237.pdf",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 140,
+          "heading": "What a farm can buy and what that changes",
+          "anchor": "what-a-farm-can-buy-and-what-that-changes",
+          "label": "Form SC-237",
+          "url": "https://www.ams.usda.gov/sites/default/files/media/SC237.pdf#page=1",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "FSA acreage reporting initiative",
       "url": "https://www.fsa.usda.gov/resources/initiatives/acreage-crop-reporting-streamlining-initiative-acrsi",
       "family": "usda.gov",
@@ -7780,6 +8180,23 @@
           "anchor": "building-a-replayable-data-library",
           "label": "NASS Quick Stats",
           "url": "https://quickstats.nass.usda.gov/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "October 2023 USDA milk pricing hearing, transcript PDF page 159",
+      "url": "https://www.ams.usda.gov/sites/default/files/media/FMMOtranscript100523.pdf#page=159",
+      "family": "usda.gov",
+      "resource_key": "https://www.ams.usda.gov/sites/default/files/media/FMMOtranscript100523.pdf",
+      "occurrences": [
+        {
+          "file": "research/validation.md",
+          "line": 222,
+          "heading": "Freight and scarcity",
+          "anchor": "freight-and-scarcity",
+          "label": "October 2023 USDA milk pricing hearing, transcript PDF page 159",
+          "url": "https://www.ams.usda.gov/sites/default/files/media/FMMOtranscript100523.pdf#page=159",
           "context": ""
         }
       ]
@@ -8010,6 +8427,40 @@
       ]
     },
     {
+      "title": "USDA dairy reporting",
+      "url": "https://www.ams.usda.gov/rules-regulations/mmr/dmr",
+      "family": "usda.gov",
+      "resource_key": "https://www.ams.usda.gov/rules-regulations/mmr/dmr",
+      "occurrences": [
+        {
+          "file": "research/validation.md",
+          "line": 218,
+          "heading": "Market integrity and useful price signals",
+          "anchor": "market-integrity-and-useful-price-signals",
+          "label": "USDA dairy reporting",
+          "url": "https://www.ams.usda.gov/rules-regulations/mmr/dmr",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA Dairy Revenue Protection FAQ",
+      "url": "https://www.rma.usda.gov/about-crop-insurance/frequently-asked-questions/dairy-revenue-protection",
+      "family": "usda.gov",
+      "resource_key": "https://www.rma.usda.gov/about-crop-insurance/frequently-asked-questions/dairy-revenue-protection",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 217,
+          "heading": "Contract evidence",
+          "anchor": "contract-evidence",
+          "label": "USDA Dairy Revenue Protection FAQ",
+          "url": "https://www.rma.usda.gov/about-crop-insurance/frequently-asked-questions/dairy-revenue-protection",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "USDA electronic trade documents",
       "url": "https://www.ams.usda.gov/services/imports-exports/etde",
       "family": "usda.gov",
@@ -8082,6 +8533,23 @@
           "anchor": "seasonal-credit-and-fixed-assets",
           "label": "USDA Farm Service Agency's operating loan description",
           "url": "https://www.fsa.usda.gov/Internet/FSA_File/3-flp_r02_a58.pdf#page=157",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA fee table",
+      "url": "https://www.ams.usda.gov/services/grading/fees",
+      "family": "usda.gov",
+      "resource_key": "https://www.ams.usda.gov/services/grading/fees",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 140,
+          "heading": "What a farm can buy and what that changes",
+          "anchor": "what-a-farm-can-buy-and-what-that-changes",
+          "label": "USDA fee table",
+          "url": "https://www.ams.usda.gov/services/grading/fees",
           "context": ""
         }
       ]
@@ -8168,6 +8636,23 @@
           "anchor": "dairy-collection-and-collective-pricing",
           "label": "USDA milk marketing order statistics",
           "url": "https://www.ams.usda.gov/resources/marketing-order-statistics",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA My Market News account",
+      "url": "https://mymarketnews.ams.usda.gov/faqs/what-my-market-news-account-and-what-are-benefits",
+      "family": "usda.gov",
+      "resource_key": "https://mymarketnews.ams.usda.gov/faqs/what-my-market-news-account-and-what-are-benefits",
+      "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 138,
+          "heading": "What a farm can buy and what that changes",
+          "anchor": "what-a-farm-can-buy-and-what-that-changes",
+          "label": "USDA My Market News account",
+          "url": "https://mymarketnews.ams.usda.gov/faqs/what-my-market-news-account-and-what-are-benefits",
           "context": ""
         }
       ]
@@ -8288,6 +8773,23 @@
           "anchor": "decisions-instruments-and-software",
           "label": "USDA Market News",
           "url": "https://mymarketnews.ams.usda.gov/general-resources/Specialty-Crops",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "USDA specialty crop truck rates",
+      "url": "https://mymarketnews.ams.usda.gov/viewReport/2375",
+      "family": "usda.gov",
+      "resource_key": "https://mymarketnews.ams.usda.gov/viewReport/2375",
+      "occurrences": [
+        {
+          "file": "research/validation.md",
+          "line": 222,
+          "heading": "Freight and scarcity",
+          "anchor": "freight-and-scarcity",
+          "label": "USDA specialty crop truck rates",
+          "url": "https://mymarketnews.ams.usda.gov/viewReport/2375",
           "context": ""
         }
       ]
@@ -8575,6 +9077,15 @@
       "family": "usda.gov",
       "resource_key": "https://www.ams.usda.gov/rules-regulations/paca/good-delivery",
       "occurrences": [
+        {
+          "file": "research/business-software.md",
+          "line": 156,
+          "heading": "Three failure cases worth exposing through MCP",
+          "anchor": "three-failure-cases-worth-exposing-through-mcp",
+          "label": "USDA PACA guidance",
+          "url": "https://www.ams.usda.gov/rules-regulations/paca/good-delivery",
+          "context": "Disputed condition at arrival."
+        },
         {
           "file": "research/designs/05-network.md",
           "line": 161,
@@ -9463,6 +9974,23 @@
           "anchor": "building-a-replayable-data-library",
           "label": "Swiss barn activity and area use",
           "url": "https://zenodo.org/records/14886594",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Zurich Ireland Farm Protection §1(c), pp. 23–24",
+      "url": "https://www.zurich.ie/-/media/project/zurichie/zurichmainsite/files/farm-insurance-policy-doc.pdf#page=23",
+      "family": "zurich.ie",
+      "resource_key": "https://www.zurich.ie/-/media/project/zurichie/zurichmainsite/files/farm-insurance-policy-doc.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 214,
+          "heading": "Contract evidence",
+          "anchor": "contract-evidence",
+          "label": "Zurich Ireland Farm Protection §1(c), pp. 23–24",
+          "url": "https://www.zurich.ie/-/media/project/zurichie/zurichmainsite/files/farm-insurance-policy-doc.pdf#page=23",
           "context": ""
         }
       ]

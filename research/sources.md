@@ -6,11 +6,11 @@ generated: {by: "process:codex"}
 ---
 # Research source register
 
-Across **21 studies**, 622 external references point to 493 distinct URLs and **482 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **839 resources** (850 distinct URLs).
+Across **21 studies**, 654 external references point to 523 distinct URLs and **512 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **869 resources** (880 distinct URLs).
 
 A resource can be a dataset, manual, paper, preprint, product page, policy or code repository. The totals measure links. They establish neither peer review nor independent replications. Pages of one linked document share an entry, as do arXiv PDF and abstract links to the same identifier. Dataset selectors and other distinct URLs remain separate, even when two hosts describe the same work.
 
-The 168 host families group related domains for navigation. Link labels describe how the studies cite a resource. Study links open the first citing section and × indicates multiple mentions in that file. The [machine-readable register](../data/sources.json) keeps every original destination, label, section and starting line of the citing block.
+The 179 host families group related domains for navigation. Link labels describe how the studies cite a resource. Study links open the first citing section and × indicates multiple mentions in that file. The [machine-readable register](../data/sources.json) keeps every original destination, label, section and starting line of the citing block.
 
 [Fresno County, California](https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/California/cp06019.pdf) is cited in the studies and appears on [atlas page 31](../output/pdf/03-county-atlas.pdf#page=31).
 
@@ -73,6 +73,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | bis.org | [BIS payment infrastructure principles](https://www.bis.org/committees/cpmi/pfmi/overview) | [04 Finance](designs/04-finance.md#when-a-payment-fails) |
 | bis.org | [BIS research on bank networks](https://www.bis.org/publ/work597.pdf) | [04 Finance](designs/04-finance.md#7-research-questions-the-network-can-answer) |
 | board.melbourneandrew.com | [the channel event feed](https://board.melbourneandrew.com/api/board/events?channel=agriculture-training&last=1) | [Factory](factory.md#task-events-over-mcp) |
+| bushelpowered.com | [Bushel](https://www.bushelpowered.com/farmers/pricing) | [Business Software](business-software.md#what-a-farm-can-buy-and-what-that-changes) |
 | canr.msu.edu | [Michigan State's operator guidance](https://www.canr.msu.edu/news/thinking-about-collecting-yield-data-with-your-combine) | [Harvest Instruments](harvest-instruments.md#1-physical-chain-and-data-chain) |
 | capri-model.org | [CAPRI regional supply models](https://www.capri-model.org/capri/concept/supply/) | [03 Spatial](designs/03-spatial.md#related-models-and-the-design-choices-they-support) |
 | capri-model.org | [market structure](https://www.capri-model.org/capri/faq_e/) | [03 Spatial](designs/03-spatial.md#related-models-and-the-design-choices-they-support) |
@@ -82,9 +83,11 @@ The 168 host families group related domains for navigation. Link labels describe
 | cgspace.cgiar.org | [IFPRI Nigeria randomized cool-transport discussion paper](https://cgspace.cgiar.org/items/b4c2e0de-f716-4587-b162-f6ae621abedd) | [Validation](validation.md#cold-transport-and-outage-exposure) |
 | climate.com | [FieldView's harvest checklist](https://climate.com/en-us/knowledge-center/harvest/fieldview-pre-harvest-checklist-and-resources.html) | [Harvest Instruments](harvest-instruments.md#1-physical-chain-and-data-chain) |
 | cmegroup.com | [5,000-bushel conventional corn multiplier](https://www.cmegroup.com/markets/agriculture/grains/corn/specs) | [04 Finance](designs/04-finance.md#5-drought--a-hedge-can-consume-cash-before-the-grain-is-sold) |
+| cmegroup.com | [CME's grain basis example](https://www.cmegroup.com/education/courses/introduction-to-agriculture/grains-oilseeds/learn-about-basis-grains) | [Validation](validation.md#market-integrity-and-useful-price-signals) |
 | cmegroup.com | [CME's performance bond guidance](https://www.cmegroup.com/solutions/risk-management/performance-bonds-margins/faq-performance-bonds-margins.html) | [04 Finance](designs/04-finance.md#futures-and-risk-transfer) |
 | cmegroup.com | [CME's settlement calculations](https://www.cmegroup.com/clearing/files/CME-Money-Calculations-Futures-and-Options.pdf) | [Business Software](business-software.md#finance-trade-and-the-back-office) · [04 Finance](designs/04-finance.md#futures-and-risk-transfer) |
 | cmegroup.com | [CME's soybean conversion convention](https://www.cmegroup.com/trading/agricultural/grain-and-oilseed/soybean-crush-spreads.html) | [02 Enterprise](designs/02-enterprise.md#three-settlement-checks) · [Operations](operations.md#a-complete-economy-for-businesses-with-no-farmland) ×2 |
+| cmegroup.com | [CME's wash-trade guidance](https://www.cmegroup.com/education/courses/market-regulation/wash-trades/definition-of-a-wash-trade) | [Validation](validation.md#market-integrity-and-useful-price-signals) |
 | coniferinsurance.com | [Evidence · ISO specimen endorsement](https://coniferinsurance.com/wp-content/uploads/2024/07/Michigan-Hospitality-Property-Forms.pdf#page=55) | [Disruption Audit](disruption-audit.md#study-finance-10) |
 | connect.eurekamag.com | [Evidence · indexed research abstract](https://connect.eurekamag.com/research/001/930/001930773.php) | [Disruption Audit](disruption-audit.md#study-orchard-3) |
 | connect.ncdot.gov | [Evidence · NCDOT’s 2020 report, note 22](https://connect.ncdot.gov/projects/planning/Statewide-Freight-Plan/Documents/NCDOT_TruckParkingStudy_PhaseII_FinalReport_Vol1_Technical%20Report_2020.pdf#page=54) | [Disruption Audit](disruption-audit.md#study-fleet-1) ×2 |
@@ -92,6 +95,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | creativecommons.org | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Empirical](empirical.md#international-market-atlas) |
 | cropgym.ai | [CropGym · project](https://cropgym.ai/) | [Models](models.md#nutrients-active-observation-and-long-memory) |
 | crops.extension.iastate.edu | [Iowa State's calibration discussion](https://crops.extension.iastate.edu/post/tips-calibrating-your-combines-yield-monitor) | [Harvest Instruments](harvest-instruments.md#1-physical-chain-and-data-chain) |
+| croptracker.com | [Croptracker](https://www.croptracker.com/pricing.html) | [Business Software](business-software.md#what-a-farm-can-buy-and-what-that-changes) |
 | croptracker.com | [Croptracker field packing and labor tracking](https://www.croptracker.com/product/farm-management-software/harvest-field-packing.html) | [Business Software](business-software.md#field-work-people-assets-and-utilities) |
 | croptracker.com | [Croptracker lot and storage reports](https://www.croptracker.com/blog/software-updates-spring-2025-round-up.html) | [Business Software](business-software.md#storage-processing-logistics-and-institutions) |
 | cs.princeton.edu | [Myerson and Satterthwaite](https://www.cs.princeton.edu/courses/archive/spr08/cos444/papers/myerson_satterthwaite83.pdf) | [05 Network](designs/05-network.md#an-explicit-clearing-mechanism) |
@@ -164,6 +168,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | extension.okstate.edu | [Oklahoma State’s center-pivot test](https://extension.okstate.edu/fact-sheets/understanding-the-results-of-master-irrigator-center-pivot-energy-efficiency-test) | [Telemetry](telemetry.md#a-measured-delivery-beats-a-perfect-plan) |
 | extension.psu.edu | [heated greenhouse](https://extension.psu.edu/things-a-greenhouse-grower-can-do-to-improve-energy-efficiency) | [Operations](operations.md#3-protected-vegetables) |
 | extension.psu.edu | [High tunnels in Pennsylvania](https://extension.psu.edu/high-tunnel-production) | [Operations](operations.md#3-protected-vegetables) |
+| extension.psu.edu | [Penn State Extension's December 2025 DHIA 202 review](https://extension.psu.edu/dairy-sense-reviewing-the-dhia-202-sheet) | [Business Software](business-software.md#what-a-farm-can-buy-and-what-that-changes) |
 | extension.psu.edu | [Penn State's income over feed cost](https://extension.psu.edu/managing-income-over-feed-costs) | [02 Enterprise](designs/02-enterprise.md#6-different-production-systems-different-feasible-sets) · [Operations](operations.md#4-pasture-and-dairy) |
 | extension.psu.edu | [Penn State's milk-price example](https://extension.psu.edu/tracking-milk-prices-and-feed-costs) | [Operations](operations.md#4-pasture-and-dairy) |
 | extension.usu.edu | [Evidence · Utah State guidance](https://extension.usu.edu/diverseag/files/2023-usfc-files/ColdInjuryFruit_USFC_2023_Hansen_Final.pdf#page=23) | [Disruption Audit](disruption-audit.md#study-orchard-8) |
@@ -206,8 +211,13 @@ The 168 host families group related domains for navigation. Link labels describe
 | fiskeridir.no | [Norway’s production-area statistics](https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-akvakultur/biomassestatistikk-etter-produksjonsomrade) | [Telemetry](telemetry.md#decisions-instruments-and-software) |
 | fmcsa.dot.gov | [Evidence · FMCSA ELD FAQ 48](https://www.fmcsa.dot.gov/hours-service/elds/eld-faq-48electronic-logging-devices-and-hours-service-editing-and-annotations) | [Disruption Audit](disruption-audit.md#study-fleet-5) |
 | fmcsa.dot.gov | [FMCSA hours ofservice summary](https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations) | [Disruption Audit](disruption-audit.md#study-fleet-8) · [Disruption Decisions](disruption-decisions.md#freight) |
+| fmg.co.nz | [FMG New Zealand Farm Contents, July 2024, §§3.1–3.2 and 10.3](https://www.fmg.co.nz/__data/assets/pdf_file/0015/110184/farm-contents-policy-wording-July-2024.pdf#page=11) | [Disruption Decisions](disruption-decisions.md#contract-evidence) |
+| fmg.co.nz | [FMG's flood guide, milk section](https://www.fmg.co.nz/globalassets/what-we-cover/claim-guides/Flood-claim-guide.pdf#page=11) | [Disruption Decisions](disruption-decisions.md#what-the-participant-could-do-through-mcp) |
+| fmh.com | [calibration procedure](https://www.fmh.com/calibration) | [Business Software](business-software.md#follow-the-evidence-across-three-systems) |
+| fmh.com | [Farmers Mutual Hail's FieldView documentation](https://www.fmh.com/fieldview) | [Business Software](business-software.md#follow-the-evidence-across-three-systems) |
 | fmh.com | [Farmers Mutual Hail's policyholder portal](https://www.fmh.com/policyholders) | [Business Software](business-software.md#finance-trade-and-the-back-office) · [Harvest Instruments](harvest-instruments.md#the-case-for-one-connected-workflow) |
 | fmh.com | [FMH's planting and harvest checklist](https://www.fmh.com/docs/librariesprovider79/resources/precision-solutions/pcischecklist_plantingharvestsetup.pdf#page=2) | [Harvest Instruments](harvest-instruments.md#3-what-a-farm-office-actually-submits) |
+| fmh.com | [insurer's FAQ](https://www.fmh.com/about/news/2024/02/26/fmh-precision-solutions-faqs) | [Business Software](business-software.md#follow-the-evidence-across-three-systems) |
 | fmh.com | [production reporting page](https://www.fmh.com/fmh-precision-solutions/harvest) | [Harvest Instruments](harvest-instruments.md#the-case-for-one-connected-workflow) |
 | frontiersin.org | [Evidence · Kviklys and Samuolienė](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.01213/full) | [Disruption Audit](disruption-audit.md#study-orchard-2) |
 | gams.com | [GAMS spatial example](https://www.gams.com/55/gamslib_ml/libhtml/gamslib_spatequ.html) | [03 Spatial](designs/03-spatial.md#related-models-and-the-design-choices-they-support) |
@@ -236,6 +246,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | github.com | [package metadata](https://github.com/ajwdewit/pcse/blob/master/pyproject.toml) | [Models](models.md#choosing-independent-reference-models) |
 | github.com | [pinned API](https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/api/routes.ts#L139-L153) | [Factory](factory.md#task-events-over-mcp) |
 | github.com | [public Board adapter](https://github.com/Melbourneandrew/public-board-cloudflare/blob/main/worker.ts) | [Factory](factory.md#task-events-over-mcp) |
+| github.com | [reviewed change](https://github.com/Melbourneandrew/agriculture-training/commit/f3e521a) | [Disruption Decisions](disruption-decisions.md#matched-local-probes) · [Validation](validation.md#industry-check-on-the-073-economic-changes) |
 | github.com | [Schedules](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/07-schedules.md) | [Factory](factory.md#trigger-contract) |
 | github.com | [Vercel Board Factory](https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/factory) | [Factory](factory.md#coordination-precedents) |
 | github.com | [Vercel Board Swarm](https://github.com/vercel/board/tree/ea30410e5f3a34af762009becc07ce49f8d81f0a/templates/swarm) | [Factory](factory.md#coordination-precedents) |
@@ -255,6 +266,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | huggingface.co | [Athric FarmSim](https://huggingface.co/spaces/Athric/FarmSim/blob/main/README_GITHUB.md) | [Agent Evaluations](agent-evaluations.md#the-nearest-competition) |
 | icar.org | [ICAR milk recording](https://www.icar.org/Guidelines/02-Overview-Cattle-Milk-Recording.pdf) | [Telemetry](telemetry.md#decisions-instruments-and-software) |
 | ifc.org | [IFC supply chain finance guide](https://www.ifc.org/content/dam/ifc/doc/mgrt/scf-knowledge-guide-final.pdf#page=78) | [04 Finance](designs/04-finance.md#trade-credit-agency-and-invoice-finance) |
+| integritysystems.com.au | [Integrity Systems eNVD mobile guide, page 8](https://www.integritysystems.com.au/globalassets/isc/pdf-files/envd/envd---user-guide.pdf#page=8) | [Business Software](business-software.md#three-failure-cases-worth-exposing-through-mcp) |
 | iowadot.gov | [Evidence · Iowa DOT](https://iowadot.gov/travel-tools/iowa-511/website-and-apps) | [Disruption Audit](disruption-audit.md#study-fleet-9) |
 | isric.org | [ISRIC SoilGrids](https://isric.org/explore/soilgrids) | [Telemetry](telemetry.md#building-a-replayable-data-library) |
 | jasss.org | [ODD protocol](https://www.jasss.org/23/2/7/7.pdf) | [Validation](validation.md#6-evidence-requirements-before-claiming-realism) |
@@ -273,6 +285,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | learn.microsoft.com | [Dynamics 365 quality orders](https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-orders) | [Business Software](business-software.md#storage-processing-logistics-and-institutions) |
 | legislation.gov.uk | [Evidence · Sale of Goods Act §20](https://www.legislation.gov.uk/ukpga/1979/54/section/20) | [Disruption Audit](disruption-audit.md#study-finance-4) |
 | lely.com | [Lely’s farm example](https://www.lely.com/gb/centers/eglish/farmer-stories/Kieran-McCullugh/) | [Telemetry](telemetry.md#decisions-instruments-and-software) |
+| levno.com | [Levno for Milk](https://www.levno.com/pricing) | [Disruption Decisions](disruption-decisions.md#what-the-participant-could-do-through-mcp) |
 | maine.gov | [Evidence · Maine’s insurance regulator](https://www.maine.gov/pfr/insurance/frequently-asked-questions/storm-related-claims) | [Disruption Audit](disruption-audit.md#study-finance-8) |
 | mdpi.com | [Autonomous Greenhouse Challenges at Wageningen · fourth tomato experiment](https://www.mdpi.com/1424-8220/25/14/4321) | [Models](models.md#controlled-environments-and-real-agent-trials) |
 | mdpi.com | [Autonomous Greenhouse Challenges at Wageningen · second tomato experiment](https://www.mdpi.com/1424-8220/20/22/6430) | [Models](models.md#controlled-environments-and-real-agent-trials) |
@@ -297,6 +310,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | nature.com | [Evidence · Kofler et al., Figure 4](https://www.nature.com/articles/s41598-019-54381-x) | [Disruption Audit](disruption-audit.md#study-orchard-8) ×2 |
 | nber.org | [Deaton and Laroque’s competitive storage model](https://www.nber.org/papers/w3439) | [03 Spatial](designs/03-spatial.md#4-expectations-storage-and-investment) |
 | nber.org | [Donaldson’s study of railroad access in India](https://www.nber.org/papers/w16487) | [03 Spatial](designs/03-spatial.md#test-the-spatial-mechanism-independently) |
+| ndda.nd.gov | [North Dakota agriculture department's grain presentation, slide 15](https://www.ndda.nd.gov/sites/www/files/documents/files/Town%20Hall%20Presentation_Grain.pdf#page=15) | [Validation](validation.md#cash-and-credit) |
 | ndsu.edu | [North Dakota State University's pump guide](https://www.ndsu.edu/agriculture/extension/publications/irrigation-water-pumps) | [01 Process](designs/01-process.md#price-pumping-as-physical-work) |
 | noaa.gov | [GHCN-Daily format guide](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt) | [Telemetry](telemetry.md#building-a-replayable-data-library) |
 | noaa.gov | [NOAA GHCN-Daily](https://www.ncei.noaa.gov/pub/data/ghcn/daily/) | [Telemetry](telemetry.md#building-a-replayable-data-library) |
@@ -321,6 +335,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | paradigm.xyz | [Effective Swarm Riding for Engineers](https://www.paradigm.xyz/writing/swarms) | [Factory](factory.md#cloud-execution-and-recovery) |
 | pcse.readthedocs.io | [PCSE](https://pcse.readthedocs.io/en/latest/) | [01 Process](designs/01-process.md#convert-transpiration-to-output) · [Models](models.md#choosing-independent-reference-models) |
 | pettingzoo.farama.org | [simultaneous-action interface](https://pettingzoo.farama.org/api/parallel/) | [Models](models.md#a-league-that-can-disprove-its-own-claims) |
+| play.google.com | [myDFA](https://play.google.com/store/apps/details?id=com.dfa.mydfaapp) | [Disruption Decisions](disruption-decisions.md#what-the-participant-could-do-through-mcp) |
 | pmc.ncbi.nlm.nih.gov | [Hudgens and Halloran](https://pmc.ncbi.nlm.nih.gov/articles/PMC2600548/) | [Validation](validation.md#liquidity-storage-and-price-spillovers) |
 | pmc.ncbi.nlm.nih.gov | [USDA Colorado maize treatments](https://pmc.ncbi.nlm.nih.gov/articles/PMC6231082/) | [01 Process](designs/01-process.md#9-how-to-falsify-this-design) · [Models](models.md#a-reproducible-field-check-before-training) · [Validation](validation.md#water-allocation-and-water-stress) |
 | portal.agleader.com | [Ag Leader's grain-cart weighing guidance](https://portal.agleader.com/community/sfc/servlet.shepherd/document/download/069f4000008p0PKAAY?operationContext=S1#page=5) | [Harvest Instruments](harvest-instruments.md#1-physical-chain-and-data-chain) |
@@ -330,6 +345,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | producefoodsafety.org | [Evidence · De Frias et al.](https://www.producefoodsafety.org/files/inline-files/de_frias-display_case.pdf) | [Disruption Audit](disruption-audit.md#study-materials-8) |
 | publications.jrc.ec.europa.eu | [European Commission's Individual Farm Model for CAP](https://publications.jrc.ec.europa.eu/repository/handle/JRC92574) | [02 Enterprise](designs/02-enterprise.md#1-why-mathematical-programming-belongs-at-the-center) ×2 |
 | publications.jrc.ec.europa.eu | [JRC application to small-scale irrigation in Niger](https://publications.jrc.ec.europa.eu/repository/handle/JRC121218) | [02 Enterprise](designs/02-enterprise.md#1-why-mathematical-programming-belongs-at-the-center) |
+| qmdocumentlibrary.qbe.com | [QBE Australia Farm Pack §11, p. 81](https://qmdocumentlibrary.qbe.com/getfile?revision=CEDA4C5A-7E9F-4E00-BD3E-F9C95BC3E112#page=81) | [Disruption Decisions](disruption-decisions.md#contract-evidence) |
 | ref.gs1.org | [Evidence · GS1 EPCIS/CBV Table 4-3](https://ref.gs1.org/guidelines/epcis-cbv/2.0.0/#page=39) | [Business Software](business-software.md#storage-processing-logistics-and-institutions) · [05 Network](designs/05-network.md#4-what-gets-produced-damaged-financed-and-settled) · [Disruption Audit](disruption-audit.md#study-fleet-4) · [Telemetry](telemetry.md#decisions-instruments-and-software) ×2 |
 | ref.gs1.org | [GS1 EPCIS 2.0](https://ref.gs1.org/standards/epcis/2.0.1/) | [01 Process](designs/01-process.md#5-from-field-to-perishables) |
 | registration.apsim.info | [APSIM](https://registration.apsim.info/?product=APSIM+Next+Generation&version=2026.02.7980.0) | [Models](models.md#choosing-independent-reference-models) |
@@ -337,6 +353,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | rgautron.gitlabpages.inria.fr | [gym-DSSAT · observation spaces](https://rgautron.gitlabpages.inria.fr/gym-dssat-docs/Environment/Decision_problems/observation_space.html) | [Models](models.md#nutrients-active-observation-and-long-memory) |
 | rgautron.gitlabpages.inria.fr | [gym-DSSAT · rewards](https://rgautron.gitlabpages.inria.fr/gym-dssat-docs/Environment/Decision_problems/rewards.html) | [Models](models.md#nutrients-active-observation-and-long-memory) |
 | rlj.cs.umass.edu | [WOFOSTGym · Reinforcement Learning Journal](https://rlj.cs.umass.edu/2025/papers/Paper55.html) | [Models](models.md#nutrients-active-observation-and-long-memory) |
+| saukvalleybank.com | [Sauk Valley Bank lists automatic advances by sweep](https://www.saukvalleybank.com/agricultural/lines-of-credit/) | [Validation](validation.md#cash-and-credit) |
 | scielo.br | [Evidence · Brazilian experiment](https://www.scielo.br/scielo.php?pid=S0006-87052018000400557&script=sci_arttext) | [Disruption Audit](disruption-audit.md#study-nutrients-6) |
 | sciencedirect.com | [elementary-effect screening](https://www.sciencedirect.com/science/article/pii/S1364815206002805) | [Validation](validation.md#a-practical-experiment-budget) |
 | sciencedirect.com | [energy distance](https://www.sciencedirect.com/science/article/pii/S0378375813000633) | [Validation](validation.md#three-independent-checks) |
@@ -351,6 +368,8 @@ The 168 host families group related domains for navigation. Link labels describe
 | sciencedirect.com | [full-scale citrus transport experiment](https://www.sciencedirect.com/science/article/pii/S095671352400389X) | [01 Process](designs/01-process.md#track-temperature-and-commercial-condition-separately) · [Validation](validation.md#cold-transport-and-outage-exposure) |
 | sciencedirect.com | [TRACE](https://www.sciencedirect.com/science/article/pii/S0304380014000611) | [Validation](validation.md#6-evidence-requirements-before-claiming-realism) |
 | sciencedirect.com | [variance-based total effects](https://www.sciencedirect.com/science/article/pii/S0010465509003087) | [Validation](validation.md#a-practical-experiment-budget) |
+| sensaphone.com | [cold-storage guide](https://sensaphone.com/pages/industries/food-beverage-cold-storage) | [Business Software](business-software.md#what-a-farm-can-buy-and-what-that-changes) |
+| sensaphone.com | [Sensaphone's cellular Sentinel](https://sensaphone.com/products/sensaphone-sentinel-monitoring-system-with-cellular-modem) | [Business Software](business-software.md#what-a-farm-can-buy-and-what-that-changes) |
 | simpy.readthedocs.io | [SimPy](https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html) | [Disruption Decisions](disruption-decisions.md#architecture-audit-against-8e748ff) |
 | sites.math.washington.edu | [Rockafellar and Uryasev's scenario formulation](https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf) | [02 Enterprise](designs/02-enterprise.md#33-objective-risk-and-time) |
 | space-race.durableintel.com | [Action and market reference](https://space-race.durableintel.com/docs/actions) | [Atlas](interface/atlas.md#which-facts-can-be-trusted) · [Precedent](precedent.md#method-of-comparison) |
@@ -364,7 +383,10 @@ The 168 host families group related domains for navigation. Link labels describe
 | space-race.durableintel.com | [Space Race console](https://space-race.durableintel.com/#/console) | [Atlas](interface/atlas.md#how-to-read-this-record) · [Console](interface/console.md#space-race-operator-interface-field-notes) |
 | store.extension.iastate.edu | [the National Corn Handbook on drying shrink](https://store.extension.iastate.edu/Product/nch61-pdf#page=1) | [Harvest Instruments](harvest-instruments.md#the-unit-problem) · [Operations](operations.md#two-lot-level-checks) |
 | sumo.dlr.de | [Evidence · SUMO documentation](https://sumo.dlr.de/userdoc/Simulation/Rerouter.html) | [Disruption Audit](disruption-audit.md#study-fleet-7) |
+| support.ambrook.com | [Ambrook's receipt workflow](https://support.ambrook.com/en/articles/10222947-managing-receipts-in-ambrook) | [Business Software](business-software.md#what-a-farm-can-buy-and-what-that-changes) |
 | support.bushelpowered.com | [Bushel grain elevator portal](https://support.bushelpowered.com/hc/en-us/articles/43869539124499-How-to-see-contracts-settlements-and-or-tickets-in-my-grain-elevator-s-customer-portal) | [Business Software](business-software.md#finance-trade-and-the-back-office) |
+| support.bushelpowered.com | [Bushel's contract guide](https://support.bushelpowered.com/hc/en-us/articles/43860197343763-Differences-between-automated-and-manually-entered-Contracts) | [Business Software](business-software.md#follow-the-evidence-across-three-systems) |
+| support.bushelpowered.com | [Bushel's Deere connection guide](https://support.bushelpowered.com/hc/en-us/articles/43856334487059-Connecting-your-Bushel-account-to-your-John-Deere-Operations-Center-account) | [Business Software](business-software.md#follow-the-evidence-across-three-systems) |
 | support.gs1.org | [GS1 EANCOM business messages](https://support.gs1.org/support/solutions/articles/43000734250-what-kind-of-messages-does-gs1-eancom-provide-) | [Business Software](business-software.md#storage-processing-logistics-and-institutions) |
 | ts.sdk.modelcontextprotocol.io | [MCP TypeScript SDK resource guide](https://ts.sdk.modelcontextprotocol.io/v2/servers/resources) | [Harvest Instruments](harvest-instruments.md#screens-inside-the-main-mcp-connection) |
 | ucanr.edu | [UC Agriculture and Natural Resources](https://ucanr.edu/sites/default/files/2018-05/283498.pdf) | [Telemetry](telemetry.md#decisions-instruments-and-software) |
@@ -417,8 +439,10 @@ The 168 host families group related domains for navigation. Link labels describe
 | usda.gov | [Evidence · USDA Walnut Gulch documentation](https://www.ars.usda.gov/ARSUserFiles/20221000/WGBrochure.pdf#page=31) | [Disruption Audit](disruption-audit.md#study-hydrology-10) |
 | usda.gov | [Evidence · USDA’s August 27 report](https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2386/2025-08-27/1268063/ams_2386_01379.pdf) | [Disruption Audit](disruption-audit.md#study-pricing-10) |
 | usda.gov | [Evidence · USDA’s July 7 report](https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3130/2025-07-07/1256366/ams_3130_01340.pdf) | [Disruption Audit](disruption-audit.md#study-pricing-5) |
+| usda.gov | [Form SC-237](https://www.ams.usda.gov/sites/default/files/media/SC237.pdf#page=1) | [Business Software](business-software.md#what-a-farm-can-buy-and-what-that-changes) |
 | usda.gov | [FSA acreage reporting initiative](https://www.fsa.usda.gov/resources/initiatives/acreage-crop-reporting-streamlining-initiative-acrsi) | [Harvest Instruments](harvest-instruments.md#3-what-a-farm-office-actually-submits) |
 | usda.gov | [NASS Quick Stats](https://quickstats.nass.usda.gov/) | [Telemetry](telemetry.md#building-a-replayable-data-library) |
+| usda.gov | [October 2023 USDA milk pricing hearing, transcript PDF page 159](https://www.ams.usda.gov/sites/default/files/media/FMMOtranscript100523.pdf#page=159) | [Validation](validation.md#freight-and-scarcity) |
 | usda.gov | [pasture rainfall index](https://www.rma.usda.gov/about-crop-insurance/frequently-asked-questions/pasture-rangeland-forage) | [Harvest Instruments](harvest-instruments.md#4-run-one-case-through-the-books) |
 | usda.gov | [precision technology provisions on the next pages](https://www.rma.usda.gov/sites/default/files/2026-01/2026-25010-Loss-Adjustment-Standards-Handbook.pdf#page=186) | [Harvest Instruments](harvest-instruments.md#the-unit-problem) ×4 |
 | usda.gov | [prevented planting](https://www.rma.usda.gov/about-crop-insurance/frequently-asked-questions/prevented-planting-coverage) | [04 Finance](designs/04-finance.md#insurance-and-reinsurance) |
@@ -428,20 +452,25 @@ The 168 host families group related domains for navigation. Link labels describe
 | usda.gov | [USDA AMS origin-destination rate data](https://www.ams.usda.gov/services/transportation-analysis/agricultural-refrigerated-truck-quarterly-datasets) | [02 Enterprise](designs/02-enterprise.md#5-a-market-where-a-player-can-win-without-farmland) · [03 Spatial](designs/03-spatial.md#test-the-spatial-mechanism-independently) · [05 Network](designs/05-network.md#an-explicit-evidence-hierarchy) · [Operations](operations.md#a-complete-economy-for-businesses-with-no-farmland) |
 | usda.gov | [USDA AMS reports API](https://mymarketnews.ams.usda.gov/mars-api/getting-started/basic-instructions) | [Telemetry](telemetry.md#building-a-replayable-data-library) |
 | usda.gov | [USDA AMS's specialty crops market guide](https://mymarketnews.ams.usda.gov/sites/default/files/resources/2025-04/SCMN-Help-Section.pdf#page=23) | [Operations](operations.md#price-is-a-tuple) |
+| usda.gov | [USDA dairy reporting](https://www.ams.usda.gov/rules-regulations/mmr/dmr) | [Validation](validation.md#market-integrity-and-useful-price-signals) |
+| usda.gov | [USDA Dairy Revenue Protection FAQ](https://www.rma.usda.gov/about-crop-insurance/frequently-asked-questions/dairy-revenue-protection) | [Disruption Decisions](disruption-decisions.md#contract-evidence) |
 | usda.gov | [USDA electronic trade documents](https://www.ams.usda.gov/services/imports-exports/etde) | [Business Software](business-software.md#storage-processing-logistics-and-institutions) |
 | usda.gov | [USDA ERS commodity costs and returns](https://www.ers.usda.gov/data-products/commodity-costs-and-returns) | [01 Process](designs/01-process.md#8-turning-physical-outcomes-into-an-economy) · [03 Spatial](designs/03-spatial.md#reconcile-quantities-before-estimating-responses) |
 | usda.gov | [USDA ERS concentration research](https://ers.usda.gov/publications/106794) | [05 Network](designs/05-network.md#an-explicit-evidence-hierarchy) |
 | usda.gov | [USDA Farm Service Agency's operating loan description](https://www.fsa.usda.gov/Internet/FSA_File/3-flp_r02_a58.pdf#page=157) | [04 Finance](designs/04-finance.md#seasonal-credit-and-fixed-assets) |
+| usda.gov | [USDA fee table](https://www.ams.usda.gov/services/grading/fees) | [Business Software](business-software.md#what-a-farm-can-buy-and-what-that-changes) |
 | usda.gov | [USDA Grain Transportation Reports](https://www.ams.usda.gov/services/transportation-analysis/gtr) | [03 Spatial](designs/03-spatial.md#test-the-spatial-mechanism-independently) · [Validation](validation.md#river-levels-freight-and-farm-gate-bids) |
 | usda.gov | [USDA Integrated Farm System Model](https://www.ars.usda.gov/research/software/download/?softwareid=5) | [01 Process](designs/01-process.md#7-how-other-businesses-fit) · [Models](models.md#choosing-independent-reference-models) |
 | usda.gov | [USDA Market News API](https://mymarketnews.ams.usda.gov/mymarketnews-api) | [Business Software](business-software.md#finance-trade-and-the-back-office) |
 | usda.gov | [USDA milk marketing order statistics](https://www.ams.usda.gov/resources/marketing-order-statistics) | [05 Network](designs/05-network.md#dairy-collection-and-collective-pricing) |
+| usda.gov | [USDA My Market News account](https://mymarketnews.ams.usda.gov/faqs/what-my-market-news-account-and-what-are-benefits) | [Business Software](business-software.md#what-a-farm-can-buy-and-what-that-changes) |
 | usda.gov | [USDA organic system plans](https://www.ams.usda.gov/services/organic-certification/organic-system-plan) | [Business Software](business-software.md#storage-processing-logistics-and-institutions) |
 | usda.gov | [USDA PACA trust description](https://www.ams.usda.gov/rules-regulations/paca/paca-trust) | [04 Finance](designs/04-finance.md#trade-credit-agency-and-invoice-finance) |
 | usda.gov | [USDA Risk Management Agency's insurance cycle](https://www.rma.usda.gov/about-crop-insurance/managing-your-farm-risk/insurance-cycle) | [Harvest Instruments](harvest-instruments.md#3-what-a-farm-office-actually-submits) |
 | usda.gov | [USDA Risk Management Agency's Revenue Protection description](https://www.rma.usda.gov/revenue-protection) | [04 Finance](designs/04-finance.md#insurance-and-reinsurance) |
 | usda.gov | [USDA RMA's plan descriptions](https://www.rma.usda.gov/about-crop-insurance/managing-farm-risk/insurance-plans) | [Harvest Instruments](harvest-instruments.md#4-run-one-case-through-the-books) · [Operations](operations.md#finance-and-failure-modes) |
 | usda.gov | [USDA specialty crop reports](https://mymarketnews.ams.usda.gov/general-resources/Specialty-Crops) | [05 Network](designs/05-network.md#an-explicit-evidence-hierarchy) · [Telemetry](telemetry.md#decisions-instruments-and-software) |
+| usda.gov | [USDA specialty crop truck rates](https://mymarketnews.ams.usda.gov/viewReport/2375) | [Validation](validation.md#freight-and-scarcity) |
 | usda.gov | [USDA SSURGO](https://www.nrcs.usda.gov/resources/data-and-reports/soil-survey-geographic-database-ssurgo) | [Telemetry](telemetry.md#building-a-replayable-data-library) |
 | usda.gov | [USDA's 2022 Census series](https://ers.usda.gov/sites/default/files/_laserfiche/Charts/82966/RentedLand19692022_d.html) | [Operations](operations.md#contract-terms-that-change-the-optimal-action) |
 | usda.gov | [USDA's 2024 Agricultural Resource Management Survey analysis](https://www.ers.usda.gov/topics/farm-economy/farm-structure-and-organization/farm-structure-and-contracting) | [02 Enterprise](designs/02-enterprise.md#2-the-economic-unit) · [05 Network](designs/05-network.md#contract-production-fishing-and-equipment-services) · [Operations](operations.md#pick-a-population-before-picking-an-average-farm) ×3 |
@@ -453,7 +482,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | usda.gov | [USDA's food hub operating models](https://www.rd.usda.gov/media/file/download/sr77-runningafoodhubvol3-assessingfinancialviability.pdf#page=38) | [02 Enterprise](designs/02-enterprise.md#5-a-market-where-a-player-can-win-without-farmland) · [Operations](operations.md#a-complete-economy-for-businesses-with-no-farmland) ×3 |
 | usda.gov | [USDA's growers' agent examples](https://www.ams.usda.gov/sites/default/files/media/PACAGrowersAgentResponsibilities.pdf) | [02 Enterprise](designs/02-enterprise.md#5-a-market-where-a-player-can-win-without-farmland) · [Operations](operations.md#a-complete-economy-for-businesses-with-no-farmland) |
 | usda.gov | [USDA’s 2025 technology survey](https://esmis.nal.usda.gov/sites/default/release-files/h128nd689/bv73dz25x/n8711q81s/fmpc0825.pdf#page=5) | [Telemetry](telemetry.md#simulating-information-failures) |
-| usda.gov | [USDA’s delivery guidelines](https://www.ams.usda.gov/rules-regulations/paca/good-delivery) | [05 Network](designs/05-network.md#a-physical-failure-becomes-a-contest-over-time) |
+| usda.gov | [USDA’s delivery guidelines](https://www.ams.usda.gov/rules-regulations/paca/good-delivery) | [Business Software](business-software.md#three-failure-cases-worth-exposing-through-mcp) · [05 Network](designs/05-network.md#a-physical-failure-becomes-a-contest-over-time) |
 | usda.gov | [USDA’s illustrations of pooling and depooling](https://www.ams.usda.gov/sites/default/files/media/FMMO_MIG_291.pdf) | [05 Network](designs/05-network.md#dairy-collection-and-collective-pricing) |
 | usda.gov | [USDA’s outlook process](https://ers.usda.gov/topics/farm-economy/commodity-outlook/usda-outlook-process) | [03 Spatial](designs/03-spatial.md#reconcile-quantities-before-estimating-responses) |
 | usgs.gov | [Evidence · 2026 USGS citation](https://pubs.usgs.gov/publication/sir20265075/full) | [Disruption Audit](disruption-audit.md#study-water-8) |
@@ -500,6 +529,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | wur.nl | [Wageningen's first autonomous greenhouse challenge](https://research.wur.nl/en/publications/remote-control-of-greenhouse-cucumber-production-with-artificial--2/) | [02 Enterprise](designs/02-enterprise.md#6-different-production-systems-different-feasible-sets) · [Operations](operations.md#3-protected-vegetables) |
 | wur.nl | [Wageningen’s greenhouse challenge](https://research.wur.nl/en/datasets/4th-autonomous-greenhouse-challenge-dwarf-tomato-timeseries-and-i/) | [Telemetry](telemetry.md#decisions-instruments-and-software) ×2 |
 | zenodo.org | [Swiss barn activity and area use](https://zenodo.org/records/14886594) | [Telemetry](telemetry.md#building-a-replayable-data-library) |
+| zurich.ie | [Zurich Ireland Farm Protection §1(c), pp. 23–24](https://www.zurich.ie/-/media/project/zurichie/zurichmainsite/files/farm-insurance-policy-doc.pdf#page=23) | [Disruption Decisions](disruption-decisions.md#contract-evidence) |
 
 ## County publications
 

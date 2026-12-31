@@ -4,7 +4,7 @@ okf_version: "0.2"
 # Research and evidence
 
 * [What an agricultural agent evaluation can claim](agent-evaluations.md)
-* [Where business software earns its place in Acreworld](business-software.md)
+* [Where business software earns its place in Acreworld](business-software.md) including priced services and cross-system evidence
 * [Design 1 · A process model for the agricultural economy](designs/01-process.md)
 * [Design 2 · The constrained enterprise](designs/02-enterprise.md)
 * [Design 3 · Spatial equilibrium across agricultural markets](designs/03-spatial.md)
@@ -23,6 +23,6 @@ okf_version: "0.2"
 * [Research source register](sources.md)
 * [Acreworld · A clock for agricultural economies](synthesis.md)
 * [What a farm agent can actually know](telemetry.md)
-* [How to establish that Acreworld's mechanisms work](validation.md) including adversarial economic experiments and matched controls
+* [How to establish that Acreworld's mechanisms work](validation.md) including adversarial economic experiments, matched controls and industry checks
 * [Disruption studies and counterexamples](disruption-audit.md) with three reviews per study across ten mechanisms
-* [Disruption implementation map](disruption-decisions.md) with numerical examples and the 0.7.1 architecture audit and 0.7.2 endurance results
+* [Disruption implementation map](disruption-decisions.md) with numerical examples, the 0.7.1 architecture audit, 0.7.2 endurance results and [0.7.3 insurance terms](disruption-decisions.md#does-the-outage-cutoff-match-practice)
