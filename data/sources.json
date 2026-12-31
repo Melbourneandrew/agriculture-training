@@ -1,16 +1,16 @@
 {
   "counts": {
     "studies": 21,
-    "mentions": 616,
-    "distinct_cited_urls": 489,
-    "cited_resources": 478,
+    "mentions": 618,
+    "distinct_cited_urls": 490,
+    "cited_resources": 479,
     "host_families": 166,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 846,
-    "combined_resources": 835
+    "combined_distinct_urls": 847,
+    "combined_resources": 836
   },
   "citations": [
     {
@@ -4003,6 +4003,23 @@
       ]
     },
     {
+      "title": "Foreman",
+      "url": "https://github.com/vercel-labs/eve-software-factory-template",
+      "family": "github.com",
+      "resource_key": "https://github.com/vercel-labs/eve-software-factory-template",
+      "occurrences": [
+        {
+          "file": "research/factory.md",
+          "line": 95,
+          "heading": "A bounded publishing experiment",
+          "anchor": "a-bounded-publishing-experiment",
+          "label": "Foreman",
+          "url": "https://github.com/vercel-labs/eve-software-factory-template",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "GreenLight-Gym · code",
       "url": "https://github.com/BartvLaatum/GreenLightGym",
       "family": "github.com",
@@ -4125,6 +4142,15 @@
           "heading": "What to borrow",
           "anchor": "what-to-borrow",
           "label": "OpenAI Symphony specification",
+          "url": "https://github.com/openai/symphony/blob/main/SPEC.md",
+          "context": ""
+        },
+        {
+          "file": "research/factory.md",
+          "line": 95,
+          "heading": "A bounded publishing experiment",
+          "anchor": "a-bounded-publishing-experiment",
+          "label": "Symphony specification",
           "url": "https://github.com/openai/symphony/blob/main/SPEC.md",
           "context": ""
         }

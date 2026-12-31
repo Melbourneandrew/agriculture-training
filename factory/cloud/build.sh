@@ -6,3 +6,6 @@ for file in .agents/skills/research/SKILL.md .agents/skills/research/references/
   printf '\n## %s\n' "$file"
   cat "$file"
 done >factory/cloud/image/context.md
+for module in weather hydrology materials water orchard pricing fleet nutrients plots finance; do
+  cp "src/domain/$module.ts" "factory/cloud/image/$module.ts"
+done

@@ -1,3 +1,4 @@
+import { slots, campaign } from "./campaign.ts"
 import { timingSafeEqual } from "node:crypto"
 import { DurableObject } from "cloudflare:workers"
 import { Schema } from "effect"
@@ -10,11 +11,11 @@ interface Env {
 }
 const timeout = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 const auth = Schema.String.check(Schema.isMaxLength(32768))
-const session = Schema.Struct({ auth: Schema.NullOr(auth) })
+const session = Schema.Struct({ auth: Schema.NullOr(auth), state: Schema.optional(Schema.String) })
 const output = Schema.Struct({
   auth,
   results: Schema.Array(Schema.NullOr(Schema.String.check(Schema.isMaxLength(50000)))).check(
-    Schema.isMaxLength(2),
+    Schema.isMaxLength(slots),
   ),
 })
 const encode = (text: string) => new TextEncoder().encode(text)
@@ -76,21 +77,33 @@ export class Research extends DurableObject<Env> {
         signedIn: !!(await s.get("auth")),
         active: !!(await s.get("active")),
         busy: this.busy,
+        loginPending: ((await s.get<number>("pending")) ?? 0) > Date.now(),
         lastFailure: await s.get("lastFailure"),
         feed: await s.get("feed"),
-        recent: Object.fromEntries(await s.list({ prefix: "job:", limit: 12, reverse: true })),
+        slots,
+        planned: campaign.length + 1,
+        jobs: Object.fromEntries(await s.list({ prefix: "job:", limit: 200, reverse: true })),
       }
-    if (/^\/report\/[0-9]{1,19}$/u.test(path)) return { report: await s.get("memo:" + path.slice(8)) }
+    if (/^\/report\/[a-z0-9-]{1,48}$/u.test(path))
+      return { report: await s.get("memo:" + path.slice(8)) }
     if (this.busy) throw new Error("Busy")
     if (/^\/import\/[0-9]{1,19}$/u.test(path)) {
       const key = "job:" + path.slice(8)
       if (!(await s.get(key))) await s.put(key, "local")
       return { imported: true }
     }
+    return this.withLock(path)
+  }
+  private async withLock(path: string) {
     this.busy = true
     try {
       return await this.command(path)
     } catch (error) {
+      if (path === "/finish")
+        return {
+          signedIn: false,
+          state: error instanceof Error && error.message === "Expired" ? "expired" : "unavailable",
+        }
       if (path === "/health" && error instanceof Error)
         return { unavailable: error.message.slice(0, 180) }
       throw error
@@ -142,8 +155,8 @@ export class Research extends DurableObject<Env> {
   private async finish() {
     const s = this.ctx.storage
     if (((await s.get<number>("pending")) ?? 0) < Date.now()) throw new Error("Expired")
-    const { auth: value } = Schema.decodeUnknownSync(session)(await this.request("/finish"))
-    if (!value) return { signedIn: false }
+    const { auth: value, state } = Schema.decodeUnknownSync(session)(await this.request("/finish"))
+    if (!value) return { signedIn: false, state }
     Schema.decodeUnknownSync(
       Schema.Struct({
         tokens: Schema.Struct({
@@ -161,7 +174,7 @@ export class Research extends DurableObject<Env> {
     const credential = await s.get<string>("auth")
     if (!credential) throw new Error("Sign in")
     const result = Schema.decodeUnknownSync(output)(
-      await this.request("/run", { auth: credential, tasks: jobs.map((j) => j.text) }),
+      await this.request("/run", { auth: credential, tasks: jobs }),
     )
     await s.put("auth", result.auth)
     if (result.results.length !== jobs.length) throw new Error("Batch mismatch")
@@ -169,6 +182,11 @@ export class Research extends DurableObject<Env> {
       const memo = result.results[i]
       if (memo) await s.put("memo:" + j.id, memo)
       await s.put("job:" + j.id, memo ? "saved" : "failed")
+    }
+    if (result.results.every((m) => !m)) {
+      await s.put("lastFailure", Date.now())
+      await s.delete("active")
+      await s.deleteAlarm()
     }
   }
   override async alarm() {

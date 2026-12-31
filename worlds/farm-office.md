@@ -95,3 +95,14 @@ The [MCP Apps resource convention](https://apps.extensions.modelcontextprotocol.
 The operator can still see the full world. Participants can see exact owned stock. The exercise concerns admissible evidence and process, with limited sensor uncertainty. The event time is fixed by YAML. The insurer has no finite capital constraint. After hail it pays for the entire shortfall, including preexisting stress. This can reward deliberate underproduction. A causal loss adjustment would need independent evidence of prior condition and covered causes. This is unsuitable for estimating real premiums or optimal farming practices.
 
 For another industry, keep the chain of custody and replace the evidence. A refrigerated shipment could require a temperature trace, two handoff signatures and an exception report. A dairy could reconcile a tank sample with a processor's receipt. Keep each institution's evidence rules in its own domain module. Only share document, review and timing primitives when two working cases need them. The engine supplies no embedded claim-filing agent and assigns no reward for a payout.
+
+## Short filing window
+
+The [factory experiment](claim-short.yaml) changes only the notice period from four ticks to two and the post-harvest claim period from nine ticks to six. The scenario was generated against 0.6 and recompiled here under 0.7. For a paired local comparison, take the logger route in [the transcript](../scripts/office-plan.ts) and move just the notice from tick 300 to tick 302 or 303. Keep the ticket and final filing unchanged. The latter still meets both claim windows.
+
+| Notice tick | Baseline award, cents | Short-window award, cents |
+| --- | ---: | ---: |
+| 302 | 5400 | 5400 |
+| 303 | 5400 | 0 |
+
+In all four runs, the balance at boundary 463 was 10,100 cents plus the award. This is an observed simulation result for seed 82 under synthetic terms. The comparison isolates the effect of the notice deadline.

@@ -3,6 +3,7 @@ import { createServer, type IncomingMessage } from "node:http"
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { stripVTControlCharacters } from "node:util"
 import { Schema } from "effect"
+import { slots, themes } from "./campaign.ts"
 import { report } from "./codex-report.ts"
 
 process.umask(0o077)
@@ -11,9 +12,16 @@ const file = home + "/auth.json"
 mkdirSync(home, { recursive: true })
 const jobSchema = Schema.Struct({
   auth: Schema.String.check(Schema.isMaxLength(32768)),
-  tasks: Schema.Array(Schema.String.check(Schema.isMaxLength(8192))).check(Schema.isMaxLength(2)),
+  tasks: Schema.Array(
+    Schema.Struct({
+      text: Schema.String.check(Schema.isMaxLength(8192)),
+      module: Schema.optional(Schema.String),
+    }),
+  ).check(Schema.isMaxLength(slots)),
 })
+let loginState = "idle"
 function begin() {
+  loginState = "pending"
   rmSync(file, { force: true })
   const child = spawn("codex", ["login", "--device-auth"], {
     timeout: 900000,
@@ -33,20 +41,27 @@ function begin() {
     child.stdout.on("data", receive)
     child.stderr.on("data", receive)
     child.once("error", reject)
-    child.once("close", () => {
+    child.once("close", (exit) => {
+      loginState = exit === 0 ? "ready" : "expired"
       reject(new Error("Sign-in unavailable"))
     })
   })
 }
 async function run(req: IncomingMessage) {
+  req.setEncoding("utf8")
   let raw = ""
   for await (const data of req) {
     raw += String(data)
-    if (raw.length > 131072) throw new Error("Oversize request")
+    if (raw.length > 256000) throw new Error("Oversize request")
   }
   const job = Schema.decodeUnknownSync(jobSchema)(JSON.parse(raw))
   writeFileSync(file, job.auth)
-  const results = await Promise.all(job.tasks.map(async (text) => report(text).catch(() => null)))
+  const results = await Promise.all(
+    job.tasks.map(async ({ text, module }) => {
+      const file = themes.find(([name]) => name === module)?.[0]
+      return report(text, file ? readFileSync(file + ".ts", "utf8") : "").catch(() => null)
+    }),
+  )
   return { results, auth: readFileSync(file, "utf8") }
 }
 async function handle(req: IncomingMessage) {
@@ -58,7 +73,7 @@ async function handle(req: IncomingMessage) {
     case "/device":
       return { code: await begin() }
     case "/finish":
-      return { auth: existsSync(file) ? readFileSync(file, "utf8") : null }
+      return { state: loginState, auth: existsSync(file) ? readFileSync(file, "utf8") : null }
     case "/run":
       return run(req)
     default:
