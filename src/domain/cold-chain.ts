@@ -49,7 +49,7 @@ function exposure(w: World, lot: Lot, ctx: Portion) {
   return {
     thermal,
     cause: failed ? "temperature" : "expiry",
-    interrupted: avoidable ? ctx.interrupted : 0,
+    interrupted: avoidable && lot.outageStock ? ctx.interrupted : 0,
   }
 }
 export function agePortion(w: World, lot: Lot, ctx: Portion): Lot | undefined {

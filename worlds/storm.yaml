@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./world.schema.json
 # An unannounced two-tick storm and a possible later heatwave.
 version: 1
-ruleset: acreworld/0.7.2
+ruleset: acreworld/0.7.3
 seed: 82
 setup:
   climate:

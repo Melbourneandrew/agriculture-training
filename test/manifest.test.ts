@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs"
 import test from "node:test"
 import { Effect } from "effect"
 import { loadYaml } from "../src/core/yaml.ts"
+import { validFleet } from "../src/domain/fleet-audit.ts"
 import { decodeManifest } from "../src/domain/setup.ts"
 import { advance, materialize, observe, publicCatalog, type Plan } from "../src/engine.ts"
 import { readWorld } from "../scripts/definition.ts"
@@ -53,6 +54,16 @@ await test("Directed freight preserves separate title and custody, funded procee
   assert(nev(observe(w, 0)).lines.some((l) => l.holding.kind === "cargo"))
   assert(!nev(observe(w, 2)).lines.some((l) => l.holding.kind === "cargo"))
   assert.equal(firm(w, 2).cash, 17500 + 120 - 160 - 80)
+  const altered = structuredClone(w)
+  const booking = altered.events.find((e) => e.kind === "booking")
+  const freight = altered.events.find((e) => e.kind === "freight")
+  assert(booking && freight)
+  booking.fee = 119
+  assert(!validFleet(altered, start))
+  freight.fee = 119
+  firm(altered, 0).cash++
+  firm(altered, 2).cash--
+  assert(!validFleet(altered, start))
   for (let i = 1; i < 5; i++) w = Effect.runSync(advance(w, []))
   assert.equal(firm(w, 0).cash, 7000 - 120 + 8000)
   assert.equal(quantity(at(firm(w, 0), "port"), "fruit"), 0)

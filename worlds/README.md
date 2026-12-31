@@ -20,7 +20,7 @@ The validator materializes a world in memory, prints the compiled JSON digest an
 
 ```yaml
 version: 1
-ruleset: acreworld/0.7.2
+ruleset: acreworld/0.7.3
 seed: 17
 setup:
   water: {initial: 20, capacity: 40}

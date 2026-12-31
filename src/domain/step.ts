@@ -124,7 +124,7 @@ export const advance = transition<World, readonly Plan[], Plan[], RuleError>({
   verify(world, w) {
     const invalid = (name: string) => Effect.fail(new RuleError({ message: "Inconsistent " + name }))
     if (!balanced(world, w)) return invalid("inventory or cash ledger")
-    if (!verifyClearing(world, w)) return invalid("futures clearing")
+    if (!verifyClearing(world, w)) return invalid("market clearing")
     if (!verifyOffices(world, w)) return invalid("insurance and evidence")
     if (!verifyFinance(world, w)) return invalid("financial postings")
     if (!verifyPlots(world, w)) return invalid("plot history or nitrogen balance")

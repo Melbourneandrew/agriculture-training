@@ -6,7 +6,7 @@ generated: {by: "process:codex"}
 ---
 # Research source register
 
-Across **21 studies**, 621 external references point to 492 distinct URLs and **481 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **838 resources** (849 distinct URLs).
+Across **21 studies**, 622 external references point to 493 distinct URLs and **482 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **839 resources** (850 distinct URLs).
 
 A resource can be a dataset, manual, paper, preprint, product page, policy or code repository. The totals measure links. They establish neither peer review nor independent replications. Pages of one linked document share an entry, as do arXiv PDF and abstract links to the same identifier. Dataset selectors and other distinct URLs remain separate, even when two hosts describe the same work.
 
@@ -211,6 +211,7 @@ The 168 host families group related domains for navigation. Link labels describe
 | fmh.com | [production reporting page](https://www.fmh.com/fmh-precision-solutions/harvest) | [Harvest Instruments](harvest-instruments.md#the-case-for-one-connected-workflow) |
 | frontiersin.org | [Evidence · Kviklys and Samuolienė](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.01213/full) | [Disruption Audit](disruption-audit.md#study-orchard-2) |
 | gams.com | [GAMS spatial example](https://www.gams.com/55/gamslib_ml/libhtml/gamslib_spatequ.html) | [03 Spatial](designs/03-spatial.md#related-models-and-the-design-choices-they-support) |
+| github.com | [0.7.2](https://github.com/Melbourneandrew/agriculture-training/tree/60074d3) | [Validation](validation.md#loss-already-in-progress) |
 | github.com | [A2 adapter at the pinned revision](https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/server/a2.ts#L773-L780) | [Factory](factory.md#where-the-trust-boundary-belongs) |
 | github.com | [AquaCrop-Gym · code](https://github.com/aquacropos/aquacrop-gym) | [Models](models.md#water-decisions) |
 | github.com | [AquaCrop-OSPy](https://github.com/aquacropos/aquacrop) | [01 Process](designs/01-process.md#convert-transpiration-to-output) · [Models](models.md#choosing-independent-reference-models) |

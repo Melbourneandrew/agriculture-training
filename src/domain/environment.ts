@@ -1,3 +1,4 @@
+import { bindOutageStock } from "./cold-cover.ts"
 import { allocate } from "./rights.ts"
 import { hailEvents } from "./hail.ts"
 import { fillBasin } from "./hydrology.ts"
@@ -22,9 +23,11 @@ function interventions(w: World): void {
 // Phase order is observable. A water cut applies to the refilled basin,
 // then rights are revised before any participant can withdraw.
 export function openEnvironment(w: World) {
+  const previousOutage = w.climate.outage
   const dry = weather(w)
   const waterAdded = fillBasin(w, w.climate.rain, dry)
   interventions(w)
+  bindOutageStock(w, previousOutage)
   allocate(w)
   hailEvents(w)
   w.events.push({

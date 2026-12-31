@@ -38,3 +38,20 @@ await test("Interest carries exact fractions, saturates explicitly and preserves
   firm(after, 0).receipts = [{ due: 3, cents: 500 }]
   assert(!verifyFinance(before, after))
 })
+
+await test("An offsetting draw cannot fund an earlier repayment against pending cash", () => {
+  const before = initialize(42, 1)
+  const debtor = firm(before, 0)
+  debtor.cash = 0
+  debtor.debt = debtor.creditLimitCents
+  debtor.receipts.push({ due: 1, cents: 100 })
+  const after = structuredClone(before)
+  settle(after, firm(after, 0), 1)
+  after.tick = 1
+  assert(verifyFinance(before, after))
+  after.events.unshift(
+    { kind: "executed", seat: 0, index: 0, action: { type: "repay", cents: 1 } },
+    { kind: "executed", seat: 0, index: 1, action: { type: "borrow", cents: 1 } },
+  )
+  assert(!verifyFinance(before, after))
+})

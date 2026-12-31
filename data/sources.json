@@ -1,16 +1,16 @@
 {
   "counts": {
     "studies": 21,
-    "mentions": 621,
-    "distinct_cited_urls": 492,
-    "cited_resources": 481,
+    "mentions": 622,
+    "distinct_cited_urls": 493,
+    "cited_resources": 482,
     "host_families": 168,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 849,
-    "combined_resources": 838
+    "combined_distinct_urls": 850,
+    "combined_resources": 839
   },
   "citations": [
     {
@@ -3767,6 +3767,23 @@
           "anchor": "related-models-and-the-design-choices-they-support",
           "label": "GAMS spatial example",
           "url": "https://www.gams.com/55/gamslib_ml/libhtml/gamslib_spatequ.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "0.7.2",
+      "url": "https://github.com/Melbourneandrew/agriculture-training/tree/60074d3",
+      "family": "github.com",
+      "resource_key": "https://github.com/Melbourneandrew/agriculture-training/tree/60074d3",
+      "occurrences": [
+        {
+          "file": "research/validation.md",
+          "line": 200,
+          "heading": "Loss already in progress",
+          "anchor": "loss-already-in-progress",
+          "label": "0.7.2",
+          "url": "https://github.com/Melbourneandrew/agriculture-training/tree/60074d3",
           "context": ""
         }
       ]

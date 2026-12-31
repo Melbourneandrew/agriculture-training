@@ -62,7 +62,7 @@ After two advances the eight flour units should be in that depot. A client sleep
 
 ## Clock and replay
 
-The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.7.2`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
+The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.7.3`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
 
 ```json
 {
@@ -102,7 +102,7 @@ Both routes accept either cursor. Omit it to use the latest committed boundary i
 
 The bounded Worker paths accept an import body up to 1 MiB and a source of at most 1,024 ticks, or the corresponding committed prefix on a direct fork. Restored history is limited to 8 MiB of encoded event arrays. For larger runs export and replay locally. Keep every export and private credential out of participant context.
 
-**Compatibility.** Earlier worlds are read-only under 0.7.2. History and privileged log export remain available. To continue or exactly replay them, use `f85b5b7` for 0.7.1, `8e748ff` for 0.7.0, `e0a090f` for 0.6.0, `e4318c6` for 0.5.0, `f1e3cd7` for 0.4.0, `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
+**Compatibility.** Earlier worlds are read-only under 0.7.3. History and privileged log export remain available. To continue or exactly replay them, use `60074d3` for 0.7.2, `f85b5b7` for 0.7.1, `8e748ff` for 0.7.0, `e0a090f` for 0.6.0, `e4318c6` for 0.5.0, `f1e3cd7` for 0.4.0, `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
 
 ## Order within a boundary
 
@@ -186,7 +186,7 @@ When configured, water rights are gross limits per seat. Withdrawal debits and a
 
 Read `catalog.clock` for simulated hours and minutes per tick, ticks per day and days per year. `catalog.waterRules.deliveryBps` is the outdoor conveyance rate. `seasonTicks` is null without seasonal rights. The public catalog omits private policies and future incident schedules.
 
-- `observe.coldCover` exists only for the covered seat. It contains the insured good and site, unit value, deductible, limit, settlement delay and status. The states are `available`, `receivable` and `settled`. The latter two include lossId, lostUnits, cents and due. Chillers share one cash budget in setup site order. Only cooling affordable without the outage counts toward compensation.
+- `observe.coldCover` exists only for the covered seat. It contains the insured good and site, unit value, deductible, limit, settlement delay and status. The states are `available`, `receivable` and `settled`. The latter two include lossId, lostUnits, cents and due. Chillers share one cash budget in setup site order. Only cooling affordable without the outage counts toward compensation. From 0.7.3, only units held at the insured depot with cooling enabled before the first interrupted interval qualify (`outageStock`). Transfers lose eligibility. Extending the outage cannot enroll fresh purchases or output. A later distinct outage determines eligibility anew.
 - `observe.closures` lists announced, still-closed directed routes with from, to and reopens. The field is omitted when empty. A one-tick closure can open and end between observations. Its washout event remains in history.
 - Simultaneous hail notices sort by minute, then clearance, warning, arrival, front ID and site ID. Arrival losses compound in that order with integer rounding. The legacy office cereal shock occurs at the exact boundary hailTick × minutesPerTick. World creation rejects a damaging local passage covering that instant. Passage ends are exclusive.
 - Frost and wet harvest receipts include the plot asset so an orchard and field at the same numbered slot remain distinct.

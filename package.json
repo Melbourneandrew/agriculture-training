@@ -1,6 +1,6 @@
 {
   "name": "acreworld",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "type": "module",
   "private": true,
   "engines": {
@@ -14,6 +14,7 @@
     "test": "node --test test/*.test.ts",
     "smoke": "node --env-file-if-exists=.dev.vars scripts/smoke.ts",
     "simulate": "node scripts/simulate.ts",
+    "stress:economy": "node scripts/stress-credit.ts && node scripts/stress-market.ts && node scripts/stress-scarcity.ts && node scripts/stress-supply.ts && node scripts/stress-cover.ts",
     "operator": "node --env-file-if-exists=.dev.vars scripts/operator.ts",
     "open": "node --env-file=.dev.vars scripts/operator.ts open",
     "clock": "node --env-file=.dev.vars scripts/operator.ts clock",

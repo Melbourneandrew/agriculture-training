@@ -8,7 +8,7 @@ generated: {by: "process:codex"}
 
 A simulation can match annual sales and still deliver the wrong amount of water, move goods instantaneously or let a buyer pay twice. The useful unit of evidence is one **transition under stated conditions**. For example, how do a pump's delivered volume, electrical load and cash charge change over the next hour after a district limits supply? Which lots change grade during a 48-hour outage? How quickly does a freight disruption change bids at competing elevators?
 
-Acreworld advances physical and financial state one tick at a time. This document specifies outside research on whether those changes are plausible. The world needs no intrinsic objective, aggregate score, final valuation, prediction service or preferred behavior. Researchers may replay decisions, vary a mechanism, and compare resulting measurements to independent evidence. All proposed tests below are future work except the two explicitly worked data checks. None establishes field readiness.
+Acreworld advances physical and financial state one tick at a time. This document specifies outside research on whether those changes are plausible. The world needs no intrinsic objective, aggregate score, final valuation, prediction service or preferred behavior. Researchers may replay decisions, vary a mechanism, and compare resulting measurements to independent evidence. The opening examples use published data. The economic stress experiments at the end use synthetic worlds. Other proposed tests remain future work. None establishes field readiness.
 
 ## 1. Two checks on what the existing data can identify
 
@@ -174,3 +174,29 @@ For each mechanism maintain a versioned research record containing the following
 - **Revision.** Record every failed comparison, alternative explanation, change made and remaining disagreement. Once a held-out event guides a revision, classify it as development evidence and obtain a new independent check.
 
 The first three studies worth undertaking are a metered field-water replay against a controlled stage contrast, a paired air/core/inspection reconstruction around an existing cold-chain interruption, and a freight disruption linked to actual shipment volumes and local bids. Each adds a new type of evidence that county margins and annual national series cannot supply. Publish the raw discrepancies, including where the mechanism fails. Those results set the boundary for what a simulated tick can credibly represent.
+
+## Adversarial economic experiments in 0.7.3
+
+Run `npm run stress:economy`. Board research tasks 576–594 (even IDs) proposed challenges. The five linked local programs execute the engine. These are synthetic counterexamples and controls. Prices, quantities, terms and weather are inputs to the experiments. The thresholds are consequences of those inputs, not estimates for real businesses.
+
+### Liquidity can fail before settlement fails
+
+[Credit](../scripts/stress-credit.ts) runs a 12-firm chain and a ring. Each chain seller attempts a one-cent repayment and passes the rest forward to buy another seller's grain. At a 47-tick delay, seed 7347, the first buyer needs 1,000 cents. Starting with 999 stalls all 11 trades. Allowing one cent of bridge credit restores all 11. At 48 ticks even the funded chain loses its last trade when grain expires at tick 480. The delay sweep also changes the seed. These scenarios use one buyer and one seller per active book, with no competing priority. Compare the three financing conditions within each seed.
+
+All twelve ring participants fail to repay while their proceeds are restricted. All recover after release. A buyer prefunds a sale, so the seller has no direct exposure to subsequent buyer failure. These experiments measure liquidity and failed repayment attempts. The engine does not model legal insolvency, creditor recoveries or default contagion through unsecured obligations. A separate audit mutation on Commons seed 42 showed that an impossible repayment could be hidden by a later draw. Reconciliation now checks cash after each posting.
+
+### A trade print can be misleading
+
+[Markets](../scripts/stress-market.ts) pairs 100 coordinated-trading runs with controls under seeds 0–99. Eight inflated grain trades per run at 5,000 cents changed reported trading activity. The regional reference with a 200-cent anchor, futures payouts, final cash and remaining unit lives matched controls. Gross sales are a poor proxy for value creation. Repeated splits can increase lot counts. In 25 fixed-reference outside round trips, the loss ranged from 2 to 600 cents. Other strategies and parameter combinations remain untested. Spot reconciliation checks the public tape against private fills, opening depth, pressure and published indices.
+
+### Physical bottlenecks
+
+[Scarcity](../scripts/stress-scarcity.ts) fixes orders and weather for a farm, mill and flour buyer. With 30 units of planting water, 74 grain units grew and eight flour units reached the buyer. With zero water and no rain, none arrived. Nine reserve units at the mill still yielded nothing. Ten restored delivery because the recipe consumes a whole batch. Reserve acquisition costs are excluded.
+
+[Freight](../scripts/stress-supply.ts) compares two milk suppliers sharing one carrier. A two-tick closure permits ten units to sell. A third tick delays arrival until spoilage. With a 1,460-tick closure, increasing fuel from 35 to 36 litres permits a detour and recovers 2,530 cents of sales. Receipts now reconcile against the opening tariff and route cost even when both parties report the same incorrect amount.
+
+### Loss already in progress
+
+[Inventory cover](../scripts/stress-cover.ts) uses seed 98309 and a deliberately high insured value. Under [0.7.2](https://github.com/Melbourneandrew/agriculture-training/tree/60074d3), buying 40 units of milk for 11,880 cents after a visible outage earned 20,000 cents of compensation. Net cash exceeded the no-purchase control by 8,120 cents. Under 0.7.3 the same purchase earns zero compensation. When 15 of 40 units are sold and bought back during the outage, only the 25 continuously held units qualify.
+
+The simulation now binds stock at the opening of the interruption. This preserves delayed temperature damage while excluding newly acquired stock. A claim-time inventory count would allow known losses to be purchased. Restricting compensation to the first tick would exclude legitimate cumulative exposure. An operator who predicts the outage before it begins can still benefit from an overvalued agreed amount. No universal cap on insured value is assumed.

@@ -1,3 +1,4 @@
+import { verifySpot } from "./spot-audit.ts"
 import { ticksPerDay } from "./calendar.ts"
 // Reconstruct each private account independently from the public price and signed fills.
 import type { Contract } from "./setup.ts"
@@ -154,14 +155,18 @@ function clearingEvent(e: Event) {
   return privateKinds.has(e.kind) || publicKinds.has(e.kind)
 }
 
+function validScope(w: World, e: Event) {
+  if (e.seat === null) return publicKinds.has(e.kind)
+  return privateKinds.has(e.kind) && !!w.firms[e.seat]
+}
+
 export function verifyClearing(prev: World, w: World) {
   if (!accounts(prev) || !accounts(w)) return false
   const series = prev.initial.setup.futures ?? []
   for (const e of w.events) {
     if (!clearingEvent(e)) continue
-    if (e.seat === null ? !publicKinds.has(e.kind) : !privateKinds.has(e.kind) || !w.firms[e.seat])
-      return false
+    if (!validScope(w, e)) return false
     if (!series.some((c) => c.id === e.contract)) return false
   }
-  return series.every((c) => reconcile(c, prev, w))
+  return series.every((c) => reconcile(c, prev, w)) && verifySpot(prev, w)
 }

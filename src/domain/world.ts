@@ -17,6 +17,7 @@ export interface Lot {
     tempRemainder?: number
     doseRemainder?: number
   }
+  outageStock?: true
   originJob?: number
   good: Good
   quantity: number
@@ -134,7 +135,10 @@ export function remove(f: Facility, good: Good, amount: number): Lot[] {
   for (const l of f.stock.toSorted((a, b) => a.remaining - b.remaining)) {
     if (l.good !== good || !amount) continue
     const n = Math.min(l.quantity, amount)
-    out.push({ ...l, quantity: n })
+    const portion = { ...l, quantity: n }
+    // Inventory cover stays with the original owner and depot.
+    delete portion.outageStock
+    out.push(portion)
     l.quantity -= n
     amount -= n
   }

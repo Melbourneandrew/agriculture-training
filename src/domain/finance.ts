@@ -62,10 +62,6 @@ function validFirm(f: Firm, tick: number) {
   )
 }
 
-function cash(seat: number) {
-  return "cash/" + String(seat)
-}
-
 function claim(seat: number, due: number) {
   return ["claim", seat, due].join("/")
 }
@@ -75,7 +71,6 @@ function balances(b: Balance, w: World, sign: number) {
   b.post("outside", sign * w.externalCash)
   for (const [seat, f] of w.firms.entries()) {
     if (seat !== f.seat || !validFirm(f, w.tick)) return false
-    b.post(cash(seat), sign * f.cash)
     for (const r of f.receipts) b.post(claim(seat, r.due), sign * r.cents)
   }
   return true
@@ -83,15 +78,24 @@ function balances(b: Balance, w: World, sign: number) {
 
 interface Book {
   residual: Balance
+  available: number[]
   principal: number[]
   opening: readonly Firm[]
   next: number
   due: number
 }
 
-function outside(b: Balance, seat: number, cents: number) {
-  b.post(cash(seat), -cents)
-  b.post("outside", cents)
+// A later loan or settlement cannot retroactively fund a prior debit.
+function moveCash(book: Book, seat: number, delta: number) {
+  const prior = book.available[seat]
+  if (prior === undefined || !amount(prior + delta)) return false
+  book.available[seat] = prior + delta
+  return true
+}
+
+function outside(book: Book, seat: number, cents: number) {
+  book.residual.post("outside", cents)
+  return moveCash(book, seat, -cents)
 }
 
 function postCredit(book: Book, seat: number, action: Extract<Action, { type: "borrow" | "repay" }>) {
@@ -103,16 +107,15 @@ function postCredit(book: Book, seat: number, action: Extract<Action, { type: "b
   // Interest can push debt above the line. Only new draws must fit under it.
   if (next < 0 || (change > 0 && next > firm.creditLimitCents)) return false
   book.principal[seat] = next
-  outside(book.residual, seat, -change)
-  return true
+  return outside(book, seat, -change)
 }
 
 function executed(book: Book, seat: number, e: Event) {
   // Only successful, schema-checked commands have an executed receipt.
   const a = e.action as Action | undefined
   if (!a) return false
-  if (a.type === "build") outside(book.residual, seat, costs[a.asset])
-  if (a.type === "start") outside(book.residual, seat, recipe(a.recipe).cents)
+  if (a.type === "build") return outside(book, seat, costs[a.asset])
+  if (a.type === "start") return outside(book, seat, recipe(a.recipe).cents)
   if (a.type === "borrow" || a.type === "repay") return postCredit(book, seat, a)
   return true
 }
@@ -134,8 +137,9 @@ function fill(book: Book, seat: number, e: Event) {
   if (!bought && (e.side !== "sell" || e.due !== book.due)) return false
   const offset = counterparty(e, bought, seat, peer)
   const delta = bought ? -e.cents : e.cents
-  book.residual.post(bought ? cash(seat) : claim(seat, book.due), delta)
   book.residual.post(offset, -delta)
+  if (bought) return moveCash(book, seat, delta)
+  book.residual.post(claim(seat, book.due), delta)
   return true
 }
 
@@ -167,14 +171,11 @@ function sales(book: Book, seat: number, e: Event) {
   if (e.kind === "settlement") {
     if (e.due !== book.next || !amount(e.cents)) return false
     book.residual.post(claim(seat, book.next), -e.cents)
-    book.residual.post(cash(seat), e.cents)
-    return true
+    return moveCash(book, seat, e.cents)
   }
   if (!amount(e.client) || !amount(e.fee)) return false
   // Only freight posts the transfer. Booking is the client's mirror receipt.
-  book.residual.post(cash(e.client), -e.fee)
-  book.residual.post(cash(seat), e.fee)
-  return true
+  return moveCash(book, e.client, -e.fee) && moveCash(book, seat, e.fee)
 }
 
 function postInterest(b: Balance, seat: number, e: Event) {
@@ -190,10 +191,9 @@ function postInterest(b: Balance, seat: number, e: Event) {
   return true
 }
 
-function postClearing(b: Balance, e: Event, seat: number) {
+function postClearing(book: Book, e: Event, seat: number) {
   if (typeof e.cashDelta !== "number" || !Number.isSafeInteger(e.cashDelta)) return false
-  b.post(cash(seat), e.cashDelta)
-  return true
+  return moveCash(book, seat, e.cashDelta)
 }
 function postCold(book: Book, seat: number, e: Event) {
   if (!amount(e.cents) || !amount(e.due)) return false
@@ -206,7 +206,7 @@ function post(book: Book, e: Event) {
   if (seat === null) return true
   if (book.principal[seat] === undefined) return false
   const b = book.residual
-  if (["futureFill", "futureMark"].includes(e.kind)) return postClearing(b, e, seat)
+  if (["futureFill", "futureMark"].includes(e.kind)) return postClearing(book, e, seat)
   if (["freight", "fill", "settlement", "indemnity", "coldAward"].includes(e.kind))
     return sales(book, seat, e)
   switch (e.kind) {
@@ -218,8 +218,7 @@ function post(book: Book, e: Event) {
     default: {
       const cents = expense(e)
       if (!amount(cents)) return false
-      if (cents) outside(b, seat, cents)
-      return true
+      return cents === 0 || outside(book, seat, cents)
     }
   }
 }
@@ -230,6 +229,7 @@ function debts(book: Book, before: World, after: World) {
     const p = book.principal[f.seat]
     const prev = before.firms[f.seat]
     if (!prev || !amount(p) || p > financeRules.debtCeilingCents) return false
+    if (book.available[f.seat] !== f.cash) return false
     if (prev.creditLimitCents !== f.creditLimitCents) return false
     const charge = accrual(p, prev.accrued, bps)
     if (f.debt !== p + charge.interest || f.accrued !== charge.accrued) return false
@@ -252,6 +252,7 @@ export function verifyFinance(before: World, after: World): boolean {
   const book: Book = {
     residual,
     opening: before.firms,
+    available: before.firms.map((f) => f.cash),
     principal: before.firms.map((f) => f.debt),
     next: after.tick,
     due: before.tick + terms(before.initial.setup).settlementTicks,

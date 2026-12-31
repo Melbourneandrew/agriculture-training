@@ -1,6 +1,23 @@
 import { Equal } from "effect"
 import type { ColdChain } from "./commerce.ts"
-import type { Firm, World } from "./world.ts"
+import { at, firm, type Firm, type Lot, type World } from "./world.ts"
+
+// Bind before participant actions. Adjacent or extended outages are one incident.
+export function bindOutageStock(w: World, previousOutage: boolean) {
+  const rule = w.initial.setup.commerce?.coldChain
+  if (!rule?.cover || (w.tick > 0 && previousOutage === w.climate.outage)) return
+  const { seat, site } = rule.cover
+  const depot = at(firm(w, seat), site)
+  const eligible = w.climate.outage && !w.coldCase && depot.cooling
+  markStock(depot.stock, eligible ? rule.good : undefined)
+}
+
+function markStock(stock: Lot[], good: Lot["good"] | undefined) {
+  for (const lot of stock) {
+    if (lot.good === good) lot.outageStock = true
+    else delete lot.outageStock
+  }
+}
 
 export function interruptedCapacity(w: World, f: Firm, site: string, scheduled: number) {
   const cover = w.initial.setup.commerce?.coldChain?.cover

@@ -45,6 +45,15 @@ await test("Only outside fills move the local bid. Purchased supplies enter soil
   assert(!next.firms[0].depots.farm?.stock.some((l) => l.good === "fertilizer"))
   const peer = step(start, [{ ...sale, limit: 190 }], [{ ...sale, type: "buy", limit: 195 }])
   assert.equal(bid(peer), 184)
+  const altered = structuredClone(peer)
+  altered.pressure["farm/grain"] = 100
+  assert(!verifyClearing(start, altered))
+  const tape = structuredClone(w)
+  const report = tape.events.find((e) => e.kind === "auction")
+  const trade = tape.market[0]
+  assert(report && trade)
+  report.quantity = ++trade.quantity
+  assert(!verifyClearing(start, tape))
   assert.deepEqual(observe(peer, 0).indices, observe(w, 0).indices)
 })
 

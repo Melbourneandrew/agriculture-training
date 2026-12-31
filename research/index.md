@@ -23,6 +23,6 @@ okf_version: "0.2"
 * [Research source register](sources.md)
 * [Acreworld · A clock for agricultural economies](synthesis.md)
 * [What a farm agent can actually know](telemetry.md)
-* [How to establish that Acreworld's mechanisms work](validation.md)
+* [How to establish that Acreworld's mechanisms work](validation.md) including adversarial economic experiments and matched controls
 * [Disruption studies and counterexamples](disruption-audit.md) with three reviews per study across ten mechanisms
 * [Disruption implementation map](disruption-decisions.md) with numerical examples and the 0.7.1 architecture audit and 0.7.2 endurance results

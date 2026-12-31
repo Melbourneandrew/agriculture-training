@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./world.schema.json
 # One place, two owners, no outside market and no roads.
 version: 1
-ruleset: acreworld/0.7.2
+ruleset: acreworld/0.7.3
 seed: 42
 setup:
   water: {initial: 35, capacity: 60}

@@ -171,9 +171,92 @@ function beginning(residual: Balance, id: number, prev: Truck | undefined) {
   )
 }
 
+type DispatchRecord = Partial<Record<"loaded" | "freight" | "booking" | "departure", Event>>
+
+function matchesTicket(ticket: Event, departure: Event, fee: number) {
+  return (
+    ticket.from === departure.from &&
+    ticket.to === departure.to &&
+    ticket.due === departure.due &&
+    ticket.fee === fee
+  )
+}
+
+function loadQuantity(route: Route, loaded: Event, departure: Event) {
+  const { quantity } = loaded
+  if (loaded.site !== route.from || typeof quantity !== "number") return undefined
+  if (!inRange(quantity, 1, route.capacity)) return undefined
+  return departure.cost === route.baseCents + route.unitCents * quantity ? quantity : undefined
+}
+
+// A tariff change applies after dispatch. A pair of matching receipts alone
+// cannot show that either party paid the published opening tariff.
+function openingFee(prior: World, route: Route, carrier: number, client: number, units: number) {
+  if (carrier === client) return 0
+  const tariff = prior.firms[carrier]?.depots[route.from]?.tariff
+  return tariff ? tariff * units : undefined
+}
+
+function mirrored(booking: Event | undefined, departure: Event, client: number, fee: number) {
+  if (client === departure.seat) return booking === undefined
+  return (
+    booking?.seat === client &&
+    booking.carrier === departure.seat &&
+    matchesTicket(booking, departure, fee)
+  )
+}
+
+function invoiced(prior: World, route: Route, record: DispatchRecord, departure: Event) {
+  const { loaded, freight, booking } = record
+  if (!loaded || !freight || departure.seat === null || loaded.seat === null) return false
+  if (freight.seat !== departure.seat || freight.client !== loaded.seat) return false
+  const units = loadQuantity(route, loaded, departure)
+  if (!units) return false
+  const fee = openingFee(prior, route, departure.seat, loaded.seat, units)
+  if (fee === undefined || !matchesTicket(freight, departure, fee)) return false
+  return mirrored(booking, departure, loaded.seat, fee)
+}
+
+function charged(prior: World, record: DispatchRecord) {
+  const { departure } = record
+  if (!departure) return false
+  const route = prior.initial.setup.routes.find(
+    (r) => r.from === departure.from && r.to === departure.to,
+  )
+  if (!route) return false
+  if (departure.loaded === true) return invoiced(prior, route, record, departure)
+  return (
+    departure.loaded === false &&
+    departure.cost === route.baseCents &&
+    !record.loaded &&
+    !record.booking &&
+    !record.freight
+  )
+}
+
+function isDispatch(kind: string): kind is keyof DispatchRecord {
+  return kind === "loaded" || kind === "freight" || kind === "booking" || kind === "departure"
+}
+
+function validCharges(w: World, prior: World) {
+  const dispatches = new Map<number, DispatchRecord>()
+  for (const e of w.events) {
+    const { kind, truck } = e
+    if (!isDispatch(kind)) continue
+    if (typeof truck !== "number" || !w.trucks[truck - 1]) return false
+    const record = dispatches.get(truck) ?? {}
+    if (record[kind]) return false
+    record[kind] = e
+    dispatches.set(truck, record)
+  }
+  for (const record of dispatches.values()) if (!charged(prior, record)) return false
+  return true
+}
+
 export function validFleet(w: World, prior?: World): boolean {
   if (!locations(w)) return false
   if (!prior) return true
+  if (!validCharges(w, prior)) return false
   const residual = new Balance()
   if (!openingSites(w, residual, prior.trucks.length + 1)) return false
   for (const [i, t] of w.trucks.entries()) {
