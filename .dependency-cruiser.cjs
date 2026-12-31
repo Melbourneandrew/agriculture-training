@@ -3,7 +3,18 @@ module.exports = {
   forbidden: [
     forbid("no-runtime-cycles", {}, { circular: true, viaOnly: { dependencyTypesNot: ["type-only"] } }),
     forbid("no-unresolved", {}, { couldNotResolve: true, pathNot: "^cloudflare:workers$" }),
+    forbid("kernel-independent", { path: "^src/core/kernel\\.ts$" }, { path: "^src/" }),
     forbid("core-independent", { path: "^src/core/" }, { path: "^src/(?!core/)" }),
+    forbid(
+      "physical-rules-independent-of-claims",
+      { path: "^src/domain/(plots|plot-hazards|cold-chain|weather|hydrology|hail)\\.ts$" },
+      { path: "^src/domain/(office/|software/|cold-cover\\.ts$|finance\\.ts$)" },
+    ),
+    forbid(
+      "weather-does-not-dispatch",
+      { path: "^src/domain/weather\\.ts$" },
+      { path: "^src/domain/(rights|environment|hydrology|hail|operations|step)\\.ts$" },
+    ),
     forbid("domain-inward", { path: "^src/domain/" }, { path: "^src/(?!core/|domain/)" }),
     forbid("no-node-builtins", { path: "^src/(?!runtime/)" }, { dependencyTypes: ["core"] }),
     forbid(

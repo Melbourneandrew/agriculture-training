@@ -3,8 +3,9 @@ import { readFileSync } from "node:fs"
 import test from "node:test"
 import { Effect } from "effect"
 import { loadYaml } from "../src/core/yaml.ts"
+import { validFleet } from "../src/domain/fleet-audit.ts"
 import { decodeManifest } from "../src/domain/setup.ts"
-import { advance, materialize, observe, type Plan } from "../src/engine.ts"
+import { advance, materialize, observe, publicCatalog, type Plan } from "../src/engine.ts"
 import { readWorld } from "../scripts/definition.ts"
 import { nev } from "../scripts/nev.ts"
 import { at, firm, quantity } from "../src/domain/world.ts"
@@ -53,6 +54,16 @@ await test("Directed freight preserves separate title and custody, funded procee
   assert(nev(observe(w, 0)).lines.some((l) => l.holding.kind === "cargo"))
   assert(!nev(observe(w, 2)).lines.some((l) => l.holding.kind === "cargo"))
   assert.equal(firm(w, 2).cash, 17500 + 120 - 160 - 80)
+  const altered = structuredClone(w)
+  const booking = altered.events.find((e) => e.kind === "booking")
+  const freight = altered.events.find((e) => e.kind === "freight")
+  assert(booking && freight)
+  booking.fee = 119
+  assert(!validFleet(altered, start))
+  freight.fee = 119
+  firm(altered, 0).cash++
+  firm(altered, 2).cash--
+  assert(!validFleet(altered, start))
   for (let i = 1; i < 5; i++) w = Effect.runSync(advance(w, []))
   assert.equal(firm(w, 0).cash, 7000 - 120 + 8000)
   assert.equal(quantity(at(firm(w, 0), "port"), "fruit"), 0)
@@ -71,4 +82,33 @@ await test("A peer-only site clears a bilateral match without outside quotes or 
   assert.equal(t.externalCash, 0)
   assert.equal(quantity(at(firm(t, 1), "commons"), "grain"), 10)
   assert.equal(firm(t, 0).receipts[0]?.cents, 1350)
+})
+
+await test("The operator cannot charge a cereal shock twice at the same boundary", () => {
+  const initial = readWorld("worlds/claim.yaml")
+  const minute = 300 * 360
+  const passage = { site: "north", arrivalMinute: minute - 1, clearMinute: minute + 1, lossBps: 5000 }
+  const hailFronts = [{ id: "overlap", warnings: [], passages: [passage] }]
+  const setup = { ...initial.setup, climate: { hailFronts } }
+  assert.throws(() => materialize({ ...initial, setup }))
+  passage.clearMinute = minute
+  assert.equal(materialize({ ...initial, setup }).tick, 0)
+})
+
+await test("Only the insured seat sees cover and closures expire on reopening", () => {
+  const initial = readWorld("worlds/disruption.yaml")
+  const catalog = publicCatalog(initial.setup)
+  assert.equal(catalog.waterRules.deliveryBps, 8000)
+  assert(!JSON.stringify(catalog).includes("deductibleCents"))
+  const step = (w: ReturnType<typeof materialize>) => Effect.runSync(advance(w, []))
+  const open = step(materialize(initial))
+  assert.equal(observe(open, 0).coldCover?.status, "available")
+  assert.equal(observe(open, 1).closures, undefined)
+  const outage = step(open)
+  assert.equal(observe(outage, 0).coldCover?.status, "receivable")
+  assert.equal(observe(outage, 1).coldCover, undefined)
+  assert.deepEqual(observe(step(outage), 1).closures, [{ from: "farm", to: "port", reopens: 4 }])
+  const restored = step(step(outage))
+  assert.equal(observe(restored, 0).coldCover?.status, "settled")
+  assert.equal(observe(restored, 1).closures, undefined)
 })

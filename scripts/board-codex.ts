@@ -1,0 +1,82 @@
+import { report } from "./codex-report.ts"
+import { execFile } from "node:child_process"
+import { writeFileSync } from "node:fs"
+import { DatabaseSync } from "node:sqlite"
+import { promisify } from "node:util"
+import { Effect, Schema } from "effect"
+import { listen } from "./board-listener.ts"
+import { admit, queue } from "./board-admission.ts"
+import { readPage } from "./board-read.ts"
+
+process.umask(0o077)
+const owner = process.env.BOARD_OWNER
+if (!owner || !/^cloudflare:user:[a-f0-9-]{36}$/u.test(owner))
+  throw new Error("Configure the private Board owner")
+const db = new DatabaseSync("runs.sqlite")
+db.exec(`CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, day TEXT NOT NULL, status TEXT NOT NULL);`)
+
+const exec = promisify(execFile)
+const env = { HOME: process.env.HOME, PATH: process.env.PATH, CODEX_HOME: process.env.CODEX_HOME }
+const options = { env, timeout: 5000, maxBuffer: 16384 }
+const login = Effect.tryPromise(async () => {
+  const status = await exec("codex", ["login", "status"], options)
+  if (!/logged in using chatgpt/i.test(status.stdout + status.stderr))
+    throw new Error("ChatGPT login required")
+})
+
+const discover = Effect.fn("Factory.discover")(function* (principal: string) {
+  const params = new URLSearchParams({ owner: principal })
+  // A burst may collapse into one update. Drain up to the daily cap from that wake.
+  const batch = new Map<string, { id: string; text: string }>()
+  for (let pageNumber = 0; pageNumber < 8; pageNumber++) {
+    const data = yield* Effect.tryPromise(() => readPage("tasks", params))
+    const page = yield* Schema.decodeUnknownEffect(queue)(data)
+    const jobs = page.tasks.flatMap(({ message }) => {
+      const job = admit(message, principal)
+      return job && !db.prepare("SELECT id FROM runs WHERE id=?").get(job.id) ? [job] : []
+    })
+    for (const job of jobs) batch.set(job.id, job)
+    if (batch.size >= 8 || page.tasks.length < 25 || !page.cursor || !/^[0-9]{1,20}$/u.test(page.cursor))
+      break
+    params.set("after", page.cursor)
+  }
+  return Array.from(batch.values()).slice(0, 8)
+})
+
+function reserve(id: string) {
+  const day = new Date().toISOString().slice(0, 10)
+  // One atomic, durable reservation per task, including across process restarts.
+  return (
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO runs SELECT ?, ?, 'started'
+ WHERE (SELECT count(*) FROM runs WHERE day=?) < 8`,
+      )
+      .run(id, day, day).changes === 1
+  )
+}
+
+const review = Effect.fn("Factory.review")(function* (job: { id: string; text: string }) {
+  if (!reserve(job.id)) return
+  const result = yield* Effect.tryPromise(() => report(job.text)).pipe(Effect.option)
+  if (result._tag === "Some")
+    writeFileSync("reports/" + job.id + ".md", result.value, { flag: "wx", mode: 0o600 })
+  db.prepare("UPDATE runs SET status=? WHERE id=?").run(
+    result._tag === "Some" ? "saved" : "failed",
+    job.id,
+  )
+})
+
+const main = Effect.gen(function* () {
+  const jobs = yield* discover(owner)
+  if (!jobs.length) return
+  yield* login
+  yield* Effect.forEach(jobs, review, { concurrency: 2, discard: true })
+})
+await listen(async () => {
+  const outcome = await Effect.runPromiseExit(main)
+  writeFileSync(
+    "status.json",
+    JSON.stringify({ checked: new Date().toISOString(), trigger: "mcp", scan: outcome._tag }),
+  )
+})

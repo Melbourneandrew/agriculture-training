@@ -1,3 +1,9 @@
+---
+type: design
+title: "Design 2 · The constrained enterprise"
+status: draft
+generated: {by: "process:codex"}
+---
 # Design 2 · The constrained enterprise
 
 **Acreworld as a business planning and execution problem**

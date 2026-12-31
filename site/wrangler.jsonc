@@ -1,0 +1,15 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "agriculture-training",
+  "compatibility_date": "2026-12-01",
+  "main": "../src/runtime/riverbend.ts",
+  "compatibility_flags": ["nodejs_compat"],
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.yaml"], "fallthrough": true }
+  ],
+  "durable_objects": { "bindings": [{ "name": "WORLDS", "class_name": "Riverbend" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Riverbend"] }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "../dist/console", "run_worker_first": ["/api/*", "/mcp"] }
+}

@@ -34,11 +34,12 @@ await test("Rotation effects follow carried pools, including across a JSON resta
   )
 })
 
-await test("N purchases reconcile by plot and sampling is private, repeatable and isolated from true state", () => {
+await test("N flows reconcile by plot and sampling is private, repeatable and isolated from true state", () => {
   const opening = readWorld("worlds/rotation.yaml")
   const w = Effect.runSync(createWorld(opening))
   const sample = { site, asset: "field", slot: 1, type: "sample_soil" } as const
-  const after = run(w, [{ ...sample, type: "fertilize", grams: 600 }, sample, sample], 1)
+  const pulse = { ...first, recipe: "pulse" } as const
+  const after = run(w, [{ ...sample, type: "fertilize", grams: 600 }, sample, sample, pulse], 1)
   const view = observe(after, 0)
   const readings = view.events.filter((e) => e.kind === "soilSample")
   assert.equal(readings.length, 2)
@@ -47,6 +48,13 @@ await test("N purchases reconcile by plot and sampling is private, repeatable an
   assert.deepEqual(observe(after, 1).plots, [])
   const [a, b] = after.plots
   assert(a && b && verifyPlots(w, after))
+  assert(a.soil.cropFixedGrams > 0)
+  a.soil.cropFixedGrams--
+  assert(!verifyPlots(w, after))
+  a.soil.cropFixedGrams++
+  a.soil.releaseCarry++
+  assert(!verifyPlots(w, after))
+  a.soil.releaseCarry--
   a.soil.mineralNGrams++
   b.soil.mineralNGrams--
   assert(!verifyPlots(w, after))

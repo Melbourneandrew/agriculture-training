@@ -1,3 +1,4 @@
+import { mayWithdraw } from "./rights.ts"
 import { recipe, type Action } from "./catalog.ts"
 import { draw } from "../core/kernel.ts"
 import { payment, type Firm, type World, type Job } from "./world.ts"
@@ -29,7 +30,7 @@ export function tend(
   if (!job || !outdoor(job)) return "unknown outdoor crop"
   const n = a.type === "irrigate" ? a.quantity : 0
   const fee = n ? n * 15 : 25
-  if (w.water < n || f.cash < fee) return "insufficient water or cash"
+  if (!mayWithdraw(w, f.seat, n) || f.cash < fee) return "insufficient water or cash"
   const cap = recipe(job.recipe).water
   payment(w, f, fee)
   if (n) {

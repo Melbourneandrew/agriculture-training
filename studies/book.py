@@ -211,7 +211,7 @@ class Book(BaseDocTemplate):
 
 
 def normalize(text: str) -> str:
-    return text.translate(str.maketrans("–—‑", "---"))
+    return text.split("\n---\n", 1)[1].translate(str.maketrans("–—‑", "---"))
 
 
 def link(node: Tag, word: str, file: Path) -> str:

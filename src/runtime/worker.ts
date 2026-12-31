@@ -5,8 +5,10 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js"
 import { Effect, Schema } from "effect"
 import { z } from "zod"
+import { registerOffice } from "./office.ts"
 import { exportLog } from "./export.ts"
-import { decodeStart, rulesVersion } from "../engine.ts"
+import { maxLogBytes, maxTicks, prefix } from "./restore.ts"
+import { decodeStart, rulesVersion, resumeCursorSchema, type ReplayCursor } from "../engine.ts"
 import type { Env, WorldStore } from "./storage.ts"
 
 export { WorldStore } from "./storage.ts"
@@ -35,9 +37,10 @@ async function withInput<A>(
   request: Request,
   schema: Schema.Codec<A, string>,
   handle: (input: A) => Promise<Response>,
+  limit = 65536,
 ): Promise<Response> {
   const decode = Effect.gen(function* () {
-    const body = yield* Effect.tryPromise(() => readRequestBody(request, 65536))
+    const body = yield* Effect.tryPromise(() => readRequestBody(request, limit))
     if (body.tooLarge) return yield* Effect.fail("body_limit" as const)
     return yield* Schema.decodeUnknownEffect(schema, { onExcessProperty: "error" })(body.text)
   })
@@ -53,6 +56,13 @@ async function withInput<A>(
   )
 }
 
+function issue(env: Env, participants: number) {
+  const id = env.WORLDS.newUniqueId()
+  const tokens = Array.from({ length: participants }, () => randomBytes(32).toString("hex"))
+  const keys = tokens.map((token) => digest(token).toString("hex"))
+  return { id: id.toString(), world: env.WORLDS.get(id), tokens, keys }
+}
+
 async function create(request: Request, env: Env): Promise<Response> {
   const createBody = Schema.fromJsonString(Schema.Unknown)
   return withInput(request, createBody, async (body) => {
@@ -60,12 +70,42 @@ async function create(request: Request, env: Env): Promise<Response> {
     if (result._tag === "None") return json({ error: "Invalid world configuration" }, 400)
     const manifest = result.value,
       participants = manifest.setup.firms.length
-    const id = env.WORLDS.newUniqueId()
-    const tokens = Array.from({ length: participants }, () => randomBytes(32).toString("hex"))
-    const keys = tokens.map((token) => digest(token).toString("hex"))
-    const status = await env.WORLDS.get(id).create(manifest, keys)
+    const { id, tokens, keys, world } = issue(env, participants)
+    const status = await world.create(manifest, keys)
     if (!status.ok) return json(status, 409)
-    return json({ id: id.toString(), tokens }, 201)
+    return json({ id, tokens }, 201)
+  })
+}
+
+const cursorField = Schema.optionalKey(resumeCursorSchema)
+const importBody = Schema.fromJsonString(Schema.Struct({ log: Schema.Unknown, cursor: cursorField }))
+const forkBody = Schema.fromJsonString(Schema.Struct({ cursor: cursorField }))
+// Read only allocation bounds here. The destination replays the original,
+// unfiltered document to enforce the full ruleset and exact nested schemas.
+const dimensions = Schema.Struct({
+  initial: Schema.Struct({
+    setup: Schema.Struct({
+      firms: Schema.Array(Schema.Unknown).check(Schema.isMinLength(1), Schema.isMaxLength(12)),
+    }),
+  }),
+  steps: Schema.Array(Schema.Unknown),
+})
+async function restore(env: Env, log: unknown, cursor?: ReplayCursor) {
+  const size = Schema.decodeUnknownOption(dimensions)(log)
+  if (size._tag === "None") return json({ error: "Invalid replay" }, 400)
+  if (size.value.steps.length > maxTicks) return json({ error: "Replay too long" }, 413)
+  const { id, tokens, keys, world } = issue(env, size.value.initial.setup.firms.length)
+  const status = await world.restore(log, cursor, keys)
+  if (!status.ok) return json(status, 400)
+  return json({ id, tokens, tick: status.tick }, 201)
+}
+
+function fork(request: Request, env: Env, world: World) {
+  return withInput(request, forkBody, async ({ cursor }) => {
+    const through = cursor && cursor.tick + ("seat" in cursor ? 1 : 0)
+    const source = await prefix(world, through)
+    if (!source.ok) return json({ error: "Cannot read requested prefix" }, source.status)
+    return restore(env, source.log, cursor)
   })
 }
 
@@ -119,7 +159,8 @@ function tools(world: World, seat: number): McpServer {
   server.registerTool(
     "history",
     {
-      description: "Read this participant's history after the specified exclusive cursor.",
+      description:
+        "Read this participant's history after the specified exclusive cursor. A gap records the inclusive range lost to retention.",
       inputSchema: z.strictObject({
         after: z.int().nonnegative().optional(),
         limit: z.int().min(1).max(50).optional(),
@@ -141,10 +182,11 @@ function tools(world: World, seat: number): McpServer {
     },
     ({ tick, actions }) => invoke(() => world.submit(seat, tick, actions)),
   )
+  registerOffice(server, world, seat)
   return server
 }
 
-async function mcp(request: Request, world: World, token: string): Promise<Response> {
+export async function mcp(request: Request, world: World, token: string): Promise<Response> {
   const seat = await world.identify(digest(token).toString("hex"))
   if (seat < 0) return unauthorized()
   // Per-request instances bind every tool to the authenticated seat, including after initialize.
@@ -181,6 +223,7 @@ function existing(
   if (!world) return json({ error: "Invalid world" }, 400)
   if (route === "mcp") return mcp(request, world, token)
   if (route === "log") return exportLog(world)
+  if (route === "fork") return fork(request, env, world)
   return withInput(request, stepInput, async ({ tick }) => {
     const status = await world.step(tick)
     return json(status, status.ok ? 200 : 409)
@@ -196,11 +239,13 @@ function route(request: Request, env: Env): Response | Promise<Response> {
   const token = bearer(request)
   if (!token) return unauthorized()
   const path = new URL(request.url).pathname
-  if (path === "/worlds") {
+  if (["/worlds", "/worlds/import"].includes(path)) {
     if (request.method !== "POST") return methodError("POST")
-    return admin(token, env) ? create(request, env) : unauthorized()
+    if (!admin(token, env)) return unauthorized()
+    if (path === "/worlds") return create(request, env)
+    return withInput(request, importBody, ({ log, cursor }) => restore(env, log, cursor), maxLogBytes)
   }
-  const match = /^\/worlds\/([^/]+)\/(mcp|step|log)$/.exec(path)
+  const match = /^\/worlds\/([^/]+)\/(mcp|step|log|fork)$/.exec(path)
   if (!match?.[1] || !match[2]) return json({ error: "Not found" }, 404)
   return existing(request, env, token, match[1], match[2])
 }

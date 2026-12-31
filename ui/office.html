@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Farm office · Acreworld</title>
+    <!-- prettier-ignore -->
+    <style>
+      :root {
+        color-scheme: light;
+        --green: #114d3f;
+        --deep: #123d34;
+        --ink: #1a312c;
+        --muted: #50645c;
+        --paper: #f7f6ef;
+        --rule: #d9dfd6;
+        --white: #fffefa;
+        --pale: #e4eee5;
+        --amber: #824511;
+        --mono: ui-monospace, Menlo, Consolas, monospace;
+        font: 15px/1.45 system-ui, sans-serif;
+        color: var(--ink);
+      }
+      * { box-sizing: border-box }
+      body, h1, h2, p, pre, ul, dl, dd, fieldset { margin: 0 }
+      body { background: var(--paper); overflow-wrap: anywhere }
+      [hidden] { display: none !important }
+      button, input, select { font: inherit; color: inherit }
+      button { padding: 9px 13px; min-height: 39px; border: 1px solid #b9c9bc; border-radius: 7px; background: var(--white); color: var(--green); font-size: 14px; font-weight: 620; cursor: pointer }
+      button:enabled:hover { background: var(--pale); border-color: var(--green) }
+      button:disabled { opacity: .58; cursor: default }
+      :focus-visible { outline: 3px solid #038769; outline-offset: 2px }
+      :focus:not(:focus-visible) { outline: none }
+      input[type=checkbox] { accent-color: var(--green); flex-shrink: 0; width: 18px; height: 18px; margin: 1px 0 }
+      h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.15 }
+      h1 { font-size: 32px; letter-spacing: -.6px }
+      h2 { font-size: 25px; letter-spacing: -.35px }
+      .kicker, dt { font: bold 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted) }
+      .row { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px }
+      header { position: relative; overflow: hidden; background: var(--deep); padding: 18px 22px 20px; color: var(--white); isolation: isolate }
+      header .kicker { color: #d0dfb4; letter-spacing: .18em; margin-bottom: 3px }
+      header svg { position: absolute; bottom: 0; right: 0; width: min(50%,350px); height: 100%; z-index: -1 }
+      #refresh { background: var(--deep); color: white; border-color: #99b5a7 }
+      #refresh:enabled:hover { background: #28614c; border-color: white }
+      #refresh:focus-visible { outline-color: #ffdc8c }
+      #apps { display: flex; align-items: stretch; gap: 5px; background: var(--deep); padding: 0 14px 0; overflow-x: auto; scrollbar-width: thin }
+      #apps button { display: flex; align-items: center; gap: 8px; color: #d6e8da; white-space: nowrap; border: none; border-radius: 8px 8px 0 0; background: transparent; padding: 10px 15px; font-weight: 500 }
+      #apps button:hover { background: #265e4f }
+      #apps button[aria-current] { background: #edf0e5; color: var(--green); font-weight: 700 }
+      #apps button[aria-current]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green) }
+      #apps button:focus-visible { outline: 2px solid #ebba68; outline-offset: -3px }
+      #summary { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.7fr) minmax(0,1.4fr); background: #edf0e5; padding: 12px 8px; border-bottom: 1px solid var(--rule) }
+      #summary div { padding: 0 14px }
+      #summary div+div { border-left: 1px solid #cbd5c8 }
+      #summary dd { font-weight: 650; font-size: 16px; font-variant-numeric: tabular-nums; margin-top: 2px }
+      #status { text-transform: capitalize; color: var(--green) }
+      #notice { margin: 12px 16px; color: var(--muted); font-size: 14px }
+      #notice:empty { display: none }
+      #notice[data-error="true"], #pending { padding: 10px 14px; border-left: 4px solid #ac651f; background: #fff1d3; color: #633209; font-size: 14px }
+      #menu { display: flex; flex-wrap: wrap; gap: 4px; padding: 9px 12px; background: var(--white); border-bottom: 1px solid var(--rule) }
+      #menu button { flex: 1 0 auto; padding: 7px 9px; min-height: 36px; border-color: transparent; background: transparent }
+      #menu button:enabled:hover:not([aria-current]) { background: var(--pale) }
+      #menu button[aria-current="page"], .primary { background: var(--green); color: white; border-color: var(--green) }
+      .primary:enabled:hover { background: #0a382e }
+      .layout { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(270px,1fr); align-items: start; gap: 14px; padding: 14px }
+      .card { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; min-width: 0 }
+      .heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
+      #revision, #count { font: 12px/1.4 var(--mono); color: var(--muted); flex-shrink: 0 }
+      #help, #feedback, .fine { font-size: 14px; color: var(--muted); white-space: pre-wrap }
+      #help, #feedback { margin-top: 12px }
+      #feedback { border-top: 1px solid var(--rule); padding-top: 12px; color: var(--ink) }
+      #context { font-size: 13px; display: none; margin-top: 12px; min-height: 36px }
+      #desk { padding: 0; margin-top: 18px; border-top: 1px solid var(--rule) }
+      #desk button { display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; padding: 11px 3px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0 }
+      #desk button::after { content: '→'; font-size: 19px; margin-left: auto }
+      #desk button span { font: 13px var(--mono); color: var(--muted) }
+      form { margin-top: 18px }
+      fieldset { padding: 0; border: none; min-inline-size: 0 }
+      .field { display: block; font-size: 14px; font-weight: 600; margin-bottom: 12px }
+      .field :is(input,select) { margin-top: 5px; display: block; width: 100%; border: 1px solid #aab9ae; padding: 10px; border-radius: 6px; font: 15px var(--mono); background: white; color: var(--ink) }
+      .field :is(input,select):disabled { background: #eff2ec }
+      form .row { margin-top: 15px }
+      #review { width: 100% }
+      #answers { border: 1px solid var(--rule); border-radius: 7px; margin-bottom: 12px; padding: 0 10px; background: var(--paper) }
+      #answers div { padding: 9px 0 }
+      #answers div+div { border-top: 1px solid var(--rule) }
+      #answers dd { font: 15px/1.5 var(--mono) }
+      .consent { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; font-weight: 580; margin: 16px 0 6px }
+      #records { margin-top: 16px; max-height: 410px; overflow-y: auto; padding: 4px; display: grid; gap: 8px }
+      #records button { text-align: left; border-color: var(--rule); background: var(--paper); padding: 12px }
+      #records button:hover, #records button[aria-pressed=true] { background: var(--pale); border-color: var(--green) }
+      #records small { color: var(--muted); display: block; margin-top: 4px; font-weight: 460; font-size: 13px }
+      #records code { display: block; margin-top: 5px; font: 12px var(--mono); color: var(--muted) }
+      #document { padding: 12px; margin-top: 10px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; max-height: 420px; overflow: auto; font: 14px/1.6 var(--mono); white-space: pre-wrap; user-select: text }
+      #document:not(.source) { font: 14px/1.48 system-ui, sans-serif; padding: 15px; white-space: normal }
+      #document h3 { margin: 0; font: 21px/1.25 Georgia, serif }
+      #document p { white-space: pre-wrap }
+      #document > * + * { margin-top: 13px }
+      #document h3 + p { font: 12px/1.55 var(--mono); color: var(--muted); margin-top: 5px; padding-bottom: 12px; border-bottom: 1px solid var(--rule) }
+      #source { font-size: 13px; min-height: 35px; padding: 7px 10px; background: transparent; border-color: var(--rule) }
+      #source:hover { background: var(--pale) }
+      .report-grid { overflow-x: auto; border-radius: 6px; background: var(--white); border: 1px solid var(--rule) }
+      .report-grid table { width: 100%; border-spacing: 0; white-space: nowrap; text-align: left; font-size: 13px }
+      .report-grid th, .report-grid td { padding: 8px 9px }
+      .report-grid th { font-size: 12px; color: var(--deep); background: #dfeade; font-weight: 650 }
+      .report-grid td { font: 13px/1.45 var(--mono); background: var(--white) }
+      .report-grid tr:nth-child(even) td { background: #f0f4ee }
+      .report-grid tbody tr:hover td { background: #ecf3db }
+      .report-grid .numeric { text-align: right }
+      .report-grid :is(td,th):first-child { position: sticky; left: 0; border-right: 1px solid var(--rule); white-space: normal; min-width: 5em; max-width: 9em }
+      .report-grid thead th:first-child { white-space: nowrap }
+      #reader .row { margin: 14px 0 8px }
+      #return { display: none }
+      footer { font-size: 12px; color: var(--muted); text-align: center; padding: 2px 15px 16px }
+      @media(max-width: 680px) {
+        .layout { grid-template-columns: minmax(0,1fr); padding: 10px; gap: 10px }
+        .card { padding: 14px }
+        #summary { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 10px }
+        #summary div:nth-child(3) { border-left: none }
+        #context, #return { display: inline-block }
+        #menu { padding: 7px }
+        header { padding: 15px }
+      }
+      @media(max-width: 390px) {
+        header svg { display: none }
+        #menu button { padding: 5px 7px; font-size: 13px }
+        #summary div { padding: 0 9px }
+        h1 { font-size: 27px }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="row">
+      <div>
+        <div class="kicker">Acreworld</div>
+        <h1 id="heading">Farm office</h1>
+      </div>
+      <svg viewBox="0 0 380 100" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+        <circle cx="157" cy="48" r="22" fill="#ebba68" />
+        <path d="M0 84 Q97 35 212 53 T380 23 V100 H0" fill="#376656" />
+        <path d="M0 100 Q95 48 208 72 Q308 93 380 52 V100Z" fill="#668967" />
+        <path d="M90 100 Q208 64 380 81 V100Z" fill="#214f40" />
+        <g stroke="#bad096" stroke-width="1.3">
+          <path
+            d="M8 99 Q50 75 125 66 M34 99 Q70 75 125 66 M65 99 Q90 75 125 66 M98 99 Q110 75 125 66 M130 95 L125 66 M156 90 Q150 74 125 66 M178 85 Q158 69 125 66"
+          />
+          <path
+            d="M164 100 Q224 72 330 79 M204 100 Q238 74 330 79 M250 100 Q286 74 330 79 M300 100 Q310 83 330 79 M355 100 Q342 82 330 79"
+            opacity=".7"
+          />
+        </g>
+      </svg>
+      <button id="refresh" type="button" disabled>Refresh</button>
+    </header>
+    <nav id="apps" aria-label="Business applications" hidden></nav>
+    <dl id="summary" hidden>
+      <div>
+        <dt>Seat</dt>
+        <dd id="seat"></dd>
+      </div>
+      <div>
+        <dt>Tick</dt>
+        <dd id="tick"></dd>
+      </div>
+      <div>
+        <dt>Available cash</dt>
+        <dd id="cash"></dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd id="status"></dd>
+      </div>
+    </dl>
+    <div id="notice" role="status" aria-live="polite">Connecting to the farm office…</div>
+    <main id="workspace" hidden>
+      <nav id="menu" aria-label="Office pages"></nav>
+      <p id="pending" hidden>
+        This seat has a plan queued for the current tick. Refresh after the next boundary to check the
+        outcome.
+      </p>
+      <div class="layout">
+        <section aria-labelledby="title" class="card">
+          <div class="heading">
+            <h2 id="title" tabindex="-1"></h2>
+            <span id="revision"></span>
+          </div>
+          <p id="help"></p>
+          <p id="feedback" hidden></p>
+          <button id="context" type="button">Consult records ↓</button>
+          <div id="desk" hidden></div>
+          <form id="filing" hidden autocomplete="off">
+            <fieldset id="fields"></fieldset>
+            <div id="preview" hidden>
+              <dl id="answers"></dl>
+              <p class="fine" id="terms"></p>
+              <label class="consent"
+                ><input type="checkbox" id="signed" />I reviewed these values and sign this simulated
+                action.</label
+              >
+              <div class="row">
+                <button type="button" id="back">Edit</button>
+                <button type="button" class="primary" id="submit" disabled>Queue action</button>
+              </div>
+            </div>
+            <div id="edit">
+              <p class="fine">One plan per tick. This action uses the seat’s entire turn.</p>
+              <div class="row">
+                <button class="primary" type="button" id="review">Review action</button>
+              </div>
+            </div>
+          </form>
+        </section>
+        <aside aria-labelledby="documents" class="card">
+          <div class="heading">
+            <h2 id="documents" tabindex="-1">Records</h2>
+            <span id="count"></span>
+          </div>
+          <div id="reader" hidden>
+            <div class="row">
+              <button type="button" id="all">All records</button
+              ><button type="button" id="source" aria-controls="document" aria-pressed="false">
+                View Markdown
+              </button>
+            </div>
+            <article id="document" tabindex="0" aria-label="Record content"></article>
+          </div>
+          <div id="records"></div>
+          <button id="return" type="button">↑ Return to workspace</button>
+        </aside>
+      </div>
+    </main>
+    <footer>Simulation only · Switching applications or closing this view clears unsent drafts.</footer>
+    <!--SCRIPT-->
+  </body>
+</html>

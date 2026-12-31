@@ -1,3 +1,9 @@
+---
+type: design
+title: "Design 5 · A network of agricultural businesses under uncertainty"
+status: draft
+generated: {by: "process:codex"}
+---
 # Design 5 · A network of agricultural businesses under uncertainty
 
 A family orchard can afford a pump, read tomorrow’s forecast and predict its water deficit almost perfectly. It still loses a crop if the irrigation district closes transfers, the only seller distrusts its promise to pay, or the bank values its receivables too late. An hour away, a cold store can save a truckload of fruit by sharing a repair estimate with a rival. The rival may use that information to book the last refrigerated trailer first.

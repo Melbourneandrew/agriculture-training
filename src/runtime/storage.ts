@@ -1,7 +1,13 @@
 import { DurableObject } from "cloudflare:workers"
+import { reconstruct } from "./restore.ts"
 import { Effect, Result } from "effect"
 import {
   advance,
+  type OfficeRequest,
+  prepareForm,
+  staleApplicationPlan,
+  officeScreen,
+  officeDocument,
   createWorld,
   observe,
   parsePlan,
@@ -102,7 +108,10 @@ export class WorldStore extends DurableObject<Env> {
     return r.v !== rulesVersion
   }
 
+  protected onFrame?(world: World): void
+
   #append(world: World): void {
+    this.onFrame?.(world)
     this.#db.exec("INSERT INTO frames VALUES (?, ?)", world.tick, JSON.stringify(world.events))
   }
 
@@ -123,15 +132,37 @@ export class WorldStore extends DurableObject<Env> {
       const result = Effect.runSync(Effect.result(createWorld(manifest)))
       if (Result.isFailure(result)) return reject(-1, "Invalid starting conditions")
       const world = result.success
-      this.#db.exec(
-        "INSERT INTO district VALUES (1, ?, ?, ?, ?)",
-        world.tick,
-        seed,
-        keys.length,
-        JSON.stringify(world),
-      )
-      keys.forEach((key, seat) => this.#db.exec("INSERT INTO credentials VALUES (?, ?)", seat, key))
+      this.#saveWorld(world, keys)
       this.#append(world)
+      return { ok: true, tick: world.tick, participants: keys.length }
+    })
+  }
+
+  #saveWorld(world: World, keys: string[]) {
+    this.#db.exec(
+      "INSERT INTO district VALUES (1, ?, ?, ?, ?)",
+      world.tick,
+      world.initial.seed,
+      keys.length,
+      JSON.stringify(world),
+    )
+    keys.forEach((key, seat) => this.#db.exec("INSERT INTO credentials VALUES (?, ?)", seat, key))
+  }
+
+  restore(log: unknown, cursor: unknown, keys: string[]): Reply<{ participants: number }> {
+    const rebuilt = reconstruct(log, cursor)
+    if (!rebuilt) return reject(-1, "Invalid or unsupported replay")
+    const { world, steps, frames } = rebuilt
+    if (!validSeats(keys) || keys.length !== world.firms.length) return reject(-1, "Seat count mismatch")
+    return this.ctx.storage.transactionSync(() => {
+      if (this.#header()) return reject(-1, "District already exists")
+      this.#saveWorld(world, keys)
+      for (const batch of steps) {
+        for (const plan of batch) {
+          this.#db.exec("INSERT INTO plans VALUES (?,?,?)", plan.tick, plan.seat, canonical(plan))
+        }
+      }
+      frames.forEach((events, tick) => this.#db.exec("INSERT INTO frames VALUES (?, ?)", tick, events))
       return { ok: true, tick: world.tick, participants: keys.length }
     })
   }
@@ -151,17 +182,38 @@ export class WorldStore extends DurableObject<Env> {
     return observe(this.#world(), seat)
   }
 
-  submit(
+  office(seat: number, page: string, app?: string) {
+    if (this.#locked()) return undefined
+    const w = this.#world()
+    const pending =
+      this.#db.exec("SELECT 1 FROM plans WHERE seat=? AND tick=?", seat, w.tick).toArray().length > 0
+    return officeScreen(w, seat, page, pending, app)
+  }
+  document(seat: number, id: string, app?: string) {
+    if (this.#locked()) return undefined
+    return officeDocument(this.#world(), seat, id, app)
+  }
+
+  submit(seat: number, tick: number, actions: unknown) {
+    return this.#commit(seat, tick, () => parsePlan({ seat, tick, actions }))
+  }
+  submitOffice(seat: number, input: OfficeRequest) {
+    return this.#commit(seat, input.tick, (read) => prepareForm(read().initial.setup, seat, input))
+  }
+
+  #commit(
     seat: number,
     tick: number,
-    actions: unknown,
+    decode: (read: () => World) => ReturnType<typeof parsePlan>,
   ): Reply<{ acceptedTick: number; duplicate: boolean }> {
     return this.ctx.storage.transactionSync(() => {
       const header = this.#header()
       if (!header) return reject(-1, "Unknown district")
       if (!hasSeat(header, seat)) return reject(header.tick, "Invalid seat")
       if (this.#locked()) return reject(header.tick, "Read-only legacy version")
-      const parsed = Effect.runSync(Effect.result(parsePlan({ seat, tick, actions })))
+      let snapshot: World | undefined
+      const read = () => (snapshot ??= this.#world())
+      const parsed = Effect.runSync(Effect.result(decode(read)))
       if (Result.isFailure(parsed)) return reject(header.tick, ruleMessage(parsed.failure))
       const plan = canonical(parsed.success)
       const existing = this.#db
@@ -170,13 +222,19 @@ export class WorldStore extends DurableObject<Env> {
       if (existing && existing.plan !== plan) return reject(header.tick, "Plan already submitted")
       if (!existing) {
         if (tick !== header.tick) return reject(header.tick, "Expected current tick")
+        if (staleApplicationPlan(read, parsed.success))
+          return reject(header.tick, "Reopen the latest office revision")
         this.#db.exec("INSERT INTO plans VALUES (?, ?, ?)", tick, seat, plan)
       }
       return { ok: true, tick: header.tick, acceptedTick: tick, duplicate: Boolean(existing) }
     })
   }
 
-  history(seat: number, after: number, limit: number): Reply<{ ticks: Frame[] }> {
+  history(
+    seat: number,
+    after: number,
+    limit: number,
+  ): Reply<{ ticks: Frame[]; gap?: { fromTick: number; throughTick: number } }> {
     const header = this.#header()
     if (!header) return reject(-1, "Unknown district")
     if (!hasSeat(header, seat)) return reject(header.tick, "Invalid seat")
@@ -192,7 +250,9 @@ export class WorldStore extends DurableObject<Env> {
       tick,
       events: visibleEvents(JSON.parse(events) as World["events"], seat),
     }))
-    return { ok: true, tick: header.tick, ticks }
+    const first = ticks[0]?.tick ?? header.tick + 1
+    const gap = first > after + 1 ? { gap: { fromTick: after + 1, throughTick: first - 1 } } : {}
+    return { ok: true, tick: header.tick, ticks, ...gap }
   }
 
   step(tick: number): Reply<{ duplicate: boolean }> {

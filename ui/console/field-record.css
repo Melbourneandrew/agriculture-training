@@ -1,0 +1,114 @@
+.field-record {
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.field-summary,
+.field-record h3,
+.field-record li,
+.field-record summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.field-summary {
+  padding: 8px 0;
+}
+.field-summary strong {
+  font-size: 15px;
+}
+.field-summary svg,
+.field-record h3 svg {
+  color: var(--lime);
+}
+.field-summary time,
+.field-record h3 small,
+.field-record li span {
+  margin-left: auto;
+}
+.field-record small,
+.field-record dt,
+.field-record p {
+  display: block;
+  color: #b1bdb6;
+  font-size: 12px;
+  font-weight: 450;
+}
+.field-record time {
+  color: #bcd5c4;
+  font:
+    12px Plex,
+    monospace;
+  white-space: nowrap;
+  min-width: 72px;
+}
+.field-summary time {
+  text-align: right;
+}
+.field-record button {
+  background: #2e3b2c;
+  color: var(--lime);
+  margin: 4px 0;
+  padding: 10px 12px;
+}
+.field-record button:hover {
+  background: #394a35;
+}
+.field-record h3 {
+  border-top: 1px solid var(--line);
+  padding: 14px 0 2px;
+  margin: 13px 0 0;
+  font-size: 13px;
+  gap: 7px;
+}
+.field-record h3 small {
+  text-align: right;
+}
+.field-record dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 9px 0 0;
+}
+.field-record dl div {
+  background: #222b26;
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+.field-record dd {
+  margin: 3px 0 0;
+  font-weight: 600;
+}
+.field-record ol {
+  margin: 4px 0 0;
+  padding: 0;
+}
+.field-record li {
+  padding: 6px 0;
+}
+.field-record summary {
+  cursor: pointer;
+  padding: 10px 0;
+  list-style: none;
+}
+.field-record summary::-webkit-details-marker {
+  display: none;
+}
+.field-record summary:hover b {
+  color: var(--lime);
+}
+.field-record summary svg {
+  margin-left: auto;
+}
+.field-record details[open] summary svg {
+  transform: rotate(90deg);
+}
+.field-record details + details {
+  border-top: 1px solid var(--line);
+}
+.field-record pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0 0 10px;
+  font-size: 12px;
+}

@@ -1,3 +1,5 @@
+import { yearTicks } from "./calendar.ts"
+import { filing } from "./office/types.ts"
 import { Schema } from "effect"
 
 export const goods = [
@@ -11,6 +13,7 @@ export const goods = [
   "fruit",
   "juice",
   "pulses",
+  "fertilizer",
 ] as const
 export type Good = (typeof goods)[number]
 export type Site = string
@@ -130,6 +133,7 @@ export function recipe(key: Recipe): Process {
 }
 
 export const life: Record<Good, number> = {
+  fertilizer: 5840,
   pulses: 360,
   grain: 480,
   flour: 200,
@@ -142,6 +146,7 @@ export const life: Record<Good, number> = {
   juice: 18,
 }
 export const base: Record<Good, number> = {
+  fertilizer: 200,
   pulses: 285,
   grain: 180,
   flour: 345,
@@ -167,7 +172,7 @@ export const scenarioSchema = Schema.Array(
     Schema.Struct({
       tick: index(1_000_000_000),
       type: Schema.Literal("outage"),
-      duration: positive(1460),
+      duration: positive(yearTicks),
     }),
   ]),
 ).check(Schema.isMaxLength(24))
@@ -185,7 +190,27 @@ const traded = Schema.Union([
 export type Offer = typeof traded.Type
 const truck = positive(1_000_000_000)
 const plotAddress = { site, asset: Schema.Literals(["field", "orchard"]), slot: index(3) }
+const maxCents = positive(100_000_000)
+const evidenceKey = Schema.String.check(Schema.isBetweenLength(1, 160))
+export const incidentActions = Schema.Union([
+  Schema.Struct({ type: Schema.Literal("subscribe_monitor"), maxCents }),
+  Schema.Struct({
+    type: Schema.Literal("arm_monitor"),
+    thresholdDeciC: Schema.Int.check(Schema.isBetween({ minimum: -300, maximum: 500 })),
+  }),
+  Schema.Struct({ type: Schema.Literal("rent_backup"), maxCents }),
+  Schema.Struct({ type: Schema.Literal("inspect_loss"), maxCents }),
+  Schema.Struct({
+    type: Schema.Literal("file_loss"),
+    lossId: evidenceKey,
+    evidenceId: evidenceKey,
+    units: positive(100_000_000),
+  }),
+])
+export type IncidentAction = typeof incidentActions.Type
 const actionSchema = Schema.Union([
+  incidentActions,
+  filing,
   Schema.Struct({
     type: Schema.Literal("irrigate"),
     job: positive(1_000_000_000),
@@ -193,6 +218,13 @@ const actionSchema = Schema.Union([
   }),
   Schema.Struct({ type: Schema.Literal("inspect"), job: positive(1_000_000_000) }),
   traded,
+  Schema.Struct({
+    type: Schema.Literal("future"),
+    contract: site,
+    side: Schema.Literals(["long", "short"]),
+    quantity,
+    limit: positive(100000),
+  }),
   Schema.Struct({ type: Schema.Literal("sample_soil"), ...plotAddress }),
   Schema.Struct({ type: Schema.Literal("fertilize"), ...plotAddress, grams: positive(5000) }),
   Schema.Struct({ type: Schema.Literal("build"), asset: Schema.Literals(assets), site }),
@@ -201,6 +233,7 @@ const actionSchema = Schema.Union([
     recipe: Schema.Literals(Object.keys(processes) as Recipe[]),
     slot: Schema.optionalKey(index(3)),
     water: Schema.optionalKey(index(30)),
+    harvestPolicy: Schema.optionalKey(Schema.Literals(["wait", "proceed"])),
     site,
   }),
   Schema.Struct({
@@ -234,7 +267,7 @@ export const planSchema = Schema.Struct({
 })
 export type Action = typeof actionSchema.Type
 export type Plan = typeof planSchema.Type
-export const rulesVersion = "acreworld/0.4.0"
+export const rulesVersion = "acreworld/0.8.0"
 export const catalog = {
   rulesVersion,
   goods,
@@ -249,12 +282,14 @@ export const catalog = {
     "Queue one immutable batch per firm for current tick. Tick driver advances independently. Nonmarket actions run before single-tick orders. Output and deliveries available at following boundaries. Read history for execution.",
   logistics:
     "Ship one directed edge. Select a carrier and optionally a truck ID for self-carriage. Check unit and mass limits, fuel and condition. maxFee is total. Tariff in cents per unit applies from next tick. Zero closes service. The truck stays at destination. Use reposition for empty journeys. refuel and repair require a parked truck you own and an enabled service at that site.",
+  incident:
+    "If observe.incident is present, see monitoring, response and claims in the office. Service fees are capped by maxCents. File the exact lost units and evidence by the deadline.",
   cooling:
     "One chiller protects up to 40 oldest units per tick at its site. Operating fee 65 cents per chiller per tick. Shelf life in nominal ambient ticks.",
   credit:
     "See firm.creditLimitCents and catalog.finance. Interest accrues each tick on principal plus capitalized interest.",
   water:
-    "Cereal, pulse and orchard jobs inherit plot moisture. start.water is an optional initial withdrawal from zero to recipe capacity. Use inspect for a paid reading at the next boundary (25 cents). Irrigate up to 30 water units at 15 cents each, 85% delivery, subject to basin balance. Job IDs come from observe.",
+    "Cereal, pulse and orchard jobs inherit plot moisture. start.water is an optional initial withdrawal from zero to recipe capacity. Use inspect for a paid reading at the next boundary (25 cents). Irrigate up to 30 water units at 15 cents each, subject to basin balance and any withdrawal rights. See waterRules.deliveryBps for outdoor conveyance. Job IDs come from observe.",
   exchange:
     "One order per site and good. Limit in cents per unit. Outside bidder/seller has seat -1. Unfilled orders expire. Seller proceeds release after finance.settlementTicks. Lot remaining is quarter-ticks at ambient temperature.",
   examples: [

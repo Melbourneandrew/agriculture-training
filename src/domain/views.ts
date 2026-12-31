@@ -1,19 +1,35 @@
+import { incidentView } from "./incident.ts"
+import { coverView } from "./cold-cover.ts"
+import { closureView } from "./commerce.ts"
+import { rightsView } from "./rights.ts"
+import { hailView } from "./hail.ts"
 import { observations } from "./plot-state.ts"
-import { quotes } from "./market.ts"
+import { quotes, publishedIndices } from "./pricing.ts"
+import { clearingView } from "./margin.ts"
 import { available } from "./fleet.ts"
-import { calendar } from "./weather.ts"
+import { calendar } from "./calendar.ts"
 import { at, firm, type World, type Event } from "./world.ts"
 export function visibleEvents(events: Event[], seat: number) {
   return structuredClone(events.filter((e) => e.seat === null || e.seat === seat))
 }
 // Define the participant shape explicitly so adding hidden fields to the world
 // cannot accidentally publish them via observation.
-function owned(f: World["firms"][number]) {
+function owned(w: World, f: World["firms"][number]) {
   const { seat, cash, debt, accrued, creditLimitCents, receipts } = f
+  const rule = w.initial.setup.commerce?.coldChain
+  const monitored = rule?.incident && rule.cover?.seat === seat ? rule.cover.site : undefined
   const depots = Object.fromEntries(
     Object.entries(f.depots).map(([id, d]) => {
       const { stock, assets, machines, tariff, cooling } = d
-      return [id, { stock, assets, machines, tariff, cooling }] as const
+      const lots =
+        id === monitored
+          ? stock.map((lot) => {
+              const copy = { ...lot }
+              delete copy.thermal
+              return copy
+            })
+          : stock
+      return [id, { stock: lots, assets, machines, tariff, cooling }] as const
     }),
   )
   return { seat, cash, debt, accrued, creditLimitCents, receipts, depots }
@@ -45,11 +61,18 @@ export function observe(w: World, seat: number) {
     routes: w.initial.setup.routes,
     seat,
     version: w.version,
-    firm: owned(f),
+    firm: owned(w, f),
     plots: observations(w, seat),
     trucks: w.trucks.filter((t) => t.owner === seat).map(vehicle),
     water: w.water,
+    ...rightsView(w, seat),
+    ...closureView(w),
+    ...coverView(w, seat),
+    ...incidentView(w, seat),
+    ...hailView(w),
     lastWeather: w.climate,
+    indices: publishedIndices(w),
+    futures: clearingView(w, seat),
     bidsAndAsks: quotes(w),
     lastTrades: w.market,
     freight,
@@ -62,6 +85,9 @@ export function observe(w: World, seat: number) {
         site: j.site,
         due: j.due,
         reading: j.reading,
+        ...(j.harvestPolicy
+          ? { harvestPolicy: j.harvestPolicy, harvestDelay: j.harvestDelay ?? 0 }
+          : {}),
       })),
     cargo: w.shipments.filter((s) => s.owner === seat || s.carrier === seat).map(shipment),
     events: visibleEvents(w.events, seat),

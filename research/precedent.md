@@ -1,3 +1,9 @@
+---
+type: study
+title: "What to carry forward from Space Race"
+status: draft
+generated: {by: "process:codex"}
+---
 # What to carry forward from Space Race
 
 ## Method of comparison
@@ -38,3 +44,11 @@ We leave the original competition's net-value formula, time pressure, paid snaps
 
 A continuous world should also support a deterministic laboratory. Capture the initial configuration, versioned transition rules, seed, dated interventions and accepted commands. Restore them without replaying network retries, model calls or wall-clock delays. Branch a trace immediately before a failed pump. Keep regional weather draws keyed to the same places and times on both branches. The difference is then a consequence of the pump failure and decisions following it. It is still an implication of the assumed model. The historical data have not identified the real causal effect just because the replay is exact.
 
+
+## Weather as a shared constraint
+
+The Space Race [physics reference](https://space-race.durableintel.com/docs/physics) describes 18 moving fronts that affect wind shear, cloud cover and lightning risk. A launch site can become unsafe to use. The [onboard program specification](https://space-race.durableintel.com/docs/flight-vm) also lists a coronal mass ejection storm among its site test scenarios. The portable idea is that multiple decisions face the same evolving external conditions.
+
+The [regional weather example](../worlds/storm.yaml) represents one simpler case. Rain can replenish a basin while the same storm delays new shipments. A heatwave can last across several six-hour decisions. Its onset is keyed to the earliest admissible tick so that changing the policies or replaying a prefix cannot reroll it. Compare the freight timing and basin overflow with and without storm forcing using [the paired experiment](../test/storm.test.ts). An operator can hold price draws constant while varying the weather seed. Actual transaction prices may still respond to the resulting change in supply.
+
+In a local simulation sweep of weather seeds 0 through 255, the example produced 44, 37, 55 and 43 heatwaves starting at ticks 5, 6, 7 and 8 respectively. The other 77 runs had no heatwave. Every realized spell lasted four consecutive ticks. These counts describe the synthetic generator. They offer no evidence that the probability, duration, affected area or dispatch cost matches a particular farming region. A regional rain gauge series and dated travel times on comparable routes would be needed to assess that.

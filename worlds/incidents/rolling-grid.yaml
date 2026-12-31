@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../world.schema.json
+# Nobody announces a fixed date. Try the same choices under several climate seeds.
+version: 1
+ruleset: acreworld/0.8.0
+seed: 98408
+setup:
+  water: {initial: 12, capacity: 12, catchment: 0}
+  climate: {heatBps: 0, roadDelayBps: 0, rainBps: 0, outageBps: 1200}
+  interventions: []
+  commerce:
+    coldChain:
+      good: juice
+      coldDeciC: 40
+      ambientDeciC: 160
+      responseBps: 5000
+      rejectDeciCHours: 1100
+      cover: {seat: 0, site: packhouse, unitCents: 220, deductibleCents: 100, limitCents: 5000, settlementTicks: 7}
+      incident:
+        subscriptionCents: 120
+        subscriptionTicks: 12
+        backupCents: 450
+        backupTicks: 4
+        backupUnits: 12
+        inspectionCents: 270
+        claimTicks: 3
+  sites:
+    - id: packhouse
+    - id: cafe
+      market:
+        priceBps: 10000
+        buys: 10
+        sells: 0
+        goods: [juice]
+        books: [{good: juice, depthNoiseBps: 0}]
+  indices: [{good: juice, mode: fixed, anchorCents: 380}]
+  routes:
+    - {from: packhouse, to: cafe, transitTicks: 1, distanceKm: 60, capacity: 10, baseCents: 100, unitCents: 5}
+  firms:
+    - cashCents: 10000
+      depots:
+        - site: packhouse
+          cooling: true
+          assets: [{asset: chiller, count: 1}, {asset: truck, count: 1}]
+          stock: [{good: juice, quantity: 24}]

@@ -1,52 +1,18 @@
 import { grams } from "./materials.ts"
-import { base, goods, type Good, type Offer, type Site } from "./catalog.ts"
+import type { Good, Offer, Site } from "./catalog.ts"
 import { terms } from "./terms.ts"
-import { draw } from "../core/kernel.ts"
+import { quotes, updatePressure } from "./pricing.ts"
+import { match, type Orders, type Fill } from "./auction.ts"
 import { at, firm, lot, quantity, remove, type World } from "./world.ts"
 
-interface Order {
-  owner: number
-  amount: number
-  limit: number
-}
-interface Book {
+interface Book extends Orders {
   site: Site
   good: Good
-  bids: Order[]
-  asks: Order[]
-}
-interface Fill {
-  seller: number
-  buyer: number
-  units: number
 }
 export interface Intent {
   seat: number
   offer: Offer
   index: number
-}
-
-export function quotes(w: World) {
-  return w.initial.setup.sites.flatMap(({ id: site, market }) =>
-    !market
-      ? []
-      : (market.goods ?? goods).map((good) => {
-          const center =
-            base[good] *
-            (1 + (w.pressure[site + "/" + good] ?? 0) / 10000) *
-            (market.priceBps / 10000) *
-            (0.9 + 0.2 * draw(w, "price/" + good))
-          const depth = draw(w, "depth/" + site + "/" + good)
-          return {
-            site,
-            good,
-            bid: Math.floor(center * 0.92),
-            ask: Math.ceil(center * 1.08),
-            buys: Math.floor(market.buys * (0.5 + depth)),
-            sells: Math.floor(market.sells * (1.5 - depth)),
-          }
-        }),
-  )
 }
 
 function books(w: World) {
@@ -93,27 +59,6 @@ function reserve(w: World, intents: Intent[], all: Map<string, Book>): void {
   }
 }
 
-function match(b: Book): { fills: Fill[]; price: number } {
-  // Stable ties: standing outside orders first, then the public allocation convention.
-  b.asks.sort((a, z) => a.limit - z.limit)
-  b.bids.sort((a, z) => z.limit - a.limit)
-  const fills: Fill[] = []
-  let price = 0
-  while (b.asks.length && b.bids.length) {
-    const ask = b.asks[0],
-      bid = b.bids[0]
-    if (!ask || !bid || bid.limit < ask.limit) break
-    const units = Math.min(ask.amount, bid.amount)
-    price = Math.floor((ask.limit + bid.limit) / 2)
-    fills.push({ seller: ask.owner, buyer: bid.owner, units })
-    bid.amount -= units
-    ask.amount -= units
-    if (!ask.amount) b.asks.shift()
-    if (!bid.amount) b.bids.shift()
-  }
-  return { fills, price }
-}
-
 function transfer(w: World, b: Book, f: Fill, price: number): void {
   const cents = price * f.units
   const detail = {
@@ -127,13 +72,6 @@ function transfer(w: World, b: Book, f: Fill, price: number): void {
   }
   const lots =
     f.seller < 0 ? [lot(b.good, f.units)] : remove(at(firm(w, f.seller), b.site), b.good, f.units)
-  if (f.buyer < 0 || f.seller < 0) {
-    const key = b.site + "/" + b.good
-    w.pressure[key] = Math.max(
-      -3000,
-      Math.min(3000, (w.pressure[key] ?? 0) + (f.seller < 0 ? 1 : -1) * f.units * 12),
-    )
-  }
   if (f.buyer < 0) w.externalCash -= cents
   else {
     const buyer = firm(w, f.buyer)
@@ -153,9 +91,10 @@ export function clear(w: World, intents: Intent[]): void {
   const all = books(w)
   reserve(w, intents, all)
   w.market = []
-  for (const key of Object.keys(w.pressure)) w.pressure[key] = Math.trunc((w.pressure[key] ?? 0) * 0.9)
   for (const book of all.values()) {
     const { fills, price } = match(book)
+    const net = fills.reduce((n, x) => n + x.units * (Number(x.seller < 0) - Number(x.buyer < 0)), 0)
+    updatePressure(w, book.site, book.good, net)
     for (const f of fills) transfer(w, book, f, price)
     for (const o of [...book.asks, ...book.bids]) {
       if (o.owner >= 0)

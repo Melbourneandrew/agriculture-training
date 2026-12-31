@@ -1,10 +1,25 @@
+import type { Incident } from "./incident.ts"
+import type { Accounts } from "./rights.ts"
+import type { Office } from "./office/types.ts"
+import { pool } from "./margin.ts"
 import type { Plot } from "./plot-state.ts"
 import type { WaterBudget } from "./hydrology.ts"
 import type { Truck } from "./fleet.ts"
 import type { Machine } from "./equipment.ts"
-import type { Manifest } from "./setup.ts"
+import type { Episode, Manifest } from "./setup.ts"
 import { goods, life, type Asset, type Good, type Recipe, type Site } from "./catalog.ts"
+// Each fractional carry uses the same denominator. Under the schema bounds,
+// both 800 × 10,000 × scale and (10,000,000 + 4,800) × scale are safe integers.
+export const thermalScale = 100_000_000
 export interface Lot {
+  thermal?: {
+    tempDeciC: number
+    doseDeciCHours: number
+    tempRemainder?: number
+    doseRemainder?: number
+  }
+  outageStock?: true
+  originJob?: number
   good: Good
   quantity: number
   remaining: number
@@ -23,7 +38,7 @@ export interface Firm {
   debt: number
   accrued: number
   depots: Record<Site, Facility>
-  receipts: { due: number; cents: number }[]
+  receipts: { due: number; cents: number; lossId?: string }[]
 }
 export interface Event {
   seat: number | null
@@ -41,6 +56,9 @@ export interface Job {
   site: Site
   recipe: Recipe
   due: number
+  harvestPolicy?: "wait" | "proceed"
+  harvestDelay?: number
+  hailLossBps?: number
   stress: number
 }
 export interface Shipment {
@@ -53,17 +71,30 @@ export interface Shipment {
   cargo: Lot[]
 }
 export interface World {
+  incident?: Incident
   initial: Manifest
   version: string
   seed: number
   tick: number
   firms: Firm[]
+  offices: Office[]
   events: Event[]
   plots: Plot[]
   jobs: Job[]
   trucks: Truck[]
+  coldCase?: {
+    lossId: string
+    owner: number
+    lostUnits: number
+    cents: number
+    due: number
+    settled: boolean
+  }
+  rights?: Accounts
+  runoffCarry?: number
   waterBudget: WaterBudget
   shipments: Shipment[]
+  positions: { contract: string; seat: number; units: number }[]
   pressure: Record<string, number>
   nextJob: number
   externalCash: number
@@ -79,6 +110,7 @@ export interface Trade {
   quantity: number
 }
 export interface Climate {
+  episode?: Episode["type"]
   rain: number
   heat: boolean
   outage: boolean
@@ -105,7 +137,10 @@ export function remove(f: Facility, good: Good, amount: number): Lot[] {
   for (const l of f.stock.toSorted((a, b) => a.remaining - b.remaining)) {
     if (l.good !== good || !amount) continue
     const n = Math.min(l.quantity, amount)
-    out.push({ ...l, quantity: n })
+    const portion = { ...l, quantity: n }
+    // Inventory cover stays with the original owner and depot.
+    delete portion.outageStock
+    out.push(portion)
     l.quantity -= n
     amount -= n
   }
@@ -121,6 +156,7 @@ export function payment(w: World, f: Firm, cents: number): void {
 
 export function money(w: World): number {
   return (
+    pool(w) +
     w.externalCash +
     w.firms.reduce((n, f) => n + f.cash + f.receipts.reduce((r, x) => r + x.cents, 0), 0)
   )

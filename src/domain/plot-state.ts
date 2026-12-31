@@ -7,6 +7,9 @@ type Initial = NonNullable<Setup["firms"][number]["depots"][number]["plots"]>[nu
 type Address = { owner: number; site: string; asset: "field" | "orchard"; slot: number }
 type Harvest = { tick: number; crop: Crop; quantity: number }
 export interface Plot extends Address {
+  drainage?: number
+  compactionBps?: number
+  frostExpires?: number
   moisture: number
   soil: Soil
   orchard: Orchard | null

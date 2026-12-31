@@ -1,5 +1,8 @@
+import { Equal } from "effect"
+import { interrupted, progress } from "./diversion.ts"
 import { Balance } from "../core/balance.ts"
-import type { Truck } from "./fleet.ts"
+import type { Route } from "./setup.ts"
+import type { Trip, Truck } from "./fleet.ts"
 import { fleetRules } from "./fleet-rules.ts"
 import { grams } from "./materials.ts"
 import type { Event, Shipment, World } from "./world.ts"
@@ -73,11 +76,27 @@ function onRoad(w: World, t: Truck) {
   if (!p || t.site !== null || p.departed >= w.tick || p.due <= w.tick) return false
   const r = w.initial.setup.routes.find((r) => r.from === p.from && r.to === p.to)
   if (!r) return false
-  const delay = p.due - p.departed - r.transitTicks
+  return feasible(w, t, p, r)
+}
+
+function extraKm(w: World, p: Trip) {
+  return p.change?.kind === "detour"
+    ? (w.initial.setup.commerce?.washouts?.find((c) => c.from === p.from && c.to === p.to)?.detour
+        ?.extraKm ?? 0)
+    : 0
+}
+
+function feasible(w: World, t: Truck, p: Trip, r: Route) {
+  const extra = extraKm(w, p)
+  const delay = (p.change?.previousDue ?? p.due) - p.departed - r.transitTicks
+  const drivingTicks = p.due - Math.max(w.tick, p.change?.resume ?? 0)
+  // Fuel is rounded over the whole trip, including any completed detour segment.
+  const remainingLitres = progress(p, p.due).litres - progress(p, w.tick).litres
   return (
     (delay === 0 || delay === 1) &&
-    p.distanceKm === (r.distanceKm ?? r.transitTicks * fleetRules.defaultKmPerTransitTick) &&
-    t.conditionBps >= (p.due - w.tick) * fleetRules.wearBpsPerTick
+    p.distanceKm === extra + (r.distanceKm ?? r.transitTicks * fleetRules.defaultKmPerTransitTick) &&
+    inRange(remainingLitres, 0, t.fuelLitres) &&
+    t.conditionBps >= drivingTicks * fleetRules.wearBpsPerTick
   )
 }
 
@@ -127,17 +146,10 @@ function position(residual: Balance, t: Truck, sign: number) {
   residual.post([t.id, "at", t.site ?? t.trip?.to].join("/"), sign)
 }
 
-function staysOnCourse(prev: Truck, t: Truck, tick: number) {
-  const p = prev.trip
-  if (!p) return true
-  if (p.due === tick) return t.site === p.to
-  return (
-    t.trip?.from === p.from &&
-    t.trip.to === p.to &&
-    t.trip.loaded === p.loaded &&
-    t.trip.departed === p.departed &&
-    t.trip.due === p.due
-  )
+function staysOnCourse(prior: World, prev: Truck, t: Truck, tick: number) {
+  if (!prev.trip) return true
+  const expected = interrupted(prior, prev, prev.trip)
+  return expected.due === tick ? t.site === expected.to : Equal.equals(t.trip, expected)
 }
 
 function sameVehicle(prev: Truck, t: Truck) {
@@ -159,15 +171,98 @@ function beginning(residual: Balance, id: number, prev: Truck | undefined) {
   )
 }
 
+type DispatchRecord = Partial<Record<"loaded" | "freight" | "booking" | "departure", Event>>
+
+function matchesTicket(ticket: Event, departure: Event, fee: number) {
+  return (
+    ticket.from === departure.from &&
+    ticket.to === departure.to &&
+    ticket.due === departure.due &&
+    ticket.fee === fee
+  )
+}
+
+function loadQuantity(route: Route, loaded: Event, departure: Event) {
+  const { quantity } = loaded
+  if (loaded.site !== route.from || typeof quantity !== "number") return undefined
+  if (!inRange(quantity, 1, route.capacity)) return undefined
+  return departure.cost === route.baseCents + route.unitCents * quantity ? quantity : undefined
+}
+
+// A tariff change applies after dispatch. A pair of matching receipts alone
+// cannot show that either party paid the published opening tariff.
+function openingFee(prior: World, route: Route, carrier: number, client: number, units: number) {
+  if (carrier === client) return 0
+  const tariff = prior.firms[carrier]?.depots[route.from]?.tariff
+  return tariff ? tariff * units : undefined
+}
+
+function mirrored(booking: Event | undefined, departure: Event, client: number, fee: number) {
+  if (client === departure.seat) return booking === undefined
+  return (
+    booking?.seat === client &&
+    booking.carrier === departure.seat &&
+    matchesTicket(booking, departure, fee)
+  )
+}
+
+function invoiced(prior: World, route: Route, record: DispatchRecord, departure: Event) {
+  const { loaded, freight, booking } = record
+  if (!loaded || !freight || departure.seat === null || loaded.seat === null) return false
+  if (freight.seat !== departure.seat || freight.client !== loaded.seat) return false
+  const units = loadQuantity(route, loaded, departure)
+  if (!units) return false
+  const fee = openingFee(prior, route, departure.seat, loaded.seat, units)
+  if (fee === undefined || !matchesTicket(freight, departure, fee)) return false
+  return mirrored(booking, departure, loaded.seat, fee)
+}
+
+function charged(prior: World, record: DispatchRecord) {
+  const { departure } = record
+  if (!departure) return false
+  const route = prior.initial.setup.routes.find(
+    (r) => r.from === departure.from && r.to === departure.to,
+  )
+  if (!route) return false
+  if (departure.loaded === true) return invoiced(prior, route, record, departure)
+  return (
+    departure.loaded === false &&
+    departure.cost === route.baseCents &&
+    !record.loaded &&
+    !record.booking &&
+    !record.freight
+  )
+}
+
+function isDispatch(kind: string): kind is keyof DispatchRecord {
+  return kind === "loaded" || kind === "freight" || kind === "booking" || kind === "departure"
+}
+
+function validCharges(w: World, prior: World) {
+  const dispatches = new Map<number, DispatchRecord>()
+  for (const e of w.events) {
+    const { kind, truck } = e
+    if (!isDispatch(kind)) continue
+    if (typeof truck !== "number" || !w.trucks[truck - 1]) return false
+    const record = dispatches.get(truck) ?? {}
+    if (record[kind]) return false
+    record[kind] = e
+    dispatches.set(truck, record)
+  }
+  for (const record of dispatches.values()) if (!charged(prior, record)) return false
+  return true
+}
+
 export function validFleet(w: World, prior?: World): boolean {
   if (!locations(w)) return false
   if (!prior) return true
+  if (!validCharges(w, prior)) return false
   const residual = new Balance()
   if (!openingSites(w, residual, prior.trucks.length + 1)) return false
   for (const [i, t] of w.trucks.entries()) {
     const prev = prior.trucks[i]
     if (prev) {
-      if (!sameVehicle(prev, t) || !staysOnCourse(prev, t, w.tick)) return false
+      if (!sameVehicle(prev, t) || !staysOnCourse(prior, prev, t, w.tick)) return false
       position(residual, prev, 1)
     }
     position(residual, t, -1)

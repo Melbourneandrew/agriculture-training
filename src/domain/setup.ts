@@ -1,14 +1,39 @@
+import { minutesPerTick, yearTicks, ticksPerDay } from "./calendar.ts"
+import { commerceSchema, commerceIssue } from "./commerce.ts"
+import { hailFronts, hailIssue } from "./hail.ts"
+import { rightsSchema, rightsIssue } from "./rights.ts"
 import { Effect, Schema } from "effect"
+import { officeTerms, termsIssue } from "./office/types.ts"
 import { fleetRules } from "./fleet-rules.ts"
 import { orchardRules } from "./orchard.ts"
 import { definition } from "../core/kernel.ts"
-import { assets, goods, life, rulesVersion, scenarioSchema, site, type Scenario } from "./catalog.ts"
+import {
+  recipe,
+  assets,
+  goods,
+  life,
+  rulesVersion,
+  scenarioSchema,
+  site,
+  type Scenario,
+} from "./catalog.ts"
 
 const range = (min: number, max: number) =>
   Schema.Int.check(Schema.isBetween({ minimum: min, maximum: max }))
 const c = range(0, 100_000_000)
 const risk = Schema.optionalKey(range(0, 10000))
+const episode = Schema.Struct({
+  type: Schema.Literals(["storm", "drySpell", "heatwave", "frost"]),
+  startTick: range(0, 1_000_000),
+  latestStartTick: Schema.optionalKey(range(0, 1_000_000)),
+  durationTicks: range(1, yearTicks),
+  chanceBps: risk,
+})
+export type Episode = typeof episode.Type
 const climate = Schema.Struct({
+  seed: Schema.optionalKey(Schema.Int.check(Schema.isUint32())),
+  hailFronts: Schema.optionalKey(hailFronts),
+  episodes: Schema.optionalKey(Schema.Array(episode).check(Schema.isMaxLength(64))),
   startDay: Schema.optionalKey(range(1, 365)),
   startQuarter: Schema.optionalKey(range(0, 3)),
   dryDays: Schema.optionalKey(range(0, 365)),
@@ -16,11 +41,11 @@ const climate = Schema.Struct({
   heatBps: risk,
   roadDelayBps: risk,
   outageBps: risk,
-  initialOutageTicks: Schema.optionalKey(range(0, 1460)),
+  initialOutageTicks: Schema.optionalKey(range(0, yearTicks)),
 })
 const finance = Schema.Struct({
   annualInterestBps: risk,
-  settlementTicks: Schema.optionalKey(range(1, 1460)),
+  settlementTicks: Schema.optionalKey(range(1, yearTicks)),
 })
 const vehicle = Schema.Struct({
   tankLitres: Schema.optionalKey(range(1, 10000)),
@@ -78,6 +103,41 @@ const startup = Schema.Struct({
   ),
   depots: Schema.Array(facility).check(Schema.isMaxLength(32)),
 })
+const good = Schema.Literals(goods)
+const series = {
+  stepTicks: range(1, yearTicks),
+  cycleBps: Schema.Array(range(5000, 15000)).check(Schema.isBetweenLength(1, 366)),
+}
+const indexBase = { good, anchorCents: range(10, 2500) }
+const priceIndex = Schema.Union([
+  Schema.Struct({ ...indexBase, mode: Schema.Literal("fixed") }),
+  Schema.Struct({ ...indexBase, ...series, mode: Schema.Literal("schedule") }),
+  Schema.Struct({
+    ...indexBase,
+    ...series,
+    mode: Schema.Literal("seeded"),
+    volatilityBps: range(0, 3000),
+  }),
+])
+const localBook = Schema.Struct({
+  good,
+  buys: Schema.optionalKey(range(0, 10000)),
+  sells: Schema.optionalKey(range(0, 10000)),
+  spreadBps: Schema.optionalKey(range(1, 2000)),
+  depthNoiseBps: Schema.optionalKey(range(0, 5000)),
+  impactBpsPerUnit: Schema.optionalKey(range(0, 5000)),
+  pressureCapBps: Schema.optionalKey(range(0, 5000)),
+  recoveryBps: risk,
+})
+const future = Schema.Struct({
+  id: site,
+  good,
+  expiryTick: range(4, 1000000),
+  floorCents: range(1, 99999),
+  capCents: range(2, 100000),
+  positionLimit: range(1, 100000),
+})
+export type Contract = typeof future.Type
 const location = Schema.Struct({
   id: site,
   fuelCentsPerLitre: Schema.optionalKey(range(0, 10000)),
@@ -90,6 +150,7 @@ const location = Schema.Struct({
       goods: Schema.optionalKey(
         Schema.Array(Schema.Literals(goods)).check(Schema.isBetweenLength(1, goods.length)),
       ),
+      books: Schema.optionalKey(Schema.Array(localBook).check(Schema.isMaxLength(goods.length))),
       priceBps: range(1000, 100000),
       buys: range(0, 10000),
       sells: range(0, 10000),
@@ -101,7 +162,7 @@ const lane = Schema.Struct({
   to: site,
   distanceKm: Schema.optionalKey(range(1, 100000)),
   payloadGrams: Schema.optionalKey(range(1, 1000000000)),
-  transitTicks: range(1, 1460),
+  transitTicks: range(1, yearTicks),
   capacity: range(1, 1000),
   baseCents: c,
   unitCents: range(0, 100000),
@@ -110,11 +171,38 @@ export const worldSchema = definition(
   rulesVersion,
   Schema.Struct({
     climate: Schema.optionalKey(climate),
+    agronomy: Schema.optionalKey(
+      Schema.Struct({
+        bloomStartDay: Schema.optionalKey(range(1, 365)),
+        bloomDays: Schema.optionalKey(range(1, 60)),
+        frostLossBps: risk,
+        leachingBps: risk,
+        compactionBps: risk,
+      }),
+    ),
+    commerce: Schema.optionalKey(commerceSchema),
+    office: Schema.optionalKey(officeTerms),
+    indices: Schema.optionalKey(Schema.Array(priceIndex).check(Schema.isMaxLength(goods.length))),
+    futures: Schema.optionalKey(Schema.Array(future).check(Schema.isMaxLength(24))),
+    fertilizerSource: Schema.optionalKey(Schema.Literals(["direct", "inventory"])),
     finance: Schema.optionalKey(finance),
     sites: Schema.Array(location).check(Schema.isBetweenLength(1, 32)),
     routes: Schema.Array(lane).check(Schema.isMaxLength(256)),
     firms: Schema.Array(startup).check(Schema.isBetweenLength(1, 12)),
-    water: Schema.Struct({ initial: c, capacity: c, catchment: Schema.optionalKey(range(0, 1000000)) }),
+    water: Schema.Struct({
+      initial: c,
+      capacity: c,
+      catchment: Schema.optionalKey(range(0, 1000000)),
+      rights: Schema.optionalKey(rightsSchema),
+      deliveryBps: risk,
+      infiltrationLimit: Schema.optionalKey(range(0, 1000)),
+      routeRainRunoff: Schema.optionalKey(Schema.Boolean),
+      pulses: Schema.optionalKey(
+        Schema.Array(
+          Schema.Struct({ tick: range(0, 1000000), basinUnits: c, plotUnits: range(0, 1000) }),
+        ).check(Schema.isMaxLength(64)),
+      ),
+    }),
     interventions: Schema.optionalKey(scenarioSchema),
   }),
 )
@@ -130,14 +218,87 @@ function unique(keys: readonly string[], label: string) {
   return undefined
 }
 
+function episodeIssue(episodes: readonly Episode[] = []) {
+  let end = 0
+  for (const e of episodes.toSorted((a, b) => a.startTick - b.startTick)) {
+    const latest = e.latestStartTick ?? e.startTick
+    if (latest < e.startTick) return "Weather onset window is reversed"
+    if (e.startTick < end) return "Possible weather episodes overlap"
+    end = latest + e.durationTicks
+  }
+  return undefined
+}
+
+function overlappingHail(s: Setup) {
+  if (!s.office) return
+  const minute = s.office.hailTick * minutesPerTick
+  const overlap = s.climate?.hailFronts?.some((f) =>
+    f.passages.some((p) => p.arrivalMinute <= minute && minute < p.clearMinute && p.lossBps > 0),
+  )
+  return overlap ? "A damaging local passage overlaps the office cereal hail shock" : undefined
+}
+
+function environmentalIssue(s: Setup, ids: string[]) {
+  return (
+    hailIssue(s.climate?.hailFronts, ids) ??
+    overlappingHail(s) ??
+    rightsIssue(s.water.rights, s.firms.length) ??
+    commerceIssue(s)
+  )
+}
+
 function problem(s: Setup): string | undefined {
   const ids = s.sites.map((x) => x.id)
   if (ids.includes("constructor")) return "Reserved site name"
   if (s.water.initial > s.water.capacity) return "Initial water exceeds capacity"
-  return checkSites(s, ids) ?? checkFirms(s, ids)
+  return (
+    (s.office && termsIssue(s.office, recipe("cereal").ticks)) ??
+    episodeIssue(s.climate?.episodes) ??
+    environmentalIssue(s, ids) ??
+    checkMarkets(s) ??
+    checkSites(s, ids) ??
+    checkFirms(s, ids)
+  )
+}
+function checkMarkets(s: Setup) {
+  if (
+    s.fertilizerSource !== "inventory" &&
+    s.sites.some((x) => !x.market?.goods && x.market?.books?.some((b) => b.good === "fertilizer"))
+  )
+    return "List fertilizer explicitly in a direct world"
+  const indices = (s.indices ?? []).map((i) => i.good)
+  const contracts = s.futures ?? []
+  for (const c of contracts) {
+    if (!indices.includes(c.good)) return "A future requires an explicit index"
+    if (c.expiryTick % ticksPerDay) return "Expiry must be a daily settlement boundary"
+    if (c.floorCents >= c.capCents) return "Invalid settlement range"
+  }
+  return (
+    unique(indices, "price index") ??
+    unique(
+      contracts.map((c) => c.id),
+      "contract",
+    )
+  )
+}
+function capIssue(m: NonNullable<(typeof location.Type)["market"]>) {
+  for (const b of m.books ?? []) {
+    if (
+      (b.buys ?? m.buys) > 0 &&
+      (b.sells ?? m.sells) > 0 &&
+      (b.pressureCapBps ?? 0) > (b.spreadBps ?? 800)
+    )
+      return "Two-sided pressure cap exceeds half-spread"
+  }
+  return undefined
 }
 function siteIssue(x: typeof location.Type) {
-  return unique(x.buildable ?? [], "buildable asset") ?? unique(x.market?.goods ?? [], "market product")
+  const m = x.market
+  const assetIssue = unique(x.buildable ?? [], "buildable asset")
+  if (assetIssue || !m) return assetIssue
+  const books = (m.books ?? []).map((b) => b.good)
+  if (books.some((g) => !(m.goods ?? goods).includes(g))) return "Book outside market goods"
+  return capIssue(m) ?? unique(books, "local book") ?? unique(m.goods ?? [], "market product")
 }
 function checkSites(s: Setup, ids: string[]) {
   for (const x of s.sites) {

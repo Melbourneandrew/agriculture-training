@@ -1,10 +1,12 @@
 # Authoring a world
 
+Try the [16 cold chain scenarios](incidents/README.md). In Valley Dairy, monitor the cooler, dispatch milk, sell it, rent emergency refrigeration and file a claim. Run `npm run study:incidents` for three strategies under the same outage.
+
 Copy [Commons](commons.yaml) for a tiny two-party market, [Creamery](creamery.yaml) for a cash and refrigeration problem, or [Estuary](estuary.yaml) for a supply chain already in motion. The first line in each file points editors at the generated [JSON Schema](world.schema.json). All numbers are illustrative model units. Seat order is the order of the firms list, starting at zero.
 
 ```sh
 npm ci
-npm run world -- worlds/commons.yaml worlds/creamery.yaml worlds/estuary.yaml worlds/roundtrip.yaml worlds/rotation.yaml
+npm run world -- worlds/*.yaml
 # With the local Worker running and .dev.vars already configured
 npm run open -- worlds/estuary.yaml
 npm run clock -- 4 1000
@@ -12,11 +14,15 @@ npm run clock -- 4 1000
 
 The validator materializes a world in memory, prints the compiled JSON digest and exits. No Worker or key is required for validation. Opening sends validated JSON to the authenticated Worker. The server revalidates it and creates new seat credentials. Editing YAML later cannot mutate a running instance. Never commit a participant secret, private deal or a hidden intervention to a repository visible to the participants in that experiment.
 
+### Equipment, paperwork and losses
+
+[Claim](claim.yaml) enables `setup.office`. Its [walkthrough and configuration](farm-office.md) cover one regional hail event, a programmable recorder, private documents and a single-season policy per firm. Omit the block to disable this case.
+
 ## Smallest useful definition
 
 ```yaml
 version: 1
-ruleset: acreworld/0.4.0
+ruleset: acreworld/0.8.0
 seed: 17
 setup:
   water: {initial: 20, capacity: 40}
@@ -48,7 +54,53 @@ The farmer can build a field and start cereal production but has no customer. Ad
 
 A basis point is one part in 10,000. Zero really means zero. The simulator only applies a default to an omitted value. Climate is common to the region. A site's market and productive capacity are independent of that choice. To start on day 215 at 06:00 use startDay 215 and startQuarter 1. Tick zero remains the first decision window.
 
+### Weather episodes
+
+[Storm](storm.yaml) fixes the world seed at 82 and the weather seed at 17. In this example the storm affects decisions at ticks 1 and 2. A truck leaving at tick 1 arrives at tick 4 instead of 3. The basin gains ten water units in each storm interval, spills five and finishes with fifteen. The second event can start on any tick from 5 through 8. With seed 17 the heatwave occurs at ticks 8–11.
+
+```yaml
+# Inside setup.climate
+seed: 17
+episodes:
+  - {type: storm, startTick: 1, durationTicks: 2}
+  - {type: heatwave, startTick: 5, latestStartTick: 8, durationTicks: 4, chanceBps: 7000}
+```
+
+Each of up to 64 regional episodes has one chance to occur, defaulting to 10,000 basis points. Zero disables an episode. The onset is uniform across the inclusive window, defaulting to exactly `startTick`. Both start bounds are elapsed ticks from 0 to 1,000,000. The duration of 1–1,460 ticks includes the first affected tick. Possible intervals must be disjoint, even for disabled events. The next episode may start at `latestStartTick + durationTicks`. Reordering windows leaves draws unchanged.
+
+| Type | Override while active |
+|---|---|
+| `storm` | Set rain to five synthetic units and delay new dispatches one tick. Journeys already underway keep their schedule. |
+| `drySpell` | Suppress rain. The wet-season baseline inflow continues. |
+| `heatwave` | Set heat on, increasing crop water demand and slowing orchard recovery. |
+
+All other per-tick draws continue. A storm can coincide with a grid outage or an independently scheduled water cut. Participants learn the current episode type from the public weather receipt after the tick commits. Onset bounds, duration, probabilities and seeds stay in the private manifest. The office's separate hail case retains its own rules.
+
+Omit `climate.seed` to use the world seed. Set it to a 32-bit unsigned integer for independent rain, heat, road, grid and episode draws. Use `--random-weather` to replace that number once when opening a YAML world while preserving nonweather draws. Use `--random-seed` to draw a new world seed while preserving any explicit weather seed. Neither flag adds live entropy during a run.
+
+With the local Worker running and a private `.dev.vars`, generate weather once and replay the recorded seed and commands locally.
+
+```sh
+npm run open -- worlds/storm.yaml --random-weather
+npm run clock -- 13 0
+node --env-file=.dev.vars --input-type=module <<'JS'
+import { readFileSync } from "node:fs"
+import { Effect } from "effect"
+import { replay } from "./src/engine.ts"
+const id = readFileSync("tmp/current-world", "utf8").trim()
+const log = await fetch("http://127.0.0.1:8787/worlds/" + id + "/log", {
+  headers: { Authorization: "Bearer " + process.env.ADMIN_KEY },
+  redirect: "error",
+  signal: AbortSignal.timeout(5000)
+}).then(r => r.json())
+const w = Effect.runSync(replay(log))
+console.log({ tick: w.tick, weatherSeed: w.initial.setup.climate.seed, water: w.water })
+JS
+```
+
 ### Geography, trade and industry
+
+[Configure the markets](markets.md) for `setup.indices`, `setup.futures`, `setup.fertilizerSource` and per-product `market.books`. The [Harvest world](harvest.yaml) demonstrates fixed, scheduled and seeded references, one-way outlets and a financial hedge. For a fresh replayable draw, use `npm run open -- worlds/harvest.yaml --random-seed`.
 
 | Key | Behavior |
 |---|---|
@@ -56,7 +108,7 @@ A basis point is one part in 10,000. Zero really means zero. The simulator only 
 | `sites[].buildable` | Optional list of permitted **new** assets. Omitting it allows all catalog assets. An empty list prohibits new builds. Existing assets remain operable. |
 | `sites[].market` | Omit for peer-only trading. If enabled, `priceBps` is a multiplier on product base price before spread, local pressure and common price shocks. 10,000 means one times base. |
 | `market.buys`, `market.sells` | Outside buyer and seller base volumes per product, each 0–10,000. Actual depth is the floor of a draw around that base. Set one side to zero for one-way trade. |
-| `market.goods` | Optional subset of goods quoted by the outside market. All goods by default. Peer activity remains possible in any catalog product. |
+| `market.goods` | Optional subset of goods quoted by the outside market. Defaults to all goods except fertilizer, which joins by default in inventory mode. Peer activity remains possible in any catalog product. |
 | `routes[].from`, `to` | Directed edges between two distinct known sites. One edge per ordered pair. No implied reverse connection. |
 | `routes[].transitTicks` | 1–1,460 ticks, plus possible road delay. Each dispatch follows one edge. |
 | `routes[].capacity` | Maximum units per dispatch, 1–1,000, in product units. Independent of the mass limit. |
@@ -141,10 +193,29 @@ These are proposed inputs. The current loader deliberately rejects them until th
 | Machinery | Opening odometer, maintenance interval, part inventory, owner-installed program | Reconcile custody, exclusive use and service obligations |
 | Trade | Order queues, contract positions, basis references, bid validity, export windows | Reserve offered cash or stock and preserve price-time priority |
 | Freight | Trucks already in transit, driver hours, route progress, cargo title, remaining cooling | One physical cargo, one custodian, one origin and one possible arrival |
-| Finance | Security interests, maturity ladder, credit covenants, guarantees, insurance | Validate every claim against its counterparty and priority before opening |
+| Finance | Security interests, maturity ladder, credit covenants, guarantees, multi-season insurance | Validate every claim against its counterparty and priority before opening |
 | People | Labor calendars, crew qualifications, households, cash needs, cooperative membership | No double-booked people or implicit free labor |
 | Information | Sensor location, calibration drift, failure history, observation rights, private reports | No seed or future data exposed through catalog, replay or diagnostics |
 | Circular flows | Saleable co-products, recoverable fractions, waste and disposal obligations | Balance conserved mass or energy through every cycle |
 | Institutions | Tariffs, water rules, taxes, subsidies, eligibility and effective dates | Distinguish active law, announced future change and hidden intervention |
 
 Use an initialization document for a **new** economy, a checkpoint for exact continuation, and a policy configuration for external controllers. A partial midseason initialization may describe existing assets and debts but cannot reconstruct unobserved history. A future checkpoint import should include pending orders, event queue, lot identities and the exact rules build.
+
+## Combined disruption exercise
+
+Load [disruption.yaml](disruption.yaml) with seed 8106. The operator can remove an individual shock and replay the same participant plans in a newly initialized world for a paired comparison. Keep the original log intact.
+
+At tick zero submit these action arrays in seat order. Use empty plans thereafter.
+
+```json
+[
+  [
+    {"type":"ship","site":"farm","to":"port","good":"grain","quantity":4,"carrier":0,"maxFee":0},
+    {"type":"sell","site":"farm","good":"grain","quantity":16,"limit":184},
+    {"type":"start","site":"farm","recipe":"cereal","water":20,"harvestPolicy":"wait"}
+  ],
+  [{"type":"start","site":"port","recipe":"cereal","water":20}]
+]
+```
+
+The first interval issues a warning. The second interrupts cooling and freight and hits the farm. The third brings a water pulse and hail at the port. At boundary four the truck arrives and the cold claim settles. Frost affects the bearing orchard in the fifth interval. Compare the two private event streams, the public market and the water accounts. The [mechanism map](../research/disruption-decisions.md) gives exact parameter meanings and paired experiments.

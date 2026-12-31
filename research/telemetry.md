@@ -1,3 +1,9 @@
+---
+type: study
+title: "What a farm agent can actually know"
+status: draft
+generated: {by: "process:codex"}
+---
 # What a farm agent can actually know
 
 **Make information a scarce resource.** Give the operator a weather forecast, a work order, a pump meter and a bank balance. Let it decide what it would pay for a soil probe, a field inspection or an independent scale ticket. The value of each comes from decisions it can still change before a deadline.

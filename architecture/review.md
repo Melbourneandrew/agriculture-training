@@ -2,7 +2,7 @@
 
 ## Decision
 
-Keep one authoritative process per connected economy and one ordered transition per tick. The kernel is small enough to run a second premise. The [reservoir counterexample](../test/boundaries.test.ts) imports only the core and Effect, has no firms, crop, assets, markets or score, and can reject a withdrawal without mutating the previous branch. That proves a narrow property of the interface. It does not establish that the agricultural rules can be reused wholesale in a second industry.
+Keep one authoritative process per connected economy and one ordered transition per tick. The [import check](../.dependency-cruiser.cjs) keeps the tick kernel independent of accounting and domain code. The [rollback test](../test/boundaries.test.ts) checks that a rejected tick leaves the saved world intact even when verification modifies nested state.
 
 The part that needs the most care is coordination **inside** the domain. Harvest touches a plot, machine, job, water store, nitrogen pools, custody ledger and private event history. Letting modules react to each other in unspecified order would make those interactions hard to replay. Keep static imports, an explicit schedule and one commit point. If the next industry needs the same contracts, extract those contracts from two working consumers.
 
@@ -77,3 +77,13 @@ Even adding empty sites raised median elapsed time sevenfold at 12 firms. Every 
 - The server streams the journal, but the current replay helper consumes a parsed document. Introduce resumable checkpoints with build digests before using very long runs as a shared dataset.
 - The current receipt envelope allows additional fields. Auditors check postings at runtime. As the protocol stabilizes, migrate related receipt families to discriminated schemas with explicit versions. Preserve old logs and bound frame size.
 - Some audits reuse production formulas and cannot detect an error shared by both. Keep independent hand-computed cases. For external validity, the next investment is independent multi-season data and sensitivity analysis. Passing a ledger is evidence of consistency only.
+
+## Extension boundaries after the 0.7.1 audit
+
+Use the [disruption review](../research/disruption-decisions.md) and [protocol](../PROTOCOL.md) for the worked example. An extension is a statically imported TypeScript module with optional, validated setup. The ruleset fixes its execution order and owns compatibility. YAML can choose parameters. It cannot register executable handlers.
+
+1. Keep generally reusable timing in [schedule](../src/core/schedule.ts). Rulesets own time units and draw names. Preserve a stable purpose across releases when prior random sequences must remain identical.
+2. Connect environment effects in [openEnvironment](../src/domain/environment.ts). Generate weather, fill storage, apply interventions, revise rights, emit local notices and publish the interval summary before participant dispatch. Keep physical losses in the plot or lot module. Office code records and adjudicates evidence.
+3. Give an optional mechanism a public description in the catalog, a seat-specific projection in observe and dated receipts where appropriate. Explicitly select fields. Never spread operator setup into participant responses.
+4. Add an independent accounting check before commit, then run a negative case, replay and a matched baseline. Keep the ruleset version fixed for pure refactors. A changed outcome for any admitted input requires a new ruleset.
+5. Keep feature-specific modules out of the shared kernel. Import checks also prevent physical rules from directly importing claims, and prevent weather from orchestrating water rights. Reconsider dynamic plugins if multiple independently released domains must be loaded into the same runtime.

@@ -1,9 +1,11 @@
+import { soilRules } from "./nutrients.ts"
 import { goods, recipe, type Good, type Recipe } from "./catalog.ts"
 import { Balance } from "../core/balance.ts"
-import type { Event, Job, Lot, World } from "./world.ts"
+import { thermalScale, type Event, type Job, type Lot, type World } from "./world.ts"
 
 // Synthetic wet masses of one market unit. A quantity is never a mass.
 export const unitGrams: Readonly<Record<Good, number>> = Object.freeze({
+  fertilizer: 400,
   pulses: 1000,
   grain: 1000,
   flour: 1000,
@@ -92,7 +94,41 @@ function holding(owner: number, location: number | string, good: Good): string {
   return [owner, typeof location === "string" ? "depot" : "truck", location, good].join("/")
 }
 
+function validLot(w: World, l: Lot) {
+  if (!product(l.good) || !natural(l.quantity) || !l.quantity || !natural(l.remaining) || !l.remaining)
+    return false
+  if (!l.thermal) return true
+  return validThermal(w, l)
+}
+
+function validCarry(value: number | undefined) {
+  return value === undefined || (natural(value) && value < thermalScale)
+}
+
+function validTemperature(state: NonNullable<Lot["thermal"]>, cold: number, ambient: number) {
+  const { tempDeciC, tempRemainder } = state
+  return (
+    Number.isSafeInteger(tempDeciC) &&
+    tempDeciC >= cold &&
+    validCarry(tempRemainder) &&
+    (tempDeciC < ambient || (tempDeciC === ambient && !tempRemainder))
+  )
+}
+
+function validThermal(w: World, l: Lot) {
+  const rule = w.initial.setup.commerce?.coldChain
+  if (!rule || rule.good !== l.good || !l.thermal) return false
+  const { doseDeciCHours } = l.thermal
+  return (
+    validTemperature(l.thermal, rule.coldDeciC, rule.ambientDeciC) &&
+    validCarry(l.thermal.doseRemainder) &&
+    natural(doseDeciCHours) &&
+    doseDeciCHours < rule.rejectDeciCHours
+  )
+}
+
 function stock(
+  w: World,
   b: Balance,
   owner: number,
   location: number | string,
@@ -100,8 +136,7 @@ function stock(
   sign: number,
 ): boolean {
   for (const l of lots) {
-    if (!product(l.good) || !natural(l.quantity) || !l.quantity || !natural(l.remaining) || !l.remaining)
-      return false
+    if (!validLot(w, l)) return false
     const mass = sign * grams(l.good, l.quantity)
     b.post(holding(owner, location, l.good), mass)
     b.post("mass", mass)
@@ -114,11 +149,11 @@ function stock(
 function holdings(b: Balance, w: World, sign: number): boolean {
   for (const f of w.firms) {
     for (const [site, d] of Object.entries(f.depots)) {
-      if (!stock(b, f.seat, site, d.stock, sign)) return false
+      if (!stock(w, b, f.seat, site, d.stock, sign)) return false
     }
   }
   for (const s of w.shipments) {
-    if (!stock(b, s.owner, s.truck, s.cargo, sign)) return false
+    if (!stock(w, b, s.owner, s.truck, s.cargo, sign)) return false
   }
   for (const j of w.jobs) b.post("mass", sign * inputGrams(j))
   return true
@@ -229,9 +264,33 @@ function spoiled(b: Balance, e: Event, seat: number): boolean {
   return true
 }
 
+function applied(b: Balance, e: Event, seat: number) {
+  if (!natural(e.grams) || !e.grams) return false
+  if (e.source === "direct")
+    return e.units === 0 && e.cents === e.grams * soilRules.fertilizerCentsPerGram
+  if (e.source !== "inventory" || typeof e.site !== "string" || !natural(e.units)) return false
+  if (e.units * 100 !== e.grams || e.cents !== 0) return false
+  const mass = grams("fertilizer", e.units)
+  b.post(holding(seat, e.site, "fertilizer"), -mass)
+  b.post("mass", -mass)
+  return true
+}
+
+function postpone(jobs: Map<number, Batch>, e: Event, tick: number) {
+  const j = natural(e.job) ? jobs.get(e.job) : undefined
+  if (!j || j.owner !== e.seat || j.site !== e.site || j.due !== tick + 1 || e.due !== tick + 2)
+    return false
+  jobs.set(j.id, { ...j, due: e.due })
+  return true
+}
+
 function account(b: Balance, jobs: Map<number, Batch>, e: Event, tick: number): boolean {
   if (e.seat === null) return true
   switch (e.kind) {
+    case "fertilizer":
+      return applied(b, e, e.seat)
+    case "harvestDelay":
+      return postpone(jobs, e, tick)
     case "materialInput":
       return begin(b, jobs, e, e.seat, tick)
     case "conversion":
@@ -273,6 +332,8 @@ export function verifyMaterials(before: World, after: World): boolean {
   const jobs = new Map<number, Batch>(before.jobs.map((j) => [j.id, j]))
   if (!holdings(b, before, 1) || !holdings(b, after, -1)) return false
   for (const e of after.events) {
+    if (e.kind === "fertilizer" && e.source !== (before.initial.setup.fertilizerSource ?? "direct"))
+      return false
     if (!account(b, jobs, e, before.tick)) return false
   }
   return b.balanced() && pending(jobs, after)

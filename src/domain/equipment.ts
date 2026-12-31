@@ -10,6 +10,8 @@ export interface Machine {
 }
 
 export const equipmentRules = {
+  chillerFeeCents: 65,
+  chillerUnits: 40,
   fullConditionBps: 10000,
   wearBpsPerActiveTick: 1,
   serviceTicks: 1,
@@ -85,15 +87,15 @@ export function useMachine(d: Facility, asset: Asset, slot: number): void {
   m.conditionBps -= equipmentRules.wearBpsPerActiveTick
 }
 
-export function runChillers(w: World, d: Facility, affordable: number): number {
-  let active = 0
+export function chillerSlots(w: World, d: Facility, affordable: number): number[] {
+  const slots: number[] = []
+  if (!d.cooling) return slots
   for (const [slot, m] of (d.machines.chiller ?? []).entries()) {
-    if (active >= affordable) break
+    if (slots.length >= affordable) break
     if (m.readyTick > w.tick || m.conditionBps < equipmentRules.wearBpsPerActiveTick) continue
-    useMachine(d, "chiller", slot)
-    active++
+    slots.push(slot)
   }
-  return active
+  return slots
 }
 
 function validMachine(m: Machine): boolean {

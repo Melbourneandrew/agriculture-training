@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./world.schema.json
 # Synthetic starting conditions. Move the receipt from tick 1 to tick 2.
 version: 1
-ruleset: acreworld/0.4.0
+ruleset: acreworld/0.8.0
 seed: 29
 setup:
   climate:

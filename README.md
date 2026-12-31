@@ -1,8 +1,28 @@
-# Acreworld
+# agriculture.training
 
-A persistent agricultural economy for people, programs and learning agents. The clock runs even when nobody acts. Each tick changes the world and produces receipts. The experimenter supplies any objective, reward or stopping rule.
+A simulation platform for training AI agents to operate agricultural businesses. The goal is to help people produce more food at lower cost. The clock runs even when nobody acts. Each tick changes the world and produces receipts. The experimenter supplies any objective, reward or stopping rule.
 
-**Start with [the combined design](research/synthesis.md)** or run the three-firm example below. This is a headless research prototype using Effect TypeScript, Cloudflare Workers, a SQLite-backed Durable Object per world and MCP over HTTP. All economic and physical coefficients in the pilot are synthetic. The historical studies inform design and scenarios. No model has been fit to those data.
+Try the [Riverbend Valley console](https://agriculture-training.melbourneandrew.com) or [run the browser sandbox locally](site/README.md).
+
+Browse the [public research index](research/index.md) or the [factory runbook](factory/README.md).
+
+**Start with [the combined design](research/synthesis.md)** or run the three-firm example below. The headless engine and embedded Farm Office are research prototypes using Effect TypeScript, Cloudflare Workers, a SQLite-backed Durable Object per world and MCP over HTTP. All economic and physical coefficients in the pilot are synthetic. The historical studies inform design and scenarios. No model has been fit to those data.
+
+## Operate the farm office
+
+Try the [16 cold chain scenarios](worlds/incidents/README.md). In Valley Dairy, monitor the cooler, dispatch milk, sell it, rent emergency refrigeration and file a claim. Run `npm run study:incidents` for three strategies under the same outage.
+
+Use `office_open` on the main MCP connection. [Farm ERP](research/interface/office-erp.png) and [Dispatch](research/interface/office-dispatch.png) work in every current world. For example, open [Harvest](worlds/harvest.yaml) to sell grain through ERP, verify the receivable and dispatch remaining stock. The apps share the participant's inventory, cash and single plan per tick. [Adding business software](architecture/business-software.md) includes a worked extension. The [opportunity map](research/business-software.md) compares 37 workflows.
+
+Open [Claim](worlds/claim.yaml) with `npm run open -- worlds/claim.yaml` after [starting the local Worker](#run-mcp-locally). Call `office_open` through the same MCP connection used for planting and trade. Review the terms, calibrate and program a yield monitor, buy cover, report a loss, correct a scale ticket and reconcile production. The office provides an embedded form in MCP Apps hosts and structured fields plus Markdown records in text clients.
+
+To compare three filing histories without a server, run `npm ci` and `npm run office`. The [walkthrough](worlds/farm-office.md) explains how an identical harvest leads to three different bank balances. See the [equipment and insurance research](research/harvest-instruments.md) and [interface atlas](research/interface/atlas.md) for sources and design decisions.
+
+## Run a market experiment
+
+Run `npm ci` and `npm run harvest` on Node 24 or newer. [Harvest](worlds/harvest.yaml) has a local grain buyer, a port, a fertilizer supplier and a two-day cash-settled grain future. Compare the [three runs](worlds/markets.md#reproduce-the-counterfactuals) with and without a local sale or a hedge. Ten grain units fill from an offer of twelve. The next local bid drops from 184 to 165 cents while the port stays at 184. The regional benchmark later declines, moving 600 cents from the long to the short. Both parties still have to obtain or sell physical goods separately.
+
+Read [how to configure markets](worlds/markets.md) and the [clearing protocol](PROTOCOL.md#markets-and-clearing). The [design studies](architecture/README.md#design-studies-after-04) cover financing, default, insurance, supply chains, weather, autonomous equipment, animal cohorts, scaling and replay. `npm run profile` measures five local workloads.
 
 ## Design a starting economy
 
@@ -58,7 +78,7 @@ In the second terminal, create three seats with seed 73. The helper returns an M
 npm run open -- 3 73
 ```
 
-Alternatively, use `npm run open -- worlds/estuary.yaml` to create a world from a file. Each invocation selects a fresh world. Existing worlds on rulesets 0.1.0, 0.2.0 and 0.3.0 remain pinned to their original engines. See [replay and compatibility](PROTOCOL.md#clock-and-replay).
+Alternatively, use `npm run open -- worlds/estuary.yaml` to create a world from a file. Each invocation selects a fresh world. Existing worlds on rulesets 0.1.0, 0.2.0, 0.3.0, 0.4.0 and 0.5.0 remain pinned to their original engines. See [replay and compatibility](PROTOCOL.md#clock-and-replay).
 
 Supply the printed URL and one seat's token to a Streamable HTTP MCP client. Keep the admin credential out of agents. [Connection instructions, actions and tick order](PROTOCOL.md) include a Codex example. Use `catalog`, `observe`, `submit_plan` and `history`. After submitting a plan, run one step or a sequence of 96 steps spaced 2,500 milliseconds apart.
 
@@ -68,6 +88,8 @@ npm run clock -- 96 2500
 ```
 
 Clock requests do not wait for every seat. Stopping the driver pauses this instance. To change local port, set `BASE_URL` for open, clock and smoke. `WORLD_ID` overrides the current-world pointer for the clock. The tools restrict these helpers to loopback addresses.
+
+[Inspect and resume a world](architecture/action-journal.md) explains private export, action receipts, replay from a tick and branching after a selected command.
 
 ## Use the local environment directly
 
@@ -93,7 +115,7 @@ Keep the world private to the environment. Pass only `observe` results to a part
 
 ## Research edition 1
 
-The three volumes total **1,073 pages** in this edition. The first is the written study. The remaining pages are generated empirical case sheets with charts, local calculations and source links. The [source register](research/sources.md) traces 271 cited resources and 358 individual county reports with one overlap, 628 combined. They include manuals, papers, datasets, technical documentation and preprints. The county reports share one Census programme.
+The three volumes total **1,073 pages** in this edition. The first is the written study. The remaining pages are generated empirical case sheets with charts, local calculations and source links. The [source register](research/sources.md) tracks the evolving collection, including 358 county reports. They include manuals, papers, datasets, technical documentation and preprints. The county reports share one Census programme.
 
 | Volume | Pages | Contents |
 |---|---:|---|
@@ -125,5 +147,5 @@ The Worker uses the [binding and migration](wrangler.jsonc) for a fresh SQLite-b
 
 ### Scope of the prototype
 
-Each world has 1–12 businesses, 1–32 locations, up to 256 directed routes, ten goods, ten asset types and ten production recipes. Goods carry remaining life. Facilities, trucks, shared water, delayed settlement, noisy paid readings, spoilage, outside demand and interest can constrain operations. A mill, merchant or hauler can operate without growing anything. More detailed research proposals such as leases, crop-specific phenology, household labor, insurance, default cascades, bilateral forward contracts and calibrated infrastructure networks remain outside this version. Real farm decisions need independent evidence at the appropriate scale.
+Each world has 1–12 businesses, 1–32 locations, up to 256 directed routes, eleven goods, up to 24 cash-settled futures series, ten asset types and ten production recipes. Goods carry remaining life. Facilities, trucks, shared water, delayed settlement, noisy paid readings, spoilage, outside demand and interest can constrain operations. A mill, merchant or hauler can operate without growing anything. More detailed research proposals such as leases, crop-specific phenology, household labor, multi-season insurance, default cascades, bilateral forward contracts and calibrated infrastructure networks remain outside this version. Real farm decisions need independent evidence at the appropriate scale.
 

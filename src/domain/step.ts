@@ -1,16 +1,21 @@
 import { Effect, Schema } from "effect"
 import { planSchema, rulesVersion, type Plan } from "./catalog.ts"
+import { advanceOffices } from "./office/season.ts"
+import { verifyOffices } from "./office/audit.ts"
+import { clearFutures, markFutures, type FutureIntent } from "./futures.ts"
+import { verifyClearing } from "./clearing-audit.ts"
+import { publishedIndices } from "./pricing.ts"
 import { clear, type Intent } from "./market.ts"
 import { operate, elapse } from "./operations.ts"
 import { openInterval } from "./plots.ts"
 import { verifyPlots } from "./plot-audit.ts"
-import { verifyWater } from "./hydrology.ts"
+import { routeRunoff, verifyWater } from "./hydrology.ts"
 import { verifyMaterials } from "./materials.ts"
 import { validFleet } from "./fleet-audit.ts"
 import { verifyFinance } from "./finance.ts"
 import { validEquipment } from "./equipment.ts"
 import { draw, transition } from "../core/kernel.ts"
-import { weather } from "./weather.ts"
+import { openEnvironment } from "./environment.ts"
 import { at, firm, money, validate, type World } from "./world.ts"
 
 export class RuleError extends Schema.TaggedError<RuleError>()("RuleError", {
@@ -25,13 +30,21 @@ export const parsePlan = (input: unknown) =>
     ),
   )
 
-function dispatch(w: World, plans: readonly Plan[]): Intent[] {
+function unknownSite(w: World, seat: number, a: Plan["actions"][number]) {
+  return "site" in a && !Object.hasOwn(firm(w, seat).depots, a.site)
+}
+function dispatch(w: World, plans: readonly Plan[]) {
+  const futures: FutureIntent[] = []
   const intents: Intent[] = []
   const tariffs: { seat: number; site: string; cents: number }[] = []
   for (const { seat, actions } of plans) {
     for (const [index, a] of actions.entries()) {
-      if ("site" in a && !Object.hasOwn(firm(w, seat).depots, a.site)) {
+      if (unknownSite(w, seat, a)) {
         w.events.push({ seat, index, kind: "rejected", reason: "unknown site" })
+        continue
+      }
+      if (a.type === "future") {
+        futures.push({ seat, index, offer: a })
         continue
       }
       if (a.type === "buy" || a.type === "sell") {
@@ -52,11 +65,15 @@ function dispatch(w: World, plans: readonly Plan[]): Intent[] {
     }
   }
   for (const t of tariffs) at(firm(w, t.seat), t.site).tariff = t.cents
-  return intents
+  return { intents, futures }
 }
 
 function currentRules(version: string, initial: string) {
   return version === rulesVersion && initial === rulesVersion
+}
+
+function balanced(before: World, after: World) {
+  return validate(after) && money(after) === money(before)
 }
 
 const admit = Effect.fn("World.admit")(function* (w: World, inputs: readonly Plan[]) {
@@ -73,23 +90,42 @@ const admit = Effect.fn("World.admit")(function* (w: World, inputs: readonly Pla
     seen.add(p.seat)
     plans.push(p)
   }
-  const priority = (p: Plan) => draw(w, "priority/" + String(p.seat))
-  return plans.sort((a, b) => priority(a) - priority(b) || a.seat - b.seat)
+  return dispatchOrder(w, plans)
 })
+
+export function dispatchOrder(w: World, plans: readonly Plan[]) {
+  const priority = (p: Plan) => draw(w, "priority/" + String(p.seat))
+  return [...plans].sort((a, b) => priority(a) - priority(b) || a.seat - b.seat)
+}
 
 /** No network, wall clock, policies, score, terminal state or mutations of prior snapshots. */
 export const advance = transition<World, readonly Plan[], Plan[], RuleError>({
   admit,
   execute(w, plans) {
     w.events = []
+    const revisions = w.offices.map((o) => o.documents.length)
     openInterval(w)
-    weather(w)
-    clear(w, dispatch(w, plans))
+    openEnvironment(w)
+    const { intents, futures } = dispatch(w, plans)
+    clear(w, intents)
+    clearFutures(w, futures)
     elapse(w)
+    routeRunoff(w)
+    markFutures(w)
+    advanceOffices(w, revisions)
+    if (w.initial.setup.indices?.length)
+      w.events.push({
+        kind: "indices",
+        seat: null,
+        effectiveTick: w.tick + 1,
+        values: publishedIndices(w, w.tick + 1),
+      })
   },
   verify(world, w) {
     const invalid = (name: string) => Effect.fail(new RuleError({ message: "Inconsistent " + name }))
-    if (!validate(w) || money(w) !== money(world)) return invalid("inventory or cash ledger")
+    if (!balanced(world, w)) return invalid("inventory or cash ledger")
+    if (!verifyClearing(world, w)) return invalid("market clearing")
+    if (!verifyOffices(world, w)) return invalid("insurance and evidence")
     if (!verifyFinance(world, w)) return invalid("financial postings")
     if (!verifyPlots(world, w)) return invalid("plot history or nitrogen balance")
     if (!verifyWater(world, w)) return invalid("water budget")

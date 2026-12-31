@@ -1,3 +1,5 @@
+import { accounts } from "./rights.ts"
+import { openOffice } from "./office/records.ts"
 import { Effect } from "effect"
 import { createPlots } from "./plot-state.ts"
 import { emptyWaterBudget } from "./hydrology.ts"
@@ -69,7 +71,9 @@ function fromDefinition(validated: Manifest): World {
   const w: World = {
     initial,
     plots: createPlots(setup),
+    offices: setup.firms.flatMap((_, seat) => (setup.office ? [openOffice(setup.office, seat)] : [])),
     trucks: [],
+    ...(setup.water.rights ? { rights: accounts(setup.water.rights) } : {}),
     waterBudget: emptyWaterBudget(),
     version: rulesVersion,
     seed,
@@ -78,6 +82,7 @@ function fromDefinition(validated: Manifest): World {
     events: [],
     jobs: [],
     nextJob: 1,
+    positions: [],
     pressure: {},
     shipments: [],
     market: [],

@@ -60,6 +60,13 @@ await test("A constrained round trip needs a real vehicle, conserved fuel and a 
   assert.equal(outbound.trucks[0].site, null)
   assert.equal(outbound.trucks[0].odometerKm, 50)
   assert.equal(outbound.trucks[0].fuelLitres, 16)
+  // The fuel balance can reconcile while leaving the vehicle unable to arrive.
+  const stranded = structuredClone(outbound)
+  const drive = stranded.events.find((e) => e.kind === "drive")
+  assert(stranded.trucks[0] && drive)
+  stranded.trucks[0].fuelLitres--
+  drive.litres = Number(drive.litres) + 1
+  assert(!validFleet(stranded, start))
   const arrived = step(outbound)
   assert(arrived.trucks[0])
   assert.equal(arrived.trucks[0].conditionBps, 0)

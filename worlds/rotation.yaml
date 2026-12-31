@@ -2,7 +2,7 @@
 # Two fields with equal starting resources. The first fruit stand has one year
 # of establishment left. The second is fully mature.
 version: 1
-ruleset: acreworld/0.4.0
+ruleset: acreworld/0.8.0
 seed: 812
 setup:
   climate: {rainBps: 10000, heatBps: 0, outageBps: 0}

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=./world.schema.json
+# A synthetic harvest glut, a second outlet and an eight-tick hedge.
+version: 1
+ruleset: acreworld/0.8.0
+seed: 73
+setup:
+  fertilizerSource: inventory
+  water: {initial: 120, capacity: 120}
+  climate: {heatBps: 0, roadDelayBps: 0}
+  indices:
+    - {good: grain, mode: schedule, anchorCents: 200, stepTicks: 4, cycleBps: [10000, 11500, 7000]}
+    - {good: fertilizer, mode: fixed, anchorCents: 100}
+    - {good: feed, mode: seeded, anchorCents: 170, stepTicks: 1, cycleBps: [9500, 10500], volatilityBps: 700}
+  futures:
+    - {id: grain-d2, good: grain, expiryTick: 8, floorCents: 100, capCents: 300, positionLimit: 20}
+  sites:
+    - id: farm
+      market:
+        priceBps: 10000
+        goods: [grain, fertilizer, feed]
+        buys: 10
+        sells: 0
+        books:
+          - {good: grain, depthNoiseBps: 0, impactBpsPerUnit: 100, recoveryBps: 5000, pressureCapBps: 2500}
+          - {good: fertilizer, buys: 0, sells: 5, spreadBps: 1000, depthNoiseBps: 0}
+          - {good: feed, sells: 10}
+    - id: port
+      market:
+        priceBps: 10000
+        goods: [grain]
+        buys: 100
+        sells: 0
+        books: [{good: grain, depthNoiseBps: 0, impactBpsPerUnit: 5}]
+  routes:
+    - {from: farm, to: port, transitTicks: 2, capacity: 20, baseCents: 50, unitCents: 3}
+  firms:
+    - cashCents: 10000
+      depots:
+        - site: farm
+          assets: [{asset: field, count: 1}, {asset: truck, count: 1}]
+          stock: [{good: grain, quantity: 50}]
+    - {cashCents: 10000, depots: []}
+    - {cashCents: 10000, depots: []}
