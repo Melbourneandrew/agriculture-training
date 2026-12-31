@@ -81,7 +81,7 @@ export class Research extends DurableObject<Env> {
         lastFailure: await s.get("lastFailure"),
         feed: await s.get("feed"),
         slots,
-        planned: campaign.length,
+        planned: campaign.length + 1,
         jobs: Object.fromEntries(await s.list({ prefix: "job:", limit: 200, reverse: true })),
       }
     if (/^\/report\/[a-z0-9-]{1,48}$/u.test(path))

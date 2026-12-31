@@ -67,3 +67,17 @@ export const campaign = studies.flatMap((study, round) =>
     module,
   })),
 )
+
+// Only compiled jobs may request a publishable artifact. Numeric Board IDs cannot match.
+export const pilot = {
+  id: "build-claim-window-v1",
+  module: "finance",
+  text: [
+    "Design a synthetic short-deadline variant of the two-farm hail insurance scenario.",
+    "The baseline requires damage notice within 4 ticks and claim within 9 ticks after harvest.",
+    "Inspection takes 2 ticks. An amended ticket may be required.",
+    "Pick exactly one tighter notice window (1..3 ticks) and one tighter claim window (4..8).",
+    "Show an exact deadline and one late filing, and include exactly one fenced json block",
+    'containing only {"noticeTicks":integer,"claimTicks":integer}. No other code fences.',
+  ].join(" "),
+}

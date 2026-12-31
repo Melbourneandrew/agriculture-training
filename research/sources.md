@@ -6,7 +6,7 @@ generated: {by: "process:codex"}
 ---
 # Research source register
 
-Across **19 studies**, 480 external references point to 379 distinct URLs and **370 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **727 resources** (736 distinct URLs).
+Across **19 studies**, 482 external references point to 380 distinct URLs and **371 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **728 resources** (737 distinct URLs).
 
 A resource can be a dataset, manual, paper, preprint, product page, policy or code repository. The totals measure links. They establish neither peer review nor independent replications. Pages of one linked document share an entry, as do arXiv PDF and abstract links to the same identifier. Dataset selectors and other distinct URLs remain separate, even when two hosts describe the same work.
 
@@ -188,13 +188,14 @@ The 126 host families group related domains for navigation. Link labels describe
 | github.com | [DSSAT-CSM license](https://github.com/DSSAT/dssat-csm-os/blob/develop/license.txt) | [Models](models.md#choosing-independent-reference-models) |
 | github.com | [Eve Foreman](https://github.com/vercel-labs/eve-software-factory-template/tree/2e26691237c1e14fcb714fa34ab1dcc0b8de88f6) | [Factory](factory.md#what-to-borrow) |
 | github.com | [FarmGym · software and examples](https://github.com/farm-gym/farm-gym) | [Models](models.md#nutrients-active-observation-and-long-memory) ×2 |
+| github.com | [Foreman](https://github.com/vercel-labs/eve-software-factory-template) | [Factory](factory.md#a-bounded-publishing-experiment) |
 | github.com | [GreenLight-Gym · code](https://github.com/BartvLaatum/GreenLightGym) | [Models](models.md#controlled-environments-and-real-agent-trials) ×2 |
 | github.com | [Hugging Face Legion](https://github.com/huggingface/legion/blob/0a195b7c72e176e56b66aad9544192f91da046db/docs/design.md) | [Factory](factory.md#coordination-precedents) |
 | github.com | [Kaggriculture](https://github.com/Kaggle/kaggle-environments/blob/master/kaggle_environments/envs/kaggriculture/AGENTS.md) | [Agent Evaluations](agent-evaluations.md#the-nearest-competition) |
 | github.com | [Nanocode on Cloudflare](https://github.com/nanocodexyz/durable-cloudflare/tree/4fce80733f14335b013c8c4d56cc90d1bac3fea8) | [Factory](factory.md#what-to-borrow) |
 | github.com | [native lease](https://github.com/vercel/board/blob/ea30410e5f3a34af762009becc07ce49f8d81f0a/packages/board/docs/01-board/11-tasks.md) | [Factory](factory.md#trigger-contract) |
 | github.com | [Native task runners](https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/docs/01-board/11-tasks.md) | [Factory](factory.md#where-the-trust-boundary-belongs) |
-| github.com | [OpenAI Symphony specification](https://github.com/openai/symphony/blob/main/SPEC.md) | [Factory](factory.md#what-to-borrow) |
+| github.com | [OpenAI Symphony specification](https://github.com/openai/symphony/blob/main/SPEC.md) | [Factory](factory.md#what-to-borrow) ×2 |
 | github.com | [package metadata](https://github.com/ajwdewit/pcse/blob/master/pyproject.toml) | [Models](models.md#choosing-independent-reference-models) |
 | github.com | [pinned API](https://github.com/vercel/board/blob/98fa2773c16d29cf50d04411be329fb57b1b7ea8/packages/board/src/api/routes.ts#L139-L153) | [Factory](factory.md#task-events-over-mcp) |
 | github.com | [public Board adapter](https://github.com/Melbourneandrew/public-board-cloudflare/blob/main/worker.ts) | [Factory](factory.md#task-events-over-mcp) |

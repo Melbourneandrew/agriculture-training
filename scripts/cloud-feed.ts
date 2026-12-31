@@ -1,4 +1,4 @@
-import { campaign, slots } from "./campaign.ts"
+import { campaign, pilot, slots } from "./campaign.ts"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
@@ -66,6 +66,8 @@ async function fill(s: DurableObjectStorage, found: Map<string, { id: string; te
     if (jobs.length === slots) break
     if (!seen.has("job:" + topic.id)) jobs.push(topic)
   }
+  if (seen.size === campaign.length && jobs.length < slots && !(await s.get("job:" + pilot.id)))
+    jobs.push(pilot)
   return jobs
 }
 export async function pump(s: DurableObjectStorage, owner: string, probe: boolean) {
@@ -87,7 +89,7 @@ export async function pump(s: DurableObjectStorage, owner: string, probe: boolea
   if (probe) return []
   const day = new Date().toISOString().slice(0, 10)
   const count = (await s.get<number>("quota:" + day)) ?? 0
-  const batch = jobs.slice(0, Math.max(0, campaign.length - count))
+  const batch = jobs.slice(0, Math.max(0, campaign.length + 1 - count))
   const writes: Record<string, string | number> = { ["quota:" + day]: count + batch.length }
   writes.cursor = batch.length === slots ? "" : current.cursor
   for (const job of batch) writes["job:" + job.id] = "started"
