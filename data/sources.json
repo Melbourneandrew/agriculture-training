@@ -1,16 +1,16 @@
 {
   "counts": {
-    "studies": 19,
-    "mentions": 482,
-    "distinct_cited_urls": 379,
-    "cited_resources": 370,
-    "host_families": 126,
+    "studies": 21,
+    "mentions": 616,
+    "distinct_cited_urls": 489,
+    "cited_resources": 478,
+    "host_families": 166,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 736,
-    "combined_resources": 727
+    "combined_distinct_urls": 846,
+    "combined_resources": 835
   },
   "citations": [
     {
@@ -146,6 +146,100 @@
           "label": "Takayama and Judge’s spatial equilibrium model",
           "url": "https://academic.oup.com/ajae/article-abstract/46/1/67/63908",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · follow-up",
+      "url": "https://acsess.onlinelibrary.wiley.com/doi/10.1002/agg2.70220",
+      "family": "acsess.onlinelibrary.wiley.com",
+      "resource_key": "https://acsess.onlinelibrary.wiley.com/doi/10.1002/agg2.70220",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 483,
+          "heading": "study-plots-8",
+          "anchor": "study-plots-8",
+          "label": "follow-up",
+          "url": "https://acsess.onlinelibrary.wiley.com/doi/10.1002/agg2.70220",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Illinois study",
+      "url": "https://acsess.onlinelibrary.wiley.com/doi/abs/10.2134/agronj14.0393",
+      "family": "acsess.onlinelibrary.wiley.com",
+      "resource_key": "https://acsess.onlinelibrary.wiley.com/doi/abs/10.2134/agronj14.0393",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 475,
+          "heading": "study-plots-7",
+          "anchor": "study-plots-7",
+          "label": "Illinois study",
+          "url": "https://acsess.onlinelibrary.wiley.com/doi/abs/10.2134/agronj14.0393",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Kibet et al., Table 4",
+      "url": "https://acsess.onlinelibrary.wiley.com/doi/full/10.2134/jeq2015.09.0495",
+      "family": "acsess.onlinelibrary.wiley.com",
+      "resource_key": "https://acsess.onlinelibrary.wiley.com/doi/full/10.2134/jeq2015.09.0495",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 345,
+          "heading": "study-nutrients-1",
+          "anchor": "study-nutrients-1",
+          "label": "Kibet et al., Table 4",
+          "url": "https://acsess.onlinelibrary.wiley.com/doi/full/10.2134/jeq2015.09.0495",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Minnesota trials",
+      "url": "https://acsess.onlinelibrary.wiley.com/doi/abs/10.2134/agronj1989.00021962008100020031x",
+      "family": "acsess.onlinelibrary.wiley.com",
+      "resource_key": "https://acsess.onlinelibrary.wiley.com/doi/abs/10.2134/agronj1989.00021962008100020031x",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 467,
+          "heading": "study-plots-6",
+          "anchor": "study-plots-6",
+          "label": "Minnesota trials",
+          "url": "https://acsess.onlinelibrary.wiley.com/doi/abs/10.2134/agronj1989.00021962008100020031x",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 93,
+          "heading": "Harvest traffic",
+          "anchor": "harvest-traffic",
+          "label": "Voorhees et al., 1989",
+          "url": "https://acsess.onlinelibrary.wiley.com/doi/abs/10.2134/agronj1989.00021962008100020031x",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Thomison and Geyer",
+      "url": "https://acsess.onlinelibrary.wiley.com/doi/abs/10.1094/CM-2009-1123-01-RS",
+      "family": "acsess.onlinelibrary.wiley.com",
+      "resource_key": "https://acsess.onlinelibrary.wiley.com/doi/abs/10.1094/CM-2009-1123-01-RS",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 17,
+          "heading": "study-weather-1",
+          "anchor": "study-weather-1",
+          "label": "Thomison and Geyer",
+          "url": "https://acsess.onlinelibrary.wiley.com/doi/abs/10.1094/CM-2009-1123-01-RS",
+          "context": "Evidence"
         }
       ]
     },
@@ -331,6 +425,23 @@
       ]
     },
     {
+      "title": "Evidence · Purdue",
+      "url": "https://ag.purdue.edu/commercialag/home/resource/2026/11/november-2026-corn-soybean-basis-update/",
+      "family": "ag.purdue.edu",
+      "resource_key": "https://ag.purdue.edu/commercialag/home/resource/2026/11/november-2026-corn-soybean-basis-update/",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 755,
+          "heading": "study-pricing-1",
+          "anchor": "study-pricing-1",
+          "label": "Purdue",
+          "url": "https://ag.purdue.edu/commercialag/home/resource/2026/11/november-2026-corn-soybean-basis-update/",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Agricultural Model Intercomparison and Improvement Project protocols",
       "url": "https://agmip.org/protocols-2/",
       "family": "agmip.org",
@@ -467,6 +578,32 @@
       ]
     },
     {
+      "title": "Evidence · Kopp et al.",
+      "url": "https://amt.copernicus.org/articles/16/3487/2023/",
+      "family": "amt.copernicus.org",
+      "resource_key": "https://amt.copernicus.org/articles/16/3487/2023/",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 89,
+          "heading": "study-weather-10",
+          "anchor": "study-weather-10",
+          "label": "Kopp et al.",
+          "url": "https://amt.copernicus.org/articles/16/3487/2023/",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 18,
+          "heading": "Moving hail",
+          "anchor": "moving-hail",
+          "label": "Kopp et al.",
+          "url": "https://amt.copernicus.org/articles/16/3487/2023/",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Anthropic compiler experiment",
       "url": "https://www.anthropic.com/research/building-c-compiler",
       "family": "anthropic.com",
@@ -518,6 +655,23 @@
       ]
     },
     {
+      "title": "Evidence · Washington RCW 62A.2-401",
+      "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=62A.2-401",
+      "family": "app.leg.wa.gov",
+      "resource_key": "https://app.leg.wa.gov/rcw/default.aspx?cite=62A.2-401",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 525,
+          "heading": "study-fleet-3",
+          "anchor": "study-fleet-3",
+          "label": "Washington RCW 62A.2-401",
+          "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=62A.2-401",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "MCP Apps overview",
       "url": "https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html",
       "family": "apps.extensions.modelcontextprotocol.io",
@@ -531,6 +685,23 @@
           "label": "MCP Apps overview",
           "url": "https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · British Columbia’s reopening announcement",
+      "url": "https://archive.news.gov.bc.ca/releases/news_releases_2020-2024/2021TRAN0188-002417.htm",
+      "family": "archive.news.gov.bc.ca",
+      "resource_key": "https://archive.news.gov.bc.ca/releases/news_releases_2020-2024/2021TRAN0188-002417.htm",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 549,
+          "heading": "study-fleet-6",
+          "anchor": "study-fleet-6",
+          "label": "British Columbia’s reopening announcement",
+          "url": "https://archive.news.gov.bc.ca/releases/news_releases_2020-2024/2021TRAN0188-002417.htm",
+          "context": "Evidence"
         }
       ]
     },
@@ -884,6 +1055,23 @@
       ]
     },
     {
+      "title": "Evidence · July 2026 CDC document",
+      "url": "https://www.cdc.gov/vaccines/hcp/admin/storage/downloads/temperature-excursion-508.pdf",
+      "family": "cdc.gov",
+      "resource_key": "https://www.cdc.gov/vaccines/hcp/admin/storage/downloads/temperature-excursion-508.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 705,
+          "heading": "study-materials-5",
+          "anchor": "study-materials-5",
+          "label": "July 2026 CDC document",
+          "url": "https://www.cdc.gov/vaccines/hcp/admin/storage/downloads/temperature-excursion-508.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "US Census Commodity Flow Survey",
       "url": "https://www.census.gov/programs-surveys/cfs.html",
       "family": "census.gov",
@@ -1043,6 +1231,83 @@
           "label": "CME's benchmark soybean spread",
           "url": "https://www.cmegroup.com/trading/agricultural/grain-and-oilseed/soybean-crush-spreads.html",
           "context": "Processing."
+        }
+      ]
+    },
+    {
+      "title": "Evidence · ISO specimen endorsement",
+      "url": "https://coniferinsurance.com/wp-content/uploads/2024/07/Michigan-Hospitality-Property-Forms.pdf#page=55",
+      "family": "coniferinsurance.com",
+      "resource_key": "https://coniferinsurance.com/wp-content/uploads/2024/07/Michigan-Hospitality-Property-Forms.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 663,
+          "heading": "study-finance-10",
+          "anchor": "study-finance-10",
+          "label": "ISO specimen endorsement",
+          "url": "https://coniferinsurance.com/wp-content/uploads/2024/07/Michigan-Hospitality-Property-Forms.pdf#page=55",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · indexed research abstract",
+      "url": "https://connect.eurekamag.com/research/001/930/001930773.php",
+      "family": "connect.eurekamag.com",
+      "resource_key": "https://connect.eurekamag.com/research/001/930/001930773.php",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 279,
+          "heading": "study-orchard-3",
+          "anchor": "study-orchard-3",
+          "label": "indexed research abstract",
+          "url": "https://connect.eurekamag.com/research/001/930/001930773.php",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · NCDOT’s 2020 report, note 22",
+      "url": "https://connect.ncdot.gov/projects/planning/Statewide-Freight-Plan/Documents/NCDOT_TruckParkingStudy_PhaseII_FinalReport_Vol1_Technical%20Report_2020.pdf#page=54",
+      "family": "connect.ncdot.gov",
+      "resource_key": "https://connect.ncdot.gov/projects/planning/Statewide-Freight-Plan/Documents/NCDOT_TruckParkingStudy_PhaseII_FinalReport_Vol1_Technical%20Report_2020.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 509,
+          "heading": "study-fleet-1",
+          "anchor": "study-fleet-1",
+          "label": "NCDOT’s 2020 report, note 22",
+          "url": "https://connect.ncdot.gov/projects/planning/Statewide-Freight-Plan/Documents/NCDOT_TruckParkingStudy_PhaseII_FinalReport_Vol1_Technical%20Report_2020.pdf#page=54",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 549,
+          "heading": "study-fleet-6",
+          "anchor": "study-fleet-6",
+          "label": "NCDOT",
+          "url": "https://connect.ncdot.gov/projects/planning/Statewide-Freight-Plan/Documents/NCDOT_TruckParkingStudy_PhaseII_FinalReport_Vol1_Technical%20Report_2020.pdf#page=54",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · NCDOT’s incident manual",
+      "url": "https://connect.ncdot.gov/resources/safety/Teppl/TEPPL%20All%20Documents%20Library/NCDOT%20IM%20Manual%20Version%203.0%202025.11.pdf#page=33",
+      "family": "connect.ncdot.gov",
+      "resource_key": "https://connect.ncdot.gov/resources/safety/Teppl/TEPPL%20All%20Documents%20Library/NCDOT%20IM%20Manual%20Version%203.0%202025.11.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 517,
+          "heading": "study-fleet-2",
+          "anchor": "study-fleet-2",
+          "label": "NCDOT’s incident manual",
+          "url": "https://connect.ncdot.gov/resources/safety/Teppl/TEPPL%20All%20Documents%20Library/NCDOT%20IM%20Manual%20Version%203.0%202025.11.pdf#page=33",
+          "context": "Evidence"
         }
       ]
     },
@@ -1650,6 +1915,23 @@
       ]
     },
     {
+      "title": "Evidence · Rao’s 1986 dissertation",
+      "url": "https://digitalcommons.unl.edu/dissertations/AAI8706243/",
+      "family": "digitalcommons.unl.edu",
+      "resource_key": "https://digitalcommons.unl.edu/dissertations/AAI8706243/",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 65,
+          "heading": "study-weather-7",
+          "anchor": "study-weather-7",
+          "label": "Rao’s 1986 dissertation",
+          "url": "https://digitalcommons.unl.edu/dissertations/AAI8706243/",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "PyCHAMP",
       "url": "https://dises-pychamp.readthedocs.io/en/latest/general_intro.html",
       "family": "dises-pychamp.readthedocs.io",
@@ -1854,6 +2136,23 @@
       ]
     },
     {
+      "title": "Evidence · Ribeiro et al.",
+      "url": "https://doi.org/10.1016/j.agrformet.2006.08.019",
+      "family": "doi.org",
+      "resource_key": "https://doi.org/10.1016/j.agrformet.2006.08.019",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 263,
+          "heading": "study-orchard-1",
+          "anchor": "study-orchard-1",
+          "label": "Ribeiro et al.",
+          "url": "https://doi.org/10.1016/j.agrformet.2006.08.019",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "First benchmark to reproduce · Kelly, Foster & Schultz (2024)",
       "url": "https://doi.org/10.1016/j.atech.2024.100403",
       "family": "doi.org",
@@ -1953,6 +2252,40 @@
           "label": "USDA ARS Colorado maize experiment",
           "url": "https://doi.org/10.15482/USDA.ADC/1439968",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Caltrans",
+      "url": "https://dot.ca.gov/programs/public-affairs/mile-marker/summer-2020/project-spotlight",
+      "family": "dot.ca.gov",
+      "resource_key": "https://dot.ca.gov/programs/public-affairs/mile-marker/summer-2020/project-spotlight",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 581,
+          "heading": "study-fleet-10",
+          "anchor": "study-fleet-10",
+          "label": "Caltrans",
+          "url": "https://dot.ca.gov/programs/public-affairs/mile-marker/summer-2020/project-spotlight",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA NASS, page 14",
+      "url": "https://downloads.usda.library.cornell.edu/usda-esmis/files/zs25x846c/8p58pg54x/d791sj695/NoncFruiNu-07-17-2014_revision.pdf#page=14",
+      "family": "downloads.usda.library.cornell.edu",
+      "resource_key": "https://downloads.usda.library.cornell.edu/usda-esmis/files/zs25x846c/8p58pg54x/d791sj695/NoncFruiNu-07-17-2014_revision.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 303,
+          "heading": "study-orchard-6",
+          "anchor": "study-orchard-6",
+          "label": "USDA NASS, page 14",
+          "url": "https://downloads.usda.library.cornell.edu/usda-esmis/files/zs25x846c/8p58pg54x/d791sj695/NoncFruiNu-07-17-2014_revision.pdf#page=14",
+          "context": "Evidence"
         }
       ]
     },
@@ -2077,6 +2410,40 @@
       ]
     },
     {
+      "title": "Evidence · EIA",
+      "url": "https://www.eia.gov/TODAYinEnergy/detail.php?id=40993",
+      "family": "eia.gov",
+      "resource_key": "https://www.eia.gov/TODAYinEnergy/detail.php?id=40993",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 623,
+          "heading": "study-finance-5",
+          "anchor": "study-finance-5",
+          "label": "EIA",
+          "url": "https://www.eia.gov/TODAYinEnergy/detail.php?id=40993",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Kentucky experiments",
+      "url": "https://elibrary.asabe.org/abstract.asp?aid=52691",
+      "family": "elibrary.asabe.org",
+      "resource_key": "https://elibrary.asabe.org/abstract.asp?aid=52691",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 451,
+          "heading": "study-plots-4",
+          "anchor": "study-plots-4",
+          "label": "Kentucky experiments",
+          "url": "https://elibrary.asabe.org/abstract.asp?aid=52691",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "eNAM assaying workflow",
       "url": "https://enam.gov.in/commodity/assaying",
       "family": "enam.gov.in",
@@ -2129,6 +2496,23 @@
       ]
     },
     {
+      "title": "Evidence · DOE’s situation report",
+      "url": "https://www.energy.gov/sites/default/files/2024-09/TLP%20CLEAR_Helene_ESF%2012-Sit%20Rep_092824_PDF.pdf#page=2",
+      "family": "energy.gov",
+      "resource_key": "https://www.energy.gov/sites/default/files/2024-09/TLP%20CLEAR_Helene_ESF%2012-Sit%20Rep_092824_PDF.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 631,
+          "heading": "study-finance-6",
+          "anchor": "study-finance-6",
+          "label": "DOE’s situation report",
+          "url": "https://www.energy.gov/sites/default/files/2024-09/TLP%20CLEAR_Helene_ESF%2012-Sit%20Rep_092824_PDF.pdf#page=2",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Shapley effects",
       "url": "https://epubs.siam.org/doi/10.1137/15M1048070",
       "family": "epubs.siam.org",
@@ -2146,6 +2530,23 @@
       ]
     },
     {
+      "title": "Evidence · LBNL-4189E",
+      "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-4189e.pdf#page=46",
+      "family": "eta-publications.lbl.gov",
+      "resource_key": "https://eta-publications.lbl.gov/sites/default/files/lbnl-4189e.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 737,
+          "heading": "study-materials-9",
+          "anchor": "study-materials-9",
+          "label": "LBNL-4189E",
+          "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-4189e.pdf#page=46",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "OpenET",
       "url": "https://etdata.org/faqs/",
       "family": "etdata.org",
@@ -2159,6 +2560,40 @@
           "label": "OpenET",
           "url": "https://etdata.org/faqs/",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Iowa A2-41",
+      "url": "https://www.extension.iastate.edu/agdm/crops/pdf/a2-41.pdf",
+      "family": "extension.iastate.edu",
+      "resource_key": "https://www.extension.iastate.edu/agdm/crops/pdf/a2-41.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 819,
+          "heading": "study-pricing-9",
+          "anchor": "study-pricing-9",
+          "label": "Iowa A2-41",
+          "url": "https://www.extension.iastate.edu/agdm/crops/pdf/a2-41.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Iowa’s publication catalog",
+      "url": "https://www.extension.iastate.edu/Agdm/cdmarkets.html",
+      "family": "extension.iastate.edu",
+      "resource_key": "https://www.extension.iastate.edu/Agdm/cdmarkets.html",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 819,
+          "heading": "study-pricing-9",
+          "anchor": "study-pricing-9",
+          "label": "Iowa’s publication catalog",
+          "url": "https://www.extension.iastate.edu/Agdm/cdmarkets.html",
+          "context": "Evidence"
         }
       ]
     },
@@ -2262,6 +2697,23 @@
           "label": "Iowa State's flexible lease guide",
           "url": "https://www.extension.iastate.edu/agdm/wholefarm/pdf/c2-21.pdf",
           "context": "Flexible rent or crop share."
+        }
+      ]
+    },
+    {
+      "title": "Iowa State's grain basis material",
+      "url": "https://www.extension.iastate.edu/AGDM/crops/html/a2-43.html",
+      "family": "extension.iastate.edu",
+      "resource_key": "https://www.extension.iastate.edu/AGDM/crops/html/a2-43.html",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 206,
+          "heading": "Market depth",
+          "anchor": "market-depth",
+          "label": "Iowa State's grain basis material",
+          "url": "https://www.extension.iastate.edu/AGDM/crops/html/a2-43.html",
+          "context": ""
         }
       ]
     },
@@ -2412,7 +2864,50 @@
       ]
     },
     {
-      "title": "FAO 56, chapter 8",
+      "title": "Evidence · Utah State guidance",
+      "url": "https://extension.usu.edu/diverseag/files/2023-usfc-files/ColdInjuryFruit_USFC_2023_Hansen_Final.pdf#page=23",
+      "family": "extension.usu.edu",
+      "resource_key": "https://extension.usu.edu/diverseag/files/2023-usfc-files/ColdInjuryFruit_USFC_2023_Hansen_Final.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 319,
+          "heading": "study-orchard-8",
+          "anchor": "study-orchard-8",
+          "label": "Utah State guidance",
+          "url": "https://extension.usu.edu/diverseag/files/2023-usfc-files/ColdInjuryFruit_USFC_2023_Hansen_Final.pdf#page=23",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · FAO",
+      "url": "https://www.fao.org/4/T7202E/t7202e08.htm",
+      "family": "fao.org",
+      "resource_key": "https://www.fao.org/4/T7202E/t7202e08.htm",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 189,
+          "heading": "study-water-2",
+          "anchor": "study-water-2",
+          "label": "FAO",
+          "url": "https://www.fao.org/4/T7202E/t7202e08.htm",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 245,
+          "heading": "study-water-9",
+          "anchor": "study-water-9",
+          "label": "FAO",
+          "url": "https://www.fao.org/4/T7202E/t7202e08.htm",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · FAO Equation 85",
       "url": "https://www.fao.org/4/x0490e/x0490e0e.htm",
       "family": "fao.org",
       "resource_key": "https://www.fao.org/4/x0490e/x0490e0e.htm",
@@ -2425,6 +2920,24 @@
           "label": "FAO 56, chapter 8",
           "url": "https://www.fao.org/4/x0490e/x0490e0e.htm",
           "context": ""
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 115,
+          "heading": "study-hydrology-3",
+          "anchor": "study-hydrology-3",
+          "label": "FAO Equation 85",
+          "url": "https://www.fao.org/4/x0490e/x0490e0e.htm",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 123,
+          "heading": "study-hydrology-4",
+          "anchor": "study-hydrology-4",
+          "label": "FAO",
+          "url": "https://www.fao.org/4/x0490e/x0490e0e.htm",
+          "context": "Evidence"
         }
       ]
     },
@@ -2797,6 +3310,23 @@
       ]
     },
     {
+      "title": "FAO’s irrigation efficiency annex",
+      "url": "https://www.fao.org/4/t7202e/t7202e08.htm",
+      "family": "fao.org",
+      "resource_key": "https://www.fao.org/4/t7202e/t7202e08.htm",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 36,
+          "heading": "Drought sharing",
+          "anchor": "drought-sharing",
+          "label": "FAO’s irrigation efficiency annex",
+          "url": "https://www.fao.org/4/t7202e/t7202e08.htm",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "Input requirements",
       "url": "https://www.fao.org/aquacrop/overview/input-requirements/",
       "family": "fao.org",
@@ -2810,6 +3340,23 @@
           "label": "Input requirements",
           "url": "https://www.fao.org/aquacrop/overview/input-requirements/",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Missouri research",
+      "url": "https://www.fapri.missouri.edu/wp-content/uploads/2023/07/USDA-AMS-Report.pdf",
+      "family": "fapri.missouri.edu",
+      "resource_key": "https://www.fapri.missouri.edu/wp-content/uploads/2023/07/USDA-AMS-Report.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 755,
+          "heading": "study-pricing-1",
+          "anchor": "study-pricing-1",
+          "label": "Missouri research",
+          "url": "https://www.fapri.missouri.edu/wp-content/uploads/2023/07/USDA-AMS-Report.pdf",
+          "context": "Evidence"
         }
       ]
     },
@@ -2853,6 +3400,32 @@
           "label": "University of Illinois 2024 planning budgets, Table 2",
           "url": "https://farmdoc.illinois.edu/assets/management/crop-budgets/crop_budgets_2024.pdf#page=4",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Illinois research",
+      "url": "https://farmdocdaily.illinois.edu/2026/09/under-pressure-the-size-and-timing-of-the-harvest-low-in-corn-basis.html",
+      "family": "farmdocdaily.illinois.edu",
+      "resource_key": "https://farmdocdaily.illinois.edu/2026/09/under-pressure-the-size-and-timing-of-the-harvest-low-in-corn-basis.html",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 771,
+          "heading": "study-pricing-3",
+          "anchor": "study-pricing-3",
+          "label": "Illinois research",
+          "url": "https://farmdocdaily.illinois.edu/2026/09/under-pressure-the-size-and-timing-of-the-harvest-low-in-corn-basis.html",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 803,
+          "heading": "study-pricing-7",
+          "anchor": "study-pricing-7",
+          "label": "Illinois research",
+          "url": "https://farmdocdaily.illinois.edu/2026/09/under-pressure-the-size-and-timing-of-the-harvest-low-in-corn-basis.html",
+          "context": "Evidence"
         }
       ]
     },
@@ -2968,6 +3541,23 @@
       ]
     },
     {
+      "title": "Evidence · FDA guidance",
+      "url": "https://www.fda.gov/media/78982/download",
+      "family": "fda.gov",
+      "resource_key": "https://www.fda.gov/media/78982/download",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 705,
+          "heading": "study-materials-5",
+          "anchor": "study-materials-5",
+          "label": "FDA guidance",
+          "url": "https://www.fda.gov/media/78982/download",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Federal Reserve's Financial Accounts",
       "url": "https://www.federalreserve.gov/releases/z1/current/introductory_text.htm",
       "family": "federalreserve.gov",
@@ -2985,6 +3575,23 @@
       ]
     },
     {
+      "title": "Evidence · FEMA Table I-1",
+      "url": "https://www.fema.gov/sites/default/files/2020-08/eap_federal_guidelines_fema_p-64.pdf#page=71",
+      "family": "fema.gov",
+      "resource_key": "https://www.fema.gov/sites/default/files/2020-08/eap_federal_guidelines_fema_p-64.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 131,
+          "heading": "study-hydrology-5",
+          "anchor": "study-hydrology-5",
+          "label": "FEMA Table I-1",
+          "url": "https://www.fema.gov/sites/default/files/2020-08/eap_federal_guidelines_fema_p-64.pdf#page=71",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Norway’s production-area statistics",
       "url": "https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-akvakultur/biomassestatistikk-etter-produksjonsomrade",
       "family": "fiskeridir.no",
@@ -2997,6 +3604,49 @@
           "anchor": "decisions-instruments-and-software",
           "label": "Norway’s production-area statistics",
           "url": "https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-akvakultur/biomassestatistikk-etter-produksjonsomrade",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · FMCSA ELD FAQ 48",
+      "url": "https://www.fmcsa.dot.gov/hours-service/elds/eld-faq-48electronic-logging-devices-and-hours-service-editing-and-annotations",
+      "family": "fmcsa.dot.gov",
+      "resource_key": "https://www.fmcsa.dot.gov/hours-service/elds/eld-faq-48electronic-logging-devices-and-hours-service-editing-and-annotations",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 541,
+          "heading": "study-fleet-5",
+          "anchor": "study-fleet-5",
+          "label": "FMCSA ELD FAQ 48",
+          "url": "https://www.fmcsa.dot.gov/hours-service/elds/eld-faq-48electronic-logging-devices-and-hours-service-editing-and-annotations",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "FMCSA hours ofservice summary",
+      "url": "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations",
+      "family": "fmcsa.dot.gov",
+      "resource_key": "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 565,
+          "heading": "study-fleet-8",
+          "anchor": "study-fleet-8",
+          "label": "FMCSA regulations",
+          "url": "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 125,
+          "heading": "Freight",
+          "anchor": "freight",
+          "label": "FMCSA hours ofservice summary",
+          "url": "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations",
           "context": ""
         }
       ]
@@ -3058,6 +3708,23 @@
           "label": "production reporting page",
           "url": "https://www.fmh.com/fmh-precision-solutions/harvest",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Kviklys and Samuolienė",
+      "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.01213/full",
+      "family": "frontiersin.org",
+      "resource_key": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.01213/full",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 271,
+          "heading": "study-orchard-2",
+          "anchor": "study-orchard-2",
+          "label": "Kviklys and Samuolienė",
+          "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.01213/full",
+          "context": "Evidence"
         }
       ]
     },
@@ -3651,6 +4318,23 @@
       ]
     },
     {
+      "title": "Evidence · GTA Award 372",
+      "url": "https://graintrade.org.au/wp-content/uploads/2025/01/GTA-Arb-372-Final-Award.pdf#page=8",
+      "family": "graintrade.org.au",
+      "resource_key": "https://graintrade.org.au/wp-content/uploads/2025/01/GTA-Arb-372-Final-Award.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 73,
+          "heading": "study-weather-8",
+          "anchor": "study-weather-8",
+          "label": "GTA Award 372",
+          "url": "https://graintrade.org.au/wp-content/uploads/2025/01/GTA-Arb-372-Final-Award.pdf#page=8",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Gymnasium termination and truncation semantics",
       "url": "https://gymnasium.farama.org/v0.26.3/tutorials/handling_time_limits/",
       "family": "gymnasium.farama.org",
@@ -3663,6 +4347,100 @@
           "anchor": "a-league-that-can-disprove-its-own-claims",
           "label": "Gymnasium termination and truncation semantics",
           "url": "https://gymnasium.farama.org/v0.26.3/tutorials/handling_time_limits/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USACE",
+      "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/canopy-surface-infiltration-and-runoff-volume/infiltration/deficit-and-constant-loss-model",
+      "family": "hec.usace.army.mil",
+      "resource_key": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/canopy-surface-infiltration-and-runoff-volume/infiltration/deficit-and-constant-loss-model",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 107,
+          "heading": "study-hydrology-2",
+          "anchor": "study-hydrology-2",
+          "label": "USACE",
+          "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/canopy-surface-infiltration-and-runoff-volume/infiltration/deficit-and-constant-loss-model",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USACE",
+      "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/reservoir-modeling/reservoir-modeling-concepts-and-equations",
+      "family": "hec.usace.army.mil",
+      "resource_key": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/reservoir-modeling/reservoir-modeling-concepts-and-equations",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 155,
+          "heading": "study-hydrology-8",
+          "anchor": "study-hydrology-8",
+          "label": "USACE",
+          "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/reservoir-modeling/reservoir-modeling-concepts-and-equations",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USACE",
+      "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmsum/4.6/subbasin-elements/selecting-a-loss-method",
+      "family": "hec.usace.army.mil",
+      "resource_key": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmsum/4.6/subbasin-elements/selecting-a-loss-method",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 147,
+          "heading": "study-hydrology-7",
+          "anchor": "study-hydrology-7",
+          "label": "USACE",
+          "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmsum/4.6/subbasin-elements/selecting-a-loss-method",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 163,
+          "heading": "study-hydrology-9",
+          "anchor": "study-hydrology-9",
+          "label": "USACE",
+          "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmsum/4.6/subbasin-elements/selecting-a-loss-method",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USACE",
+      "url": "https://www.hec.usace.army.mil/confluence/rasdocs/r2dum/6.2/developing-a-terrain-model-and-geospatial-layers/infiltration-methods",
+      "family": "hec.usace.army.mil",
+      "resource_key": "https://www.hec.usace.army.mil/confluence/rasdocs/r2dum/6.2/developing-a-terrain-model-and-geospatial-layers/infiltration-methods",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 99,
+          "heading": "study-hydrology-1",
+          "anchor": "study-hydrology-1",
+          "label": "USACE",
+          "url": "https://www.hec.usace.army.mil/confluence/rasdocs/r2dum/6.2/developing-a-terrain-model-and-geospatial-layers/infiltration-methods",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "HEC-HMS loss methods",
+      "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmsum/4.11/subbasin-elements/selecting-a-loss-method",
+      "family": "hec.usace.army.mil",
+      "resource_key": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmsum/4.11/subbasin-elements/selecting-a-loss-method",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 27,
+          "heading": "Flood routing",
+          "anchor": "flood-routing",
+          "label": "HEC-HMS loss methods",
+          "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmsum/4.11/subbasin-elements/selecting-a-loss-method",
           "context": ""
         }
       ]
@@ -3736,6 +4514,23 @@
       ]
     },
     {
+      "title": "Evidence · Iowa DOT",
+      "url": "https://iowadot.gov/travel-tools/iowa-511/website-and-apps",
+      "family": "iowadot.gov",
+      "resource_key": "https://iowadot.gov/travel-tools/iowa-511/website-and-apps",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 573,
+          "heading": "study-fleet-9",
+          "anchor": "study-fleet-9",
+          "label": "Iowa DOT",
+          "url": "https://iowadot.gov/travel-tools/iowa-511/website-and-apps",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "ISRIC SoilGrids",
       "url": "https://isric.org/explore/soilgrids",
       "family": "isric.org",
@@ -3770,6 +4565,49 @@
       ]
     },
     {
+      "title": "Evidence · Nunes et al. (2005)",
+      "url": "https://journals.ashs.org/downloadpdf/view/journals/horttech/15/1/article-p153.pdf",
+      "family": "journals.ashs.org",
+      "resource_key": "https://journals.ashs.org/downloadpdf/view/journals/horttech/15/1/article-p153.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 745,
+          "heading": "study-materials-10",
+          "anchor": "study-materials-10",
+          "label": "Nunes et al. (2005)",
+          "url": "https://journals.ashs.org/downloadpdf/view/journals/horttech/15/1/article-p153.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Pelletier et al. (2011)",
+      "url": "https://journals.ashs.org/downloadpdf/journals/horttech/21/4/article-p482.pdf",
+      "family": "journals.ashs.org",
+      "resource_key": "https://journals.ashs.org/downloadpdf/journals/horttech/21/4/article-p482.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 689,
+          "heading": "study-materials-3",
+          "anchor": "study-materials-3",
+          "label": "Pelletier et al. (2011)",
+          "url": "https://journals.ashs.org/downloadpdf/journals/horttech/21/4/article-p482.pdf",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 745,
+          "heading": "study-materials-10",
+          "anchor": "study-materials-10",
+          "label": "2011 shipment paper",
+          "url": "https://journals.ashs.org/downloadpdf/journals/horttech/21/4/article-p482.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "APSIM-Wheat in Australia · PLOS Water study",
       "url": "https://journals.plos.org/water/article?id=10.1371/journal.pwat.0000169",
       "family": "journals.plos.org",
@@ -3787,6 +4625,66 @@
       ]
     },
     {
+      "title": "Evidence · Radivojević et al.",
+      "url": "https://journals.tubitak.gov.tr/agriculture/vol38/iss6/2/",
+      "family": "journals.tubitak.gov.tr",
+      "resource_key": "https://journals.tubitak.gov.tr/agriculture/vol38/iss6/2/",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 335,
+          "heading": "study-orchard-10",
+          "anchor": "study-orchard-10",
+          "label": "Radivojević et al.",
+          "url": "https://journals.tubitak.gov.tr/agriculture/vol38/iss6/2/",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Djordjevic et al.",
+      "url": "https://journals.ukim.mk/index.php/jafes/en/article/view/1025",
+      "family": "journals.ukim.mk",
+      "resource_key": "https://journals.ukim.mk/index.php/jafes/en/article/view/1025",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 295,
+          "heading": "study-orchard-5",
+          "anchor": "study-orchard-5",
+          "label": "Djordjevic et al.",
+          "url": "https://journals.ukim.mk/index.php/jafes/en/article/view/1025",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 55,
+          "heading": "Bloom and hail",
+          "anchor": "bloom-and-hail",
+          "label": "Djordjevic and colleagues",
+          "url": "https://journals.ukim.mk/index.php/jafes/en/article/view/1025",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Western Cape trials",
+      "url": "https://jtscm.co.za/index.php/jtscm/article/view/626/1141",
+      "family": "jtscm.co.za",
+      "resource_key": "https://jtscm.co.za/index.php/jtscm/article/view/626/1141",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 713,
+          "heading": "study-materials-6",
+          "anchor": "study-materials-6",
+          "label": "Western Cape trials",
+          "url": "https://jtscm.co.za/index.php/jtscm/article/view/626/1141",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Kansas City Fed's first-quarter 2025 survey analysis",
       "url": "https://www.kansascityfed.org/agriculture/agfinance-updates/gradual-deterioration-in-agricultural-credit-conditions-continues/",
       "family": "kansascityfed.org",
@@ -3799,6 +4697,23 @@
           "anchor": "1-the-economy-starts-with-a-set-of-opening-books",
           "label": "Kansas City Fed's first-quarter 2025 survey analysis",
           "url": "https://www.kansascityfed.org/agriculture/agfinance-updates/gradual-deterioration-in-agricultural-credit-conditions-continues/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "49 CFR § 370.3",
+      "url": "https://www.law.cornell.edu/cfr/text/49/370.3",
+      "family": "law.cornell.edu",
+      "resource_key": "https://www.law.cornell.edu/cfr/text/49/370.3",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 179,
+          "heading": "Coverage",
+          "anchor": "coverage",
+          "label": "49 CFR § 370.3",
+          "url": "https://www.law.cornell.edu/cfr/text/49/370.3",
           "context": ""
         }
       ]
@@ -3889,6 +4804,23 @@
       ]
     },
     {
+      "title": "Evidence · Sale of Goods Act §20",
+      "url": "https://www.legislation.gov.uk/ukpga/1979/54/section/20",
+      "family": "legislation.gov.uk",
+      "resource_key": "https://www.legislation.gov.uk/ukpga/1979/54/section/20",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 615,
+          "heading": "study-finance-4",
+          "anchor": "study-finance-4",
+          "label": "Sale of Goods Act §20",
+          "url": "https://www.legislation.gov.uk/ukpga/1979/54/section/20",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Lely’s farm example",
       "url": "https://www.lely.com/gb/centers/eglish/farmer-stories/Kieran-McCullugh/",
       "family": "lely.com",
@@ -3902,6 +4834,23 @@
           "label": "Lely’s farm example",
           "url": "https://www.lely.com/gb/centers/eglish/farmer-stories/Kieran-McCullugh/",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Maine’s insurance regulator",
+      "url": "https://www.maine.gov/pfr/insurance/frequently-asked-questions/storm-related-claims",
+      "family": "maine.gov",
+      "resource_key": "https://www.maine.gov/pfr/insurance/frequently-asked-questions/storm-related-claims",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 647,
+          "heading": "study-finance-8",
+          "anchor": "study-finance-8",
+          "label": "Maine’s insurance regulator",
+          "url": "https://www.maine.gov/pfr/insurance/frequently-asked-questions/storm-related-claims",
+          "context": "Evidence"
         }
       ]
     },
@@ -3940,6 +4889,32 @@
       ]
     },
     {
+      "title": "Evidence · WA38 experiment",
+      "url": "https://www.mdpi.com/2073-4395/9/2/107",
+      "family": "mdpi.com",
+      "resource_key": "https://www.mdpi.com/2073-4395/9/2/107",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 311,
+          "heading": "study-orchard-7",
+          "anchor": "study-orchard-7",
+          "label": "WA38 experiment",
+          "url": "https://www.mdpi.com/2073-4395/9/2/107",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 55,
+          "heading": "Bloom and hail",
+          "anchor": "bloom-and-hail",
+          "label": "Crop-load research",
+          "url": "https://www.mdpi.com/2073-4395/9/2/107",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "FEEDNETICS validation study",
       "url": "https://www.mdpi.com/2077-1312/11/3/472",
       "family": "mdpi.com",
@@ -3962,6 +4937,23 @@
           "label": "FEEDNETICS validation study",
           "url": "https://www.mdpi.com/2077-1312/11/3/472",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Michigan’s manual",
+      "url": "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/food-dairy/dairy/dy360_bulk_hauler_manual.pdf#page=13",
+      "family": "michigan.gov",
+      "resource_key": "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/food-dairy/dairy/dy360_bulk_hauler_manual.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 599,
+          "heading": "study-finance-2",
+          "anchor": "study-finance-2",
+          "label": "Michigan’s manual",
+          "url": "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/food-dairy/dairy/dy360_bulk_hauler_manual.pdf#page=13",
+          "context": "Evidence"
         }
       ]
     },
@@ -4302,6 +5294,32 @@
       ]
     },
     {
+      "title": "Evidence · Kofler et al., Figure 4",
+      "url": "https://www.nature.com/articles/s41598-019-54381-x",
+      "family": "nature.com",
+      "resource_key": "https://www.nature.com/articles/s41598-019-54381-x",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 319,
+          "heading": "study-orchard-8",
+          "anchor": "study-orchard-8",
+          "label": "Kofler et al.",
+          "url": "https://www.nature.com/articles/s41598-019-54381-x",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 335,
+          "heading": "study-orchard-10",
+          "anchor": "study-orchard-10",
+          "label": "Kofler et al., Figure 4",
+          "url": "https://www.nature.com/articles/s41598-019-54381-x",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Deaton and Laroque’s competitive storage model",
       "url": "https://www.nber.org/papers/w3439",
       "family": "nber.org",
@@ -4557,6 +5575,23 @@
       ]
     },
     {
+      "title": "Evidence · Ofgem",
+      "url": "https://www.ofgem.gov.uk/research/storm-arwen-report",
+      "family": "ofgem.gov.uk",
+      "resource_key": "https://www.ofgem.gov.uk/research/storm-arwen-report",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 591,
+          "heading": "study-finance-1",
+          "anchor": "study-finance-1",
+          "label": "Ofgem",
+          "url": "https://www.ofgem.gov.uk/research/storm-arwen-report",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "API access terms",
       "url": "https://open-meteo.com/en/terms",
       "family": "open-meteo.com",
@@ -4805,6 +5840,23 @@
       ]
     },
     {
+      "title": "Evidence · NWS Norman",
+      "url": "https://preview.weather.gov/oun/events-20240519",
+      "family": "preview.weather.gov",
+      "resource_key": "https://preview.weather.gov/oun/events-20240519",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 41,
+          "heading": "study-weather-4",
+          "anchor": "study-weather-4",
+          "label": "NWS Norman",
+          "url": "https://preview.weather.gov/oun/events-20240519",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Priva climate computer",
       "url": "https://www.priva.com/horticulture/solutions/climate-and-process-computers/priva-compact-cc",
       "family": "priva.com",
@@ -4835,6 +5887,23 @@
           "label": "Priva horticulture systems",
           "url": "https://www.priva.com/horticulture/solutions/climate-and-process-computers/priva-one",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · De Frias et al.",
+      "url": "https://www.producefoodsafety.org/files/inline-files/de_frias-display_case.pdf",
+      "family": "producefoodsafety.org",
+      "resource_key": "https://www.producefoodsafety.org/files/inline-files/de_frias-display_case.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 729,
+          "heading": "study-materials-8",
+          "anchor": "study-materials-8",
+          "label": "De Frias et al.",
+          "url": "https://www.producefoodsafety.org/files/inline-files/de_frias-display_case.pdf",
+          "context": "Evidence"
         }
       ]
     },
@@ -4882,25 +5951,8 @@
       ]
     },
     {
-      "title": "GS1 EPCIS 2.0",
-      "url": "https://ref.gs1.org/standards/epcis/2.0.1/",
-      "family": "ref.gs1.org",
-      "resource_key": "https://ref.gs1.org/standards/epcis/2.0.1/",
-      "occurrences": [
-        {
-          "file": "research/designs/01-process.md",
-          "line": 151,
-          "heading": "5. From field to perishables",
-          "anchor": "5-from-field-to-perishables",
-          "label": "GS1 EPCIS 2.0",
-          "url": "https://ref.gs1.org/standards/epcis/2.0.1/",
-          "context": ""
-        }
-      ]
-    },
-    {
-      "title": "GS1 EPCIS implementation guidance",
-      "url": "https://ref.gs1.org/guidelines/epcis-cbv/2.0.0/",
+      "title": "Evidence · GS1 EPCIS/CBV Table 4-3",
+      "url": "https://ref.gs1.org/guidelines/epcis-cbv/2.0.0/#page=39",
       "family": "ref.gs1.org",
       "resource_key": "https://ref.gs1.org/guidelines/epcis-cbv/2.0.0/",
       "occurrences": [
@@ -4923,6 +5975,15 @@
           "context": ""
         },
         {
+          "file": "research/disruption-audit.md",
+          "line": 533,
+          "heading": "study-fleet-4",
+          "anchor": "study-fleet-4",
+          "label": "GS1 EPCIS/CBV Table 4-3",
+          "url": "https://ref.gs1.org/guidelines/epcis-cbv/2.0.0/#page=39",
+          "context": "Evidence"
+        },
+        {
           "file": "research/telemetry.md",
           "line": 37,
           "heading": "Decisions, instruments and software",
@@ -4938,6 +5999,23 @@
           "anchor": "interoperability-without-building-a-universal-device-driver",
           "label": "GS1 EPCIS and CBV",
           "url": "https://ref.gs1.org/guidelines/epcis-cbv/2.0.0/",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "GS1 EPCIS 2.0",
+      "url": "https://ref.gs1.org/standards/epcis/2.0.1/",
+      "family": "ref.gs1.org",
+      "resource_key": "https://ref.gs1.org/standards/epcis/2.0.1/",
+      "occurrences": [
+        {
+          "file": "research/designs/01-process.md",
+          "line": 151,
+          "heading": "5. From field to perishables",
+          "anchor": "5-from-field-to-perishables",
+          "label": "GS1 EPCIS 2.0",
+          "url": "https://ref.gs1.org/standards/epcis/2.0.1/",
           "context": ""
         }
       ]
@@ -5028,6 +6106,23 @@
       ]
     },
     {
+      "title": "Evidence · Brazilian experiment",
+      "url": "https://www.scielo.br/scielo.php?pid=S0006-87052018000400557&script=sci_arttext",
+      "family": "scielo.br",
+      "resource_key": "https://www.scielo.br/scielo.php?pid=S0006-87052018000400557&script=sci_arttext",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 385,
+          "heading": "study-nutrients-6",
+          "anchor": "study-nutrients-6",
+          "label": "Brazilian experiment",
+          "url": "https://www.scielo.br/scielo.php?pid=S0006-87052018000400557&script=sci_arttext",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "elementary-effect screening",
       "url": "https://www.sciencedirect.com/science/article/pii/S1364815206002805",
       "family": "sciencedirect.com",
@@ -5058,6 +6153,126 @@
           "label": "energy distance",
           "url": "https://www.sciencedirect.com/science/article/pii/S0378375813000633",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Australian cotton experiment",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167198721002312",
+      "family": "sciencedirect.com",
+      "resource_key": "https://www.sciencedirect.com/science/article/pii/S0167198721002312",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 483,
+          "heading": "study-plots-8",
+          "anchor": "study-plots-8",
+          "label": "Australian cotton experiment",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0167198721002312",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · California study",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167198722000022",
+      "family": "sciencedirect.com",
+      "resource_key": "https://www.sciencedirect.com/science/article/pii/S0167198722000022",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 427,
+          "heading": "study-plots-1",
+          "anchor": "study-plots-1",
+          "label": "California study",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0167198722000022",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Danish trials",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167198716301234",
+      "family": "sciencedirect.com",
+      "resource_key": "https://www.sciencedirect.com/science/article/pii/S0167198716301234",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 435,
+          "heading": "study-plots-2",
+          "anchor": "study-plots-2",
+          "label": "Danish trials",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0167198716301234",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Four-bin experiment",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1537511026001637",
+      "family": "sciencedirect.com",
+      "resource_key": "https://www.sciencedirect.com/science/article/pii/S1537511026001637",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 697,
+          "heading": "study-materials-4",
+          "anchor": "study-materials-4",
+          "label": "Four-bin experiment",
+          "url": "https://www.sciencedirect.com/science/article/pii/S1537511026001637",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Nunes et al. (1995)",
+      "url": "https://www.sciencedirect.com/science/article/pii/092552149400048W",
+      "family": "sciencedirect.com",
+      "resource_key": "https://www.sciencedirect.com/science/article/pii/092552149400048W",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 591,
+          "heading": "study-finance-1",
+          "anchor": "study-finance-1",
+          "label": "Nunes et al.",
+          "url": "https://www.sciencedirect.com/science/article/pii/092552149400048W",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 681,
+          "heading": "study-materials-2",
+          "anchor": "study-materials-2",
+          "label": "Nunes et al. (1995)",
+          "url": "https://www.sciencedirect.com/science/article/pii/092552149400048W",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Swedish experiments",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167198701001696",
+      "family": "sciencedirect.com",
+      "resource_key": "https://www.sciencedirect.com/science/article/pii/S0167198701001696",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 435,
+          "heading": "study-plots-2",
+          "anchor": "study-plots-2",
+          "label": "Swedish experiments",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0167198701001696",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 443,
+          "heading": "study-plots-3",
+          "anchor": "study-plots-3",
+          "label": "Arvidsson 2001",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0167198701001696",
+          "context": "Evidence"
         }
       ]
     },
@@ -5415,6 +6630,23 @@
       ]
     },
     {
+      "title": "Evidence · SUMO documentation",
+      "url": "https://sumo.dlr.de/userdoc/Simulation/Rerouter.html",
+      "family": "sumo.dlr.de",
+      "resource_key": "https://sumo.dlr.de/userdoc/Simulation/Rerouter.html",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 557,
+          "heading": "study-fleet-7",
+          "anchor": "study-fleet-7",
+          "label": "SUMO documentation",
+          "url": "https://sumo.dlr.de/userdoc/Simulation/Rerouter.html",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Bushel grain elevator portal",
       "url": "https://support.bushelpowered.com/hc/en-us/articles/43869539124499-How-to-see-contracts-settlements-and-or-tickets-in-my-grain-elevator-s-customer-portal",
       "family": "support.bushelpowered.com",
@@ -5500,6 +6732,23 @@
       ]
     },
     {
+      "title": "UC Davis postharvestexample",
+      "url": "https://postharvest.ucdavis.edu/ask-produce-docs/can-you-give-some-guidelines-about-refrigeration-care-handling-strawberries",
+      "family": "ucdavis.edu",
+      "resource_key": "https://postharvest.ucdavis.edu/ask-produce-docs/can-you-give-some-guidelines-about-refrigeration-care-handling-strawberries",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 153,
+          "heading": "Lot quality",
+          "anchor": "lot-quality",
+          "label": "UC Davis postharvestexample",
+          "url": "https://postharvest.ucdavis.edu/ask-produce-docs/can-you-give-some-guidelines-about-refrigeration-care-handling-strawberries",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "UC Davis's strawberry quality reference",
       "url": "https://postharvest.ucdavis.edu/produce-facts-sheets/strawberry",
       "family": "ucdavis.edu",
@@ -5539,6 +6788,49 @@
           "label": "balance sheet",
           "url": "https://extension.umn.edu/agriculture/farm-operations-and-systems/agricultural-business-management/farm-finance/balance-sheet",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Minnesota 2026 citation",
+      "url": "https://blog-fruit-vegetable-ipm.extension.umn.edu/2026/08/apples-reflections-on-spring-frost.html",
+      "family": "umn.edu",
+      "resource_key": "https://blog-fruit-vegetable-ipm.extension.umn.edu/2026/08/apples-reflections-on-spring-frost.html",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 327,
+          "heading": "study-orchard-9",
+          "anchor": "study-orchard-9",
+          "label": "Minnesota 2026 citation",
+          "url": "https://blog-fruit-vegetable-ipm.extension.umn.edu/2026/08/apples-reflections-on-spring-frost.html",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA Report 851",
+      "url": "https://ageconsearch.umn.edu/record/313250/files/mrr851.pdf",
+      "family": "umn.edu",
+      "resource_key": "https://ageconsearch.umn.edu/record/313250/files/mrr851.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 673,
+          "heading": "study-materials-1",
+          "anchor": "study-materials-1",
+          "label": "USDA Report 851",
+          "url": "https://ageconsearch.umn.edu/record/313250/files/mrr851.pdf",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 721,
+          "heading": "study-materials-7",
+          "anchor": "study-materials-7",
+          "label": "USDA Report 851",
+          "url": "https://ageconsearch.umn.edu/record/313250/files/mrr851.pdf",
+          "context": "Evidence"
         }
       ]
     },
@@ -5757,6 +7049,108 @@
       ]
     },
     {
+      "title": "Evidence · Reclamation",
+      "url": "https://www.usbr.gov/mp/nepa/includes/documentShow.php?Doc_ID=50172#page=17",
+      "family": "usbr.gov",
+      "resource_key": "https://www.usbr.gov/mp/nepa/includes/documentShow.php?Doc_ID=50172",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 237,
+          "heading": "study-water-8",
+          "anchor": "study-water-8",
+          "label": "Reclamation",
+          "url": "https://www.usbr.gov/mp/nepa/includes/documentShow.php?Doc_ID=50172#page=17",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Reclamation",
+      "url": "https://www.usbr.gov/newsroom/news-release/4617",
+      "family": "usbr.gov",
+      "resource_key": "https://www.usbr.gov/newsroom/news-release/4617",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 197,
+          "heading": "study-water-3",
+          "anchor": "study-water-3",
+          "label": "Reclamation",
+          "url": "https://www.usbr.gov/newsroom/news-release/4617",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Reclamation’s assessment",
+      "url": "https://www.usbr.gov/mp/nepa/includes/documentShow.php?Doc_ID=42944#page=157",
+      "family": "usbr.gov",
+      "resource_key": "https://www.usbr.gov/mp/nepa/includes/documentShow.php?Doc_ID=42944",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 189,
+          "heading": "study-water-2",
+          "anchor": "study-water-2",
+          "label": "Reclamation’s assessment",
+          "url": "https://www.usbr.gov/mp/nepa/includes/documentShow.php?Doc_ID=42944#page=157",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Reclamation’s drought plan",
+      "url": "https://www.usbr.gov/mp/kbao/programs/docs/2020-drought-plan-compliant.pdf#page=3",
+      "family": "usbr.gov",
+      "resource_key": "https://www.usbr.gov/mp/kbao/programs/docs/2020-drought-plan-compliant.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 245,
+          "heading": "study-water-9",
+          "anchor": "study-water-9",
+          "label": "Reclamation’s drought plan",
+          "url": "https://www.usbr.gov/mp/kbao/programs/docs/2020-drought-plan-compliant.pdf#page=3",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Reclamation’s monitoring report",
+      "url": "https://www.usbr.gov/mp/kbao/docs/2021-annual-monitoring-report.pdf#page=22",
+      "family": "usbr.gov",
+      "resource_key": "https://www.usbr.gov/mp/kbao/docs/2021-annual-monitoring-report.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 221,
+          "heading": "study-water-6",
+          "anchor": "study-water-6",
+          "label": "Reclamation’s monitoring report",
+          "url": "https://www.usbr.gov/mp/kbao/docs/2021-annual-monitoring-report.pdf#page=22",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Reclamation’s Yakima report",
+      "url": "https://www.usbr.gov/pn/programs/yrbwep/2011integratedplan/newsletter/2023ybip.pdf#page=4",
+      "family": "usbr.gov",
+      "resource_key": "https://www.usbr.gov/pn/programs/yrbwep/2011integratedplan/newsletter/2023ybip.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 253,
+          "heading": "study-water-10",
+          "anchor": "study-water-10",
+          "label": "Reclamation’s Yakima report",
+          "url": "https://www.usbr.gov/pn/programs/yrbwep/2011integratedplan/newsletter/2023ybip.pdf#page=4",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "2022 Fresno County profile",
       "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/California/cp06019.pdf",
       "family": "usda.gov",
@@ -5813,6 +7207,15 @@
       "family": "usda.gov",
       "resource_key": "https://www.rma.usda.gov/sites/default/files/2025-11/Basic-Provisions-26-BR.pdf",
       "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 49,
+          "heading": "study-weather-5",
+          "anchor": "study-weather-5",
+          "label": "USDA 26-BR §14",
+          "url": "https://www.rma.usda.gov/sites/default/files/2025-11/Basic-Provisions-26-BR.pdf#page=26",
+          "context": "Evidence"
+        },
         {
           "file": "research/harvest-instruments.md",
           "line": 90,
@@ -5925,6 +7328,339 @@
           "label": "ERS international food consumption estimates",
           "url": "https://www.ers.usda.gov/data-products/international-food-consumption-patterns/documentation",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · 2026 outlook",
+      "url": "https://www.ers.usda.gov/media/20866/fts-384.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://www.ers.usda.gov/media/20866/fts-384.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 763,
+          "heading": "study-pricing-2",
+          "anchor": "study-pricing-2",
+          "label": "2026 outlook",
+          "url": "https://www.ers.usda.gov/media/20866/fts-384.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Ochsner et al.",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/31831/Updates/2017_Ochsner_SoilWater.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://www.ars.usda.gov/ARSUserFiles/31831/Updates/2017_Ochsner_SoilWater.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 369,
+          "heading": "study-nutrients-4",
+          "anchor": "study-nutrients-4",
+          "label": "Ochsner et al.",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/31831/Updates/2017_Ochsner_SoilWater.pdf",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 393,
+          "heading": "study-nutrients-7",
+          "anchor": "study-nutrients-7",
+          "label": "Ochsner et al.",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/31831/Updates/2017_Ochsner_SoilWater.pdf",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 74,
+          "heading": "Nitrogen export",
+          "anchor": "nitrogen-export",
+          "label": "Ochsner et al., 2017",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/31831/Updates/2017_Ochsner_SoilWater.pdf",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · October 17",
+      "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2850/2025-10-17/1279636/ams_2850_01399.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2850/2025-10-17/1279636/ams_2850_01399.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 811,
+          "heading": "study-pricing-8",
+          "anchor": "study-pricing-8",
+          "label": "October 17",
+          "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2850/2025-10-17/1279636/ams_2850_01399.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · October 23",
+      "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2850/2025-10-23/1280959/ams_2850_01403.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2850/2025-10-23/1280959/ams_2850_01403.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 811,
+          "heading": "study-pricing-8",
+          "anchor": "study-pricing-8",
+          "label": "October 23",
+          "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2850/2025-10-23/1280959/ams_2850_01403.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Reddy and Reddy",
+      "url": "https://www.nrcs.usda.gov/publications/Soil%20Health%20Training/Soil%20Health%20and%20Sustainability%20for%20Field%20Staff%20SHASFS%203.0/In-person%20Training/Supporting%20Documents/Strategizing%20Module/SSSA-Fate-of-Nitrogen.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://www.nrcs.usda.gov/publications/Soil%20Health%20Training/Soil%20Health%20and%20Sustainability%20for%20Field%20Staff%20SHASFS%203.0/In-person%20Training/Supporting%20Documents/Strategizing%20Module/SSSA-Fate-of-Nitrogen.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 385,
+          "heading": "study-nutrients-6",
+          "anchor": "study-nutrients-6",
+          "label": "Reddy and Reddy",
+          "url": "https://www.nrcs.usda.gov/publications/Soil%20Health%20Training/Soil%20Health%20and%20Sustainability%20for%20Field%20Staff%20SHASFS%203.0/In-person%20Training/Supporting%20Documents/Strategizing%20Module/SSSA-Fate-of-Nitrogen.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Strock et al., Table 5",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/50621000/2004/Strocketal.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://www.ars.usda.gov/ARSUserFiles/50621000/2004/Strocketal.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 353,
+          "heading": "study-nutrients-2",
+          "anchor": "study-nutrients-2",
+          "label": "Strock et al., Table 5",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/50621000/2004/Strocketal.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Torbert et al., 1992",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/60100500/csr/ResearchPubs/torbert/torbert_92e.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://www.ars.usda.gov/ARSUserFiles/60100500/csr/ResearchPubs/torbert/torbert_92e.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 401,
+          "heading": "study-nutrients-8",
+          "anchor": "study-nutrients-8",
+          "label": "Torbert et al., 1992",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/60100500/csr/ResearchPubs/torbert/torbert_92e.pdf",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 409,
+          "heading": "study-nutrients-9",
+          "anchor": "study-nutrients-9",
+          "label": "Torbert et al., 1992",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/60100500/csr/ResearchPubs/torbert/torbert_92e.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Torbert et al., 1996, Table 3",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/60100500/csr/ResearchPubs/torbert/torbert_96b.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://www.ars.usda.gov/ARSUserFiles/60100500/csr/ResearchPubs/torbert/torbert_96b.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 417,
+          "heading": "study-nutrients-10",
+          "anchor": "study-nutrients-10",
+          "label": "Torbert et al., 1996, Table 3",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/60100500/csr/ResearchPubs/torbert/torbert_96b.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Torbert et al., 1999",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/60100500/csr/ResearchPubs/torbert/torbert_99c.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://www.ars.usda.gov/ARSUserFiles/60100500/csr/ResearchPubs/torbert/torbert_99c.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 377,
+          "heading": "study-nutrients-5",
+          "anchor": "study-nutrients-5",
+          "label": "Torbert et al., 1999",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/60100500/csr/ResearchPubs/torbert/torbert_99c.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA",
+      "url": "https://www.fsa.usda.gov/Internet/FSA_File/3-ld_r07_a03.pdf#page=45",
+      "family": "usda.gov",
+      "resource_key": "https://www.fsa.usda.gov/Internet/FSA_File/3-ld_r07_a03.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 599,
+          "heading": "study-finance-2",
+          "anchor": "study-finance-2",
+          "label": "USDA",
+          "url": "https://www.fsa.usda.gov/Internet/FSA_File/3-ld_r07_a03.pdf#page=45",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA abstract",
+      "url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=103015",
+      "family": "usda.gov",
+      "resource_key": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=103015",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 459,
+          "heading": "study-plots-5",
+          "anchor": "study-plots-5",
+          "label": "USDA abstract",
+          "url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=103015",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA EIB-257",
+      "url": "https://ers.usda.gov/media/9065/eib-257.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://ers.usda.gov/media/9065/eib-257.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 779,
+          "heading": "study-pricing-4",
+          "anchor": "study-pricing-4",
+          "label": "USDA EIB-257",
+          "url": "https://ers.usda.gov/media/9065/eib-257.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA ERS",
+      "url": "https://ers.usda.gov/amber-waves/2014/october/seasonal-fresh-fruit-price-patterns-differ-across-commodities-the-case-of-strawberries-and-apples",
+      "family": "usda.gov",
+      "resource_key": "https://ers.usda.gov/amber-waves/2014/october/seasonal-fresh-fruit-price-patterns-differ-across-commodities-the-case-of-strawberries-and-apples",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 763,
+          "heading": "study-pricing-2",
+          "anchor": "study-pricing-2",
+          "label": "USDA ERS",
+          "url": "https://ers.usda.gov/amber-waves/2014/october/seasonal-fresh-fruit-price-patterns-differ-across-commodities-the-case-of-strawberries-and-apples",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA NASS, pp. 24–25",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/zs25x846c/mc87rn20c/w37656321/ncit0525.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://esmis.nal.usda.gov/sites/default/release-files/zs25x846c/mc87rn20c/w37656321/ncit0525.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 795,
+          "heading": "study-pricing-6",
+          "anchor": "study-pricing-6",
+          "label": "USDA NASS, pp. 24–25",
+          "url": "https://esmis.nal.usda.gov/sites/default/release-files/zs25x846c/mc87rn20c/w37656321/ncit0525.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA primary abstract",
+      "url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=212084",
+      "family": "usda.gov",
+      "resource_key": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=212084",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 361,
+          "heading": "study-nutrients-3",
+          "anchor": "study-nutrients-3",
+          "label": "USDA primary abstract",
+          "url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=212084",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA Walnut Gulch documentation",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/20221000/WGBrochure.pdf#page=31",
+      "family": "usda.gov",
+      "resource_key": "https://www.ars.usda.gov/ARSUserFiles/20221000/WGBrochure.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 171,
+          "heading": "study-hydrology-10",
+          "anchor": "study-hydrology-10",
+          "label": "USDA Walnut Gulch documentation",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/20221000/WGBrochure.pdf#page=31",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA’s August 27 report",
+      "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2386/2025-08-27/1268063/ams_2386_01379.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2386/2025-08-27/1268063/ams_2386_01379.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 827,
+          "heading": "study-pricing-10",
+          "anchor": "study-pricing-10",
+          "label": "USDA’s August 27 report",
+          "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2386/2025-08-27/1268063/ams_2386_01379.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USDA’s July 7 report",
+      "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3130/2025-07-07/1256366/ams_3130_01340.pdf",
+      "family": "usda.gov",
+      "resource_key": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3130/2025-07-07/1256366/ams_3130_01340.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 787,
+          "heading": "study-pricing-5",
+          "anchor": "study-pricing-5",
+          "label": "USDA’s July 7 report",
+          "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3130/2025-07-07/1256366/ams_3130_01340.pdf",
+          "context": "Evidence"
         }
       ]
     },
@@ -6799,6 +8535,92 @@
       ]
     },
     {
+      "title": "Evidence · 2026 USGS citation",
+      "url": "https://pubs.usgs.gov/publication/sir20265075/full",
+      "family": "usgs.gov",
+      "resource_key": "https://pubs.usgs.gov/publication/sir20265075/full",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 237,
+          "heading": "study-water-8",
+          "anchor": "study-water-8",
+          "label": "2026 USGS citation",
+          "url": "https://pubs.usgs.gov/publication/sir20265075/full",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Harrisburg",
+      "url": "https://pubs.usgs.gov/wsp/0915/report.pdf#page=130",
+      "family": "usgs.gov",
+      "resource_key": "https://pubs.usgs.gov/wsp/0915/report.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 139,
+          "heading": "study-hydrology-6",
+          "anchor": "study-hydrology-6",
+          "label": "Chemung",
+          "url": "https://pubs.usgs.gov/wsp/0915/report.pdf#page=106",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 139,
+          "heading": "study-hydrology-6",
+          "anchor": "study-hydrology-6",
+          "label": "Harrisburg",
+          "url": "https://pubs.usgs.gov/wsp/0915/report.pdf#page=130",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USGS",
+      "url": "https://www.usgs.gov/faqs/how-often-are-real-time-streamflow-data-updated?items_per_page=6&page=0",
+      "family": "usgs.gov",
+      "resource_key": "https://www.usgs.gov/faqs/how-often-are-real-time-streamflow-data-updated?items_per_page=6&page=0",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 131,
+          "heading": "study-hydrology-5",
+          "anchor": "study-hydrology-5",
+          "label": "USGS",
+          "url": "https://www.usgs.gov/faqs/how-often-are-real-time-streamflow-data-updated?items_per_page=6&page=0",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 163,
+          "heading": "study-hydrology-9",
+          "anchor": "study-hydrology-9",
+          "label": "USGS",
+          "url": "https://www.usgs.gov/faqs/how-often-are-real-time-streamflow-data-updated?items_per_page=6&page=0",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · USGS measurements",
+      "url": "https://pubs.usgs.gov/sir/2006/5164/pdf/SIR2006-5164_508.pdf#page=53",
+      "family": "usgs.gov",
+      "resource_key": "https://pubs.usgs.gov/sir/2006/5164/pdf/SIR2006-5164_508.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 181,
+          "heading": "study-water-1",
+          "anchor": "study-water-1",
+          "label": "USGS measurements",
+          "url": "https://pubs.usgs.gov/sir/2006/5164/pdf/SIR2006-5164_508.pdf#page=53",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Memphis river-stage records",
       "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07032000/",
       "family": "usgs.gov",
@@ -6961,6 +8783,41 @@
       ]
     },
     {
+      "title": "Evidence · DWR Notice 21-06",
+      "url": "https://water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Management/SWP-Water-Contractors/Files/NTC_21-06_032321.pdf",
+      "family": "water.ca.gov",
+      "resource_key": "https://water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Management/SWP-Water-Contractors/Files/NTC_21-06_032321.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 181,
+          "heading": "study-water-1",
+          "anchor": "study-water-1",
+          "label": "DWR",
+          "url": "https://water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Management/SWP-Water-Contractors/Files/NTC_21-06_032321.pdf",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 205,
+          "heading": "study-water-4",
+          "anchor": "study-water-4",
+          "label": "DWR Notice 21-06",
+          "url": "https://water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Management/SWP-Water-Contractors/Files/NTC_21-06_032321.pdf",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-audit.md",
+          "line": 229,
+          "heading": "study-water-7",
+          "anchor": "study-water-7",
+          "label": "DWR",
+          "url": "https://water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Management/SWP-Water-Contractors/Files/NTC_21-06_032321.pdf",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Victoria’s seasonal allocation explanation",
       "url": "https://www.water.vic.gov.au/our-programs/water-monitoring-and-reporting/current-water-snapshot",
       "family": "water.vic.gov.au",
@@ -6974,6 +8831,49 @@
           "label": "Victoria’s seasonal allocation explanation",
           "url": "https://www.water.vic.gov.au/our-programs/water-monitoring-and-reporting/current-water-snapshot",
           "context": ""
+        }
+      ]
+    },
+    {
+      "title": "California’s Delta curtailment records",
+      "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/drought/delta/curtailment-compliance-and-responses.html",
+      "family": "waterboards.ca.gov",
+      "resource_key": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/drought/delta/curtailment-compliance-and-responses.html",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 213,
+          "heading": "study-water-5",
+          "anchor": "study-water-5",
+          "label": "California’s Water Board",
+          "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/drought/delta/curtailment-compliance-and-responses.html",
+          "context": "Evidence"
+        },
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 36,
+          "heading": "Drought sharing",
+          "anchor": "drought-sharing",
+          "label": "California’s Delta curtailment records",
+          "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/drought/delta/curtailment-compliance-and-responses.html",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Water Board factsheet",
+      "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/drought/resources-for-water-rights-holders/docs/curtailments-2022.pdf",
+      "family": "waterboards.ca.gov",
+      "resource_key": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/drought/resources-for-water-rights-holders/docs/curtailments-2022.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 229,
+          "heading": "study-water-7",
+          "anchor": "study-water-7",
+          "label": "Water Board factsheet",
+          "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/drought/resources-for-water-rights-holders/docs/curtailments-2022.pdf",
+          "context": "Evidence"
         }
       ]
     },
@@ -7024,6 +8924,125 @@
           "anchor": "a-drought-becomes-an-allocation-problem",
           "label": "Victorian Water Register’s trading opportunities",
           "url": "https://www.waterregister.vic.gov.au/water-trading/market-insights/trade-opportunities",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "Evidence · NWS",
+      "url": "https://www.weather.gov/dmx/140630summary",
+      "family": "weather.gov",
+      "resource_key": "https://www.weather.gov/dmx/140630summary",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 99,
+          "heading": "study-hydrology-1",
+          "anchor": "study-hydrology-1",
+          "label": "NWS",
+          "url": "https://www.weather.gov/dmx/140630summary",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · NWS California investigation",
+      "url": "https://www.weather.gov/media/wrh/online_publications/talite/talite0340.pdf#page=1",
+      "family": "weather.gov",
+      "resource_key": "https://www.weather.gov/media/wrh/online_publications/talite/talite0340.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 25,
+          "heading": "study-weather-2",
+          "anchor": "study-weather-2",
+          "label": "NWS California investigation",
+          "url": "https://www.weather.gov/media/wrh/online_publications/talite/talite0340.pdf#page=1",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · NWS Cheyenne",
+      "url": "https://www.weather.gov/cys/hailclimo",
+      "family": "weather.gov",
+      "resource_key": "https://www.weather.gov/cys/hailclimo",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 73,
+          "heading": "study-weather-8",
+          "anchor": "study-weather-8",
+          "label": "NWS Cheyenne",
+          "url": "https://www.weather.gov/cys/hailclimo",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · NWS Des Moines",
+      "url": "https://www.weather.gov/dmx/WindDrivenHail-08092009",
+      "family": "weather.gov",
+      "resource_key": "https://www.weather.gov/dmx/WindDrivenHail-08092009",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 57,
+          "heading": "study-weather-6",
+          "anchor": "study-weather-6",
+          "label": "NWS Des Moines",
+          "url": "https://www.weather.gov/dmx/WindDrivenHail-08092009",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · NWS Hastings",
+      "url": "https://www.weather.gov/gid/55126",
+      "family": "weather.gov",
+      "resource_key": "https://www.weather.gov/gid/55126",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 81,
+          "heading": "study-weather-9",
+          "anchor": "study-weather-9",
+          "label": "NWS Hastings",
+          "url": "https://www.weather.gov/gid/55126",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · NWS La Crosse",
+      "url": "https://www.weather.gov/arx/aug1123",
+      "family": "weather.gov",
+      "resource_key": "https://www.weather.gov/arx/aug1123",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 33,
+          "heading": "study-weather-3",
+          "anchor": "study-weather-3",
+          "label": "NWS La Crosse",
+          "url": "https://www.weather.gov/arx/aug1123",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "NWS Aberdeen event account",
+      "url": "https://www.weather.gov/abr/Aug28_2021_LargeHail",
+      "family": "weather.gov",
+      "resource_key": "https://www.weather.gov/abr/Aug28_2021_LargeHail",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 18,
+          "heading": "Moving hail",
+          "anchor": "moving-hail",
+          "label": "NWS Aberdeen event account",
+          "url": "https://www.weather.gov/abr/Aug28_2021_LargeHail",
           "context": ""
         }
       ]
@@ -7140,6 +9159,40 @@
       ]
     },
     {
+      "title": "Evidence · Idaho Table 2",
+      "url": "https://pnwsteep.wsu.edu/pnw-conservation-tillage-handbook/traffic-compaction-affects-productivity/",
+      "family": "wsu.edu",
+      "resource_key": "https://pnwsteep.wsu.edu/pnw-conservation-tillage-handbook/traffic-compaction-affects-productivity/",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 491,
+          "heading": "study-plots-9",
+          "anchor": "study-plots-9",
+          "label": "Idaho Table 2",
+          "url": "https://pnwsteep.wsu.edu/pnw-conservation-tillage-handbook/traffic-compaction-affects-productivity/",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Serra et al., Table 5",
+      "url": "https://wpcdn.web.wsu.edu/cahnrs/uploads/sites/30/Serra-etal-2016-crop-load-honeycrisp.pdf#page=8",
+      "family": "wsu.edu",
+      "resource_key": "https://wpcdn.web.wsu.edu/cahnrs/uploads/sites/30/Serra-etal-2016-crop-load-honeycrisp.pdf",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 287,
+          "heading": "study-orchard-4",
+          "anchor": "study-orchard-4",
+          "label": "Serra et al., Table 5",
+          "url": "https://wpcdn.web.wsu.edu/cahnrs/uploads/sites/30/Serra-etal-2016-crop-load-honeycrisp.pdf#page=8",
+          "context": "Evidence"
+        }
+      ]
+    },
+    {
       "title": "Washington State University's Gala budget",
       "url": "https://wpcdn.web.wsu.edu/cahnrs/uploads/sites/5/TB107E_2024-Gala-Enterprise-Budget.pdf",
       "family": "wsu.edu",
@@ -7222,6 +9275,23 @@
           "label": "second data",
           "url": "https://research.wur.nl/en/datasets/autonomous-greenhouse-challenge-second-edition-2019/",
           "context": "Autonomous Greenhouse Challenges at Wageningen"
+        }
+      ]
+    },
+    {
+      "title": "Evidence · Swedish primary research",
+      "url": "https://research.wur.nl/en/publications/subsoil-compaction-caused-by-heavy-sugarbeet-harvesters-in-southe-2/",
+      "family": "wur.nl",
+      "resource_key": "https://research.wur.nl/en/publications/subsoil-compaction-caused-by-heavy-sugarbeet-harvesters-in-southe-2/",
+      "occurrences": [
+        {
+          "file": "research/disruption-audit.md",
+          "line": 499,
+          "heading": "study-plots-10",
+          "anchor": "study-plots-10",
+          "label": "Swedish primary research",
+          "url": "https://research.wur.nl/en/publications/subsoil-compaction-caused-by-heavy-sugarbeet-harvesters-in-southe-2/",
+          "context": "Evidence"
         }
       ]
     },
