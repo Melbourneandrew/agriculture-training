@@ -4,7 +4,7 @@ A simulation platform for training AI agents to operate agricultural businesses.
 
 Try the [Riverbend Valley console](https://agriculture-training.melbourneandrew.com) or [run the browser sandbox locally](site/README.md).
 
-Browse the [public research index](research/index.md) or the [factory runbook](factory/README.md).
+Browse the [public research index](research/index.md) or the [local Board research guide](factory/README.md).
 
 **Start with [the combined design](research/synthesis.md)** or run the three-firm example below. The headless engine and embedded Farm Office are research prototypes using Effect TypeScript, Cloudflare Workers, a SQLite-backed Durable Object per world and MCP over HTTP. All economic and physical coefficients in the pilot are synthetic. The historical studies inform design and scenarios. No model has been fit to those data.
 

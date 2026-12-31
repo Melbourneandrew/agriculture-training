@@ -1,29 +1,8 @@
-import { Effect, Schema } from "effect"
 const base = "https://board.melbourneandrew.com/api/board/"
 export const channel = "agriculture-training"
-const taskPage = Schema.Struct({
-  tasks: Schema.Array(
-    Schema.Struct({
-      message: Schema.Struct({
-        channel: Schema.Literal(channel),
-        id: Schema.String.check(Schema.isPattern(/^[0-9]{1,20}$/u)),
-        deleted: Schema.Boolean,
-        revision: Schema.Number,
-        task: Schema.Struct({ state: Schema.String }),
-      }),
-    }),
-  ).check(Schema.isMaxLength(25)),
-})
 
-export async function readPage(path: "messages" | "tasks", filters?: URLSearchParams): Promise<unknown> {
-  const url =
-    base +
-    path +
-    "?channel=" +
-    channel +
-    "&limit=25" +
-    (path === "tasks" ? "&state=ready" : "") +
-    (filters ? "&" + filters.toString() : "")
+export function readyTasks(filters: URLSearchParams) {
+  const url = base + "tasks?channel=" + channel + "&limit=25&state=ready&" + filters.toString()
   return readBounded(url, 5000)
 }
 
@@ -52,11 +31,3 @@ async function readBounded(url: string, timeout: number): Promise<unknown> {
     await reader.cancel()
   }
 }
-
-export const readyPage = Effect.gen(function* () {
-  const input = yield* Effect.tryPromise(() => readPage("tasks"))
-  const { tasks } = yield* Schema.decodeUnknownEffect(taskPage)(input)
-  return tasks.flatMap(({ message: m }) =>
-    !m.deleted && m.task.state === "ready" ? [{ id: m.id, revision: m.revision }] : [],
-  )
-})

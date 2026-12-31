@@ -6,7 +6,7 @@ generated: {by: "process:codex"}
 ---
 # Scheduling research and engineering work
 
-A person should be able to open one Board thread and see the decision, evidence, experiment and outcome. A worker disappearing midway should cost at most one bounded attempt. The following design is a proposal except for the Cloudflare runner, private Mac listener and manual preview described in the [runbook](../factory/README.md).
+A person should be able to open one Board thread and see the decision, evidence, experiment and outcome. A worker disappearing midway should cost at most one bounded attempt. Only the optional [local listener](../factory/README.md) remains. The cloud runners, preview and draft publisher described here are historical experiments.
 
 ## What to borrow
 
@@ -86,7 +86,7 @@ In an offline comparison, 20 deterministic owner sequences each supplied 23 read
 
 ### Parallel investigation of disruptions
 
-The first [hosted study set](../scripts/campaign.ts) assigns ten different research questions to each of ten modules. Evidence collection, comparison against a baseline, code proposals and replay traces can proceed independently. All work stays read-only until reviewed. Inspect each proposed change against the actual world schema before applying it. A model returning a patch has not demonstrated that it compiles.
+The hosted study assigned ten different research questions to each of ten modules. Evidence collection, comparison against a baseline, code proposals and replay traces can proceed independently. All work stays read-only until reviewed. Inspect each proposed change against the actual world schema before applying it. A model returning a patch has not demonstrated that it compiles.
 
 In the offline admission experiment the queue returned no external tasks. Twelve repeated MCP deliveries produced ten batches of ten distinct tasks in declared order followed by two empty batches. The test used a storage double and no model calls. It checks dispatch and deduplication. It cannot establish model throughput or empirical validity. The hosted design uses one standard-1 container and shares a ChatGPT login across processes. Compare actual completions per minute, failures, memory pressure and rate limiting against the earlier two-process pilot before expanding further.
 
@@ -94,4 +94,4 @@ In the offline admission experiment the queue returned no external tasks. Twelve
 
 The [Symphony specification](https://github.com/openai/symphony/blob/main/SPEC.md) separates dispatch and reconciliation from the agent session. [Foreman](https://github.com/vercel-labs/eve-software-factory-template) provides a precedent for isolating publication. For this repository the cheapest meaningful test is a typed change to an existing scenario. The model chooses two deadlines. The trusted publisher owns the paths, baseline, permitted difference and draft destination. That separation prevents a public task from supplying a command or a Git target.
 
-The compiled experiment and its [publisher](../scripts/publish-pilot.ts) deliberately have different execution identities. The operator invokes the latter. Retry after publication must find the same draft, and a conflicting remote change must stop publication. This approach restricts creativity to a reviewed parameter space. If most proposals need changes outside that space, evaluate an isolated source-editing runner with independent verification before granting any broader publication scope.
+The compiled experiment and its publisher deliberately had different execution identities. The operator invoked the latter. Retry after publication must find the same draft, and a conflicting remote change must stop publication. This approach restricts creativity to a reviewed parameter space. If most proposals need changes outside that space, evaluate an isolated source-editing runner with independent verification before granting any broader publication scope.

@@ -6,7 +6,7 @@ import { promisify } from "node:util"
 import { Effect, Schema } from "effect"
 import { listen } from "./board-listener.ts"
 import { admit, queue } from "./board-admission.ts"
-import { readPage } from "./board-read.ts"
+import { readyTasks } from "./board-read.ts"
 
 process.umask(0o077)
 const owner = process.env.BOARD_OWNER
@@ -29,7 +29,7 @@ const discover = Effect.fn("Factory.discover")(function* (principal: string) {
   // A burst may collapse into one update. Drain up to the daily cap from that wake.
   const batch = new Map<string, { id: string; text: string }>()
   for (let pageNumber = 0; pageNumber < 8; pageNumber++) {
-    const data = yield* Effect.tryPromise(() => readPage("tasks", params))
+    const data = yield* Effect.tryPromise(() => readyTasks(params))
     const page = yield* Schema.decodeUnknownEffect(queue)(data)
     const jobs = page.tasks.flatMap(({ message }) => {
       const job = admit(message, principal)
