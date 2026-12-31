@@ -12,7 +12,12 @@ const observe = JSON.stringify({
   params: { name: "observe", arguments: {} },
 })
 
-async function request(path: "/api/observer" | "/mcp", status: number, post = false, auth = false) {
+async function request(
+  path: `/api/journal?before=${string}` | "/api/observer" | "/mcp",
+  status: number,
+  post = false,
+  auth = false,
+) {
   const headers = new Headers({ Accept: "application/json, text/event-stream" })
   if (auth) headers.set("Authorization", "Bearer " + String(token))
   if (post) headers.set("Content-Type", "application/json")
@@ -87,12 +92,29 @@ async function participant() {
   return tick(parse(text))
 }
 
+async function journalPage(before: number) {
+  const result = record(await request(`/api/journal?before=${String(before)}`, 200))
+  const entries = result["entries"]
+  assert(Array.isArray(entries) && entries.length > 0)
+  const cursor = Math.max(0, before - 64)
+  assert.equal(result["before"], cursor)
+  for (const e of entries) {
+    const seat = record(e)["seat"]
+    assert(seat === 0 || seat === null)
+    assert(tick(e) >= cursor && tick(e) < before)
+  }
+  return entries as unknown[]
+}
 const start = await snapshot()
+await request("/api/journal?before=-1", 400)
+await request("/api/journal?before=1", 405, true)
+const pinned = await journalPage(start)
 await request("/api/observer", 405, true)
 await request("/mcp", 401, true)
 await wait(4000)
 const shared = await participant()
 const end = await snapshot()
+assert.deepEqual(await journalPage(start), pinned, "Pinned events moved while clock advanced")
 assert(start < shared && shared <= end, "Expected both views to share an advancing clock")
 console.log(
   "Local observer and authenticated MCP agree on advancing Riverbend ticks",

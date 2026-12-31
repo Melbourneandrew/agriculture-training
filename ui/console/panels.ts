@@ -60,11 +60,13 @@ function describe(e: Entry): Description {
   const place = caption(e["site"] ?? e["place"])
   const good = caption(e["good"])
   switch (e.kind) {
+    case "indices":
+      return ["ChartLine", "Market indices", "Reference prices"]
     case "weather":
       return [
         e["heat"] ? "Thermometer" : "CloudSun",
         caption(e["episode"] ?? "Weather"),
-        e["heat"] ? "High heat · Regional" : `Rain · ${safe(e["rain"])} units`,
+        weatherDetails(e),
       ]
     case "fill":
       return [
@@ -100,6 +102,15 @@ function operationsEntry(e: Entry, good: string, place: string): Description {
   }
 }
 
+function weatherDetails(e: Entry) {
+  const conditions = []
+  if (e["outage"]) conditions.push("Power outage")
+  if (e["heat"]) conditions.push("High heat")
+  if (e["roadDelay"]) conditions.push("Road delay")
+  if (e["rain"]) conditions.push("Rain · " + safe(e["rain"]) + " units")
+  return conditions.join(" · ") || "Clear"
+}
+
 const highlights = new Set([
   "fill",
   "settlement",
@@ -125,24 +136,21 @@ function recent(log: Entry[], indices: number[]) {
   return indices.filter((i) => selected.has(i))
 }
 
-export function activity(s: Snapshot, full: boolean) {
-  const indices = Array.from(s.log.keys()).reverse()
-  const rows = (full ? indices : recent(s.log, indices))
+export function eventRow(e: Entry, i: number, cmd: string) {
+  const [glyph, label, subtitle] = describe(e)
+  return `<button class="row" data-do="${cmd}:${safe(i)}"><i class="${glyph}">${icon(glyph, 20)}</i><b>${label}<small>${subtitle}</small></b><span>Tick ${safe(e.tick)}</span>${icon("ChevronRight", 16)}</button>`
+}
+export function activity(s: Snapshot) {
+  const rows = recent(s.log, Array.from(s.log.keys()).reverse())
     .map((i) => {
       const e = s.log[i]
-      if (!e) return ""
-      const [glyph, label, subtitle] = describe(e)
-      return `<button class="row" data-do="event:${safe(i)}"><i class="${glyph}">${icon(glyph, 20)}</i><b>${label}<small>${subtitle}</small></b><span>Tick ${safe(e.tick)}</span>${icon("ChevronRight", 16)}</button>`
+      return e ? eventRow(e, i, "event") : ""
     })
     .join("")
-  const link = full
-    ? ""
-    : `<button class="link" data-do="page:Journal">View journal ${icon("ArrowRight", 16)}</button>`
-  return `<section class="box"><h2>${icon(full ? "BookOpen" : "Activity", 20)}${full ? "Journal" : "Recent activity"}<small>${full ? `${safe(indices.length)} events` : ""}</small></h2>${rows || "<p>No events recorded yet.</p>"}${link}</section>`
+  return `<section class="box"><h2>${icon("Activity", 20)}Recent activity</h2>${rows || "<p>No events recorded yet.</p>"}<button class="link" data-do="page:Journal">View journal ${icon("ArrowRight", 16)}</button></section>`
 }
 
-export function eventDetail(s: Snapshot, index: number) {
-  const e = s.log[index]
+export function eventDetail(e: Entry | undefined) {
   if (!e) return "<p>This event has left the journal.</p>"
   const [, label, subtitle] = describe(e)
   return `<h3>${label} · Tick ${safe(e.tick)}</h3><p>${subtitle}</p><pre>${safe(JSON.stringify(e, null, 2))}</pre>`

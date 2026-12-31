@@ -1,3 +1,4 @@
+import { journal } from "./journal.ts"
 import { openPicker } from "./scene/picker.ts"
 import { createView, supported, window3d } from "./scene/view.ts"
 import type { Snapshot } from "./simulation.ts"
@@ -60,11 +61,12 @@ function world() {
 function content() {
   if (page === "Markets") return markets(s)
   if (page === "Operations") return operations(s)
-  if (page === "Journal") return activity(s, true)
-  return metrics(s) + '<div class="overview">' + world() + fields(s) + "</div>" + activity(s, false)
+  if (page === "Journal") return journal.open(s)
+  return metrics(s) + '<div class="overview">' + world() + fields(s) + "</div>" + activity(s)
 }
 function render() {
   const key = document.activeElement?.getAttribute("data-do")
+  journal.close()
   header()
   main.innerHTML = heading(s) + content()
   if (key && !dialog.open)
@@ -131,6 +133,11 @@ function update(next: Snapshot) {
   const previous = s
   s = next
   if (dialog.open && inspected !== undefined) refreshPlot(inspected, previous)
+  if (page === "Journal") {
+    get(".heading", HTMLElement).outerHTML = heading(s)
+    journal.notify()
+    return
+  }
   const mapTick = document.querySelector(".vector.expanded .identity span")
   if (mapTick && unchangedMap(previous, next)) {
     mapTick.textContent = "Tick " + String(s.tick)
@@ -225,7 +232,20 @@ const commands: Record<string, (i: number, v: string) => void> = {
     metric(v)
   },
   event: (i) => {
-    show("Event details", eventDetail(s, i))
+    show("Event details", eventDetail(s.log[i]))
+  },
+  entry: (i) => {
+    show("Event details", eventDetail(journal.entry(i)))
+  },
+  filter: (i) => {
+    journal.filter(i)
+  },
+  older: () => {
+    journal.more()
+  },
+  latest: () => {
+    render()
+    window.scrollTo(0, 0)
   },
   export: download,
   close: () => {

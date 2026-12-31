@@ -85,6 +85,22 @@ export class Riverbend extends WorldStore {
     }
     await this.ctx.storage.setAlarm(Math.max(row.due, Date.now() + 25))
   }
+  journalPage(before: number) {
+    const start = Math.max(0, before - 64)
+    const page = this.history(0, start, before - start)
+    if (!page.ok || before > page.tick) return null
+    const entries = page.ticks
+      .flatMap(({ tick, events }) =>
+        tick <= before ? events.map((e) => ({ ...e, tick: tick - 1 })) : [],
+      )
+      .reverse()
+    return JSON.stringify({
+      entries,
+      before: page.gap ? 0 : start,
+      truncated: !!page.gap,
+      version: valley.ruleset,
+    })
+  }
   async observation() {
     const row = this.#row()
     if (!this.#legacy && interval && (await this.ctx.storage.getAlarm()) === null)
@@ -93,16 +109,31 @@ export class Riverbend extends WorldStore {
   }
 }
 
+// The UI labels events with the action tick. Storage indexes the resulting frame.
+async function journal(request: Request, world: DurableObjectStub<Riverbend>) {
+  if (request.method !== "GET") return new Response(null, { status: 405, headers: { allow: "GET" } })
+  const raw = new URL(request.url).searchParams.get("before")
+  if (!raw || !/^[1-9]\d{0,14}$/u.test(raw)) return new Response(null, { status: 400 })
+  const before = Number(raw)
+  const page = await world.journalPage(before)
+  if (!page) return new Response(null, { status: 400 })
+  return new Response(page, {
+    headers: { "content-type": "application/json", "cache-control": "no-store" },
+  })
+}
+
+async function observation(request: Request, world: DurableObjectStub<Riverbend>) {
+  if (request.method !== "GET") return new Response(null, { status: 405, headers: { allow: "GET" } })
+  return new Response(await world.observation(), {
+    headers: { "content-type": "application/json", "cache-control": "no-store" },
+  })
+}
 export default {
   async fetch(request: Request, env: Site) {
     const path = new URL(request.url).pathname
     const world = env.WORLDS.getByName("riverbend-v1/" + valley.ruleset)
-    if (path === "/api/observer") {
-      if (request.method !== "GET") return new Response(null, { status: 405, headers: { allow: "GET" } })
-      return new Response(await world.observation(), {
-        headers: { "content-type": "application/json", "cache-control": "no-store" },
-      })
-    }
+    if (path === "/api/journal") return journal(request, world)
+    if (path === "/api/observer") return observation(request, world)
     if (path !== "/mcp") return new Response(null, { status: 404 })
     if (request.method !== "POST") return new Response(null, { status: 405 })
     if (request.headers.has("origin")) return new Response(null, { status: 403 })

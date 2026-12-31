@@ -223,3 +223,42 @@ input {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.journal h2 button {
+  font-size: 13px;
+  color: var(--lime);
+}
+.journal h2 button[hidden] {
+  display: none;
+}
+.journal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0 18px 15px;
+}
+.journal-filters button {
+  border-radius: 24px;
+  padding: 8px 13px;
+  background: #252c29;
+  color: #c8d3cc;
+  font-size: 13px;
+}
+.journal-filters button[aria-pressed="true"] {
+  background: var(--lime);
+  color: #142211;
+}
+.journal .older:disabled {
+  cursor: default;
+  color: var(--mute);
+  background: none;
+}
+@media (max-width: 550px) {
+  .journal-filters {
+    padding: 0 10px 12px;
+    gap: 3px;
+  }
+  .journal-filters button {
+    padding: 9px 7px;
+    font-size: 12px;
+  }
+}

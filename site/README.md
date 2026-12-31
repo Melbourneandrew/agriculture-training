@@ -108,3 +108,9 @@ Console or Escape returns to the dashboard.
 ### Ruleset changes
 
 Riverbend uses a separate Durable Object per ruleset. Deploying a new ruleset starts a new public demonstration from its warmup at tick 24. The URL stays the same. Retired objects stop scheduling alarms and retain their old data. There is no automatic conversion of the previous run. Archive any needed operator data before rollout. Older browser builds may need a refresh if they ignore a lower tick. Subsequent builds accept a new version even when its tick is lower.
+
+### Journal
+
+Highlights hides routine quotes, ordinary weather and recurring machinery activity. Select All for the complete retained feed. The Journal pins its list when opened while the clock continues. Show latest refreshes that list. The browser adds 24 events at a time and offers a manual continuation after sparse ranges or a failed request.
+
+`GET /api/journal?before=120` reads up to 64 completed intervals with action ticks strictly below 120, newest first, for public Riverbend seat 0. Use the returned `before` for the next page. Zero ends the scan. A truncated page means older frames expired from the rolling 4,096-interval history. A ruleset change starts a separate history.
