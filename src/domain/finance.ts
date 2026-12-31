@@ -238,7 +238,7 @@ export function verifyFinance(before: World, after: World): boolean {
   if (!verifyLoss(before, after)) return false
   // The office audit checks each insured seat. In a world without an office
   // no crop indemnity is authorized, even if the postings balance.
-  if (!before.initial.setup.office && after.events.some((e) => e.kind === "indemnity")) return false
+  if (unsupportedAward(before, after)) return false
   if (before.firms.length !== after.firms.length || after.tick !== before.tick + 1) return false
   const residual = new Balance()
   const book: Book = {
@@ -250,4 +250,8 @@ export function verifyFinance(before: World, after: World): boolean {
   if (!balances(residual, before, 1) || !balances(residual, after, -1)) return false
   for (const e of after.events) if (!post(book, e)) return false
   return debts(book, before, after) && residual.balanced()
+}
+
+function unsupportedAward(before: World, after: World) {
+  return !before.initial.setup.office && after.events.some((e) => e.kind === "indemnity")
 }

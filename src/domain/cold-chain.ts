@@ -80,7 +80,7 @@ function evidenceValid(e: World["events"][number]) {
 
 function eligibleUnits(w: World, rule: ColdChain) {
   const policy = rule.cover
-  if (!policy || !w.climate.outage) return 0
+  if (!policy) return 0
   let total = 0
   for (const e of w.events) {
     if (e.kind !== "spoilage" || e.cause !== "temperature" || e.truck !== undefined) continue
@@ -95,7 +95,7 @@ function eligibleUnits(w: World, rule: ColdChain) {
 // the cover even after the receivable disappears on settlement.
 function decision(w: World, tick: number) {
   const rule = w.initial.setup.commerce?.coldChain
-  if (!rule?.cover) return undefined
+  if (!rule?.cover || !w.climate.outage) return undefined
   const policy = rule.cover
   const lostUnits = eligibleUnits(w, rule)
   const cents = Math.min(policy.limitCents, lostUnits * policy.unitCents - policy.deductibleCents)
