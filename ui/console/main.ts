@@ -16,7 +16,7 @@ let running = false,
   speed = 1,
   page = "Overview",
   layers = true,
-  expanded = false
+  expanded = true
 const dialog = get("dialog", HTMLDialogElement)
 const main = get("main", HTMLElement)
 const file = get('input[type="file"]', HTMLInputElement)
@@ -53,11 +53,17 @@ let three = true,
   camera = "Valley"
 let viewer: ReturnType<typeof createView> | undefined
 function world() {
-  if (!three || !supported(s)) return mapView(s, layers, expanded)
+  if (!three || !supported(s)) {
+    if (!supported(s)) expanded = false
+    return mapView(s, layers, expanded)
+  }
   try {
-    viewer ??= createView()
+    viewer ??= createView((name) => {
+      camera = name
+    })
     return window3d(s, layers, expanded, camera)
   } catch {
+    expanded = false
     three = false
     toast("3D unavailable. Showing farm map.")
     return mapView(s, layers, expanded)
@@ -319,6 +325,7 @@ const commands: Record<string, (i: number, v: string) => void> = {
   field: (i) => {
     dialog.close()
     three = true
+    viewer?.tour.hold()
     camera = "Field" + String(i)
     render()
     viewer?.focus(camera)
@@ -329,9 +336,16 @@ const commands: Record<string, (i: number, v: string) => void> = {
     render()
   },
   view: (_, value) => {
+    viewer?.tour.hold()
     camera = value
     render()
     viewer?.focus(value)
+  },
+  hold: () => {
+    viewer?.tour.toggle()
+  },
+  next: () => {
+    viewer?.tour.next()
   },
   inspect: () => {
     if (camera.startsWith("Field")) {
@@ -385,6 +399,7 @@ function position() {
   terrain.style.setProperty("--inverse", String(1 / scale))
 }
 function zoom(delta: number) {
+  viewer?.tour.hold()
   if (three) viewer?.zoom(delta > 0 ? 0.78 : 1.28)
   scale = Math.max(1, Math.min(3, scale + delta))
   position()

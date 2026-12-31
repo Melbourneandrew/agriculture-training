@@ -75,3 +75,9 @@ between sites is compressed. The ten-row tillage pass illustrates the first
 20 ticks of a field job. Its implement is visual equipment attached to that
 job, with no separate tractor purchase, fuel or plowing action. Mill operation
 tracks milling or blending jobs. Rewinding restores the corresponding scene.
+
+The immersive view opens with a 15-second orbit per subject. Its director runs
+on visible browser time, independent of the simulation clock. Drag, zoom or
+select a shot to take control. Resume restarts the countdown. Hold and Next
+affect only the camera. Reduced-motion preferences start the director on hold.
+Console or Escape returns to the dashboard.

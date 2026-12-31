@@ -106,3 +106,131 @@
     left: 7px;
   }
 }
+.identity,
+.director {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  border-radius: 28px;
+  padding: 7px 8px 7px 14px;
+  background: #101a16de;
+  backdrop-filter: blur(14px);
+  color: #fafcf9;
+  border: 1px solid #ffffff35;
+  box-shadow: 0 5px 24px #0002;
+}
+.identity {
+  top: 12px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.identity span {
+  color: #c6f78c;
+  font:
+    12px Plex,
+    monospace;
+  border-left: 1px solid #ffffff38;
+  padding-left: 12px;
+}
+.director {
+  bottom: 76px;
+  padding-left: 18px;
+  border-radius: 18px;
+  gap: 6px;
+}
+.director div {
+  display: grid;
+  gap: 4px;
+  min-width: 132px;
+}
+.director b {
+  font:
+    11px Plex,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--lime);
+}
+.director span {
+  font-size: 12px;
+}
+.director.held b {
+  color: #aab6b0;
+}
+.identity button,
+.director button {
+  border-radius: 20px;
+  padding: 9px 13px;
+  font-size: 13px;
+  background: #ffffff14;
+  border: 1px solid #ffffff18;
+}
+.identity button:hover,
+.director button:hover {
+  background: #ffffff30;
+}
+.world.expanded .maphead,
+.world.expanded .readout {
+  top: 79px;
+}
+.world.expanded .views {
+  bottom: 20px;
+  border-radius: 24px;
+}
+.world.expanded .views button {
+  border-radius: 20px;
+}
+.world.expanded .pin {
+  --inverse: 1;
+}
+@media (max-width: 600px) {
+  .identity {
+    top: 10px;
+    font-size: 13px;
+    gap: 6px;
+    padding: 5px 7px;
+  }
+  .identity span {
+    font-size: 11px;
+    padding-left: 6px;
+  }
+  .identity button,
+  .director button {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .director {
+    bottom: 64px;
+    padding: 6px 8px 6px 13px;
+  }
+  .director div {
+    min-width: 114px;
+  }
+  .world.expanded .maphead,
+  .world.expanded .readout {
+    top: 64px;
+  }
+  .world.expanded .zoom {
+    bottom: 126px;
+  }
+  .world.expanded .views {
+    bottom: 8px;
+  }
+}
+@media (max-height: 480px) {
+  .director {
+    bottom: 12px;
+    left: 62px;
+    transform: none;
+  }
+  .world.expanded .views {
+    left: auto;
+    right: 60px;
+    transform: none;
+    bottom: 14px;
+  }
+}

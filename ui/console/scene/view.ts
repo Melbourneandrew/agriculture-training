@@ -1,3 +1,4 @@
+import { director, overlay } from "./director.ts"
 import * as T from "three"
 import { OrbitControls } from "three/addons/controls/OrbitControls.js"
 import { landscape, plots } from "./landscape.ts"
@@ -29,14 +30,14 @@ export function window3d(s: Snapshot, layers: boolean, expanded: boolean, mode: 
     )
     .join("")
   return `<section class="map world ${expanded ? "expanded" : ""}"><div class="canvas"></div><div class="tags" ${layers ? "" : "hidden"}>${plots.map((_, i) => `<button class="pin" data-do="plot:${String(i)}"><em></em>${plotInfo(s, i).name}</button>`).join("")}</div>
- <div class="maphead"><button class="switch" data-do="dimension">${icon("Map", 16)}2D map</button>${control("layers", "Layers", "Toggle plot labels", `aria-pressed="${String(layers)}"`)}${control("expand", expanded ? "Minimize" : "Maximize", "Toggle full map")}</div>
+ ${expanded ? overlay(s.tick) : ""}<div class="maphead"><button class="switch" data-do="dimension">${icon("Map", 16)}2D map</button>${control("layers", "Layers", "Toggle plot labels", `aria-pressed="${String(layers)}"`)}${expanded ? "" : control("expand", "Maximize", "Toggle full map")}</div>
  <div class="views">${buttons}</div><div class="zoom">${control("in", "Plus", "Zoom in")}${control("out", "Minus", "Zoom out")}${control("center", "Crosshair", "Reset camera")}</div>
  <button class="readout" data-do="inspect"></button>${expanded ? control("run", "Play", "Run simulation") : ""}</section>`
 }
 const vec = (x: number, y: number, z: number) => new T.Vector3(x, y, z)
 function lights(scene: T.Scene) {
   atmosphere(scene)
-  scene.fog = new T.Fog(0xcce1ed, 115, 385)
+  scene.fog = new T.Fog(0xcce1ed, 163, 415)
   const sun = new T.DirectionalLight(0xffe5b8, 2.7)
   sun.position.set(-74, 90, 48)
   sun.castShadow = true
@@ -79,6 +80,7 @@ function offset(mode: string, narrow: boolean) {
     Truck: vec(16, 3.8, 9),
     Mill: vec(20, 10, 49),
   }
+  if (mode === "Field3") return vec(9, 8, 12)
   if (mode.startsWith("Field")) return vec(8, 4, 13)
   return (poses[mode] ?? vec(36, 78, 124)).multiplyScalar(narrow ? 1.33 : 1)
 }
@@ -94,7 +96,7 @@ function label(mode: string, s: Snapshot, farm: Farm) {
   return "Fleet parked"
 }
 
-export function createView() {
+export function createView(onShot: (name: string) => void) {
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: false })
   const canvas = renderer.domElement
   canvas.setAttribute("aria-label", "3D farm. Drag to orbit and scroll to zoom.")
@@ -107,6 +109,15 @@ export function createView() {
   scene.add(landscape())
   const farm = works(scene)
   const controls = new OrbitControls(camera, canvas)
+  let current: Snapshot
+  const tour = director(controls, (name) => {
+    onShot(name)
+    focus(name)
+    const summary = document.querySelector(".readout")
+    if (summary) summary.textContent = label(name, current, farm)
+    for (const button of document.querySelectorAll(".views button"))
+      button.classList.toggle("active", button.getAttribute("data-do") === "view:" + name)
+  })
   controls.enableDamping = true
   controls.minDistance = 4
   controls.maxDistance = 245
@@ -123,7 +134,7 @@ export function createView() {
     begin = 0,
     duration = 0
   let target = vec(0, 0, 0),
-    wide = true,
+    format = "",
     active = false
   function resize() {
     const w = canvas.clientWidth,
@@ -132,9 +143,9 @@ export function createView() {
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
-    const narrow = w / h < 1.5
-    if (narrow === wide) {
-      wide = !narrow
+    const layout = camera.aspect < 0.85 ? "portrait" : camera.aspect < 1.5 ? "square" : "wide"
+    if (format !== layout) {
+      format = layout
       focus(mode)
     }
     dirty = true
@@ -145,7 +156,13 @@ export function createView() {
     mode = next
     target = subject(farm, mode)
     controls.target.copy(target)
-    camera.position.copy(target).add(offset(mode, !wide))
+    camera.position
+      .copy(target)
+      .add(
+        offset(mode, format !== "wide").multiplyScalar(
+          mode === "Valley" ? 1 : Math.max(1, 0.85 / camera.aspect),
+        ),
+      )
     controls.enablePan = mode === "Valley"
     controls.update()
     dirty = true
@@ -177,7 +194,7 @@ export function createView() {
       motion(lag)
       if (!lag) duration = 0
     }
-    controls.update()
+    controls.update(tour.frame(now))
     if (!dirty) return
     tags()
     renderer.render(scene, camera)
@@ -187,6 +204,8 @@ export function createView() {
     const host = document.querySelector(".world .canvas")
     active = !!host
     if (!host) return
+    current = s
+    tour.mount(next)
     host.append(canvas)
     labels = Array.from(document.querySelectorAll<HTMLElement>(".tags .pin"))
     farm.update(s)
@@ -217,5 +236,5 @@ export function createView() {
     controls.update()
   }
   renderer.setAnimationLoop(frame)
-  return { mount, focus, zoom, settle }
+  return { mount, focus, zoom, settle, tour }
 }
