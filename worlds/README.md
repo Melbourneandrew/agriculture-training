@@ -20,7 +20,7 @@ The validator materializes a world in memory, prints the compiled JSON digest an
 
 ```yaml
 version: 1
-ruleset: acreworld/0.6.0
+ruleset: acreworld/0.7.0
 seed: 17
 setup:
   water: {initial: 20, capacity: 40}
@@ -198,3 +198,22 @@ These are proposed inputs. The current loader deliberately rejects them until th
 | Institutions | Tariffs, water rules, taxes, subsidies, eligibility and effective dates | Distinguish active law, announced future change and hidden intervention |
 
 Use an initialization document for a **new** economy, a checkpoint for exact continuation, and a policy configuration for external controllers. A partial midseason initialization may describe existing assets and debts but cannot reconstruct unobserved history. A future checkpoint import should include pending orders, event queue, lot identities and the exact rules build.
+
+## Combined disruption exercise
+
+Load [disruption.yaml](disruption.yaml) with seed 8106. The operator can remove an individual shock and replay the same participant plans in a newly initialized world for a paired comparison. Keep the original log intact.
+
+At tick zero submit these action arrays in seat order. Use empty plans thereafter.
+
+```json
+[
+  [
+    {"type":"ship","site":"farm","to":"port","good":"grain","quantity":4,"carrier":0,"maxFee":0},
+    {"type":"sell","site":"farm","good":"grain","quantity":16,"limit":184},
+    {"type":"start","site":"farm","recipe":"cereal","water":20,"harvestPolicy":"wait"}
+  ],
+  [{"type":"start","site":"port","recipe":"cereal","water":20}]
+]
+```
+
+The first interval issues a warning. The second interrupts cooling and freight and hits the farm. The third brings a water pulse and hail at the port. At boundary four the truck arrives and the cold claim settles. Frost affects the bearing orchard in the fifth interval. Compare the two private event streams, the public market and the water accounts. The [mechanism map](../research/disruption-decisions.md) gives exact parameter meanings and paired experiments.

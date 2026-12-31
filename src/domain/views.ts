@@ -1,3 +1,5 @@
+import { rightsView } from "./rights.ts"
+import { hailView } from "./hail.ts"
 import { observations } from "./plot-state.ts"
 import { quotes, publishedIndices } from "./pricing.ts"
 import { clearingView } from "./margin.ts"
@@ -50,6 +52,8 @@ export function observe(w: World, seat: number) {
     plots: observations(w, seat),
     trucks: w.trucks.filter((t) => t.owner === seat).map(vehicle),
     water: w.water,
+    ...rightsView(w, seat),
+    ...hailView(w),
     lastWeather: w.climate,
     indices: publishedIndices(w),
     futures: clearingView(w, seat),
@@ -65,6 +69,9 @@ export function observe(w: World, seat: number) {
         site: j.site,
         due: j.due,
         reading: j.reading,
+        ...(j.harvestPolicy
+          ? { harvestPolicy: j.harvestPolicy, harvestDelay: j.harvestDelay ?? 0 }
+          : {}),
       })),
     cargo: w.shipments.filter((s) => s.owner === seat || s.carrier === seat).map(shipment),
     events: visibleEvents(w.events, seat),

@@ -1,5 +1,6 @@
 import { recipe } from "./catalog.ts"
-import { balancedSoil, newSoil, soilRules, cropName, type Crop } from "./nutrients.ts"
+import { maxHarvestDelay, wetThreshold } from "./plot-hazards.ts"
+import { nitrogenExport, balancedSoil, newSoil, soilRules, cropName, type Crop } from "./nutrients.ts"
 import { canPick, progressOrchard, newOrchard, harvestOrchard } from "./orchard.ts"
 import { plotFor, type Plot } from "./plot-state.ts"
 import type { World, Event, Job } from "./world.ts"
@@ -75,19 +76,47 @@ function completion(e: Event, crop: Crop): Completion | undefined {
   return { crop, quantity, satisfaction }
 }
 
-function cropOutput(e: Event): e is Event & { recipe: Crop } {
-  return e.kind === "output" && typeof e.recipe === "string" && Object.hasOwn(soilRules.crops, e.recipe)
+function cropOutput(e: Event): e is Event & { recipe: Crop; job: number } {
+  return (
+    e.kind === "output" &&
+    typeof e.job === "number" &&
+    typeof e.recipe === "string" &&
+    Object.hasOwn(soilRules.crops, e.recipe)
+  )
 }
 
 // All current outdoor jobs span multiple ticks. Join each finishing job from
 // the prior world to both its output and its material conversion by identity.
-function completions(before: World, w: World) {
-  const byPlot = new Map<string, Completion>()
+function validDelay(before: Job, after: Job, w: World) {
+  return (
+    w.initial.setup.agronomy?.compactionBps !== undefined &&
+    recipe(before.recipe).asset === "field" &&
+    before.harvestPolicy === "wait" &&
+    after.harvestPolicy === "wait" &&
+    after.due === w.tick + 1 &&
+    after.harvestDelay === (before.harvestDelay ?? 0) + 1 &&
+    after.harvestDelay <= maxHarvestDelay &&
+    after.moisture > wetThreshold * recipe(before.recipe).water
+  )
+}
+function expectedHarvests(before: World, w: World) {
   const due = new Map(before.jobs.filter((j) => j.due === w.tick && cropName(j)).map((j) => [j.id, j]))
+  for (const j of w.jobs) {
+    const delayed = due.get(j.id)
+    if (!delayed) continue
+    if (!validDelay(delayed, j, w)) return
+    due.delete(j.id)
+  }
+  return due
+}
+function completions(before: World, w: World) {
+  const due = expectedHarvests(before, w)
+  if (!due) return
+  const byPlot = new Map<string, Completion>()
   const converted = new Map(w.events.filter((e) => e.kind === "conversion").map((e) => [e.job, e]))
   for (const e of w.events) {
     if (!cropOutput(e)) continue
-    const j = typeof e.job === "number" ? due.get(e.job) : undefined
+    const j = due.get(e.job)
     if (!j || !matches(e, j, converted.get(j.id))) return
     const p = plotFor(before, j)
     const done = completion(e, e.recipe)
@@ -119,6 +148,25 @@ function purchases(w: World) {
   return sums
 }
 
+function validLoss(prev: Plot | undefined, p: Plot, w: World) {
+  const flow = p.soil.flow
+  const capacity = recipe(p.asset === "field" ? "cereal" : "picking").water
+  const available =
+    (prev?.soil.mineralNGrams ?? soilRules.openingMineralNGrams) + flow.purchased + flow.mineralized
+  const drainage = p.drainage ?? 0
+  return (
+    Number.isFinite(drainage) &&
+    drainage >= 0 &&
+    (flow.leached ?? 0) ===
+      nitrogenExport(available, drainage, capacity, w.initial.setup.agronomy?.leachingBps ?? 0)
+  )
+}
+function validTraffic(prev: Plot | undefined, p: Plot, w: World, done: boolean) {
+  if (!done) return p.compactionBps === prev?.compactionBps
+  const wet = p.asset === "field" && p.moisture > wetThreshold * recipe("cereal").water
+  const loss = w.initial.setup.agronomy?.compactionBps
+  return p.compactionBps === (wet && loss ? loss : undefined)
+}
 function validChange(
   prev: Plot | undefined,
   p: Plot,
@@ -130,6 +178,8 @@ function validChange(
     (occupied || p.soil.cropNGrams === 0) &&
     validStand(prev, p, occupied || !!harvest, w.climate.heat, harvest) &&
     validHistory(p, prev, w.tick, harvest) &&
+    validTraffic(prev, p, w, !!harvest) &&
+    validLoss(prev, p, w) &&
     balancedSoil(prev?.soil ?? newSoil(), p.soil)
   )
 }

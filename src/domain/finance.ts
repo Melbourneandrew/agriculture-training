@@ -1,3 +1,4 @@
+import { recognizeLoss, verifyLoss } from "./cold-chain.ts"
 import { Balance } from "../core/balance.ts"
 import { costs, recipe, type Action } from "./catalog.ts"
 import { terms } from "./terms.ts"
@@ -28,6 +29,7 @@ function accrual(debt: number, carried: number, bps: number) {
 }
 
 export function settle(w: World, f: Firm, next: number): void {
+  recognizeLoss(w, f)
   const { annualInterestBps } = terms(w.initial.setup)
   const charge = accrual(f.debt, f.accrued, annualInterestBps)
   f.debt += charge.interest
@@ -39,7 +41,8 @@ export function settle(w: World, f: Firm, next: number): void {
   f.receipts = f.receipts.filter((r) => {
     if (r.due > next) return true
     f.cash += r.cents
-    w.events.push({ seat: f.seat, kind: "settlement", due: r.due, cents: r.cents })
+    if (r.lossId && w.coldCase?.lossId === r.lossId) w.coldCase.settled = true
+    w.events.push({ seat: f.seat, kind: "settlement", ...r })
     return false
   })
 }
@@ -150,6 +153,7 @@ function postAward(book: Book, seat: number, e: Event) {
   return true
 }
 function sales(book: Book, seat: number, e: Event) {
+  if (e.kind === "coldAward") return postCold(book, seat, e)
   if (e.kind === "indemnity") return postAward(book, seat, e)
   if (e.kind === "fill") return fill(book, seat, e)
   if (e.kind === "settlement") {
@@ -183,13 +187,20 @@ function postClearing(b: Balance, e: Event, seat: number) {
   b.post(cash(seat), e.cashDelta)
   return true
 }
+function postCold(book: Book, seat: number, e: Event) {
+  if (!amount(e.cents) || !amount(e.due)) return false
+  book.residual.post("outside", -e.cents)
+  book.residual.post(claim(seat, e.due), e.cents)
+  return true
+}
 function post(book: Book, e: Event) {
   const seat = e.seat
   if (seat === null) return true
   if (book.principal[seat] === undefined) return false
   const b = book.residual
   if (["futureFill", "futureMark"].includes(e.kind)) return postClearing(b, e, seat)
-  if (["freight", "fill", "settlement", "indemnity"].includes(e.kind)) return sales(book, seat, e)
+  if (["freight", "fill", "settlement", "indemnity", "coldAward"].includes(e.kind))
+    return sales(book, seat, e)
   switch (e.kind) {
     case "executed":
       return executed(book, seat, e)
@@ -224,6 +235,10 @@ function debts(book: Book, before: World, after: World) {
 // Each firm's cash and each maturity must clear individually. A peer transfer
 // cancels in the global balance even if posted to the wrong firm's account.
 export function verifyFinance(before: World, after: World): boolean {
+  if (!verifyLoss(before, after)) return false
+  // The office audit checks each insured seat. In a world without an office
+  // no crop indemnity is authorized, even if the postings balance.
+  if (!before.initial.setup.office && after.events.some((e) => e.kind === "indemnity")) return false
   if (before.firms.length !== after.firms.length || after.tick !== before.tick + 1) return false
   const residual = new Balance()
   const book: Book = {

@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=./world.schema.json
+# Synthetic stress test. Start a loaded trip and offer surplus grain at tick 0.
+# At tick 1 a washout changes the trip and a six-hour outage affects stored milk.
+version: 1
+ruleset: acreworld/0.7.0
+seed: 8106
+setup:
+  water:
+    initial: 80
+    capacity: 120
+    infiltrationLimit: 3
+    routeRainRunoff: true
+    deliveryBps: 8000
+    pulses: [{tick: 2, basinUnits: 45, plotUnits: 8}]
+    rights:
+      allowances: [60, 40]
+      seasonTicks: 1460
+      curtailments: [{announcedTick: 1, effectiveTick: 3, cutBps: 5000, basis: remaining}]
+  climate:
+    startDay: 100
+    heatBps: 0
+    roadDelayBps: 0
+    outageBps: 0
+    rainBps: 0
+    episodes: [{type: frost, startTick: 4, durationTicks: 1}]
+    hailFronts:
+      - id: west
+        warnings: [{issuedMinute: 350, expiresMinute: 900, sites: [farm, port]}]
+        passages:
+          - {site: farm, arrivalMinute: 370, clearMinute: 375, lossBps: 1800}
+          - {site: port, arrivalMinute: 740, clearMinute: 750, lossBps: 900}
+  agronomy: {frostLossBps: 2000, leachingBps: 800, compactionBps: 1000}
+  interventions:
+    - {type: outage, tick: 1, duration: 1}
+  commerce:
+    washouts:
+      - {from: farm, to: port, tick: 1, closedTicks: 3, detour: {extraKm: 20, extraTicks: 1}}
+    saturationBpsAtCapacity: 1000
+    coldChain:
+      good: milk
+      coldDeciC: 40
+      ambientDeciC: 160
+      responseBps: 5000
+      rejectDeciCHours: 180
+      cover: {seat: 0, site: farm, unitCents: 100, deductibleCents: 150, limitCents: 1200, settlementTicks: 2}
+  indices:
+    - {good: grain, mode: fixed, anchorCents: 200}
+  sites:
+    - id: farm
+      market:
+        priceBps: 10000
+        goods: [grain]
+        buys: 10
+        sells: 0
+        books:
+          - {good: grain, depthNoiseBps: 0, recoveryBps: 5000, pressureCapBps: 1500}
+    - id: port
+  routes:
+    - {from: farm, to: port, distanceKm: 100, transitTicks: 3, capacity: 10, baseCents: 100, unitCents: 5}
+    - {from: port, to: farm, distanceKm: 100, transitTicks: 3, capacity: 10, baseCents: 100, unitCents: 5}
+  firms:
+    - cashCents: 50000
+      depots:
+        - site: farm
+          assets: [{asset: truck, count: 1}, {asset: chiller, count: 1}, {asset: field, count: 1}]
+          stock: [{good: grain, quantity: 20}, {good: milk, quantity: 10}]
+          cooling: true
+    - cashCents: 40000
+      depots:
+        - site: port
+          assets: [{asset: orchard, count: 1}, {asset: field, count: 1}]
+          plots: [{asset: orchard, slot: 0, orchard: {ageTicks: 5840}}]

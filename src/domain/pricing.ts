@@ -90,6 +90,28 @@ export function updatePressure(w: World, site: string, good: Good, netImports: n
   if (!m) return
   const { impactBpsPerUnit, pressureCapBps, recoveryBps } = termsFor(m, good)
   const carried = Math.trunc((previous * (10000 - recoveryBps)) / 10000)
-  const adjusted = carried + netImports * impactBpsPerUnit
+  const impact = impactFor(w, site, m, good, netImports, impactBpsPerUnit)
+  const adjusted = carried + impact
   w.pressure[key] = Math.max(-pressureCapBps, Math.min(pressureCapBps, adjusted)) || 0
+}
+
+function impactFor(
+  w: World,
+  site: string,
+  m: Market,
+  good: Good,
+  netImports: number,
+  impactBpsPerUnit: number,
+) {
+  // The full-depth impact uses the same realized depth as matching, never
+  // submitted volume. Local inventory does not enter the regional benchmark.
+  const normalized = w.initial.setup.commerce?.saturationBpsAtCapacity
+  let impact = netImports * impactBpsPerUnit
+  if (normalized !== undefined && netImports) {
+    const q = quote(w, site, m, good)
+    const depth = netImports < 0 ? q.buys : q.sells
+    if (!depth || Math.abs(netImports) > depth) throw new Error("Outside volume exceeds market depth")
+    impact = Math.trunc((netImports * normalized) / depth)
+  }
+  return impact
 }

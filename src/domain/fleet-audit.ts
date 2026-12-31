@@ -1,5 +1,8 @@
+import { Equal } from "effect"
+import { interrupted } from "./diversion.ts"
 import { Balance } from "../core/balance.ts"
-import type { Truck } from "./fleet.ts"
+import type { Route } from "./setup.ts"
+import type { Trip, Truck } from "./fleet.ts"
 import { fleetRules } from "./fleet-rules.ts"
 import { grams } from "./materials.ts"
 import type { Event, Shipment, World } from "./world.ts"
@@ -73,11 +76,24 @@ function onRoad(w: World, t: Truck) {
   if (!p || t.site !== null || p.departed >= w.tick || p.due <= w.tick) return false
   const r = w.initial.setup.routes.find((r) => r.from === p.from && r.to === p.to)
   if (!r) return false
-  const delay = p.due - p.departed - r.transitTicks
+  return feasible(w, t, p, r)
+}
+
+function extraKm(w: World, p: Trip) {
+  return p.change?.kind === "detour"
+    ? (w.initial.setup.commerce?.washouts?.find((c) => c.from === p.from && c.to === p.to)?.detour
+        ?.extraKm ?? 0)
+    : 0
+}
+
+function feasible(w: World, t: Truck, p: Trip, r: Route) {
+  const extra = extraKm(w, p)
+  const delay = (p.change?.previousDue ?? p.due) - p.departed - r.transitTicks
+  const drivingTicks = p.due - Math.max(w.tick, p.change?.resume ?? 0)
   return (
     (delay === 0 || delay === 1) &&
-    p.distanceKm === (r.distanceKm ?? r.transitTicks * fleetRules.defaultKmPerTransitTick) &&
-    t.conditionBps >= (p.due - w.tick) * fleetRules.wearBpsPerTick
+    p.distanceKm === extra + (r.distanceKm ?? r.transitTicks * fleetRules.defaultKmPerTransitTick) &&
+    t.conditionBps >= drivingTicks * fleetRules.wearBpsPerTick
   )
 }
 
@@ -127,17 +143,10 @@ function position(residual: Balance, t: Truck, sign: number) {
   residual.post([t.id, "at", t.site ?? t.trip?.to].join("/"), sign)
 }
 
-function staysOnCourse(prev: Truck, t: Truck, tick: number) {
-  const p = prev.trip
-  if (!p) return true
-  if (p.due === tick) return t.site === p.to
-  return (
-    t.trip?.from === p.from &&
-    t.trip.to === p.to &&
-    t.trip.loaded === p.loaded &&
-    t.trip.departed === p.departed &&
-    t.trip.due === p.due
-  )
+function staysOnCourse(prior: World, prev: Truck, t: Truck, tick: number) {
+  if (!prev.trip) return true
+  const expected = interrupted(prior, prev, prev.trip)
+  return expected.due === tick ? t.site === expected.to : Equal.equals(t.trip, expected)
 }
 
 function sameVehicle(prev: Truck, t: Truck) {
@@ -167,7 +176,7 @@ export function validFleet(w: World, prior?: World): boolean {
   for (const [i, t] of w.trucks.entries()) {
     const prev = prior.trucks[i]
     if (prev) {
-      if (!sameVehicle(prev, t) || !staysOnCourse(prev, t, w.tick)) return false
+      if (!sameVehicle(prev, t) || !staysOnCourse(prior, prev, t, w.tick)) return false
       position(residual, prev, 1)
     }
     position(residual, t, -1)

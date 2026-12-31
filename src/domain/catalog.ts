@@ -213,6 +213,7 @@ const actionSchema = Schema.Union([
     recipe: Schema.Literals(Object.keys(processes) as Recipe[]),
     slot: Schema.optionalKey(index(3)),
     water: Schema.optionalKey(index(30)),
+    harvestPolicy: Schema.optionalKey(Schema.Literals(["wait", "proceed"])),
     site,
   }),
   Schema.Struct({
@@ -246,7 +247,7 @@ export const planSchema = Schema.Struct({
 })
 export type Action = typeof actionSchema.Type
 export type Plan = typeof planSchema.Type
-export const rulesVersion = "acreworld/0.6.0"
+export const rulesVersion = "acreworld/0.7.0"
 export const catalog = {
   rulesVersion,
   goods,

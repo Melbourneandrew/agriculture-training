@@ -1,7 +1,16 @@
+import { bloomExposure, cropExposure, fieldRetention } from "./plot-hazards.ts"
 import { draw } from "../core/kernel.ts"
 import { recipe, type Action } from "./catalog.ts"
 import { harvestOrchard, orchardFactor, progressOrchard } from "./orchard.ts"
-import { cropName, mineralize, nutrition, returnResidue, soilRules, zeroFlows } from "./nutrients.ts"
+import {
+  leach,
+  cropName,
+  mineralize,
+  nutrition,
+  returnResidue,
+  soilRules,
+  zeroFlows,
+} from "./nutrients.ts"
 import { soilMoisture } from "./hydrology.ts"
 import { at, quantity, remove, payment, type World, type Job, type Firm } from "./world.ts"
 import { plotAt, plotFor, type Plot } from "./plot-state.ts"
@@ -47,7 +56,16 @@ export function manage(w: World, f: Firm, a: PlotAction): string | undefined {
 
 // Clear interval flows before dispatch, since application is an ordinary action.
 export function openInterval(w: World) {
-  for (const p of w.plots) p.soil.flow = zeroFlows()
+  for (const p of w.plots) {
+    p.soil.flow = zeroFlows()
+    delete p.drainage
+  }
+}
+
+function exportNitrogen(w: World, p: Plot) {
+  if (!p.drainage) return
+  const capacity = recipe(p.asset === "field" ? "cereal" : "picking").water
+  leach(p.soil, p.drainage, capacity, w.initial.setup.agronomy?.leachingBps ?? 0)
 }
 
 export function progressPlots(w: World) {
@@ -58,17 +76,23 @@ export function progressPlots(w: World) {
   }
   for (const p of w.plots) {
     const j = active.get(p)
-    if (p.orchard) progressOrchard(p.orchard, !!j, w.climate.heat)
+    if (p.orchard) {
+      bloomExposure(w, p)
+      progressOrchard(p.orchard, !!j, w.climate.heat)
+    }
     mineralize(p.soil, (j?.moisture ?? p.moisture) > 0)
+    if (!j) exportNitrogen(w, p)
   }
 }
 
-export function feedCrop(w: World, j: Job) {
+export function feedCrop(w: World, j: Job, waiting: boolean) {
   const crop = cropName(j)
   if (!crop) return
   const p = plotFor(w, j)
   if (!p) throw new Error("Missing crop plot")
-  nutrition(p.soil, j, crop, w.tick)
+  exportNitrogen(w, p)
+  cropExposure(w, j)
+  if (!waiting) nutrition(p.soil, j, crop, w.tick)
 }
 
 export function harvest(w: World, j: Job, potential: number, retained = 1) {
@@ -78,7 +102,10 @@ export function harvest(w: World, j: Job, potential: number, retained = 1) {
   if (!p) throw new Error("Missing harvest plot")
   const n = p.soil.cropNGrams / soilRules.crops[crop].demand
   const bearing = p.orchard ? orchardFactor(p.orchard) : 1
-  const quantity = Math.floor(Math.min(potential, n * recipe(crop).yield) * bearing * retained)
+  const remaining = fieldRetention(w, p, j)
+  const quantity = Math.floor(
+    Math.min(potential, n * recipe(crop).yield) * bearing * retained * remaining,
+  )
   returnResidue(p.soil, crop, quantity)
   if (p.orchard) harvestOrchard(p.orchard, j.demand > 0 ? j.actual / j.demand : 0)
   p.history.push({ tick: w.tick + 1, crop, quantity })

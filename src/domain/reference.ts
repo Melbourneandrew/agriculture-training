@@ -34,6 +34,12 @@ function examplesFor(setup: Setup) {
     })
   return examples
 }
+function storageTerms(setup: Setup) {
+  const chain = setup.commerce?.coldChain
+  if (!chain) return null
+  const { good, coldDeciC, ambientDeciC, responseBps, rejectDeciCHours } = chain
+  return { good, coldDeciC, ambientDeciC, responseBps, rejectDeciCHours }
+}
 export function publicCatalog(setup: Setup) {
   const { sites, routes } = setup
   const examples = examplesFor(setup)
@@ -43,6 +49,21 @@ export function publicCatalog(setup: Setup) {
     applications: applications(setup),
     farmOffice:
       "Call office_open with an application ID in app. Use office_document for Markdown and office_submit for a signed command. All apps share the seat's plan.",
+    ...(setup.agronomy
+      ? {
+          agronomy: setup.agronomy,
+          harvestPolicy:
+            "With compaction enabled, choose wait or proceed on field starts. Waiting postpones harvest up to 12 ticks above 90% moisture. Wet passage affects the next crop. Bloom defaults to day 100 for seven days.",
+        }
+      : {}),
+    ...(setup.commerce
+      ? {
+          commerceRules:
+            "Washouts may interrupt loaded routes. Temperature exposure can lead to rejection. Current market depth affects bids.",
+          saturationBpsAtCapacity: setup.commerce.saturationBpsAtCapacity ?? null,
+          coldChain: storageTerms(setup),
+        }
+      : {}),
     fertilizerSource: setup.fertilizerSource ?? "direct",
     fertilizer:
       "One 400 g inventory unit contains 100 g N. In inventory worlds fertilize must consume whole units at the plot depot. In direct worlds it costs 2 cents per g N.",

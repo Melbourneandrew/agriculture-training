@@ -3,6 +3,7 @@ import type { Route, Setup } from "./setup.ts"
 import { grams } from "./materials.ts"
 import { at, firm, payment, quantity, remove, type Firm, type World } from "./world.ts"
 
+import { closure, interrupted, progress } from "./diversion.ts"
 import { fleetRules } from "./fleet-rules.ts"
 export interface TruckOptions {
   tankLitres?: number
@@ -11,7 +12,14 @@ export interface TruckOptions {
   conditionBps?: number
 }
 
-interface Trip {
+export interface Trip {
+  change?: {
+    kind: "wait" | "detour"
+    tick: number
+    completedKm: number
+    resume: number
+    previousDue: number
+  }
   from: Site
   to: Site
   departed: number
@@ -103,14 +111,6 @@ function planTrip(w: World, r: Route, loaded: boolean): Trip {
   }
 }
 
-// Cumulative rounding prevents long or delayed journeys from consuming extra
-// fuel simply because they span more boundaries.
-function progress(p: Trip, tick: number) {
-  const rate = p.loaded ? fleetRules.loadedLitresPer100Km : fleetRules.emptyLitresPer100Km
-  const km = Math.floor((p.distanceKm * (tick - p.departed)) / (p.due - p.departed))
-  return { km, litres: Math.ceil((km * rate) / 100) }
-}
-
 function select(w: World, carrier: Firm, a: Dispatch, p: Trip, mass: number) {
   const required = progress(p, p.due).litres
   const wear = (p.due - p.departed) * fleetRules.wearBpsPerTick
@@ -157,14 +157,18 @@ function load(a: Dispatch) {
   return { mass: grams(a.good, a.quantity), units: a.quantity }
 }
 
+function fits(r: Route, mass: number, units: number) {
+  return units <= r.capacity && mass <= (r.payloadGrams ?? Infinity)
+}
 function dispatch(w: World, f: Firm, a: Dispatch): Outcome {
   const r = routeFor(w, a)
   if (!r) return "unknown or ambiguous route"
+  if (closure(w, r)) return "route closed"
   const carrier = a.type === "ship" ? w.firms[a.carrier] : f
   if (!carrier) return "unknown carrier"
   if (carrier !== f && a.truck !== undefined) return "only owner may select a truck"
   const { mass, units } = load(a)
-  if (units > r.capacity || mass > (r.payloadGrams ?? Infinity)) return "route capacity"
+  if (!fits(r, mass, units)) return "route capacity"
   const p = planTrip(w, r, a.type === "ship")
   const t = select(w, carrier, a, p, mass)
   if (!t) return "no eligible truck"
@@ -211,13 +215,36 @@ function drive(w: World, t: Truck, p: Trip, next: number): void {
   w.events.push({ kind: "drive", seat: t.owner, truck: t.id, km, litres, wearBps })
 }
 
+function changeTrip(w: World, t: Truck, p: Trip) {
+  const cargo = w.shipments.find((s) => s.truck === t.id)
+  if (cargo) cargo.due = p.due
+  const receipt = {
+    kind: "journeyChange",
+    truck: t.id,
+    from: p.from,
+    to: p.to,
+    due: p.due,
+    distanceKm: p.distanceKm,
+    change: p.change,
+  }
+  w.events.push({ ...receipt, seat: t.owner })
+  if (cargo && cargo.owner !== t.owner) w.events.push({ ...receipt, seat: cargo.owner })
+}
+
 // A truck stays occupied even if every unit of its cargo spoiled on the road.
 export function moveTrucks(w: World, next: number): void {
+  reportClosures(w)
   for (const t of w.trucks) {
     const p = t.trip
     if (!p) continue
-    drive(w, t, p, next)
-    if (p.due > next) continue
+    const adjusted = interrupted(w, t, p)
+    if (adjusted !== p) {
+      changeTrip(w, t, adjusted)
+      t.trip = adjusted
+    }
+    if ((adjusted.change?.resume ?? 0) > w.tick) continue
+    drive(w, t, adjusted, next)
+    if (adjusted.due > next) continue
     t.site = p.to
     t.trip = null
     at(firm(w, t.owner), p.to).assets.truck++
@@ -229,4 +256,17 @@ export function moveTrucks(w: World, next: number): void {
     w.events.push({ seat: s.owner, kind: "arrival", site: s.to, truck: s.truck, cargo: s.cargo })
     return false
   })
+}
+
+function reportClosures(w: World) {
+  for (const c of w.initial.setup.commerce?.washouts ?? []) {
+    if (c.tick === w.tick)
+      w.events.push({
+        kind: "washout",
+        seat: null,
+        from: c.from,
+        to: c.to,
+        reopens: c.tick + c.closedTicks,
+      })
+  }
 }

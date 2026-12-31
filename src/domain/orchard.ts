@@ -63,6 +63,14 @@ export function orchardFactor(o: Orchard): number {
   return (bearing / 10000) * (o.reservesBps / fullReservesBps)
 }
 
+// Synthetic effective fruit loss is specified separately from flower mortality.
+// Injury expires at the next annual bloom even when the grower skips picking.
+export function bloomExpiry(day: number, quarter: number, tick: number, start: number, days: number) {
+  const elapsedDays = (day - start + 365) % 365
+  if (elapsedDays >= days) return undefined
+  return tick + yearTicks - elapsedDays * 4 - quarter
+}
+
 export function progressOrchard(o: Orchard, active: boolean, heat: boolean): void {
   o.ageTicks = Math.min(Number.MAX_SAFE_INTEGER, o.ageTicks + 1)
   if (active) return

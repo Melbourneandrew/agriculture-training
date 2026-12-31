@@ -1,10 +1,13 @@
+import { mayWithdraw } from "./rights.ts"
+import { delayHarvest, policyIssue } from "./plot-hazards.ts"
 import { file } from "./office/case.ts"
 import { damageFactor, planting, weigh } from "./office/season.ts"
 import { fleetAction, moveTrucks, addTruck } from "./fleet.ts"
 import { ready, newPlot } from "./plot-state.ts"
 import { manage, progressPlots, feedCrop, harvest } from "./plots.ts"
 import { startWater, finishWater, idleWater } from "./hydrology.ts"
-import { recordInput, recordOutput, grams } from "./materials.ts"
+import { agePortion, interruptedCapacity } from "./cold-chain.ts"
+import { recordInput, recordOutput } from "./materials.ts"
 import { reserveSlot, service, install, useMachine, runChillers } from "./equipment.ts"
 import { settle } from "./finance.ts"
 import { tend, grow } from "./water.ts"
@@ -25,7 +28,9 @@ import {
 type Command<T extends string> = Extract<Action, { type: T }>
 type Outcome = string | undefined
 
-function checkWithdrawal(a: Command<"start">) {
+function checkWithdrawal(w: World, a: Command<"start">) {
+  const invalidPolicy = policyIssue(w, a)
+  if (invalidPolicy) return invalidPolicy
   if (a.water === undefined) return undefined
   const r = recipe(a.recipe)
   if (r.asset !== "field" && r.asset !== "orchard") return "only outdoor jobs accept initial water"
@@ -43,18 +48,22 @@ function justBound(w: World, seat: number, a: Command<"start">, slot: number) {
 function start(w: World, f: Firm, a: Command<"start">): Outcome {
   const depot = at(f, a.site),
     r = recipe(a.recipe)
-  const issue = checkWithdrawal(a)
+  const issue = checkWithdrawal(w, a)
   if (issue) return issue
   const slot = selectSlot(w, f, a)
   if (slot === undefined) return "no eligible slot, check availability, condition and maturity"
   if (justBound(w, f.seat, a, slot)) return "Plant on a later tick after binding"
   if (f.cash < r.cents) return "working capital"
   const withdrawal = a.water ?? r.water
-  if (w.water < withdrawal) return "water unavailable"
+  if (!mayWithdraw(w, f.seat, withdrawal)) return "water unavailable"
   if (r.input && quantity(depot, r.input) < r.units) return "missing input"
   if (r.input) remove(depot, r.input, r.units)
   payment(w, f, r.cents)
   w.water -= withdrawal
+  begin(w, f, a, slot, withdrawal)
+  return undefined
+}
+function begin(w: World, f: Firm, a: Command<"start">, slot: number, withdrawal: number) {
   const job: Job = {
     slot,
     id: w.nextJob++,
@@ -65,14 +74,14 @@ function start(w: World, f: Firm, a: Command<"start">): Outcome {
     owner: f.seat,
     site: a.site,
     recipe: a.recipe,
-    due: w.tick + r.ticks,
+    due: w.tick + recipe(a.recipe).ticks,
     stress: 0,
+    ...(a.harvestPolicy ? { harvestPolicy: a.harvestPolicy } : {}),
   }
   startWater(w, job, withdrawal)
   recordInput(w, job)
   w.jobs.push(job)
   planting(w, job)
-  return undefined
 }
 
 function build(w: World, f: Firm, a: Command<"build">): Outcome {
@@ -136,28 +145,26 @@ function age(
   capacity: number,
   place: string,
   truck?: number,
+  interrupted = 0,
 ): Lot[] {
   const result: Lot[] = []
   const rate = w.climate.heat ? 6 : 4
   for (const l of stock.toSorted((a, b) => a.remaining - b.remaining)) {
     const protectedUnits = l.good === "fertilizer" ? 0 : Math.min(capacity, l.quantity)
     capacity -= protectedUnits
+    const missed = l.good === "fertilizer" ? 0 : Math.min(interrupted, l.quantity)
+    interrupted -= missed
     for (const [n, loss] of [
       [protectedUnits, 1],
       [l.quantity - protectedUnits, l.good === "fertilizer" ? 4 : rate],
     ] as const) {
       if (n === 0) continue
-      if (l.remaining > loss) result.push({ ...l, remaining: l.remaining - loss, quantity: n })
-      else
-        w.events.push({
-          seat,
-          kind: "spoilage",
-          ...(truck === undefined ? {} : { truck }),
-          place,
-          good: l.good,
-          quantity: n,
-          grams: grams(l.good, n),
-        })
+      const survivor = agePortion(
+        w,
+        { ...l, quantity: n },
+        { seat, place, truck, loss, interrupted: missed },
+      )
+      if (survivor) result.push(survivor)
     }
   }
   return result
@@ -168,15 +175,17 @@ function cool(w: World, f: Firm, site: Site): void {
   const n = d.cooling && !w.climate.outage ? runChillers(w, d, Math.floor(f.cash / 65)) : 0
   if (n) payment(w, f, n * 65)
   if (d.cooling) w.events.push({ seat: f.seat, kind: "cooling", site, active: n, fee: n * 65 })
-  d.stock = age(w, f.seat, d.stock, n * 40, site)
+  d.stock = age(w, f.seat, d.stock, n * 40, site, undefined, interruptedCapacity(w, f, site))
 }
 
 function process(w: World, next: number): void {
   w.jobs = w.jobs.filter((j) => {
     const r = recipe(j.recipe)
-    useMachine(at(firm(w, j.owner), j.site), r.asset, j.slot)
     grow(w, j)
-    feedCrop(w, j)
+    const waiting = delayHarvest(w, j)
+    feedCrop(w, j, waiting)
+    if (waiting) return true
+    useMachine(at(firm(w, j.owner), j.site), r.asset, j.slot)
     const exposed = r.asset === "pond"
     if (w.climate.heat && exposed) j.stress++
     if (j.due > next) return true
@@ -186,7 +195,7 @@ function process(w: World, next: number): void {
       w,
       j,
       r.yield * factor * (1 - (0.45 * j.stress) / r.ticks),
-      damageFactor(w, j),
+      damageFactor(w, j.harvestDelay ? { ...j, due: j.due - j.harvestDelay } : j),
     )
     recordOutput(w, j, amount)
     if (amount) at(firm(w, j.owner), j.site).stock.push({ ...lot(r.good, amount), originJob: j.id })

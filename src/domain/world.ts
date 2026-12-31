@@ -1,3 +1,4 @@
+import type { Accounts } from "./rights.ts"
 import type { Office } from "./office/types.ts"
 import { pool } from "./margin.ts"
 import type { Plot } from "./plot-state.ts"
@@ -7,6 +8,7 @@ import type { Machine } from "./equipment.ts"
 import type { Episode, Manifest } from "./setup.ts"
 import { goods, life, type Asset, type Good, type Recipe, type Site } from "./catalog.ts"
 export interface Lot {
+  thermal?: { tempDeciC: number; doseDeciCHours: number }
   originJob?: number
   good: Good
   quantity: number
@@ -26,7 +28,7 @@ export interface Firm {
   debt: number
   accrued: number
   depots: Record<Site, Facility>
-  receipts: { due: number; cents: number }[]
+  receipts: { due: number; cents: number; lossId?: string }[]
 }
 export interface Event {
   seat: number | null
@@ -44,6 +46,9 @@ export interface Job {
   site: Site
   recipe: Recipe
   due: number
+  harvestPolicy?: "wait" | "proceed"
+  harvestDelay?: number
+  hailLossBps?: number
   stress: number
 }
 export interface Shipment {
@@ -66,6 +71,16 @@ export interface World {
   plots: Plot[]
   jobs: Job[]
   trucks: Truck[]
+  coldCase?: {
+    lossId: string
+    owner: number
+    lostUnits: number
+    cents: number
+    due: number
+    settled: boolean
+  }
+  rights?: Accounts
+  runoffCarry?: number
   waterBudget: WaterBudget
   shipments: Shipment[]
   positions: { contract: string; seat: number; units: number }[]

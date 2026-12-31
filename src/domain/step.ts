@@ -9,7 +9,7 @@ import { clear, type Intent } from "./market.ts"
 import { operate, elapse } from "./operations.ts"
 import { openInterval } from "./plots.ts"
 import { verifyPlots } from "./plot-audit.ts"
-import { verifyWater } from "./hydrology.ts"
+import { routeRunoff, verifyWater } from "./hydrology.ts"
 import { verifyMaterials } from "./materials.ts"
 import { validFleet } from "./fleet-audit.ts"
 import { verifyFinance } from "./finance.ts"
@@ -110,6 +110,7 @@ export const advance = transition<World, readonly Plan[], Plan[], RuleError>({
     clear(w, intents)
     clearFutures(w, futures)
     elapse(w)
+    routeRunoff(w)
     markFutures(w)
     advanceOffices(w, revisions)
     if (w.initial.setup.indices?.length)

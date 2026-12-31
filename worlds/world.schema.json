@@ -11,7 +11,7 @@
     "ruleset": {
       "type": "string",
       "enum": [
-        "acreworld/0.6.0"
+        "acreworld/0.7.0"
       ]
     },
     "seed": {
@@ -50,6 +50,91 @@
                 }
               ]
             },
+            "hailFronts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "warnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "issuedMinute": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 360000000
+                        },
+                        "expiresMinute": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 360000000
+                        },
+                        "sites": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "minItems": 1,
+                          "maxItems": 32
+                        }
+                      },
+                      "required": [
+                        "issuedMinute",
+                        "expiresMinute",
+                        "sites"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 16
+                  },
+                  "passages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "site": {
+                          "type": "string"
+                        },
+                        "arrivalMinute": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 360000000
+                        },
+                        "clearMinute": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 360000000
+                        },
+                        "lossBps": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 10000
+                        }
+                      },
+                      "required": [
+                        "site",
+                        "arrivalMinute",
+                        "clearMinute",
+                        "lossBps"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 32
+                  }
+                },
+                "required": [
+                  "id",
+                  "warnings",
+                  "passages"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 32
+            },
             "episodes": {
               "type": "array",
               "items": {
@@ -60,7 +145,8 @@
                     "enum": [
                       "storm",
                       "drySpell",
-                      "heatwave"
+                      "heatwave",
+                      "frost"
                     ]
                   },
                   "startTick": {
@@ -132,6 +218,191 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 1460
+            }
+          },
+          "additionalProperties": false
+        },
+        "agronomy": {
+          "type": "object",
+          "properties": {
+            "bloomStartDay": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "bloomDays": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "frostLossBps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "leachingBps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "compactionBps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          "additionalProperties": false
+        },
+        "commerce": {
+          "type": "object",
+          "properties": {
+            "washouts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  },
+                  "tick": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "closedTicks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1460
+                  },
+                  "detour": {
+                    "type": "object",
+                    "properties": {
+                      "extraTicks": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1460
+                      },
+                      "extraKm": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100000
+                      }
+                    },
+                    "required": [
+                      "extraTicks",
+                      "extraKm"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "from",
+                  "to",
+                  "tick",
+                  "closedTicks"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 64
+            },
+            "coldChain": {
+              "type": "object",
+              "properties": {
+                "good": {
+                  "type": "string",
+                  "enum": [
+                    "grain",
+                    "flour",
+                    "feed",
+                    "milk",
+                    "cheese",
+                    "greens",
+                    "fish",
+                    "fruit",
+                    "juice",
+                    "pulses",
+                    "fertilizer"
+                  ]
+                },
+                "coldDeciC": {
+                  "type": "integer",
+                  "minimum": -300,
+                  "maximum": 500
+                },
+                "ambientDeciC": {
+                  "type": "integer",
+                  "minimum": -300,
+                  "maximum": 500
+                },
+                "responseBps": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                },
+                "rejectDeciCHours": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000000
+                },
+                "cover": {
+                  "type": "object",
+                  "properties": {
+                    "seat": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 11
+                    },
+                    "site": {
+                      "type": "string"
+                    },
+                    "unitCents": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000
+                    },
+                    "deductibleCents": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100000000
+                    },
+                    "limitCents": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000000
+                    },
+                    "settlementTicks": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1460
+                    }
+                  },
+                  "required": [
+                    "seat",
+                    "site",
+                    "unitCents",
+                    "deductibleCents",
+                    "limitCents",
+                    "settlementTicks"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "good",
+                "coldDeciC",
+                "ambientDeciC",
+                "responseBps",
+                "rejectDeciCHours"
+              ],
+              "additionalProperties": false
+            },
+            "saturationBpsAtCapacity": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000
             }
           },
           "additionalProperties": false
@@ -931,6 +1202,113 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 1000000
+            },
+            "rights": {
+              "type": "object",
+              "properties": {
+                "allowances": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "minItems": 1,
+                  "maxItems": 12
+                },
+                "seasonTicks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "curtailments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "announcedTick": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "effectiveTick": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "cutBps": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 10000
+                      },
+                      "basis": {
+                        "type": "string",
+                        "enum": [
+                          "remaining",
+                          "grant"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "announcedTick",
+                      "effectiveTick",
+                      "cutBps",
+                      "basis"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 64
+                }
+              },
+              "required": [
+                "allowances",
+                "seasonTicks",
+                "curtailments"
+              ],
+              "additionalProperties": false
+            },
+            "deliveryBps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "infiltrationLimit": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "routeRainRunoff": {
+              "type": "boolean"
+            },
+            "pulses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "tick": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "basinUnits": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "plotUnits": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000
+                  }
+                },
+                "required": [
+                  "tick",
+                  "basinUnits",
+                  "plotUnits"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 64
             }
           },
           "required": [

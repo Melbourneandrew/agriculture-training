@@ -94,7 +94,28 @@ function holding(owner: number, location: number | string, good: Good): string {
   return [owner, typeof location === "string" ? "depot" : "truck", location, good].join("/")
 }
 
+function validLot(w: World, l: Lot) {
+  if (!product(l.good) || !natural(l.quantity) || !l.quantity || !natural(l.remaining) || !l.remaining)
+    return false
+  if (!l.thermal) return true
+  return validThermal(w, l)
+}
+
+function validThermal(w: World, l: Lot) {
+  const rule = w.initial.setup.commerce?.coldChain
+  if (!rule || rule.good !== l.good || !l.thermal) return false
+  const { tempDeciC, doseDeciCHours } = l.thermal
+  return (
+    Number.isSafeInteger(tempDeciC) &&
+    tempDeciC >= rule.coldDeciC &&
+    tempDeciC <= rule.ambientDeciC &&
+    natural(doseDeciCHours) &&
+    doseDeciCHours < rule.rejectDeciCHours
+  )
+}
+
 function stock(
+  w: World,
   b: Balance,
   owner: number,
   location: number | string,
@@ -102,8 +123,7 @@ function stock(
   sign: number,
 ): boolean {
   for (const l of lots) {
-    if (!product(l.good) || !natural(l.quantity) || !l.quantity || !natural(l.remaining) || !l.remaining)
-      return false
+    if (!validLot(w, l)) return false
     const mass = sign * grams(l.good, l.quantity)
     b.post(holding(owner, location, l.good), mass)
     b.post("mass", mass)
@@ -116,11 +136,11 @@ function stock(
 function holdings(b: Balance, w: World, sign: number): boolean {
   for (const f of w.firms) {
     for (const [site, d] of Object.entries(f.depots)) {
-      if (!stock(b, f.seat, site, d.stock, sign)) return false
+      if (!stock(w, b, f.seat, site, d.stock, sign)) return false
     }
   }
   for (const s of w.shipments) {
-    if (!stock(b, s.owner, s.truck, s.cargo, sign)) return false
+    if (!stock(w, b, s.owner, s.truck, s.cargo, sign)) return false
   }
   for (const j of w.jobs) b.post("mass", sign * inputGrams(j))
   return true
@@ -243,11 +263,21 @@ function applied(b: Balance, e: Event, seat: number) {
   return true
 }
 
+function postpone(jobs: Map<number, Batch>, e: Event, tick: number) {
+  const j = natural(e.job) ? jobs.get(e.job) : undefined
+  if (!j || j.owner !== e.seat || j.site !== e.site || j.due !== tick + 1 || e.due !== tick + 2)
+    return false
+  jobs.set(j.id, { ...j, due: e.due })
+  return true
+}
+
 function account(b: Balance, jobs: Map<number, Batch>, e: Event, tick: number): boolean {
   if (e.seat === null) return true
   switch (e.kind) {
     case "fertilizer":
       return applied(b, e, e.seat)
+    case "harvestDelay":
+      return postpone(jobs, e, tick)
     case "materialInput":
       return begin(b, jobs, e, e.seat, tick)
     case "conversion":

@@ -24,7 +24,16 @@ export function cropName(j: Job): Crop | undefined {
   return undefined
 }
 
-export function zeroFlows() {
+type Flows = {
+  purchased: number
+  mineralized: number
+  absorbed: number
+  fixed: number
+  exported: number
+  returned: number
+  leached?: number
+}
+export function zeroFlows(): Flows {
   return { purchased: 0, mineralized: 0, absorbed: 0, fixed: 0, exported: 0, returned: 0 }
 }
 
@@ -49,6 +58,25 @@ export function mineralize(s: Soil, wet: boolean) {
   s.organicNGrams -= n
   s.mineralNGrams += n
   s.flow.mineralized += n
+}
+
+// One well-mixed store. Excess water is a transport proxy, not a measured
+// groundwater flux. Round down once per plot and tick, after combining runoff.
+export function nitrogenExport(
+  available: number,
+  drainage: number,
+  capacity: number,
+  mobilityBps: number,
+) {
+  if (!drainage || !mobilityBps) return 0
+  return Math.floor(available * (mobilityBps / 10000) * (drainage / (capacity + drainage)))
+}
+
+export function leach(s: Soil, drainage: number, capacity: number, mobilityBps: number) {
+  const grams = nitrogenExport(s.mineralNGrams, drainage, capacity, mobilityBps)
+  if (!grams) return
+  s.mineralNGrams -= grams
+  s.flow.leached = grams
 }
 
 export function nutrition(s: Soil, j: Job, crop: Crop, tick: number) {
@@ -105,7 +133,8 @@ export function balancedSoil(prior: Soil, next: Soil) {
   const f = next.flow
   return (
     validPools(next) &&
-    prior.mineralNGrams + f.purchased + f.mineralized === next.mineralNGrams + f.absorbed &&
+    prior.mineralNGrams + f.purchased + f.mineralized ===
+      next.mineralNGrams + f.absorbed + (f.leached ?? 0) &&
     prior.organicNGrams + f.returned === next.organicNGrams + f.mineralized &&
     prior.cropNGrams + f.absorbed + f.fixed === next.cropNGrams + f.returned + f.exported
   )

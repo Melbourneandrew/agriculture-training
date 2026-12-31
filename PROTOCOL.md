@@ -62,7 +62,7 @@ After two advances the eight flour units should be in that depot. A client sleep
 
 ## Clock and replay
 
-The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.6.0`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
+The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.7.0`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
 
 ```json
 {
@@ -102,7 +102,7 @@ Both routes accept either cursor. Omit it to use the latest committed boundary i
 
 The bounded Worker paths accept an import body up to 1 MiB and a source of at most 1,024 ticks, or the corresponding committed prefix on a direct fork. Restored history is limited to 8 MiB of encoded event arrays. For larger runs export and replay locally. Keep every export and private credential out of participant context.
 
-**Compatibility.** Earlier worlds are read-only under 0.6.0. History and privileged log export remain available. To continue or exactly replay them, use `e4318c6` for 0.5.0, `f1e3cd7` for 0.4.0, `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
+**Compatibility.** Earlier worlds are read-only under 0.7.0. History and privileged log export remain available. To continue or exactly replay them, use `e0a090f` for 0.6.0, `e4318c6` for 0.5.0, `f1e3cd7` for 0.4.0, `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
 
 ## Order within a boundary
 
@@ -175,3 +175,9 @@ The [catalog](src/domain/catalog.ts) defines goods, recipes and facilities. In t
 - **Finance.** Borrowing creates cash and an equal debt obligation. Interest accrues at a configurable nominal annual rate (default 10 percent) over 1,460 ticks. Fractional cents carry forward. Interest can take debt above the firm’s borrowing limit (default 120,000 cents). Repayment requires available funds and cannot exceed debt. The computational ceiling is 10¹⁵ cents of debt per firm. Any excess interest is waived and reported privately as `interestLimit`. There is no forced liquidation or insolvency administrator. Optional cereal cover pays only on an approved filing.
 
 The pilot has no built-in definition of success. The ledger guards free cash, restricted collateral, pending settlement and the outside account together. Checking this identity does not validate prices, investor behavior or the physical response of a real farm.
+
+## Optional disruptions in 0.7
+
+See the [combined example](worlds/disruption.yaml) and [decision map](research/disruption-decisions.md). A tick remains six simulated hours. Minute offsets order notices and impacts within that interval. Participants can act only at tick boundaries. The public event stream can show a warning, arrival and clearance in one update. Only issued and unexpired warnings persist in the current hail view. Authored future paths remain operator data. A published scenario file is itself full information, so use a private realization for blind experiments.
+
+When configured, water rights are gross limits per seat. Withdrawal debits and applicable cuts appear in private records. Field starts can choose a harvestPolicy of wait or proceed when compaction is enabled. Waiting occupies the job for up to twelve extra ticks. Observe the current due tick. A route closure can change in-flight arrival dates. A temperature rejection can create a private coldAward receivable with a lossId. Settlement records the same identifier. The two entries describe one payment.

@@ -1,3 +1,6 @@
+import { calendar } from "./calendar.ts"
+import { allocate } from "./rights.ts"
+import { hailEvents } from "./hail.ts"
 import { draw } from "../core/kernel.ts"
 import { fillBasin } from "./hydrology.ts"
 import type { Episode } from "./setup.ts"
@@ -17,13 +20,7 @@ function interventions(w: World): void {
   }
 }
 
-export function calendar(w: World) {
-  const c = w.initial.setup.climate
-  const q = (w.tick + ((c?.startDay ?? 1) - 1) * 4 + (c?.startQuarter ?? 0)) % 1460
-  const day = Math.floor(q / 4) + 1
-  return { day, quarter: q % 4, dry: day <= (c?.dryDays ?? 120) }
-}
-
+export { calendar }
 function risks(w: World) {
   const { dry } = calendar(w)
   const c = w.initial.setup.climate ?? {}
@@ -56,6 +53,9 @@ function applyEpisode(weather: Climate, type: Episode["type"]) {
     case "drySpell":
       weather.rain = 0
       break
+    case "frost":
+      weather.heat = false
+      break
     case "heatwave":
       weather.heat = true
       break
@@ -78,6 +78,8 @@ export function weather(w: World): void {
   if (episode) applyEpisode(w.climate, episode.type)
   const waterAdded = fillBasin(w, w.climate.rain, c.dry)
   interventions(w)
+  allocate(w)
+  hailEvents(w)
   w.events.push({
     seat: null,
     kind: "weather",

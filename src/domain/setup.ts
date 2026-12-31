@@ -1,3 +1,6 @@
+import { commerceSchema, commerceIssue } from "./commerce.ts"
+import { hailFronts, hailIssue } from "./hail.ts"
+import { rightsSchema, rightsIssue } from "./rights.ts"
 import { Effect, Schema } from "effect"
 import { officeTerms, termsIssue } from "./office/types.ts"
 import { fleetRules } from "./fleet-rules.ts"
@@ -19,7 +22,7 @@ const range = (min: number, max: number) =>
 const c = range(0, 100_000_000)
 const risk = Schema.optionalKey(range(0, 10000))
 const episode = Schema.Struct({
-  type: Schema.Literals(["storm", "drySpell", "heatwave"]),
+  type: Schema.Literals(["storm", "drySpell", "heatwave", "frost"]),
   startTick: range(0, 1_000_000),
   latestStartTick: Schema.optionalKey(range(0, 1_000_000)),
   durationTicks: range(1, 1460),
@@ -28,6 +31,7 @@ const episode = Schema.Struct({
 export type Episode = typeof episode.Type
 const climate = Schema.Struct({
   seed: Schema.optionalKey(Schema.Int.check(Schema.isUint32())),
+  hailFronts: Schema.optionalKey(hailFronts),
   episodes: Schema.optionalKey(Schema.Array(episode).check(Schema.isMaxLength(64))),
   startDay: Schema.optionalKey(range(1, 365)),
   startQuarter: Schema.optionalKey(range(0, 3)),
@@ -166,6 +170,16 @@ export const worldSchema = definition(
   rulesVersion,
   Schema.Struct({
     climate: Schema.optionalKey(climate),
+    agronomy: Schema.optionalKey(
+      Schema.Struct({
+        bloomStartDay: Schema.optionalKey(range(1, 365)),
+        bloomDays: Schema.optionalKey(range(1, 60)),
+        frostLossBps: risk,
+        leachingBps: risk,
+        compactionBps: risk,
+      }),
+    ),
+    commerce: Schema.optionalKey(commerceSchema),
     office: Schema.optionalKey(officeTerms),
     indices: Schema.optionalKey(Schema.Array(priceIndex).check(Schema.isMaxLength(goods.length))),
     futures: Schema.optionalKey(Schema.Array(future).check(Schema.isMaxLength(24))),
@@ -174,7 +188,20 @@ export const worldSchema = definition(
     sites: Schema.Array(location).check(Schema.isBetweenLength(1, 32)),
     routes: Schema.Array(lane).check(Schema.isMaxLength(256)),
     firms: Schema.Array(startup).check(Schema.isBetweenLength(1, 12)),
-    water: Schema.Struct({ initial: c, capacity: c, catchment: Schema.optionalKey(range(0, 1000000)) }),
+    water: Schema.Struct({
+      initial: c,
+      capacity: c,
+      catchment: Schema.optionalKey(range(0, 1000000)),
+      rights: Schema.optionalKey(rightsSchema),
+      deliveryBps: risk,
+      infiltrationLimit: Schema.optionalKey(range(0, 1000)),
+      routeRainRunoff: Schema.optionalKey(Schema.Boolean),
+      pulses: Schema.optionalKey(
+        Schema.Array(
+          Schema.Struct({ tick: range(0, 1000000), basinUnits: c, plotUnits: range(0, 1000) }),
+        ).check(Schema.isMaxLength(64)),
+      ),
+    }),
     interventions: Schema.optionalKey(scenarioSchema),
   }),
 )
@@ -201,6 +228,14 @@ function episodeIssue(episodes: readonly Episode[] = []) {
   return undefined
 }
 
+function environmentalIssue(s: Setup, ids: string[]) {
+  return (
+    hailIssue(s.climate?.hailFronts, ids) ??
+    rightsIssue(s.water.rights, s.firms.length) ??
+    commerceIssue(s)
+  )
+}
+
 function problem(s: Setup): string | undefined {
   const ids = s.sites.map((x) => x.id)
   if (ids.includes("constructor")) return "Reserved site name"
@@ -208,6 +243,7 @@ function problem(s: Setup): string | undefined {
   return (
     (s.office && termsIssue(s.office, recipe("cereal").ticks)) ??
     episodeIssue(s.climate?.episodes) ??
+    environmentalIssue(s, ids) ??
     checkMarkets(s) ??
     checkSites(s, ids) ??
     checkFirms(s, ids)
