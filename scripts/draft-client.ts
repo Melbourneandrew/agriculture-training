@@ -82,7 +82,10 @@ async function prepare() {
     const res = Schema.decodeUnknownSync(result)(
       await ask("", { key: item.key, board, source: readFileSync(item.path, "utf8") }),
     )
-    if (res.proposal) return stage(item, board, res.proposal)
+    if (res.proposal) {
+      stage(item, board, res.proposal)
+      return
+    }
     console.log(item.key, res.deferred ? "Deferred" : "Review declined")
   }
   console.log("No approved work available")
