@@ -108,7 +108,10 @@ export class WorldStore extends DurableObject<Env> {
     return r.v !== rulesVersion
   }
 
+  protected onFrame?(world: World): void
+
   #append(world: World): void {
+    this.onFrame?.(world)
     this.#db.exec("INSERT INTO frames VALUES (?, ?)", world.tick, JSON.stringify(world.events))
   }
 

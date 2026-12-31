@@ -8,50 +8,6 @@
   position: relative;
   user-select: none;
 }
-.viewport,
-.terrain,
-.terrain > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.terrain {
-  background: url(/valley.webp) center / 100% 100%;
-  touch-action: pinch-zoom;
-  cursor: grab;
-}
-.terrain:active {
-  cursor: grabbing;
-}
-.terrain.hidden > * {
-  display: none;
-}
-.viewport {
-  background: #101911;
-  overflow: hidden;
-}
-.viewport::after {
-  pointer-events: none;
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #06110c99, transparent 32%, transparent 74%, #060d0c80);
-}
-.terrain polygon {
-  stroke: #f4ffb9;
-  stroke-opacity: 0.9;
-  fill: #adde41;
-  fill-opacity: 0.05;
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-  cursor: pointer;
-}
-.terrain polygon:hover {
-  fill-opacity: 0.33;
-  stroke: white;
-  stroke-width: 2;
-}
 .pin,
 .maphead button,
 .maphead strong,
@@ -145,11 +101,7 @@
   border-radius: 0;
   min-height: 0;
 }
-.expanded .viewport {
-  width: min(100vw, 200vh);
-  height: min(100vh, 50vw);
-  margin: auto;
-}
+
 body:has(.expanded) {
   overflow: hidden;
 }
@@ -192,7 +144,156 @@ body:has(.expanded) {
     left: 11px;
     bottom: 9px;
   }
-  .expanded .viewport {
-    height: 72vh;
+}
+.viewport,
+.terrain,
+.atlas,
+.atlas > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.viewport {
+  container-type: size;
+  overflow: hidden;
+  background: #7d9a48;
+}
+.terrain {
+  touch-action: none;
+  cursor: grab;
+  --inverse: 1;
+}
+.terrain:active {
+  cursor: grabbing;
+}
+.atlas {
+  margin: auto;
+  width: min(100cqw, 205cqh);
+  height: min(100cqh, 101cqw);
+}
+.atlas > svg {
+  overflow: visible;
+}
+.viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 48%, #152c1e33 99%),
+    linear-gradient(180deg, #0d271e4a, transparent 17%, transparent 80%, #0d271e40);
+  pointer-events: none;
+}
+.parcel {
+  cursor: pointer;
+}
+.parcel-edge {
+  stroke: #fffddb9c;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.parcel:hover .parcel-edge {
+  stroke: #fff;
+  stroke-width: 3;
+  fill: #ffffd94a;
+}
+.atlas .pin {
+  font-size: clamp(11px, 1.6cqw, 15px);
+  border-radius: 11px;
+  padding: 9px 12px;
+  text-align: left;
+  background: #101912eb;
+  box-shadow: 0 3px 9px #14240c38;
+}
+.atlas .pin:hover {
+  background: #243327;
+  border-color: white;
+}
+.atlas .pin small {
+  display: block;
+  color: #d2dbcf;
+  margin-top: 3px;
+  font-size: 0.8em;
+  font-weight: 440;
+}
+.atlas .pin svg {
+  color: var(--lime);
+}
+.atlas .cereal svg {
+  color: #ffd67b;
+}
+.atlas .fallow svg {
+  color: #eab686;
+}
+.vector .identity {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  background: #101a16eb;
+  border: 1px solid #ffffff38;
+  box-shadow: 0 4px 18px #0002;
+  backdrop-filter: blur(10px);
+  border-radius: 28px;
+  top: 12px;
+  padding: 7px 8px 7px 14px;
+  gap: 10px;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+.vector .identity span {
+  color: var(--lime);
+  font:
+    12px Plex,
+    monospace;
+  padding-left: 12px;
+  border-left: 1px solid #ffffff38;
+}
+.vector .identity button {
+  background: #ffffff14;
+}
+@container (width < 540px) {
+  .atlas .pin {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .atlas .pin svg {
+    display: none;
+  }
+  .atlas .pin small {
+    font-size: 9px;
+  }
+}
+@container (height < 320px) {
+  .atlas .pin small {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .vector .identity {
+    left: auto;
+    right: 9px;
+    transform: none;
+    top: 9px;
+    padding: 3px 4px 3px 8px;
+    gap: 5px;
+  }
+  .vector .identity strong {
+    display: none;
+  }
+  .vector .identity span {
+    padding-left: 5px;
+  }
+  .vector .identity button {
+    height: 28px;
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+
+@container (width < 390px) {
+  .atlas .pin {
+    max-width: 30cqw;
+    white-space: normal;
+    text-align: center;
   }
 }

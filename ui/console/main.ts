@@ -1,6 +1,6 @@
 import { openPicker } from "./scene/picker.ts"
 import { createView, supported, window3d } from "./scene/view.ts"
-import { createSimulation, type Snapshot } from "./simulation.ts"
+import type { Snapshot } from "./simulation.ts"
 import { icon, type Icon } from "./icons.ts"
 import { control, heading, metrics, fields, mapView, plotInfo, safe, title, money } from "./dashboard.ts"
 import { operations, markets, activity, eventDetail } from "./panels.ts"
@@ -11,33 +11,20 @@ function get<T extends HTMLElement>(selector: string, ctor: new () => T): T {
   if (!(el instanceof ctor)) throw new Error("Missing " + selector)
   return el
 }
-const sim = createSimulation()
-let s = sim.snapshot()
-declare const CONSOLE_TICK_MS: number | null
-const interval = CONSOLE_TICK_MS ?? 650
+let s: Snapshot
+const interval = 500
 let page = "Overview",
-  layers = true,
   expanded = true
 const dialog = get("dialog", HTMLDialogElement)
 const main = get("main", HTMLElement)
 let inspected: number | undefined
-const storage = "riverbend.v1"
-let timer = 0,
-  toastTimer = 0
+let toastTimer = 0
 function toast(message: string) {
   get("[role=status]", HTMLElement).textContent = message
   clearTimeout(toastTimer)
   toastTimer = window.setTimeout(() => {
     get("[role=status]", HTMLElement).textContent = ""
   }, 4500)
-}
-function restore() {
-  try {
-    const data = localStorage.getItem(storage)
-    if (data) s = sim.importLog(data)
-  } catch {
-    toast("Could not restore the saved simulation. Opened a fresh valley.")
-  }
 }
 const pages: [string, Icon][] = [
   ["Overview", "LayoutDashboard"],
@@ -56,18 +43,18 @@ let viewer: ReturnType<typeof createView> | undefined
 function world() {
   if (!three || !supported(s)) {
     if (!supported(s)) expanded = false
-    return mapView(s, layers, expanded)
+    return mapView(s, expanded)
   }
   try {
     viewer ??= createView((name) => {
       camera = name
     })
-    return window3d(s, layers, expanded, camera)
+    return window3d(s, expanded, camera)
   } catch {
     expanded = false
     three = false
     toast("3D unavailable. Showing farm map.")
-    return mapView(s, layers, expanded)
+    return mapView(s, expanded)
   }
 }
 function content() {
@@ -85,26 +72,57 @@ function render() {
   viewer?.mount(s, camera, interval)
   position()
 }
-function schedule() {
-  clearInterval(timer)
-  if (CONSOLE_TICK_MS === null) return
-  timer = window.setInterval(() => {
+let connected = false
+async function follow() {
+  let delay = interval
+  try {
     if (document.hidden) return
-    try {
-      update(sim.step())
-    } catch (error) {
-      clearInterval(timer)
-      show(
-        "Simulation stopped",
-        "<p>" + safe(error instanceof Error ? error.message : "Tick failed") + "</p>",
-      )
-    }
-  }, interval)
+    const response = await fetch("/api/observer", {
+      signal: AbortSignal.timeout(8000),
+      cache: "no-store",
+    })
+    if (!response.ok) throw new Error("Observer unavailable")
+    const next = (await response.json()) as Snapshot
+    if (!Number.isSafeInteger(next.tick) || !Array.isArray(next.plots))
+      throw new Error("Invalid observation")
+    if (!connected) {
+      s = next
+      render()
+      connected = true
+    } else if (next.tick > s.tick) update(next)
+    const status = get("[role=status]", HTMLElement)
+    if (status.hasAttribute("data-offline")) status.textContent = ""
+    status.removeAttribute("data-offline")
+  } catch {
+    delay = 3000
+    toast("Waiting for Riverbend · Reconnecting…")
+    get("[role=status]", HTMLElement).setAttribute("data-offline", "true")
+  } finally {
+    window.setTimeout(() => {
+      void follow()
+    }, delay)
+  }
+}
+function unchangedMap(a: Snapshot, b: Snapshot) {
+  if (a.trucks.some((t) => t.trip) || b.trucks.some((t) => t.trip)) return false
+  return (
+    a.plots.length === b.plots.length &&
+    b.plots.every((_, i) => {
+      const old = plotInfo(a, i),
+        next = plotInfo(b, i)
+      return old.crop === next.crop && old.status === next.status
+    })
+  )
 }
 function update(next: Snapshot) {
   const previous = s
   s = next
   if (dialog.open && inspected !== undefined) refreshPlot(inspected, previous)
+  const mapTick = document.querySelector(".vector.expanded .identity span")
+  if (mapTick && unchangedMap(previous, next)) {
+    mapTick.textContent = "Tick " + String(s.tick)
+    return
+  }
   const tick = document.querySelector(".world.expanded .identity span")
   if (tick && viewer && supported(s)) {
     tick.textContent = "Tick " + String(s.tick)
@@ -119,14 +137,13 @@ function show(label: string, body: string) {
 function settings() {
   show(
     "Simulation information",
-    `<p>Read-only browser simulation. One tick advances six simulated hours. The map is illustrative. Logs contain the full simulation, including hidden state.</p><p>Seed ${String(s.seed)} · ${safe(s.version)} · Limit 4096 ticks</p>
- <button data-do="export">${icon("Download")}Export action log</button>
-`,
+    `<p>Riverbend runs on Cloudflare. Everyone sees the same public farm. One tick advances six simulated hours. The map is schematic.</p><p>${safe(s.version)} · Observed at tick ${String(s.tick)}</p>
+ <button data-do="export">${icon("Download")}Download public snapshot</button>`,
   )
 }
 function download() {
   const a = document.createElement("a")
-  a.href = URL.createObjectURL(new Blob([sim.exportLog()], { type: "application/json" }))
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(s)], { type: "application/json" }))
   a.download = "valley-" + String(s.tick) + ".json"
   a.click()
   setTimeout(() => {
@@ -134,16 +151,14 @@ function download() {
   }, 2000)
 }
 function record(i: number) {
-  const { p } = plotInfo(s, i)
-  return fieldRecord(s, i, sim.receipts(p), supported(s))
+  return fieldRecord(s, i, s.receipts[i] ?? [], supported(s))
 }
 function plot(i: number) {
   show(plotInfo(s, i).name, record(i))
   inspected = i
 }
 function refreshPlot(i: number, previous: Snapshot) {
-  // With no participant inputs between ticks, only a harvest adds plot receipts.
-  if (previous.plots[i]?.harvests === s.plots[i]?.harvests) {
+  if (JSON.stringify(previous.receipts[i]) === JSON.stringify(s.receipts[i])) {
     get(".field-stats", HTMLElement).innerHTML = fieldStats(s, i)
     return
   }
@@ -229,10 +244,6 @@ const commands: Record<string, (i: number, v: string) => void> = {
     inspected = undefined
     openPicker(s, dialog)
   },
-  layers: () => {
-    layers = !layers
-    render()
-  },
   expand: () => {
     expanded = !expanded
     render()
@@ -299,11 +310,10 @@ document.addEventListener("click", (e) => {
 })
 window.addEventListener("resize", position)
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && expanded && !dialog.open) {
+  if (connected && e.key === "Escape" && expanded && !dialog.open) {
     expanded = false
     render()
   }
 })
-restore()
-render()
-schedule()
+main.textContent = "Connecting to Riverbend…"
+void follow()

@@ -1,11 +1,12 @@
 # Publish the public console
 
 [The console](https://agriculture-training.melbourneandrew.com) uses the
-`agriculture-training` static Worker. Its [Wrangler config](wrangler.jsonc)
-uploads only `dist/console/` and exposes no API, secrets, world storage or
-preview URLs. Everything in that directory is public. Keep private journals,
-credentials and source maps out of the build. Always select the site config
-explicitly from the repository root. The root config targets the simulation.
+`agriculture-training` Worker and one SQLite-backed Durable Object. The
+[site configuration](wrangler.jsonc) serves public assets from `dist/console/`.
+GET `/api/observer` returns a read-only view of the demonstration seat.
+POST `/mcp` requires the Riverbend participant bearer token. There are no
+public world creation, step, fork, reset or privileged log routes. Keep
+private worlds on the separate root Worker.
 
 ## Verify locally
 
@@ -15,7 +16,11 @@ Run with Node 24 or newer.
 npm ci
 npm run build:console
 node_modules/.bin/wrangler deploy --config site/wrangler.jsonc --dry-run
-node_modules/.bin/wrangler dev --local --config site/wrangler.jsonc
+umask 077
+printf 'RIVERBEND_TOKEN=%s\n' "$(openssl rand -hex 32)" > site/.dev.vars.local-test
+node_modules/.bin/wrangler dev --local --config site/wrangler.jsonc --port 8858 --env-file site/.dev.vars.local-test
+# In another shell
+node --env-file=site/.dev.vars.local-test scripts/smoke-observer.ts
 ```
 
 ## Enable GitHub delivery
@@ -52,22 +57,30 @@ The production environment accepts main only. Rotate its 90-day token before exp
 in the Worker settings and GitHub environment. Select Individual Workers Editor
 on agriculture-training only and remove the zone from the token scope.
 
-## Sandbox clock
+## Shared Riverbend clock
 
-Edit [clock.yaml](clock.yaml) and rebuild the console to change the cadence.
-The default is 500 ms per tick after 24 scripted ticks. Set `tickIntervalMs`
-to an integer from 125 to 60000 or `null` for a static observation.
-Each tick represents six simulated hours. Hidden tabs suspend automatic
-ticks without catching up. Inspecting records leaves the clock running.
+Set `RIVERBEND_TOKEN` as a Worker secret for the single public demonstration
+seat. Use a separate random credential for each environment. Missing credentials
+disable MCP. All farm decisions, receipts and measurements on this seat may
+become public. Never submit private records. The credential belongs only
+on the authenticated client and Worker. Browser downloads are observations.
 
-The console is a read-only observer of a local simulation. It can read a
-previous checkpoint on this device but never overwrites it. The field
-monitor shows participant-visible readings and up to 100 receipts per plot,
-independently of the 300-event journal. A receipt stamped at tick T records
-the transition to T + 1, when the harvest enters plot history.
-Use the headless API for actions and replay. A downloaded local log contains
-initial conditions and actions for all seats. Keep it private.
-The generated aerial image illustrates the example plots. It is not a surveyed map.
+The first request initializes the named world once with 24 scripted ticks.
+After that the server schedules alarms using [clock.yaml](clock.yaml).
+The default target is 500 ms per six simulated hours. Redeploy to change it
+(125–60000 ms, or null for a static observation). Alarm delivery can lag.
+One wake processes at most 16 due steps and recovers at most eight seconds
+of missed wall time. Simulation tick numbers remain contiguous.
+The world consumes Cloudflare resources even with no connected viewers.
+No ambient policy submits plans after warmup. A connected client must read
+the current tick and submit before it closes. A browser neither runs the
+engine nor uploads old local saves.
+
+The latest 4096 transitions and current boundary are retained for MCP history.
+Committed plans remain in SQLite. The public view shows 96 metric samples,
+300 recent events and up to 100 receipts per plot. A receipt stamped at
+tick T records the transition to T + 1, when harvest enters plot history.
+The SVG map uses schematic positions, crop status and active trips.
 Inter and IBM Plex Mono are distributed under OFL terms and Lucide icons under
 the licenses bundled in the public directory.
 

@@ -185,7 +185,7 @@ function tools(world: World, seat: number): McpServer {
   return server
 }
 
-async function mcp(request: Request, world: World, token: string): Promise<Response> {
+export async function mcp(request: Request, world: World, token: string): Promise<Response> {
   const seat = await world.identify(digest(token).toString("hex"))
   if (seat < 0) return unauthorized()
   // Per-request instances bind every tool to the authenticated seat, including after initialize.

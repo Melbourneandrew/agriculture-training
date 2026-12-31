@@ -30,7 +30,7 @@
     "profile": "node scripts/profile.ts",
     "office": "node scripts/office.ts",
     "check:knowledge": "node scripts/knowledge.ts",
-    "build:console": "node scripts/build-console.ts"
+    "build:console": "npm run bundle && node scripts/build-console.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

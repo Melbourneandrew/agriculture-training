@@ -22,15 +22,15 @@ const cameras = [
   ["Tractor", "Tractor"],
   ["Truck", "Truck"],
 ] as const
-export function window3d(s: Snapshot, layers: boolean, expanded: boolean, mode: string) {
+export function window3d(s: Snapshot, expanded: boolean, mode: string) {
   const buttons = cameras
     .map(
       ([label, glyph]) =>
         `<button aria-label="${label}" title="${label}" data-do="view:${label}" class="${mode.startsWith(label) ? "active" : ""}">${icon(glyph, 16)}<span>${label}</span></button>`,
     )
     .join("")
-  return `<section class="map world ${expanded ? "expanded" : ""}"><div class="canvas"></div><div class="tags" ${layers ? "" : "hidden"}>${plots.map((_, i) => `<button class="pin" data-do="plot:${String(i)}"><em></em>${plotInfo(s, i).name}</button>`).join("")}</div>
- ${expanded ? overlay(s.tick) : ""}<div class="maphead"><button class="switch" data-do="dimension">${icon("Map", 16)}2D map</button>${control("layers", "Layers", "Toggle plot labels", `aria-pressed="${String(layers)}"`)}${expanded ? "" : control("expand", "Maximize", "Toggle full map")}</div>
+  return `<section class="map world ${expanded ? "expanded" : ""}"><div class="canvas"></div><div class="tags">${plots.map((_, i) => `<button class="pin" data-do="plot:${String(i)}"><em></em>${plotInfo(s, i).name}</button>`).join("")}</div>
+ ${expanded ? overlay(s.tick) : ""}<div class="maphead"><button class="switch" data-do="dimension">${icon("Map", 16)}2D map</button>${expanded ? "" : control("expand", "Maximize", "Toggle full map")}</div>
  <div class="dock"><div class="views">${buttons}</div>${control("find", "Search", "Find a resource")}${expanded ? directorBar() : ""}</div><div class="zoom">${control("in", "Plus", "Zoom in")}${control("out", "Minus", "Zoom out")}${control("center", "Crosshair", "Reset camera")}</div>
 </section>`
 }

@@ -1,4 +1,4 @@
-import { rulesVersion, type Manifest, type Action } from "../../../src/engine.ts"
+import { rulesVersion, type Manifest, type Action } from "../engine.ts"
 
 export const valley: Manifest = {
   version: 1,

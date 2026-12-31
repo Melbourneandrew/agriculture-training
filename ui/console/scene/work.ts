@@ -1,7 +1,5 @@
 import { contact } from "./finish.ts"
 import * as T from "three"
-import { publicCatalog } from "../../../src/engine.ts"
-import { valley } from "../sim/valley.ts"
 import { plotInfo } from "../dashboard.ts"
 import type { Snapshot } from "../simulation.ts"
 import { plots } from "./landscape.ts"
@@ -10,7 +8,6 @@ import { mill } from "./plant.ts"
 import { tractor, truck } from "./vehicles.ts"
 import { groundwork } from "./groundwork.ts"
 
-const { processes } = publicCatalog(valley.setup)
 const duration = 20 // Compress the implement pass into the opening part of each crop job.
 function pass(n: number) {
   const row = Math.min(9, Math.floor(n * 10))
@@ -60,16 +57,12 @@ function bed(group: T.Group, x: number, z: number, index: number) {
   }
   function set(s: Snapshot) {
     const { job, p } = plotInfo(s, index)
-    elapsed = job ? s.tick - job.due + processes[job.recipe].ticks : -1
+    elapsed = job ? s.tick - job.due + job.duration : -1
     const active = !p.orchard && elapsed >= 0 && elapsed <= duration
     unit.visible = trail.group.visible = active
     if (p.orchard) update("orchard", p.orchard.biologicallyReady ? 1 : 0.05)
     else if (!job || active) update("fallow", 0)
-    else
-      update(
-        job.recipe === "pulse" ? "pulse" : "cereal",
-        Math.ceil((elapsed * 8) / processes[job.recipe].ticks) / 8,
-      )
+    else update(job.recipe === "pulse" ? "pulse" : "cereal", Math.ceil((elapsed * 8) / job.duration) / 8)
   }
   function animate(lag: number) {
     if (!unit.visible) return

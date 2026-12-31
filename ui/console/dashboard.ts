@@ -1,3 +1,5 @@
+import { locations, valleyMap } from "./vector-map.ts"
+import { overlay } from "./scene/director.ts"
 import { icon, type Icon } from "./icons.ts"
 import { plotJob, type Snapshot } from "./simulation.ts"
 
@@ -58,15 +60,10 @@ export function metrics(s: Snapshot) {
   )
 }
 
-const geometry = [
-  ["North Bench", 28, 35, "64,120 91,90 383,40 406,193 355,211 84,257 59,126"],
-  ["Mill Flat", 66, 21, "388,40 694,-10 738,144 444,195 439,171 408,177"],
-  ["South Bend", 31, 74, "86,263 360,218 362,236 410,228 434,363 161,414 108,414"],
-  ["Highland Orchard", 68, 64, "415,208 736,151 690,281 655,332 442,364"],
-] as const
+const names = ["North Bench", "Mill Flat", "South Bend", "Highland Orchard"]
 function plotName(s: Snapshot, p: Snapshot["plots"][number], i: number) {
   return (
-    (s.name === "Riverbend Valley" ? geometry[i]?.[0] : undefined) ??
+    (s.name === "Riverbend Valley" ? names[i] : undefined) ??
     `${title(p.site)} · ${title(p.asset)} ${String(p.slot + 1)}`
   )
 }
@@ -91,9 +88,22 @@ export function fields(s: Snapshot) {
   }<button class="link" data-do="page:Operations">View operations ${icon("ArrowRight", 16)}</button></section>`
 }
 
-export function mapView(s: Snapshot, layers: boolean, expanded: boolean) {
-  const plots = s.name === "Riverbend Valley" ? geometry.slice(0, s.plots.length) : []
-  return `<section class="map ${expanded ? "expanded" : ""}"><div class="viewport"><div class="terrain ${layers ? "" : "hidden"}"><svg viewBox="0 0 820 410" preserveAspectRatio="none">${plots.map(([, , , path], i) => `<polygon data-do="plot:${String(i)}" points="${path}"/>`).join("")}</svg>${plots.map(([, x, y], i) => `<button class="pin" style="left:${String(x)}%;top:${String(y)}%" data-do="plot:${String(i)}"><em></em>${plotInfo(s, i).name}</button>`).join("")}</div></div>
-<div class="maphead">${plots.length ? '<button class="switch" data-do="dimension">3D view</button>' : "<strong>Illustrative terrain</strong>"}${control("layers", "Layers", "Toggle plots", `aria-pressed="${String(layers)}"`)}${control("expand", expanded ? "Minimize" : "Maximize", "Toggle full map")}</div>
-<div class="zoom">${control("in", "Plus", "Zoom in")}${control("out", "Minus", "Zoom out")}${control("center", "Crosshair", "Reset view")}</div><span class="compass">N<svg width="15" height="20" viewBox="0 0 16 20"><path fill="white" d="M8 0 16 20 8 15 0 20Z"/><path fill="#989d94" d="M8 0 16 20 8 15Z"/></svg></span></section>`
+function surface(plot: ReturnType<typeof plotInfo>) {
+  if (plot.p.orchard) return "orchard"
+  if (!plot.job) return "fallow"
+  return plot.job.recipe === "pulse" ? "pulse" : "cereal"
+}
+function pin(plot: ReturnType<typeof plotInfo>, i: number) {
+  const point = locations[i]
+  if (!point) return ""
+  return `<button class="pin ${surface(plot)}" style="left:${String(point[0] / 10)}%;top:${String(point[1] / 6.4)}%" data-do="plot:${String(i)}">${icon(plot.glyph, 18)}<span>${plot.name}<small>${plot.crop} · ${plot.status}</small></span></button>`
+}
+
+export function mapView(s: Snapshot, expanded: boolean) {
+  const plots = s.name === "Riverbend Valley" ? s.plots.slice(0, 4).map((_, i) => plotInfo(s, i)) : []
+  return `<section class="map vector ${expanded ? "expanded" : ""}"><div class="viewport"><div class="terrain"><div class="atlas">${valleyMap(s, plots.map(surface))}${plots.map(pin).join("")}</div></div></div>
+ ${expanded ? overlay(s.tick) : ""}
+ <div class="maphead">${plots.length ? '<button class="switch" data-do="dimension">' + icon("Package", 16) + "3D view</button>" : "<strong>Illustrative terrain</strong>"}${expanded ? "" : control("expand", "Maximize", "Toggle full map")}</div>
+ <div class="zoom">${control("in", "Plus", "Zoom in")}${control("out", "Minus", "Zoom out")}${control("center", "Crosshair", "Reset view")}</div>
+ <span class="compass">N<svg width="15" height="20" viewBox="0 0 16 20"><path fill="white" d="M8 0 16 20 8 15 0 20Z"/><path fill="#989d94" d="M8 0 16 20 8 15Z"/></svg></span></section>`
 }

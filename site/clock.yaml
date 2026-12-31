@@ -1,2 +1,2 @@
-# Browser time between automatic ticks (125–60000 ms). Use null for action-only runs.
+# Server time between automatic ticks (125–60000 ms). Use null for a static snapshot.
 tickIntervalMs: 500
