@@ -56,15 +56,17 @@ on agriculture-training only and remove the zone from the token scope.
 
 Edit [clock.yaml](clock.yaml) and rebuild the console to change the cadence.
 The default is 500 ms per tick after 24 scripted ticks. Set `tickIntervalMs`
-to an integer from 125 to 60000 or `null` to advance only on actions.
-Each tick still represents six simulated hours. Hidden tabs and open dialogs
-suspend automatic ticks without catching up. This is a local sandbox clock.
-Browser storage checkpoints explicit actions, imports and resets. Watching
-the simulation run does not overwrite that checkpoint. Export to retain
-intervening idle ticks. A journal
-rewind replaces the current timeline. Export first to keep both branches.
-The local sandbox contains all seats of imported logs and has no authentication
-boundary. Never share an operator log with a participant in a live experiment.
+to an integer from 125 to 60000 or `null` for a static observation.
+Each tick represents six simulated hours. Hidden tabs suspend automatic
+ticks without catching up. Inspecting records leaves the clock running.
+
+The console is a read-only observer of a local simulation. It can read a
+previous checkpoint on this device but never overwrites it. The field
+monitor shows participant-visible readings and up to 100 receipts per plot,
+independently of the 300-event journal. A receipt stamped at tick T records
+the transition to T + 1, when the harvest enters plot history.
+Use the headless API for actions and replay. A downloaded local log contains
+initial conditions and actions for all seats. Keep it private.
 The generated aerial image illustrates the example plots. It is not a surveyed map.
 Inter and IBM Plex Mono are distributed under OFL terms and Lucide icons under
 the licenses bundled in the public directory.

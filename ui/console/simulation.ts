@@ -3,6 +3,7 @@ import {
   advance,
   materialize,
   observe,
+  publicCatalog,
   resume,
   rulesVersion,
   type Action,
@@ -25,80 +26,68 @@ type Point = {
   weather: World["climate"]
 }
 type Entry = View["events"][number] & { tick: number }
-type Command = { id: string; label: string; action: Action }
+
 export type Snapshot = View & {
   seed: number
   name: string
   history: Point[]
   log: Entry[]
-  actions: Command[]
 }
 
-function commands(view: View): Command[] {
-  const options: Command[] = []
-  const site = view.sites[0]?.id
-  if (!site) return options
-  const route = view.routes.find((r) => r.from === site)
-  const field = view.plots.find((p) => p.asset === "field")
-  const job = view.jobs.find((j) => j.recipe === "pulse" || j.recipe === "cereal")
-  const depot = view.firm.depots[site]
-  if (field)
-    options.push({
-      id: "sample",
-      label: "Sample soil",
-      action: { type: "sample_soil", site: field.site, asset: "field", slot: field.slot },
-    })
-  if (job)
-    options.push({
-      id: "irrigate",
-      label: "Irrigate crop",
-      action: { type: "irrigate", job: job.id, quantity: 3 },
-    })
-  return options.concat(depotCommands(site, route?.to, depot))
+const { processes } = publicCatalog(valley.setup)
+type Plot = View["plots"][number]
+function key(site: string, asset: string, slot: number) {
+  return JSON.stringify([site, asset, slot])
+}
+export function plotJob(view: View, plot: Plot) {
+  return view.jobs.find(
+    (j) => j.site === plot.site && j.slot === plot.slot && processes[j.recipe].asset === plot.asset,
+  )
 }
 
-function depotCommands(
-  site: string,
-  to: string | undefined,
-  depot: View["firm"]["depots"][string] | undefined,
-): Command[] {
-  const options: Command[] = []
-  if (depot?.assets.mill)
-    options.push({ id: "mill", label: "Mill grain", action: { type: "start", site, recipe: "milling" } })
-  if (depot?.assets.chiller)
-    options.push({
-      id: "cool",
-      label: depot.cooling ? "Stop cooling" : "Start cooling",
-      action: { type: "cool", site, enabled: !depot.cooling },
-    })
-  if (to)
-    options.push({
-      id: "ship",
-      label: "Ship 10 grain",
-      action: {
-        type: "ship",
-        site,
-        to,
-        good: "grain",
-        quantity: 10,
-        carrier: 0,
-        maxFee: 10000,
-      },
-    })
-  options.push({
-    id: "sell",
-    label: "Sell 10 grain",
-    action: { type: "sell", site, good: "grain", quantity: 10, limit: 1 },
-  })
-  return options
+// The final receipts arrive after a completed job disappears from the projection.
+function plotLedger() {
+  const jobs = new Map<number, string>()
+  const records = new Map<string, Entry[]>()
+  function address(event: Entry) {
+    const { job, site, asset, slot } = event
+    if (typeof job === "number") return jobs.get(job)
+    if (
+      typeof site === "string" &&
+      typeof slot === "number" &&
+      (asset === "field" || asset === "orchard")
+    )
+      return key(site, asset, slot)
+    return undefined
+  }
+  function record(view: View) {
+    for (const j of view.jobs) {
+      const asset = processes[j.recipe].asset
+      if (asset === "field" || asset === "orchard") jobs.set(j.id, key(j.site, asset, j.slot))
+    }
+    for (const event of view.events) {
+      const entry = { ...event, tick: view.tick - 1 }
+      const id = address(entry)
+      if (!id) continue
+      const entries = records.get(id) ?? []
+      entries.push(entry)
+      if (entries.length > 100) entries.shift()
+      records.set(id, entries)
+    }
+    const active = new Set(view.jobs.map((j) => j.id))
+    for (const id of jobs.keys()) if (!active.has(id)) jobs.delete(id)
+  }
+  return { record, read: (p: Plot) => structuredClone(records.get(key(p.site, p.asset, p.slot)) ?? []) }
 }
 
 function timeline() {
+  const ledger = plotLedger()
   const history: Point[] = []
   const log: Entry[] = []
   let revenue = 0
   function record(world: World) {
     const view = observe(world, 0)
+    ledger.record(view)
     for (const event of view.events) {
       log.push({ ...event, tick: view.tick - 1 })
       if (event.kind === "fill" && event["side"] === "sell" && typeof event["cents"] === "number")
@@ -118,7 +107,7 @@ function timeline() {
     if (history.length > 96) history.shift()
     if (log.length > 300) log.splice(0, log.length - 300)
   }
-  return { history, log, record }
+  return { history, log, record, ledger }
 }
 
 function open() {
@@ -151,7 +140,6 @@ export function createSimulation() {
       name: view.sites[0]?.id === "riverbend" ? "Riverbend Valley" : "Imported world",
       seed: run.world.seed,
       ...structuredClone({ history, log }),
-      actions: commands(view),
     }
   }
   function exportLog() {
@@ -178,10 +166,7 @@ export function createSimulation() {
     snapshot,
     exportLog,
     importLog,
-    reset() {
-      run = open()
-      return snapshot()
-    },
+    receipts: (p: Plot) => run.events.ledger.read(p),
     step() {
       commit(run, [])
       return snapshot()

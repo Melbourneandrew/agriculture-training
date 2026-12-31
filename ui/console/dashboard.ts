@@ -1,5 +1,5 @@
 import { icon, type Icon } from "./icons.ts"
-import type { Snapshot } from "./simulation.ts"
+import { plotJob, type Snapshot } from "./simulation.ts"
 
 export const money = (v: number) =>
   (v / 100).toLocaleString("en-US", { style: "currency", currency: "USD" })
@@ -24,7 +24,7 @@ export function control(key: string, glyph: Icon, label: string, extra = "") {
 export function heading(s: Snapshot) {
   const w = s.lastWeather
   const weather = w.episode ? title(w.episode) : w.rain ? "Rain" : w.heat ? "Hot" : "Clear"
-  return `<section class="heading"><h1>${safe(s.name)}</h1><span class="badge">Sandbox</span><div class="clock"><span class="weather">${icon(w.rain ? "CloudRain" : "Sun", 19)}${weather}</span><span>${icon("CalendarDays", 17)}Day ${String(s.calendar.day)} · ${String(s.calendar.quarter * 6).padStart(2, "0")}:00</span><code>Tick ${String(s.tick)}</code></div><button class="primary" data-do="actions">${icon("Plus")}New action</button></section>`
+  return `<section class="heading"><h1>${safe(s.name)}</h1><span class="badge">Observer</span><div class="clock"><span class="weather">${icon(w.rain ? "CloudRain" : "Sun", 19)}${weather}</span><span>${icon("CalendarDays", 17)}Day ${String(s.calendar.day)} · ${String(s.calendar.quarter * 6).padStart(2, "0")}:00</span><code>Tick ${String(s.tick)}</code></div></section>`
 }
 
 function chart(values: number[], id: string) {
@@ -73,9 +73,7 @@ function plotName(s: Snapshot, p: Snapshot["plots"][number], i: number) {
 export function plotInfo(s: Snapshot, i: number) {
   const p = s.plots[i]
   if (!p) throw new Error("Unknown plot")
-  const job = s.jobs.find(
-    (j) => j.site === p.site && j.slot === p.slot && ["cereal", "pulse", "picking"].includes(j.recipe),
-  )
+  const job = plotJob(s, p)
   const name = plotName(s, p, i)
   const crop = p.orchard ? "Orchard" : job ? title(job.recipe) : "Fallow"
   const glyph: Icon = p.orchard ? "Trees" : job?.recipe === "pulse" ? "Leaf" : "Wheat"

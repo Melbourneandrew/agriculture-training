@@ -4,7 +4,7 @@ import { createSimulation, type Snapshot } from "./simulation.ts"
 import { icon, type Icon } from "./icons.ts"
 import { control, heading, metrics, fields, mapView, plotInfo, safe, title, money } from "./dashboard.ts"
 import { operations, markets, activity, eventDetail } from "./panels.ts"
-import type { Action } from "../../src/engine.ts"
+import { fieldRecord, fieldStats } from "./field-record.ts"
 
 function get<T extends HTMLElement>(selector: string, ctor: new () => T): T {
   const el = document.querySelector(selector)
@@ -20,7 +20,7 @@ let page = "Overview",
   expanded = true
 const dialog = get("dialog", HTMLDialogElement)
 const main = get("main", HTMLElement)
-const file = get('input[type="file"]', HTMLInputElement)
+let inspected: number | undefined
 const storage = "riverbend.v1"
 let timer = 0,
   toastTimer = 0
@@ -48,7 +48,7 @@ const pages: [string, Icon][] = [
 function header() {
   get("header", HTMLElement).innerHTML =
     `<div class="bar"><a href="/" class="brand"><img src="/mark.svg" width="32" height="32" alt="">agriculture<span>.training</span></a><nav>${pages.map(([p, g]) => `<button data-do="page:${p}" class="${page === p ? "active" : ""}">${icon(g, 17)}${p}</button>`).join("")}</nav>
-<div class="tools">${control("settings", "Settings", "Simulation settings")}</div></div>`
+<div class="tools">${control("settings", "Settings", "Simulation information")}</div></div>`
 }
 let three = true,
   camera = "Valley"
@@ -89,9 +89,9 @@ function schedule() {
   clearInterval(timer)
   if (CONSOLE_TICK_MS === null) return
   timer = window.setInterval(() => {
-    if (document.hidden || dialog.open) return
+    if (document.hidden) return
     try {
-      update(sim.step(), true)
+      update(sim.step())
     } catch (error) {
       clearInterval(timer)
       show(
@@ -101,36 +101,27 @@ function schedule() {
     }
   }, interval)
 }
-function update(next: Snapshot, automatic = false) {
+function update(next: Snapshot) {
+  const previous = s
   s = next
-  if (!automatic) persist()
+  if (dialog.open && inspected !== undefined) refreshPlot(inspected, previous)
   const tick = document.querySelector(".world.expanded .identity span")
-  if (automatic && tick && viewer && supported(s)) {
+  if (tick && viewer && supported(s)) {
     tick.textContent = "Tick " + String(s.tick)
     viewer.advance(s, interval)
   } else render()
 }
-function persist() {
-  try {
-    localStorage.setItem(storage, sim.exportLog())
-  } catch {
-    toast("Storage unavailable. Export your run before leaving.")
-  }
-}
 function show(label: string, body: string) {
+  inspected = undefined
   dialog.innerHTML = `<h2>${label}${control("close", "X", "Close")}</h2><article>${body}</article>`
   if (!dialog.open) dialog.showModal()
 }
-function details(o: unknown) {
-  return "<pre>" + safe(JSON.stringify(o, null, 2)) + "</pre>"
-}
 function settings() {
   show(
-    "Simulation settings",
-    `<p>This browser saves the last action, import or reset. Export to keep later ticks. One tick advances six simulated hours. The map is illustrative. Logs contain the full simulation, including hidden state.</p><p>Seed ${String(s.seed)} · ${safe(s.version)} · Tick ${String(s.tick)} / 4096</p>
+    "Simulation information",
+    `<p>Read-only browser simulation. One tick advances six simulated hours. The map is illustrative. Logs contain the full simulation, including hidden state.</p><p>Seed ${String(s.seed)} · ${safe(s.version)} · Limit 4096 ticks</p>
  <button data-do="export">${icon("Download")}Export action log</button>
- <button data-do="import">${icon("Upload")}Import and replace run</button>
- <button data-do="reset">${icon("RotateCcw")}Reset valley</button>`,
+`,
   )
 }
 function download() {
@@ -142,35 +133,26 @@ function download() {
     URL.revokeObjectURL(a.href)
   }, 2000)
 }
-function plant(i: number) {
+function record(i: number) {
   const { p } = plotInfo(s, i)
-  if (p.orchard)
-    return p.orchard.biologicallyReady
-      ? `<button data-do="picking:${String(i)}">Start fruit harvest</button>`
-      : ""
-  return `<button data-do="cereal:${String(i)}">Plant cereal</button><button data-do="pulse:${String(i)}">Plant pulses</button>`
-}
-function start(i: number, recipe: "picking" | "cereal" | "pulse") {
-  const { p } = plotInfo(s, i)
-  act({ type: "start", recipe, site: p.site, slot: p.slot })
+  return fieldRecord(s, i, sim.receipts(p), supported(s))
 }
 function plot(i: number) {
-  const { name, crop, status, p, job } = plotInfo(s, i)
-  show(
-    name,
-    `<p>${title(p.site)} · ${crop} · ${status}</p><p>${String(p.harvests)} harvests${job ? " · Due at tick " + String(job.due) : ""}</p>
- ${p.sample ? details(p.sample) : "<p>No soil sample recorded.</p>"}
- ${supported(s) ? `<button data-do="field:${String(i)}">View field in 3D</button>` : ""}
- <button data-do="soil:${String(i)}">Sample soil</button>
- ${job ? `<button data-do="water:${String(i)}">Irrigate with 3 units</button>` : plant(i)}
- <p>Each action advances one tick.</p>`,
-  )
+  show(plotInfo(s, i).name, record(i))
+  inspected = i
 }
-function actions() {
-  show(
-    "New action",
-    `<p>Choose an instruction for tick ${String(s.tick)}. Execution advances the world one tick.</p>${s.actions.map((a, i) => `<button data-do="prepare:${String(i)}">${safe(a.label)}${icon("ChevronRight", 16)}</button>`).join("")}`,
+function refreshPlot(i: number, previous: Snapshot) {
+  // With no participant inputs between ticks, only a harvest adds plot receipts.
+  if (previous.plots[i]?.harvests === s.plots[i]?.harvests) {
+    get(".field-stats", HTMLElement).innerHTML = fieldStats(s, i)
+    return
+  }
+  const article = get("dialog article", HTMLElement)
+  const opened = new Set(
+    Array.from(article.querySelectorAll<HTMLElement>("details[open]"), (d) => d.dataset["receipt"]),
   )
+  article.innerHTML = record(i)
+  for (const d of article.querySelectorAll("details")) d.open = opened.has(d.dataset["receipt"])
 }
 function metric(key: string) {
   const summary: Record<string, string> = {
@@ -193,53 +175,6 @@ function metric(key: string) {
     `<p>${safe(summary[key] ?? "")}</p><div class="scroll"><table><tr><th>Tick</th><th>Cash</th><th>Sales</th><th>Stock</th><th>Water</th></tr>${rows}</table></div>`,
   )
 }
-function trade(i: number) {
-  const q = s.bidsAndAsks[i]
-  if (!q) return
-  show(
-    title(q.good) + " · " + title(q.site),
-    `<p>One-tick limit order. Unfilled units expire. The world will advance by one tick.</p><label>Units <input type="number" min="1" step="1" value="1" required></label><button data-do="buy:${String(i)}">Buy at most ${money(q.ask)} per unit</button><button data-do="sell:${String(i)}">Sell at least ${money(q.bid)} per unit</button>`,
-  )
-}
-function order(i: number, type: "buy" | "sell") {
-  const q = s.bidsAndAsks[i]
-  const input = get("dialog input", HTMLInputElement)
-  if (!q || !input.reportValidity()) return
-  act({
-    type,
-    good: q.good,
-    site: q.site,
-    quantity: input.valueAsNumber,
-    limit: type === "buy" ? q.ask : q.bid,
-  })
-}
-function act(a?: Action) {
-  if (!a) return
-  update(sim.act(a))
-  const reject = s.events.find((e) => e.kind === "rejected")
-  const fill = s.events.find((e) => e.kind === "fill")
-  if (reject) {
-    show("Action rejected", details(reject))
-    return
-  }
-  dialog.close()
-  if (fill) toast("Order filled · " + String(fill["units"]) + " units")
-  else
-    toast(
-      a.type === "buy" || a.type === "sell"
-        ? "Order expired without a fill"
-        : "Action recorded · Tick " + String(s.tick),
-    )
-}
-function replace(next: Snapshot) {
-  dialog.close()
-  page = "Overview"
-  expanded = false
-  resetZoom()
-  update(next)
-  schedule()
-  window.scrollTo(0, 0)
-}
 function attempt(fn: () => void) {
   try {
     fn()
@@ -257,68 +192,16 @@ const commands: Record<string, (i: number, v: string) => void> = {
     window.scrollTo(0, 0)
   },
   settings,
-  actions,
   plot,
-  trade,
   metric: (_, v) => {
     metric(v)
   },
   event: (i) => {
     show("Event details", eventDetail(s, i))
   },
-  rewind: (i) => {
-    replace(sim.importLog(sim.exportLog(), { tick: i }))
-  },
-  picking: (i) => {
-    start(i, "picking")
-  },
-  cereal: (i) => {
-    start(i, "cereal")
-  },
-  pulse: (i) => {
-    start(i, "pulse")
-  },
-  soil: (i) => {
-    const { p } = plotInfo(s, i)
-    act({ type: "sample_soil", asset: p.asset, site: p.site, slot: p.slot })
-  },
-  water: (i) => {
-    const j = plotInfo(s, i).job
-    if (j) act({ type: "irrigate", job: j.id, quantity: 3 })
-  },
-  buy: (i) => {
-    order(i, "buy")
-  },
-  sell: (i) => {
-    order(i, "sell")
-  },
-  prepare: (i) => {
-    const a = s.actions[i]
-    if (a)
-      show(
-        safe(a.label),
-        details(a.action) +
-          `<button class="primary" data-do="act:${String(i)}">Execute and advance</button>`,
-      )
-  },
-  act: (i) => {
-    act(s.actions[i]?.action)
-  },
   export: download,
-  import: () => {
-    file.click()
-  },
   close: () => {
     dialog.close()
-  },
-  reset: () => {
-    show(
-      "Reset valley?",
-      '<p>Your current run will be replaced by the starting scenario at tick 24.</p><button data-do="confirm">Reset simulation</button>',
-    )
-  },
-  confirm: () => {
-    replace(sim.reset())
   },
   field: (i) => {
     dialog.close()
@@ -343,6 +226,7 @@ const commands: Record<string, (i: number, v: string) => void> = {
     viewer?.tour.next()
   },
   find: () => {
+    inspected = undefined
     openPicker(s, dialog)
   },
   layers: () => {
@@ -420,25 +304,6 @@ window.addEventListener("keydown", (e) => {
     render()
   }
 })
-file.onchange = () => {
-  const f = file.files?.[0]
-  file.value = ""
-  if (!f) return
-  if (f.size > 4194304) {
-    show("File too large", "Choose a log up to 4 MiB.")
-    return
-  }
-  void f
-    .text()
-    .then((data) => {
-      attempt(() => {
-        replace(sim.importLog(data))
-      })
-    })
-    .catch(() => {
-      toast("Could not read file")
-    })
-}
 restore()
 render()
 schedule()

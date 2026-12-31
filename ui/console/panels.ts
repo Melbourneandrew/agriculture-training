@@ -36,16 +36,15 @@ export function operations(s: Snapshot) {
 }
 
 export function markets(s: Snapshot) {
-  const quotes = s.bidsAndAsks.map((q, i) => [
+  const quotes = s.bidsAndAsks.map((q) => [
     title(q.good),
     title(q.site),
     money(q.bid),
     String(q.buys),
     money(q.ask),
     String(q.sells),
-    `<button class="link" data-do="trade:${safe(i)}" aria-label="Trade ${title(q.good)} at ${title(q.site)}">Trade ${icon("ArrowUpRight", 15)}</button>`,
   ])
-  return `<div class="stack">${table("Store", "Spot market", ["Product", "Site", "Bid", "Bid units", "Ask", "Ask units", ""], quotes)}${table(
+  return `<div class="stack">${table("Store", "Spot market", ["Product", "Site", "Bid", "Bid units", "Ask", "Ask units"], quotes)}${table(
     "ChartLine",
     "Reference prices",
     ["Product", "Price per unit"],
@@ -146,5 +145,5 @@ export function eventDetail(s: Snapshot, index: number) {
   const e = s.log[index]
   if (!e) return "<p>This event has left the journal.</p>"
   const [, label, subtitle] = describe(e)
-  return `<h3>${label} · Tick ${safe(e.tick)}</h3><p>${subtitle}</p><pre>${safe(JSON.stringify(e, null, 2))}</pre><p>Resuming overwrites this tick and all later actions. Export your log first to keep a copy.</p><button class="primary" data-do="rewind:${safe(e.tick)}">${icon("RotateCcw")}Resume before tick ${safe(e.tick)}</button>`
+  return `<h3>${label} · Tick ${safe(e.tick)}</h3><p>${subtitle}</p><pre>${safe(JSON.stringify(e, null, 2))}</pre>`
 }
