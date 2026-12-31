@@ -1,3 +1,4 @@
+import { incidentView } from "./incident.ts"
 import { coverView } from "./cold-cover.ts"
 import { closureView } from "./commerce.ts"
 import { rightsView } from "./rights.ts"
@@ -13,12 +14,22 @@ export function visibleEvents(events: Event[], seat: number) {
 }
 // Define the participant shape explicitly so adding hidden fields to the world
 // cannot accidentally publish them via observation.
-function owned(f: World["firms"][number]) {
+function owned(w: World, f: World["firms"][number]) {
   const { seat, cash, debt, accrued, creditLimitCents, receipts } = f
+  const rule = w.initial.setup.commerce?.coldChain
+  const monitored = rule?.incident && rule.cover?.seat === seat ? rule.cover.site : undefined
   const depots = Object.fromEntries(
     Object.entries(f.depots).map(([id, d]) => {
       const { stock, assets, machines, tariff, cooling } = d
-      return [id, { stock, assets, machines, tariff, cooling }] as const
+      const lots =
+        id === monitored
+          ? stock.map((lot) => {
+              const copy = { ...lot }
+              delete copy.thermal
+              return copy
+            })
+          : stock
+      return [id, { stock: lots, assets, machines, tariff, cooling }] as const
     }),
   )
   return { seat, cash, debt, accrued, creditLimitCents, receipts, depots }
@@ -50,13 +61,14 @@ export function observe(w: World, seat: number) {
     routes: w.initial.setup.routes,
     seat,
     version: w.version,
-    firm: owned(f),
+    firm: owned(w, f),
     plots: observations(w, seat),
     trucks: w.trucks.filter((t) => t.owner === seat).map(vehicle),
     water: w.water,
     ...rightsView(w, seat),
     ...closureView(w),
     ...coverView(w, seat),
+    ...incidentView(w, seat),
     ...hailView(w),
     lastWeather: w.climate,
     indices: publishedIndices(w),

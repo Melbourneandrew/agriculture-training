@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./world.schema.json
 # A harvest in progress. Seat numbers follow list order. All coefficients are synthetic.
 version: 1
-ruleset: acreworld/0.7.3
+ruleset: acreworld/0.8.0
 seed: 73
 setup:
   climate:

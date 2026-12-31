@@ -2,7 +2,7 @@
 # Synthetic stress test. Start a loaded trip and offer surplus grain at tick 0.
 # At tick 1 a washout changes the trip and a six-hour outage affects stored milk.
 version: 1
-ruleset: acreworld/0.7.3
+ruleset: acreworld/0.8.0
 seed: 8106
 setup:
   water:

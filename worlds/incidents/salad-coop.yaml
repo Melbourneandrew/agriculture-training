@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../world.schema.json
+# A small customer will only take part of a load. Compare small lots against stock at risk.
+version: 1
+ruleset: acreworld/0.8.0
+seed: 98407
+setup:
+  water: {initial: 12, capacity: 12, catchment: 0}
+  climate: {heatBps: 0, roadDelayBps: 0, rainBps: 0, outageBps: 0}
+  interventions: [{type: outage, tick: 3, duration: 4}]
+  commerce:
+    coldChain:
+      good: greens
+      coldDeciC: 40
+      ambientDeciC: 160
+      responseBps: 5000
+      rejectDeciCHours: 1100
+      cover: {seat: 0, site: glasshouse, unitCents: 220, deductibleCents: 100, limitCents: 1800, settlementTicks: 2}
+      incident:
+        subscriptionCents: 120
+        subscriptionTicks: 12
+        backupCents: 450
+        backupTicks: 4
+        backupUnits: 8
+        inspectionCents: 270
+        claimTicks: 3
+  sites:
+    - id: glasshouse
+    - id: grocer
+      market:
+        priceBps: 10000
+        buys: 3
+        sells: 0
+        goods: [greens]
+        books: [{good: greens, depthNoiseBps: 0}]
+  indices: [{good: greens, mode: fixed, anchorCents: 340}]
+  routes:
+    - {from: glasshouse, to: grocer, transitTicks: 1, distanceKm: 60, capacity: 10, baseCents: 100, unitCents: 5}
+  firms:
+    - cashCents: 10000
+      depots:
+        - site: glasshouse
+          cooling: true
+          assets: [{asset: chiller, count: 1}, {asset: truck, count: 1}]
+          stock: [{good: greens, quantity: 19}]

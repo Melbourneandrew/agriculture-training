@@ -190,7 +190,26 @@ const traded = Schema.Union([
 export type Offer = typeof traded.Type
 const truck = positive(1_000_000_000)
 const plotAddress = { site, asset: Schema.Literals(["field", "orchard"]), slot: index(3) }
+const maxCents = positive(100_000_000)
+const evidenceKey = Schema.String.check(Schema.isBetweenLength(1, 160))
+export const incidentActions = Schema.Union([
+  Schema.Struct({ type: Schema.Literal("subscribe_monitor"), maxCents }),
+  Schema.Struct({
+    type: Schema.Literal("arm_monitor"),
+    thresholdDeciC: Schema.Int.check(Schema.isBetween({ minimum: -300, maximum: 500 })),
+  }),
+  Schema.Struct({ type: Schema.Literal("rent_backup"), maxCents }),
+  Schema.Struct({ type: Schema.Literal("inspect_loss"), maxCents }),
+  Schema.Struct({
+    type: Schema.Literal("file_loss"),
+    lossId: evidenceKey,
+    evidenceId: evidenceKey,
+    units: positive(100_000_000),
+  }),
+])
+export type IncidentAction = typeof incidentActions.Type
 const actionSchema = Schema.Union([
+  incidentActions,
   filing,
   Schema.Struct({
     type: Schema.Literal("irrigate"),
@@ -248,7 +267,7 @@ export const planSchema = Schema.Struct({
 })
 export type Action = typeof actionSchema.Type
 export type Plan = typeof planSchema.Type
-export const rulesVersion = "acreworld/0.7.3"
+export const rulesVersion = "acreworld/0.8.0"
 export const catalog = {
   rulesVersion,
   goods,
@@ -263,6 +282,8 @@ export const catalog = {
     "Queue one immutable batch per firm for current tick. Tick driver advances independently. Nonmarket actions run before single-tick orders. Output and deliveries available at following boundaries. Read history for execution.",
   logistics:
     "Ship one directed edge. Select a carrier and optionally a truck ID for self-carriage. Check unit and mass limits, fuel and condition. maxFee is total. Tariff in cents per unit applies from next tick. Zero closes service. The truck stays at destination. Use reposition for empty journeys. refuel and repair require a parked truck you own and an enabled service at that site.",
+  incident:
+    "If observe.incident is present, see monitoring, response and claims in the office. Service fees are capped by maxCents. File the exact lost units and evidence by the deadline.",
   cooling:
     "One chiller protects up to 40 oldest units per tick at its site. Operating fee 65 cents per chiller per tick. Shelf life in nominal ambient ticks.",
   credit:

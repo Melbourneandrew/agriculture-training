@@ -11,7 +11,7 @@
     "ruleset": {
       "type": "string",
       "enum": [
-        "acreworld/0.7.3"
+        "acreworld/0.8.0"
       ]
     },
     "seed": {
@@ -386,6 +386,56 @@
                     "deductibleCents",
                     "limitCents",
                     "settlementTicks"
+                  ],
+                  "additionalProperties": false
+                },
+                "incident": {
+                  "type": "object",
+                  "properties": {
+                    "subscriptionCents": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000000
+                    },
+                    "subscriptionTicks": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1460
+                    },
+                    "backupCents": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000000
+                    },
+                    "backupTicks": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1460
+                    },
+                    "backupUnits": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000
+                    },
+                    "inspectionCents": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000000
+                    },
+                    "claimTicks": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1460
+                    }
+                  },
+                  "required": [
+                    "subscriptionCents",
+                    "subscriptionTicks",
+                    "backupCents",
+                    "backupTicks",
+                    "backupUnits",
+                    "inspectionCents",
+                    "claimTicks"
                   ],
                   "additionalProperties": false
                 }

@@ -10,6 +10,8 @@ Browse the [public research index](research/index.md) or the [factory runbook](f
 
 ## Operate the farm office
 
+Try the [16 cold chain scenarios](worlds/incidents/README.md). In Valley Dairy, monitor the cooler, dispatch milk, sell it, rent emergency refrigeration and file a claim. Run `npm run study:incidents` for three strategies under the same outage.
+
 Use `office_open` on the main MCP connection. [Farm ERP](research/interface/office-erp.png) and [Dispatch](research/interface/office-dispatch.png) work in every current world. For example, open [Harvest](worlds/harvest.yaml) to sell grain through ERP, verify the receivable and dispatch remaining stock. The apps share the participant's inventory, cash and single plan per tick. [Adding business software](architecture/business-software.md) includes a worked extension. The [opportunity map](research/business-software.md) compares 37 workflows.
 
 Open [Claim](worlds/claim.yaml) with `npm run open -- worlds/claim.yaml` after [starting the local Worker](#run-mcp-locally). Call `office_open` through the same MCP connection used for planting and trade. Review the terms, calibrate and program a yield monitor, buy cover, report a loss, correct a scale ticket and reconcile production. The office provides an embedded form in MCP Apps hosts and structured fields plus Markdown records in text clients.

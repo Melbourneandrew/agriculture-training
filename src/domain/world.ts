@@ -1,3 +1,4 @@
+import type { Incident } from "./incident.ts"
 import type { Accounts } from "./rights.ts"
 import type { Office } from "./office/types.ts"
 import { pool } from "./margin.ts"
@@ -70,6 +71,7 @@ export interface Shipment {
   cargo: Lot[]
 }
 export interface World {
+  incident?: Incident
   initial: Manifest
   version: string
   seed: number

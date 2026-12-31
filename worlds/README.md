@@ -1,5 +1,7 @@
 # Authoring a world
 
+Try the [16 cold chain scenarios](incidents/README.md). In Valley Dairy, monitor the cooler, dispatch milk, sell it, rent emergency refrigeration and file a claim. Run `npm run study:incidents` for three strategies under the same outage.
+
 Copy [Commons](commons.yaml) for a tiny two-party market, [Creamery](creamery.yaml) for a cash and refrigeration problem, or [Estuary](estuary.yaml) for a supply chain already in motion. The first line in each file points editors at the generated [JSON Schema](world.schema.json). All numbers are illustrative model units. Seat order is the order of the firms list, starting at zero.
 
 ```sh
@@ -20,7 +22,7 @@ The validator materializes a world in memory, prints the compiled JSON digest an
 
 ```yaml
 version: 1
-ruleset: acreworld/0.7.3
+ruleset: acreworld/0.8.0
 seed: 17
 setup:
   water: {initial: 20, capacity: 40}

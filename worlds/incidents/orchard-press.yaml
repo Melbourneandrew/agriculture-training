@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../world.schema.json
+# The road is closed. Can pressing fruit preserve value before thermal rejection?
+version: 1
+ruleset: acreworld/0.8.0
+seed: 98407
+setup:
+  water: {initial: 12, capacity: 12, catchment: 0}
+  climate: {heatBps: 0, roadDelayBps: 0, rainBps: 0, outageBps: 0}
+  interventions: [{type: outage, tick: 3, duration: 4}]
+  commerce:
+    washouts: [{from: orchard, to: town, tick: 1, closedTicks: 6}]
+    coldChain:
+      good: fruit
+      coldDeciC: 40
+      ambientDeciC: 160
+      responseBps: 5000
+      rejectDeciCHours: 1100
+      cover: {seat: 0, site: orchard, unitCents: 220, deductibleCents: 100, limitCents: 5000, settlementTicks: 2}
+      incident:
+        subscriptionCents: 120
+        subscriptionTicks: 12
+        backupCents: 450
+        backupTicks: 4
+        backupUnits: 12
+        inspectionCents: 270
+        claimTicks: 3
+  sites:
+    - id: orchard
+    - id: town
+      market:
+        priceBps: 10000
+        buys: 10
+        sells: 0
+        goods: [fruit]
+        books: [{good: fruit, depthNoiseBps: 0}]
+  indices: [{good: fruit, mode: fixed, anchorCents: 300}]
+  routes:
+    - {from: orchard, to: town, transitTicks: 1, distanceKm: 60, capacity: 10, baseCents: 100, unitCents: 5}
+  firms:
+    - cashCents: 10000
+      depots:
+        - site: orchard
+          cooling: true
+          assets: [{asset: chiller, count: 1}, {asset: truck, count: 1}, {asset: press, count: 1}]
+          stock: [{good: fruit, quantity: 24}]

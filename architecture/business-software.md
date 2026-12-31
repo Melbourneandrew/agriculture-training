@@ -96,3 +96,7 @@ The [cross-application test](../test/software.test.ts) compares every state fiel
 In a sandboxed Chrome iframe bridged to the local Worker, seat zero in [Harvest](../worlds/harvest.yaml) offered 12 grain units at 184 cents. Ten filled, creating 1,840 cents receivable. At tick one the same firm dispatched eight of the remaining units to port. ERP showed 32 units on hand and eight in transit at tick two. This is a synthetic trace. The issuer-based claim example uses a different world.
 
 The first version generates all reports of an application when opening a screen or a record. For large histories, measure report generation and add lazy bodies and cursors. Production host compatibility, delegated access, co-signing, arbitrary document uploads, supplier invoicing, warehouse liens and separate books for different legal entities remain outside this implementation.
+
+## Cross-application example
+
+[Valley Dairy](../worlds/incidents/README.md) shares one depot between Dispatch, ERP, Monitoring, Response and Claims. The latter three use the covered seat's private projection in [incident.ts](../src/domain/software/incident.ts). The domain owns service periods, charges, evidence, physical protection and filing. Cold cover reconciles awards and payment. The [study](../scripts/incident-study.ts) supplies intervention strategies externally. Adding a new scenario with these rules only requires a manifest.

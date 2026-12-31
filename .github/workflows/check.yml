@@ -22,7 +22,8 @@ jobs:
       - run: npm test
       - name: Verify world definitions and generated schema
         run: |
-          npm run world -- worlds/*.yaml
+          npm run world -- worlds/*.yaml worlds/incidents/*.yaml
+          npm run study:incidents
           npm run world -- --schema
           git diff --exit-code -- worlds/world.schema.json
       - run: npm run build

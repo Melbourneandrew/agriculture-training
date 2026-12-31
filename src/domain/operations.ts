@@ -1,3 +1,4 @@
+import { backup, handleIncident, isIncident } from "./incident.ts"
 import { mayWithdraw } from "./rights.ts"
 import { delayHarvest, policyIssue } from "./plot-hazards.ts"
 import { file } from "./office/case.ts"
@@ -117,6 +118,7 @@ function isFleetAction(a: Direct) {
   return a.type === "ship" || a.type === "reposition" || a.type === "refuel" || a.type === "repair"
 }
 export function operate(w: World, f: Firm, a: Direct): Outcome {
+  if (isIncident(a)) return handleIncident(w, f, a)
   if (a.type === "office") return file(w, f, a)
   if (a.type === "sample_soil" || a.type === "fertilize") return manage(w, f, a)
   if (a.type === "inspect" || a.type === "irrigate") return tend(w, f, a)
@@ -151,9 +153,10 @@ function age(
   const result: Lot[] = []
   const rate = w.climate.heat ? 6 : 4
   for (const l of stock.toSorted((a, b) => a.remaining - b.remaining)) {
-    const protectedUnits = l.good === "fertilizer" ? 0 : Math.min(capacity, l.quantity)
+    const perishable = l.good === "fertilizer" ? 0 : l.quantity
+    const protectedUnits = Math.min(capacity, perishable)
     capacity -= protectedUnits
-    const missed = l.good === "fertilizer" ? 0 : Math.min(interrupted, l.quantity)
+    const missed = Math.min(interrupted, perishable)
     interrupted -= missed
     for (const [n, loss] of [
       [protectedUnits, 1],
@@ -163,7 +166,7 @@ function age(
       const survivor = agePortion(
         w,
         { ...l, quantity: n },
-        { seat, place, truck, loss, interrupted: missed },
+        { seat, place, truck, loss, interrupted: loss === 1 ? 0 : Math.max(0, missed - protectedUnits) },
       )
       if (survivor) result.push(survivor)
     }
@@ -186,7 +189,8 @@ function cool(w: World, f: Firm) {
     if (fee) payment(w, f, fee)
     if (d.cooling) w.events.push({ seat: f.seat, kind: "cooling", site, active: active.length, fee })
     const missed = interruptedCapacity(w, f, site, slots.length * chillerUnits)
-    d.stock = age(w, f.seat, d.stock, active.length * chillerUnits, site, undefined, missed)
+    const reserve = backup(w, f.seat, site)
+    d.stock = age(w, f.seat, d.stock, active.length * chillerUnits + reserve, site, undefined, missed)
   }
 }
 

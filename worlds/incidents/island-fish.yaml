@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../world.schema.json
+# Only a hired truck can reach the buyer. Check its capacity and the tariff.
+version: 1
+ruleset: acreworld/0.8.0
+seed: 98407
+setup:
+  water: {initial: 12, capacity: 12, catchment: 0}
+  climate: {heatBps: 0, roadDelayBps: 0, rainBps: 0, outageBps: 0}
+  interventions: [{type: outage, tick: 3, duration: 4}]
+  commerce:
+    coldChain:
+      good: fish
+      coldDeciC: 40
+      ambientDeciC: 160
+      responseBps: 5000
+      rejectDeciCHours: 1100
+      cover: {seat: 0, site: landing, unitCents: 400, deductibleCents: 100, limitCents: 3000, settlementTicks: 2}
+      incident:
+        subscriptionCents: 120
+        subscriptionTicks: 12
+        backupCents: 450
+        backupTicks: 4
+        backupUnits: 12
+        inspectionCents: 270
+        claimTicks: 3
+  sites:
+    - id: landing
+    - id: quay
+      market:
+        priceBps: 10000
+        buys: 10
+        sells: 0
+        goods: [fish]
+        books: [{good: fish, depthNoiseBps: 0}]
+  indices: [{good: fish, mode: fixed, anchorCents: 600}]
+  routes:
+    - {from: landing, to: quay, transitTicks: 2, distanceKm: 60, capacity: 10, baseCents: 100, unitCents: 5}
+  firms:
+    - cashCents: 10000
+      depots:
+        - site: landing
+          cooling: true
+          assets: [{asset: chiller, count: 1}]
+          stock: [{good: fish, quantity: 18}]
+    - cashCents: 100
+      depots:
+        - site: landing
+          tariffCents: 25
+          assets: [{asset: truck, count: 1}]

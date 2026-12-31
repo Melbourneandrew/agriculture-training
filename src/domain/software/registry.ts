@@ -4,23 +4,24 @@ import type { Plan } from "../catalog.ts"
 import type { Setup } from "../setup.ts"
 import type { World } from "../world.ts"
 import { insurance } from "../office/screens.ts"
+import { incidentApps } from "./incident.ts"
 import { erp } from "./erp.ts"
 import { dispatch } from "./dispatch.ts"
 import { formRequest, type Application, type Request, type Screen } from "./contract.ts"
 
 // Trusted, static composition. The first available app is the default for old clients.
-const installed: readonly Application[] = [insurance, erp, dispatch]
+const installed = [insurance, erp, dispatch, ...incidentApps] satisfies readonly Application[]
 if (new Set(installed.map((app) => app.id)).size !== installed.length)
   throw new Error("Duplicate application ID")
 export function staleApplicationPlan(read: () => World, plan: Plan) {
   return installed.some((a) => a.stale?.(read, plan))
 }
 
-export function applications(setup: Setup) {
-  return installed.filter((a) => a.available(setup)).map(({ id, title }) => ({ id, title }))
+export function applications(setup: Setup, seat?: number) {
+  return installed.filter((a) => a.available(setup, seat)).map(({ id, title }) => ({ id, title }))
 }
-function select(setup: Setup, id?: string) {
-  return installed.find((a) => (id === undefined || id === a.id) && a.available(setup))
+function select(setup: Setup, seat: number, id?: string) {
+  return installed.find((a) => (id === undefined || id === a.id) && a.available(setup, seat))
 }
 function lookup(app: Application, page: unknown) {
   if (typeof page !== "string" || !Object.hasOwn(app.pages, page)) return undefined
@@ -29,7 +30,7 @@ function lookup(app: Application, page: unknown) {
 
 export function officeScreen(w: World, seat: number, page: string, pending: boolean, id?: string) {
   const f = w.firms[seat]
-  const app = select(w.initial.setup, id)
+  const app = select(w.initial.setup, seat, id)
   if (!app || !f) return undefined
   const screen = lookup(app, page)
   if (!screen) return undefined
@@ -45,7 +46,7 @@ export function officeScreen(w: World, seat: number, page: string, pending: bool
     tick: w.tick,
     seat,
     app: app.id,
-    applications: applications(w.initial.setup),
+    applications: applications(w.initial.setup, seat),
     cashCents: f.cash,
     revision: model.revision,
     status: model.status,
@@ -62,7 +63,7 @@ export function officeScreen(w: World, seat: number, page: string, pending: bool
 
 export function officeDocument(w: World, seat: number, id: string, app?: string) {
   if (!w.firms[seat]) return undefined
-  return select(w.initial.setup, app)
+  return select(w.initial.setup, seat, app)
     ?.project(w, seat)
     ?.documents.find((d) => d.id === id)?.markdown
 }
@@ -88,7 +89,7 @@ export const prepareForm = Effect.fn("Software.prepareForm")(function* (
   const input = yield* Schema.decodeUnknownEffect(formRequest, { onExcessProperty: "error" })(raw).pipe(
     Effect.mapError(() => new RuleError({ message: "Invalid signed form request." })),
   )
-  const app = select(setup, input.app)
+  const app = select(setup, seat, input.app)
   const screen = app && lookup(app, input.form.page)
   if (!screen?.compile || !matches(screen, input.form))
     return yield* new RuleError({ message: "Unknown application, form or fields. Reopen the desk." })

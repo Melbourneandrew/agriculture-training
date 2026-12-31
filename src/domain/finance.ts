@@ -144,7 +144,11 @@ function fill(book: Book, seat: number, e: Event) {
 }
 
 function expense(e: Event): unknown {
-  if (["officeFee", "soilSample", "fertilizer", "refuel", "repair", "maintenance"].includes(e.kind))
+  if (
+    ["incidentFee", "officeFee", "soilSample", "fertilizer", "refuel", "repair", "maintenance"].includes(
+      e.kind,
+    )
+  )
     return e.cents
   switch (e.kind) {
     case "pump":

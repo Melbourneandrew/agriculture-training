@@ -30,6 +30,17 @@ const storage = Schema.Struct({
   responseBps: range(1, 10000),
   rejectDeciCHours: range(1, 10000000),
   cover: Schema.optionalKey(cover),
+  incident: Schema.optionalKey(
+    Schema.Struct({
+      subscriptionCents: range(1, 100_000_000),
+      subscriptionTicks: range(1, yearTicks),
+      backupCents: range(1, 100_000_000),
+      backupTicks: range(1, yearTicks),
+      backupUnits: range(1, 100_000),
+      inspectionCents: range(1, 100_000_000),
+      claimTicks: range(1, yearTicks),
+    }),
+  ),
 })
 export const commerceSchema = Schema.Struct({
   washouts: Schema.optionalKey(Schema.Array(washout).check(Schema.isMaxLength(64))),
@@ -43,7 +54,7 @@ function checkCold(setup: Setup, c: ColdChain) {
   if (c.good === "fertilizer" || c.ambientDeciC <= c.coldDeciC)
     return "Invalid cold-chain commodity or temperature range"
   const policy = c.cover
-  if (!policy) return undefined
+  if (!policy) return c.incident ? "Incident services require stock cover" : undefined
   const location = setup.firms[policy.seat]?.depots.find((d) => d.site === policy.site)
   if (!location?.assets?.some((a) => a.asset === "chiller")) return "Insured depot needs a chiller"
   return undefined

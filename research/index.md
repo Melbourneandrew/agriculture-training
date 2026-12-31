@@ -4,7 +4,7 @@ okf_version: "0.2"
 # Research and evidence
 
 * [What an agricultural agent evaluation can claim](agent-evaluations.md)
-* [Where business software earns its place in Acreworld](business-software.md) including priced services and cross-system evidence
+* [Where business software earns its place in Acreworld](business-software.md) including priced services, cross-system evidence and the [Valley Dairy experiment](business-software.md#valley-dairy-incident-study)
 * [Design 1 · A process model for the agricultural economy](designs/01-process.md)
 * [Design 2 · The constrained enterprise](designs/02-enterprise.md)
 * [Design 3 · Spatial equilibrium across agricultural markets](designs/03-spatial.md)
