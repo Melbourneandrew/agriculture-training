@@ -248,7 +248,7 @@ export const planSchema = Schema.Struct({
 })
 export type Action = typeof actionSchema.Type
 export type Plan = typeof planSchema.Type
-export const rulesVersion = "acreworld/0.7.1"
+export const rulesVersion = "acreworld/0.7.2"
 export const catalog = {
   rulesVersion,
   goods,

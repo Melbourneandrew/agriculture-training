@@ -15,17 +15,19 @@ export function policyIssue(w: World, a: Extract<Action, { type: "start" }>) {
   return undefined
 }
 
-function eligibleForFrost(p: Plot) {
+function eligibleForFrost(p: Plot, expiry: number) {
+  // Picking clears the injury, but the same bloom may still be open.
+  const picked = p.history.at(-1)
+  if (picked && picked.tick > expiry - orchardRules.yearTicks) return false
   return p.orchard && p.frostExpires === undefined && p.orchard.ageTicks >= orchardRules.firstAgeTicks
 }
 export function bloomExposure(w: World, p: Plot) {
   if (p.frostExpires !== undefined && w.tick >= p.frostExpires) delete p.frostExpires
   const c = w.initial.setup.agronomy
   if (!c?.frostLossBps || w.climate.episode !== "frost") return
-  if (!eligibleForFrost(p)) return
   const { day, quarter } = calendar(w)
   const expiry = bloomExpiry(day, quarter, w.tick, c.bloomStartDay ?? 100, c.bloomDays ?? 7)
-  if (expiry === undefined) return
+  if (expiry === undefined || !eligibleForFrost(p, expiry)) return
   p.frostExpires = expiry
   w.events.push({ kind: "bloomFrost", asset: p.asset, seat: p.owner, site: p.site, slot: p.slot })
 }

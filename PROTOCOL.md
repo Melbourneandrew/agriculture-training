@@ -21,7 +21,7 @@ Use [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/b
 | `catalog` | `{}` | Product keys, prices, asset costs, durations, action examples and units |
 | `observe` | `{}` | Own cash, debt, pending settlement, stock, busy facilities, visible cargo and public market |
 | `submit_plan` | `{tick, actions}` | One immutable plan for the open tick, up to 24 actions |
-| `history` | `{after, limit}` | Last committed frames in ascending order after an exclusive tick cursor, up to 50 |
+| `history` | `{after, limit}` | Last committed frames in ascending order after an exclusive tick cursor, up to 50. Optional `gap` reports the missing inclusive range (`fromTick`, `throughTick`) before retained frames |
 | `office_open` | `{app?, page?}` | Private desk, current form, revision, document list, pending flag and latest filing feedback |
 | `office_document` | `{app?, id}` | A current report or issued Markdown document for this seat |
 | `office_submit` | `{app?, tick, revision, signed:true, form, alongside?}` | Compile a form into a game action first, followed by up to 23 other actions, as the immutable plan |
@@ -62,7 +62,7 @@ After two advances the eight flour units should be in that depot. A client sleep
 
 ## Clock and replay
 
-The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.7.1`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
+The operator uses the admin bearer, never a participant token. POST `/worlds` accepts either a compiled [world definition](worlds/README.md) or the classic JSON shortcut below. The definition has `version` set to 1, `ruleset` set to `acreworld/0.7.2`, an unsigned 32-bit `seed` and the complete `setup`. The local operator parses YAML into JSON. The Worker validates JSON again before creating any seats. The classic shortcut takes a seed, 1–12 participants and optionally a scenario. The 201 response returns the world ID and a zero-based token array once. The server retains hashes. Protect the response, since anyone holding a seat token can submit its orders. Creating twice makes two worlds.
 
 ```json
 {
@@ -102,7 +102,7 @@ Both routes accept either cursor. Omit it to use the latest committed boundary i
 
 The bounded Worker paths accept an import body up to 1 MiB and a source of at most 1,024 ticks, or the corresponding committed prefix on a direct fork. Restored history is limited to 8 MiB of encoded event arrays. For larger runs export and replay locally. Keep every export and private credential out of participant context.
 
-**Compatibility.** Earlier worlds are read-only under 0.7.1. History and privileged log export remain available. To continue or exactly replay them, use `8e748ff` for 0.7.0, `e0a090f` for 0.6.0, `e4318c6` for 0.5.0, `f1e3cd7` for 0.4.0, `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
+**Compatibility.** Earlier worlds are read-only under 0.7.2. History and privileged log export remain available. To continue or exactly replay them, use `f85b5b7` for 0.7.1, `8e748ff` for 0.7.0, `e0a090f` for 0.6.0, `e4318c6` for 0.5.0, `f1e3cd7` for 0.4.0, `bd8233b` for 0.3.0, `b80d473` for 0.2.0 or `24a40b9` for 0.1.0. Replay for 0.1.0 starts with `initialize(log.seed, log.participants, log.scenario)`. Opening a new world from YAML starts another timeline at tick zero.
 
 ## Order within a boundary
 

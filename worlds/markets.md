@@ -1,6 +1,6 @@
 # Authoring an agricultural exchange
 
-[Harvest](harvest.yaml) is an executable example for `acreworld/0.7.1`. Everything in its price path, timing, size and stress parameters is illustrative. Run `npm run harvest` after `npm ci`. Each row gives one firm's free cash, collateral, unpaid sale proceeds, position and both grain bids. Compare three branches from the same opening state.
+[Harvest](harvest.yaml) is an executable example for `acreworld/0.7.2`. Everything in its price path, timing, size and stress parameters is illustrative. Run `npm run harvest` after `npm ci`. Each row gives one firm's free cash, collateral, unpaid sale proceeds, position and both grain bids. Compare three branches from the same opening state.
 
 ## One crop, several prices
 

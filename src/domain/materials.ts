@@ -1,7 +1,7 @@
 import { soilRules } from "./nutrients.ts"
 import { goods, recipe, type Good, type Recipe } from "./catalog.ts"
 import { Balance } from "../core/balance.ts"
-import type { Event, Job, Lot, World } from "./world.ts"
+import { thermalScale, type Event, type Job, type Lot, type World } from "./world.ts"
 
 // Synthetic wet masses of one market unit. A quantity is never a mass.
 export const unitGrams: Readonly<Record<Good, number>> = Object.freeze({
@@ -101,14 +101,27 @@ function validLot(w: World, l: Lot) {
   return validThermal(w, l)
 }
 
+function validCarry(value: number | undefined) {
+  return value === undefined || (natural(value) && value < thermalScale)
+}
+
+function validTemperature(state: NonNullable<Lot["thermal"]>, cold: number, ambient: number) {
+  const { tempDeciC, tempRemainder } = state
+  return (
+    Number.isSafeInteger(tempDeciC) &&
+    tempDeciC >= cold &&
+    validCarry(tempRemainder) &&
+    (tempDeciC < ambient || (tempDeciC === ambient && !tempRemainder))
+  )
+}
+
 function validThermal(w: World, l: Lot) {
   const rule = w.initial.setup.commerce?.coldChain
   if (!rule || rule.good !== l.good || !l.thermal) return false
-  const { tempDeciC, doseDeciCHours } = l.thermal
+  const { doseDeciCHours } = l.thermal
   return (
-    Number.isSafeInteger(tempDeciC) &&
-    tempDeciC >= rule.coldDeciC &&
-    tempDeciC <= rule.ambientDeciC &&
+    validTemperature(l.thermal, rule.coldDeciC, rule.ambientDeciC) &&
+    validCarry(l.thermal.doseRemainder) &&
     natural(doseDeciCHours) &&
     doseDeciCHours < rule.rejectDeciCHours
   )

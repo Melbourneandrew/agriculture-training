@@ -7,6 +7,7 @@ import {
   observe,
   replay,
   rulesVersion,
+  type Action,
   type Plan,
   type World,
 } from "../src/engine.ts"
@@ -206,4 +207,58 @@ await test("An outage covers only milk the firm could afford to chill across all
   const covered = run(130, true)
   assert.equal(covered.coldCase?.cents, 850)
   assert.equal(covered.firms[0]?.cash, 130)
+})
+
+await test("Slow warming persists through split loads, freight and replay", () => {
+  const base = setup().initial
+  const initial = Effect.runSync(
+    decodeManifest({
+      ...base,
+      seed: 8171,
+      setup: {
+        ...base.setup,
+        climate: { heatBps: 0, outageBps: 0, roadDelayBps: 0 },
+        commerce: {
+          coldChain: {
+            good: "grain",
+            coldDeciC: 40,
+            ambientDeciC: 160,
+            responseBps: 1,
+            rejectDeciCHours: 180,
+          },
+        },
+      },
+    }),
+  )
+  let w = materialize(initial)
+  const steps: Plan[][] = []
+  while (w.tick < 71) {
+    const actions: Action[] = []
+    if (w.tick === 0) actions.push({ type: "cool", site: "farm", enabled: false })
+    if (w.tick === 35)
+      actions.push({
+        type: "ship",
+        site: "farm",
+        to: "port",
+        good: "grain",
+        quantity: 4,
+        carrier: 0,
+        maxFee: 0,
+      })
+    const plans = actions.length ? [{ seat: 0, tick: w.tick, actions }] : []
+    steps.push(plans)
+    w = Effect.runSync(advance(w, plans))
+  }
+  // Independent geometric series with trapezoidal endpoints, in tenths °C·h.
+  const dose = (n: number) => 720 * (n - ((1 + 0.9999) * (1 - 0.9999 ** n)) / (2 * 0.0001))
+  assert(dose(70) < 180 && dose(71) >= 180)
+  const spoiled = w.events.filter((e) => e.cause === "temperature")
+  assert.deepEqual(
+    spoiled.map((e) => [e.place, e.quantity]),
+    [
+      ["farm", 16],
+      ["port", 4],
+    ],
+  )
+  assert.deepEqual(Effect.runSync(replay({ initial, version: rulesVersion, tick: w.tick, steps })), w)
 })

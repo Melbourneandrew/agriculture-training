@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./world.schema.json
 # Synthetic exercise in deferred maintenance. No external orders or automatic trips.
 version: 1
-ruleset: acreworld/0.7.1
+ruleset: acreworld/0.7.2
 seed: 21
 setup:
   climate: {roadDelayBps: 0, heatBps: 0}

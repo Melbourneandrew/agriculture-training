@@ -102,3 +102,23 @@ await test("Spot consumes budget first, no self-fill, and a reversible trade can
   assert.equal(bought.firms[0]?.cash, 3520)
   assert.equal(bid(bought), 198)
 })
+
+await test("Expiry reconciles public open interest before release and all unfilled private orders", () => {
+  let before = materialize(manifest)
+  while (before.tick < 7) before = step(before)
+  const expiry = step(before, [future("long", 12)], [future("short")])
+  assert.deepEqual(expiry.positions, [])
+  assert(verifyClearing(before, expiry))
+  for (const [kind, patch] of [
+    ["futureAuction", { openInterest: 0 }],
+    ["fixing", { openInterest: 0 }],
+    ["futureExpired", { unfilled: 3 }],
+    ["futureOrder", { limit: 199 }],
+  ] as const) {
+    const bad = structuredClone(expiry)
+    const receipt = bad.events.find((e) => e.kind === kind)
+    assert(receipt)
+    Object.assign(receipt, patch)
+    assert(!verifyClearing(before, bad), kind)
+  }
+})

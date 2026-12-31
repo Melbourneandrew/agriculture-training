@@ -153,3 +153,15 @@ await test("Overlapping fronts damage crops in published arrival order independe
   for (const w of [chronological, reordered])
     assert.equal(w.jobs.find((j) => j.owner === 0)?.hailLossBps, 7500)
 })
+
+await test("Runoff credits the basin as soon as five rainy intervals deliver six units", () => {
+  const climate = { ...setup.climate, rainBps: 10000 }
+  const water = { initial: 0, capacity: 100, catchment: 0, infiltrationLimit: 0, routeRainRunoff: true }
+  let w = materialize({ ...base, setup: { ...setup, climate, water } })
+  // Two fields each shed 0.6 per interval. No other water enters the basin.
+  for (const expected of [1, 2, 3, 4, 6]) {
+    w = step(w)
+    assert.equal(w.water, expected)
+  }
+  assert.equal(w.runoffCarry, 0)
+})

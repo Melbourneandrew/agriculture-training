@@ -7,8 +7,16 @@ import type { Truck } from "./fleet.ts"
 import type { Machine } from "./equipment.ts"
 import type { Episode, Manifest } from "./setup.ts"
 import { goods, life, type Asset, type Good, type Recipe, type Site } from "./catalog.ts"
+// Each fractional carry uses the same denominator. Under the schema bounds,
+// both 800 × 10,000 × scale and (10,000,000 + 4,800) × scale are safe integers.
+export const thermalScale = 100_000_000
 export interface Lot {
-  thermal?: { tempDeciC: number; doseDeciCHours: number }
+  thermal?: {
+    tempDeciC: number
+    doseDeciCHours: number
+    tempRemainder?: number
+    doseRemainder?: number
+  }
   originJob?: number
   good: Good
   quantity: number

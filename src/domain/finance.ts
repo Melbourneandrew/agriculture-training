@@ -84,6 +84,7 @@ function balances(b: Balance, w: World, sign: number) {
 interface Book {
   residual: Balance
   principal: number[]
+  opening: readonly Firm[]
   next: number
   due: number
 }
@@ -93,19 +94,26 @@ function outside(b: Balance, seat: number, cents: number) {
   b.post("outside", cents)
 }
 
+function postCredit(book: Book, seat: number, action: Extract<Action, { type: "borrow" | "repay" }>) {
+  const prior = book.principal[seat]
+  const firm = book.opening[seat]
+  if (!firm || prior === undefined || !amount(action.cents) || !action.cents) return false
+  const change = action.type === "borrow" ? action.cents : -action.cents
+  const next = prior + change
+  // Interest can push debt above the line. Only new draws must fit under it.
+  if (next < 0 || (change > 0 && next > firm.creditLimitCents)) return false
+  book.principal[seat] = next
+  outside(book.residual, seat, -change)
+  return true
+}
+
 function executed(book: Book, seat: number, e: Event) {
   // Only successful, schema-checked commands have an executed receipt.
   const a = e.action as Action | undefined
   if (!a) return false
   if (a.type === "build") outside(book.residual, seat, costs[a.asset])
   if (a.type === "start") outside(book.residual, seat, recipe(a.recipe).cents)
-  if (a.type === "borrow" || a.type === "repay") {
-    const prior = book.principal[seat]
-    if (prior === undefined || !amount(a.cents)) return false
-    const change = a.type === "borrow" ? a.cents : -a.cents
-    book.principal[seat] = prior + change
-    outside(book.residual, seat, -change)
-  }
+  if (a.type === "borrow" || a.type === "repay") return postCredit(book, seat, a)
   return true
 }
 
@@ -243,6 +251,7 @@ export function verifyFinance(before: World, after: World): boolean {
   const residual = new Balance()
   const book: Book = {
     residual,
+    opening: before.firms,
     principal: before.firms.map((f) => f.debt),
     next: after.tick,
     due: before.tick + terms(before.initial.setup).settlementTicks,

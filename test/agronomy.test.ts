@@ -17,12 +17,12 @@ await test("Bloom frost affects one fruit crop, independently of hail passage, m
   function pick(startDay: number) {
     const setup = {
       ...initial.setup,
-      agronomy: { bloomStartDay: 365, bloomDays: 2, frostLossBps: 5000 },
+      agronomy: { bloomStartDay: 365, bloomDays: 60, frostLossBps: 5000 },
       water: { ...initial.setup.water, pulses: [{ tick: 18, plotUnits: 10, basinUnits: 0 }] },
       climate: {
         ...initial.setup.climate,
         startDay,
-        episodes: [{ type: "frost", startTick: 1, durationTicks: 3 }],
+        episodes: [{ type: "frost", startTick: 1, durationTicks: 64 }],
         hailFronts: [
           {
             id: "front",
@@ -38,10 +38,11 @@ await test("Bloom frost affects one fruit crop, independently of hail passage, m
       observe(first, 1).events.some((e) => e.kind === "cropHail" || e.kind === "bloomFrost"),
       false,
     )
-    const after = run(first, [], 34)
+    const after = run(first, [], 35)
+    assert(!after.events.some((e) => e.kind === "bloomFrost"))
     return after.plots.find((p) => p.asset === "orchard" && p.slot === 1)
   }
-  const outside = pick(2),
+  const outside = pick(60),
     inside = pick(1)
   assert(inside && outside)
   assert.deepEqual(inside.orchard, outside.orchard)

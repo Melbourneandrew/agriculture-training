@@ -159,7 +159,8 @@ function tools(world: World, seat: number): McpServer {
   server.registerTool(
     "history",
     {
-      description: "Read this participant's history after the specified exclusive cursor.",
+      description:
+        "Read this participant's history after the specified exclusive cursor. A gap records the inclusive range lost to retention.",
       inputSchema: z.strictObject({
         after: z.int().nonnegative().optional(),
         limit: z.int().min(1).max(50).optional(),

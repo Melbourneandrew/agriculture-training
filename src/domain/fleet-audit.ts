@@ -1,5 +1,5 @@
 import { Equal } from "effect"
-import { interrupted } from "./diversion.ts"
+import { interrupted, progress } from "./diversion.ts"
 import { Balance } from "../core/balance.ts"
 import type { Route } from "./setup.ts"
 import type { Trip, Truck } from "./fleet.ts"
@@ -90,9 +90,12 @@ function feasible(w: World, t: Truck, p: Trip, r: Route) {
   const extra = extraKm(w, p)
   const delay = (p.change?.previousDue ?? p.due) - p.departed - r.transitTicks
   const drivingTicks = p.due - Math.max(w.tick, p.change?.resume ?? 0)
+  // Fuel is rounded over the whole trip, including any completed detour segment.
+  const remainingLitres = progress(p, p.due).litres - progress(p, w.tick).litres
   return (
     (delay === 0 || delay === 1) &&
     p.distanceKm === extra + (r.distanceKm ?? r.transitTicks * fleetRules.defaultKmPerTransitTick) &&
+    inRange(remainingLitres, 0, t.fuelLitres) &&
     t.conditionBps >= drivingTicks * fleetRules.wearBpsPerTick
   )
 }

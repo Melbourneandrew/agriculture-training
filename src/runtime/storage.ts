@@ -230,7 +230,11 @@ export class WorldStore extends DurableObject<Env> {
     })
   }
 
-  history(seat: number, after: number, limit: number): Reply<{ ticks: Frame[] }> {
+  history(
+    seat: number,
+    after: number,
+    limit: number,
+  ): Reply<{ ticks: Frame[]; gap?: { fromTick: number; throughTick: number } }> {
     const header = this.#header()
     if (!header) return reject(-1, "Unknown district")
     if (!hasSeat(header, seat)) return reject(header.tick, "Invalid seat")
@@ -246,7 +250,9 @@ export class WorldStore extends DurableObject<Env> {
       tick,
       events: visibleEvents(JSON.parse(events) as World["events"], seat),
     }))
-    return { ok: true, tick: header.tick, ticks }
+    const first = ticks[0]?.tick ?? header.tick + 1
+    const gap = first > after + 1 ? { gap: { fromTick: after + 1, throughTick: first - 1 } } : {}
+    return { ok: true, tick: header.tick, ticks, ...gap }
   }
 
   step(tick: number): Reply<{ duplicate: boolean }> {

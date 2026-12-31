@@ -76,7 +76,7 @@ No ambient policy submits plans after warmup. A connected client must read
 the current tick and submit before it closes. A browser neither runs the
 engine nor uploads old local saves.
 
-The latest 4096 transitions and current boundary are retained for MCP history.
+The latest 4096 transitions and current boundary are retained for MCP history. If the cursor predates retention, `gap.fromTick` and `gap.throughTick` identify the missing inclusive interval before the first returned frame.
 Committed plans remain in SQLite. The public view shows 96 metric samples,
 300 recent events and up to 100 receipts per plot. A receipt stamped at
 tick T records the transition to T + 1, when harvest enters plot history.

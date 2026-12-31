@@ -25,4 +25,4 @@ okf_version: "0.2"
 * [What a farm agent can actually know](telemetry.md)
 * [How to establish that Acreworld's mechanisms work](validation.md)
 * [Disruption studies and counterexamples](disruption-audit.md) with three reviews per study across ten mechanisms
-* [Disruption implementation map](disruption-decisions.md) with numerical examples and the 0.7.1 architecture audit
+* [Disruption implementation map](disruption-decisions.md) with numerical examples and the 0.7.1 architecture audit and 0.7.2 endurance results

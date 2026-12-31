@@ -134,13 +134,22 @@ export function rainOnField(w: World, j: Job): number {
   )
 }
 
+function wholeBoundary(total: number, plots: number) {
+  // Repeated additions of e.g. 0.6 can leave a whole unit just below
+  // the routing boundary. Snap only within the summation roundoff budget.
+  const nearest = Math.round(total)
+  const tolerance = Math.min(1e-8, Number.EPSILON * (plots + 8) * Math.max(1, total))
+  return Math.abs(total - nearest) <= tolerance ? nearest : total
+}
+
 // End-of-tick rainfall runoff cannot be spent during dispatch. Retain the
 // fractional remainder in transit until it can credit an integer basin unit.
 export function routeRunoff(w: World) {
   const water = w.initial.setup.water
   if (!water.routeRainRunoff) return
   const b = w.waterBudget
-  const available = (w.runoffCarry ?? 0) + b.rainRunoff
+  const total = (w.runoffCarry ?? 0) + b.rainRunoff
+  const available = wholeBoundary(total, w.plots.length)
   b.routed = Math.floor(available)
   w.runoffCarry = available - b.routed
   b.returnSpill = Math.max(0, w.water + b.routed - water.capacity)
@@ -279,8 +288,9 @@ function runoffBalances(before: World, after: World) {
   const b = after.waterBudget
   const water = before.initial.setup.water
   if (!water.routeRainRunoff) return !b.routed && !b.returnSpill && after.runoffCarry === undefined
-  const available = (before.runoffCarry ?? 0) + b.rainRunoff
-  if (!carryValid(available, b.routed, after.runoffCarry) || after.water > water.capacity) return false
+  const total = (before.runoffCarry ?? 0) + b.rainRunoff
+  if (b.routed !== Math.floor(wholeBoundary(total, after.plots.length))) return false
+  if (!carryValid(total, b.routed, after.runoffCarry) || after.water > water.capacity) return false
   return !b.returnSpill || after.water === water.capacity
 }
 function inputs(before: World, after: World) {

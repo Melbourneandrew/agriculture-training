@@ -1,18 +1,34 @@
 import type { ColdChain } from "./commerce.ts"
 import { hoursPerTick } from "./calendar.ts"
 import { grams } from "./materials.ts"
-import type { Lot, World } from "./world.ts"
+import { thermalScale, type Lot, type World } from "./world.ts"
 
 // Synthetic first-order thermal response over a six-hour interval. The trapezoid
 // integrates excess temperature above the refrigerated reference, in tenths °C·h.
 // This is a contract quality specification, never a food-safety threshold.
 function exposed(lot: Lot, rule: ColdChain, protectedUnit: boolean) {
-  const old = lot.thermal?.tempDeciC ?? rule.coldDeciC
-  const target = protectedUnit ? rule.coldDeciC : rule.ambientDeciC
-  const tempDeciC = old + Math.round(((target - old) * rule.responseBps) / 10000)
-  const doseDeciCHours =
-    (lot.thermal?.doseDeciCHours ?? 0) + (hoursPerTick / 2) * (old + tempDeciC - 2 * rule.coldDeciC)
-  return { tempDeciC, doseDeciCHours }
+  const state = lot.thermal
+  const reference = rule.coldDeciC * thermalScale
+  const old = (state?.tempDeciC ?? rule.coldDeciC) * thermalScale + (state?.tempRemainder ?? 0)
+  const target = protectedUnit ? reference : rule.ambientDeciC * thermalScale
+  const next = old + Math.round(((target - old) * rule.responseBps) / 10000)
+  const previous = (state?.doseDeciCHours ?? 0) * thermalScale + (state?.doseRemainder ?? 0)
+  const dose = previous + (hoursPerTick / 2) * (old + next - 2 * reference)
+  return thermalReading(next, dose)
+}
+
+function thermalReading(next: number, dose: number) {
+  // Floor, including below zero. A whole-unit rejection threshold then remains exact.
+  const tempDeciC = Math.floor(next / thermalScale)
+  const doseDeciCHours = Math.floor(dose / thermalScale)
+  const tempRemainder = next - tempDeciC * thermalScale
+  const doseRemainder = dose - doseDeciCHours * thermalScale
+  return {
+    tempDeciC,
+    doseDeciCHours,
+    ...(tempRemainder ? { tempRemainder } : {}),
+    ...(doseRemainder ? { doseRemainder } : {}),
+  }
 }
 
 type Portion = {

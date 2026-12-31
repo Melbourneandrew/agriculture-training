@@ -24,6 +24,13 @@ await test("Interest carries exact fractions, saturates explicitly and preserves
   assert.equal(firm(after, 1).debt, financeRules.debtCeilingCents)
   assert(after.events.some((e) => e.seat === 1 && e.kind === "interestLimit"))
   assert(verifyFinance(before, after))
+  // Interest may exceed the credit line, but even a same-tick round trip cannot draw above it.
+  const overdraft = structuredClone(after)
+  overdraft.events.unshift(
+    { kind: "executed", seat: 0, index: 0, action: { type: "borrow", cents: 1 } },
+    { kind: "executed", seat: 0, index: 1, action: { type: "repay", cents: 1 } },
+  )
+  assert(!verifyFinance(before, overdraft))
   const redirected = structuredClone(after)
   firm(redirected, 0).cash -= 200
   firm(redirected, 1).cash += 200

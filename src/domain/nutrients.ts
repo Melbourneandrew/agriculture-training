@@ -129,10 +129,19 @@ function validPools(s: Soil) {
   )
 }
 
+// A dry interval carries its remainder unchanged. A moist interval
+// releases from the opening organic pool, before any harvest residues.
+function validRelease(prior: Soil, next: Soil) {
+  const scaled = next.flow.mineralized * soilRules.mineralizationDenominator + next.releaseCarry
+  return scaled === prior.releaseCarry || scaled === prior.releaseCarry + prior.organicNGrams
+}
+
 export function balancedSoil(prior: Soil, next: Soil) {
   const f = next.flow
   return (
     validPools(next) &&
+    validRelease(prior, next) &&
+    next.cropFixedGrams === (next.cropNGrams === 0 ? 0 : prior.cropFixedGrams + f.fixed) &&
     prior.mineralNGrams + f.purchased + f.mineralized ===
       next.mineralNGrams + f.absorbed + (f.leached ?? 0) &&
     prior.organicNGrams + f.returned === next.organicNGrams + f.mineralized &&
