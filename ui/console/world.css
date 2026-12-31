@@ -1,0 +1,108 @@
+.world .canvas,
+.world canvas,
+.tags {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.world canvas {
+  cursor: grab;
+}
+.world canvas:active {
+  cursor: grabbing;
+}
+.world .tags {
+  --inverse: 0.92;
+  pointer-events: none;
+}
+.tags .pin {
+  pointer-events: auto;
+}
+.tags .pin[hidden] {
+  display: none;
+}
+.maphead .switch,
+.world .readout {
+  width: auto;
+  padding: 0 12px;
+  margin-right: auto;
+  font-size: 13px;
+}
+.world .views,
+.world .readout,
+.world > button.icon {
+  position: absolute;
+  background: #111914eb;
+  border: 1px solid #ffffff38;
+  box-shadow: 0 2px 10px #0003;
+  border-radius: 10px;
+  color: white;
+  backdrop-filter: blur(8px);
+}
+.world .views {
+  display: flex;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px;
+}
+.views button {
+  font-size: 13px;
+  padding: 9px 13px;
+  border-radius: 7px;
+}
+.views button.active {
+  color: #172312;
+  background: #c2f28a;
+}
+.world .readout {
+  left: 122px;
+  top: 16px;
+  height: 38px;
+}
+.world > button.icon {
+  left: 16px;
+  bottom: 16px;
+  color: var(--lime);
+  width: 42px;
+  height: 42px;
+}
+@media (max-width: 1080px) {
+  .views button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .world .views {
+    bottom: 8px;
+  }
+  .views button {
+    padding: 8px 9px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .views button svg {
+    display: none;
+  }
+  .world .readout {
+    top: 9px;
+    left: 92px;
+    height: 30px;
+    max-width: calc(100% - 172px);
+    font-size: 10px;
+    padding: 0 6px;
+  }
+  .maphead .switch {
+    font-size: 11px;
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .world > button.icon {
+    width: 30px;
+    height: 30px;
+    bottom: 9px;
+    left: 7px;
+  }
+}

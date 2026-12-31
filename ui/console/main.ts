@@ -1,3 +1,4 @@
+import { createView, supported, window3d } from "./scene/view.ts"
 import { createSimulation, type Snapshot } from "./simulation.ts"
 import { icon, type Icon } from "./icons.ts"
 import { control, heading, metrics, fields, mapView, plotInfo, safe, title, money } from "./dashboard.ts"
@@ -48,18 +49,25 @@ function header() {
     `<div class="bar"><a href="/" class="brand"><img src="/mark.svg" width="32" height="32" alt="">agriculture<span>.training</span></a><nav>${pages.map(([p, g]) => `<button data-do="page:${p}" class="${page === p ? "active" : ""}">${icon(g, 17)}${p}</button>`).join("")}</nav>
 <div class="tools"><div class="transport">${control("run", running ? "Pause" : "Play", running ? "Pause simulation" : "Run simulation")}${control("step", "StepForward", "Advance one tick")}<button title="Cycle simulation speed" data-do="speed">${String(speed)}×</button></div>${control("settings", "Settings", "Simulation settings")}</div></div>`
 }
+let three = true,
+  camera = "Valley"
+let viewer: ReturnType<typeof createView> | undefined
+function world() {
+  if (!three || !supported(s)) return mapView(s, layers, expanded)
+  try {
+    viewer ??= createView()
+    return window3d(s, layers, expanded, camera)
+  } catch {
+    three = false
+    toast("3D unavailable. Showing farm map.")
+    return mapView(s, layers, expanded)
+  }
+}
 function content() {
   if (page === "Markets") return markets(s)
   if (page === "Operations") return operations(s)
   if (page === "Journal") return activity(s, true)
-  return (
-    metrics(s) +
-    '<div class="overview">' +
-    mapView(s, layers, expanded) +
-    fields(s) +
-    "</div>" +
-    activity(s, false)
-  )
+  return metrics(s) + '<div class="overview">' + world() + fields(s) + "</div>" + activity(s, false)
 }
 function render() {
   const key = document.activeElement?.getAttribute("data-do")
@@ -67,9 +75,11 @@ function render() {
   main.innerHTML = heading(s) + content()
   if (key && !dialog.open)
     document.querySelector<HTMLElement>(`[data-do="${CSS.escape(key)}"]`)?.focus({ preventScroll: true })
+  viewer?.mount(s, camera, running ? 2400 / speed : 650, running)
   position()
 }
 function clock(on: boolean) {
+  if (!on) viewer?.settle()
   running = on
   clearInterval(timer)
   if (on)
@@ -79,6 +89,7 @@ function clock(on: boolean) {
       })
     }, 2400 / speed)
   header()
+  if (expanded) render()
 }
 function update(next: Snapshot) {
   s = next
@@ -133,6 +144,7 @@ function plot(i: number) {
     name,
     `<p>${title(p.site)} · ${crop} · ${status}</p><p>${String(p.harvests)} harvests${job ? " · Due at tick " + String(job.due) : ""}</p>
  ${p.sample ? details(p.sample) : "<p>No soil sample recorded.</p>"}
+ ${supported(s) ? `<button data-do="field:${String(i)}">View field in 3D</button>` : ""}
  <button data-do="soil:${String(i)}">Sample soil</button>
  ${job ? `<button data-do="water:${String(i)}">Irrigate with 3 units</button>` : plant(i)}
  <p>Each action advances one tick.</p>`,
@@ -225,6 +237,7 @@ function attempt(fn: () => void) {
 const commands: Record<string, (i: number, v: string) => void> = {
   run: () => {
     clock(!running)
+    if (running) update(sim.step())
   },
   speed: () => {
     speed = speed === 4 ? 1 : speed * 2
@@ -303,6 +316,42 @@ const commands: Record<string, (i: number, v: string) => void> = {
   confirm: () => {
     replace(sim.reset())
   },
+  field: (i) => {
+    dialog.close()
+    three = true
+    camera = "Field" + String(i)
+    render()
+    viewer?.focus(camera)
+    document.querySelector(".map")?.scrollIntoView({ block: "nearest" })
+  },
+  dimension: () => {
+    three = !three
+    render()
+  },
+  view: (_, value) => {
+    camera = value
+    render()
+    viewer?.focus(value)
+  },
+  inspect: () => {
+    if (camera.startsWith("Field")) {
+      plot(Number(camera.slice(5)))
+      return
+    }
+    if (camera === "Mill") {
+      const i = s.actions.findIndex((a) => a.id === "mill")
+      commands["prepare"]?.(i, "")
+      return
+    }
+    if (camera === "Tractor") {
+      show(
+        "Field pass",
+        "<p>The tractor illustrates the first 20 ticks of planting. The field job accounts for production costs and wear. Tillage is part of the job, with no separate tractor or fuel charge.</p>",
+      )
+      return
+    }
+    show("Fleet", operations(s))
+  },
   layers: () => {
     layers = !layers
     render()
@@ -317,7 +366,10 @@ const commands: Record<string, (i: number, v: string) => void> = {
   out: () => {
     zoom(-0.35)
   },
-  center: resetZoom,
+  center: () => {
+    resetZoom()
+    viewer?.focus(camera)
+  },
 }
 let scale = 1,
   x = 0,
@@ -333,6 +385,7 @@ function position() {
   terrain.style.setProperty("--inverse", String(1 / scale))
 }
 function zoom(delta: number) {
+  if (three) viewer?.zoom(delta > 0 ? 0.78 : 1.28)
   scale = Math.max(1, Math.min(3, scale + delta))
   position()
 }

@@ -60,3 +60,18 @@ boundary. Never share an operator log with a participant in a live experiment.
 The generated aerial image illustrates the example plots. It is not a surveyed map.
 Inter and IBM Plex Mono are distributed under OFL terms and Lucide icons under
 the licenses bundled in the public directory.
+
+## 3D scene
+
+The default Riverbend camera uses Three.js for WebGL, instancing, shadows and
+orbit controls. The geometry is original. The 2D map remains available when
+WebGL is unavailable. Drag to orbit, pinch or scroll to zoom. Select a plot
+to inspect it at ground level. The truck camera follows the first active trip.
+
+The renderer reads participant observations. It never advances a simulation,
+changes a plan or consumes simulation entropy. It interpolates between ticks
+and reconstructs crop stage from job due dates and catalog durations. Distance
+between sites is compressed. The ten-row tillage pass illustrates the first
+20 ticks of a field job. Its implement is visual equipment attached to that
+job, with no separate tractor purchase, fuel or plowing action. Mill operation
+tracks milling or blending jobs. Rewinding restores the corresponding scene.
