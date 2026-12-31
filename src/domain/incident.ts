@@ -163,6 +163,7 @@ export function incidentView(w: World, seat: number) {
     site: rule.cover.site,
     good: rule.good,
     ...service,
+    backupTicksRemaining: Math.max(0, service.backupUntil - w.tick),
     ...(loss ? { loss: { ...loss, status: status(w, loss) } } : {}),
   }
   return { incident }
