@@ -55,7 +55,7 @@ async function generate(
 ) {
   const auth = await s.get<string>("auth")
   const date = new Date().toISOString().slice(0, 10)
-  const day = "draft-budget:" + date
+  const day = "draft-budget-v1:" + date
   const count = (await s.get<number>(day)) ?? 0
   if (!auth || count >= 4 || (await s.get(day + ":" + item.key))) return { deferred: true }
   await s.put({ [day]: count + 1, [day + ":" + item.key]: true })

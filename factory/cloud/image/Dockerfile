@@ -5,5 +5,5 @@ USER node
 WORKDIR /home/node/service
 ENV CODEX_HOME=/home/node/.codex
 EXPOSE 8080
-COPY server.mjs context.md *.ts ./
+COPY --chmod=0444 server.mjs context.md *.ts ./
 CMD ["node","server.mjs"]

@@ -60,7 +60,7 @@ function previous() {
 function eligible(item: WorkItem) {
   return !readFileSync(item.path, "utf8").includes(item.marker)
 }
-async function select() {
+async function* select() {
   const history = previous()
   if (history.filter((p) => p.state === "OPEN").length >= 4) return
   const available = work.filter(
@@ -69,30 +69,26 @@ async function select() {
   const queue = Schema.decodeUnknownSync(pending)(await ask("/queue", {}))
   for (const row of queue) {
     const item = available.find((w) => w.key === row.key)
-    if (item) return { item, board: row.board }
+    if (item) yield { item, board: row.board }
   }
   if (process.env["DISCOVER"] !== "true" || !available.length) return
   const index = Math.floor(Date.now() / 86400000) % available.length
   const item = available[index]
-  if (item) return { item, board: null }
+  if (item) yield { item, board: null }
   return undefined
 }
 async function prepare() {
-  const job = await select()
-  if (!job) {
-    console.log("No eligible work")
-    return
+  for await (const { item, board } of select()) {
+    const res = Schema.decodeUnknownSync(result)(
+      await ask("", { key: item.key, board, source: readFileSync(item.path, "utf8") }),
+    )
+    if (res.proposal) return stage(item, board, res.proposal)
+    console.log(item.key, res.deferred ? "Deferred" : "Review declined")
   }
-  const { item, board } = job
-  const res = Schema.decodeUnknownSync(result)(
-    await ask("", { key: item.key, board, source: readFileSync(item.path, "utf8") }),
-  )
-  if (res.deferred) {
-    console.log("Session or quota busy")
-    return
-  }
-  if (!res.proposal) throw new Error("No approved patch for " + item.key)
-  applyProposal(JSON.parse(res.proposal), item.path)
+  console.log("No approved work available")
+}
+function stage(item: WorkItem, board: string | null, proposal: string) {
+  applyProposal(JSON.parse(proposal), item.path)
   if (item.path.endsWith(".ts"))
     execFileSync("node_modules/.bin/prettier", ["--write", item.path], { timeout: 15000 })
   const content = readFileSync(item.path)
