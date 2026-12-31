@@ -81,7 +81,6 @@ main {
 .brand,
 nav,
 .heading,
-.clock,
 .clock span,
 .maphead,
 .maphead strong,
@@ -167,10 +166,18 @@ h2 small {
   font-weight: 500;
 }
 .clock {
+  display: grid;
+  align-items: center;
+  /* Reserve the longest weather label and three-digit day across live updates. */
+  grid-template-columns: 8.5em 10em auto;
+  white-space: nowrap;
   margin-left: auto;
   gap: 18px;
   color: #c8cfca;
   font-size: 13px;
+}
+.clock code {
+  justify-self: start;
 }
 .clock span {
   gap: 8px;
@@ -280,6 +287,11 @@ dialog,
     --gap: 14px;
   }
 }
+@media (min-width: 961px) {
+  .clock code {
+    min-width: 9em;
+  }
+}
 @media (max-width: 960px) {
   .bar {
     height: auto;
@@ -379,5 +391,18 @@ dialog,
   }
   .metrics span {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 374px) {
+  .clock {
+    grid-template-columns: 8.5em 7.75em auto;
+    gap: 5px;
+  }
+  .clock span + span svg {
+    display: none;
+  }
+  .clock code {
+    padding-inline: 4px;
   }
 }
