@@ -7,6 +7,6 @@
  "preview_urls":false,
  "observability":{"enabled":false},
  "containers":[{"class_name":"Research","image":"./image/Dockerfile","image_build_context":"./image","instance_type":"standard-1","max_instances":1}],
- "durable_objects":{"bindings":[{"name":"RESEARCH","class_name":"Research"}]},
+ "durable_objects":{"code_update_strategy":{"mode":"immediate"},"bindings":[{"name":"RESEARCH","class_name":"Research"}]},
  "migrations":[{"tag":"v1","new_sqlite_classes":["Research"]}]
 }

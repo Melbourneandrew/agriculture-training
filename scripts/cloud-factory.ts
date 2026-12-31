@@ -1,3 +1,4 @@
+import { requests, draft, readDraft, type Draft } from "./draft-worker.ts"
 import { slots, campaign } from "./campaign.ts"
 import { timingSafeEqual } from "node:crypto"
 import { DurableObject } from "cloudflare:workers"
@@ -6,6 +7,7 @@ import { pump } from "./cloud-feed.ts"
 
 interface Env {
   RESEARCH: DurableObjectNamespace<Research>
+  DRAFT_KEY?: string
   CONTROL: string
   BOARD_OWNER: string
 }
@@ -24,8 +26,25 @@ function authorized(req: Request, secret: string) {
   const b = encode("Bearer " + secret)
   return !!secret && a.length === b.length && timingSafeEqual(a, b)
 }
+async function proposal(req: Request, env: Env, path: string) {
+  if (!env.DRAFT_KEY || !authorized(req, env.DRAFT_KEY)) return new Response(null, { status: 404 })
+  const worker = env.RESEARCH.getByName("research")
+  try {
+    if (path === "/draft/queue") return Response.json(await Promise.resolve(worker.control("/queue")))
+    const length = Number(req.headers.get("content-length"))
+    if (!length || length > 120000) return new Response(null, { status: 413 })
+    const input = readDraft(await req.json())
+    const result: unknown = await Promise.resolve(worker.propose(input))
+    return Response.json(result, { headers: { "Cache-Control": "no-store" } })
+  } catch {
+    return new Response(null, { status: 503 })
+  }
+}
 export default {
   async fetch(req: Request, env: Env) {
+    const route = new URL(req.url).pathname
+    if (req.method === "POST" && (route === "/draft/queue" || route === "/draft"))
+      return proposal(req, env, route)
     if (req.method !== "POST" || !authorized(req, env.CONTROL))
       return new Response(null, { status: 404 })
     const path = new URL(req.url).pathname
@@ -65,15 +84,31 @@ export class Research extends DurableObject<Env> {
     const res = await port.fetch("http://container" + path, {
       method: "POST",
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(path === "/run" ? 310000 : 30000),
+      signal: AbortSignal.timeout(path === "/run" || path === "/implement" ? 310000 : 30000),
     })
     if (!res.ok) throw new Error("Runner failed")
     return res.json<unknown>()
   }
+  async pending(): Promise<unknown> {
+    return requests(this.ctx.storage, this.env.BOARD_OWNER)
+  }
+  async propose(d: Draft): Promise<unknown> {
+    if (this.busy) return { deferred: true }
+    this.busy = true
+    try {
+      return await draft(this.ctx.storage, this.env.BOARD_OWNER, d, (body) =>
+        this.request("/implement", body),
+      )
+    } finally {
+      this.busy = false
+    }
+  }
   async control(path: string): Promise<unknown> {
     const s = this.ctx.storage
+    if (path === "/queue") return this.pending()
     if (path === "/status")
       return {
+        revision: "draft-v1",
         signedIn: !!(await s.get("auth")),
         active: !!(await s.get("active")),
         busy: this.busy,
@@ -189,23 +224,38 @@ export class Research extends DurableObject<Env> {
       await s.deleteAlarm()
     }
   }
+  private async research(jobs: { id: string; text: string }[]) {
+    // A draft can arrive during the long poll. Wait for its session write.
+    for (let retry = 0; this.busy && retry < 36; retry++) await timeout(10000)
+    if (this.busy) throw new Error("Session occupied")
+    this.busy = true
+    try {
+      await this.execute(jobs)
+    } finally {
+      try {
+        await this.ctx.container?.destroy()
+      } finally {
+        this.busy = false
+      }
+    }
+  }
   override async alarm() {
     const s = this.ctx.storage
     if (!(await s.get("active"))) {
       await this.ctx.container?.destroy()
       return
     }
+    if (this.busy) {
+      await s.setAlarm(Date.now() + 15000)
+      return
+    }
     await s.setAlarm(Date.now() + 480000)
     try {
-      const jobs = await pump(s, this.env.BOARD_OWNER, false)
+      const jobs = (await pump(s, this.env.BOARD_OWNER, false)).filter(
+        (job) => !job.text.trim().startsWith("factory implement "),
+      )
       if (jobs.length && (await s.get("active"))) {
-        this.busy = true
-        try {
-          await this.execute(jobs)
-        } finally {
-          this.busy = false
-          await this.ctx.container?.destroy()
-        }
+        await this.research(jobs)
       }
     } catch {
       await s.put("lastFailure", Date.now())
