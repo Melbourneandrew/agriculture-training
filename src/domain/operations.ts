@@ -1,17 +1,18 @@
 import { mayWithdraw } from "./rights.ts"
 import { delayHarvest, policyIssue } from "./plot-hazards.ts"
 import { file } from "./office/case.ts"
-import { damageFactor, planting, weigh } from "./office/season.ts"
+import { planting, weigh } from "./office/season.ts"
 import { fleetAction, moveTrucks, addTruck } from "./fleet.ts"
 import { ready, newPlot } from "./plot-state.ts"
 import { manage, progressPlots, feedCrop, harvest } from "./plots.ts"
 import { startWater, finishWater, idleWater } from "./hydrology.ts"
-import { agePortion, interruptedCapacity } from "./cold-chain.ts"
+import { interruptedCapacity, recognizeLoss } from "./cold-cover.ts"
+import { agePortion } from "./cold-chain.ts"
 import { recordInput, recordOutput } from "./materials.ts"
-import { reserveSlot, service, install, useMachine, runChillers } from "./equipment.ts"
+import { reserveSlot, service, install, useMachine, chillerSlots, equipmentRules } from "./equipment.ts"
 import { settle } from "./finance.ts"
 import { tend, grow } from "./water.ts"
-import { costs, recipe, type Action, type Site } from "./catalog.ts"
+import { costs, recipe, type Action } from "./catalog.ts"
 import {
   at,
   firm,
@@ -170,12 +171,23 @@ function age(
   return result
 }
 
-function cool(w: World, f: Firm, site: Site): void {
-  const d = at(f, site)
-  const n = d.cooling && !w.climate.outage ? runChillers(w, d, Math.floor(f.cash / 65)) : 0
-  if (n) payment(w, f, n * 65)
-  if (d.cooling) w.events.push({ seat: f.seat, kind: "cooling", site, active: n, fee: n * 65 })
-  d.stock = age(w, f.seat, d.stock, n * 40, site, undefined, interruptedCapacity(w, f, site))
+// The no-outage schedule spends a shared budget in site order. During a
+// blackout it establishes lost capacity without charging cash or machine wear.
+function cool(w: World, f: Firm) {
+  const { chillerFeeCents, chillerUnits } = equipmentRules
+  let affordable = Math.floor(f.cash / chillerFeeCents)
+  for (const { id: site } of w.initial.setup.sites) {
+    const d = at(f, site)
+    const slots = chillerSlots(w, d, affordable)
+    affordable -= slots.length
+    const active = w.climate.outage ? [] : slots
+    for (const slot of active) useMachine(d, "chiller", slot)
+    const fee = active.length * chillerFeeCents
+    if (fee) payment(w, f, fee)
+    if (d.cooling) w.events.push({ seat: f.seat, kind: "cooling", site, active: active.length, fee })
+    const missed = interruptedCapacity(w, f, site, slots.length * chillerUnits)
+    d.stock = age(w, f.seat, d.stock, active.length * chillerUnits, site, undefined, missed)
+  }
 }
 
 function process(w: World, next: number): void {
@@ -191,12 +203,7 @@ function process(w: World, next: number): void {
     if (j.due > next) return true
     finishWater(w, j)
     const factor = j.demand ? Math.max(0, 1 - 1.25 * (1 - j.actual / j.demand)) : 1
-    const amount = harvest(
-      w,
-      j,
-      r.yield * factor * (1 - (0.45 * j.stress) / r.ticks),
-      damageFactor(w, j.harvestDelay ? { ...j, due: j.due - j.harvestDelay } : j),
-    )
+    const amount = harvest(w, j, r.yield * factor * (1 - (0.45 * j.stress) / r.ticks))
     recordOutput(w, j, amount)
     if (amount) at(firm(w, j.owner), j.site).stock.push({ ...lot(r.good, amount), originJob: j.id })
     weigh(w, j, amount)
@@ -220,7 +227,8 @@ function process(w: World, next: number): void {
 export function elapse(w: World): void {
   const next = w.tick + 1
   for (const f of w.firms) {
-    for (const s of w.initial.setup.sites) cool(w, f, s.id)
+    cool(w, f)
+    recognizeLoss(w, f)
     settle(w, f, next)
   }
   for (const s of w.shipments) s.cargo = age(w, s.owner, s.cargo, 0, "road", s.truck)

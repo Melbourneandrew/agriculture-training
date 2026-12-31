@@ -1,4 +1,5 @@
-import { recognizeLoss, verifyLoss } from "./cold-chain.ts"
+import { yearTicks } from "./calendar.ts"
+import { verifyLoss } from "./cold-cover.ts"
 import { Balance } from "../core/balance.ts"
 import { costs, recipe, type Action } from "./catalog.ts"
 import { terms } from "./terms.ts"
@@ -9,7 +10,7 @@ import type { Event, Firm, World } from "./world.ts"
 // Keep this separate from any insolvency or default rule.
 export const financeRules = Object.freeze({
   debtCeilingCents: 1_000_000_000_000_000,
-  interestDenominator: 10_000 * 1_460,
+  interestDenominator: 10_000 * yearTicks,
 })
 
 const divisor = BigInt(financeRules.interestDenominator)
@@ -29,7 +30,6 @@ function accrual(debt: number, carried: number, bps: number) {
 }
 
 export function settle(w: World, f: Firm, next: number): void {
-  recognizeLoss(w, f)
   const { annualInterestBps } = terms(w.initial.setup)
   const charge = accrual(f.debt, f.accrued, annualInterestBps)
   f.debt += charge.interest

@@ -1,3 +1,5 @@
+import { hoursPerTick, minutesPerTick, ticksPerDay, daysPerYear } from "./calendar.ts"
+import { deliveryBps } from "./hydrology.ts"
 import { applications } from "./software/registry.ts"
 import { unitGrams, boundaryGrams } from "./materials.ts"
 import { fleetRules } from "./fleet-rules.ts"
@@ -45,6 +47,11 @@ export function publicCatalog(setup: Setup) {
   const examples = examplesFor(setup)
   return structuredClone({
     ...catalog,
+    clock: { hoursPerTick, minutesPerTick, ticksPerDay, daysPerYear },
+    waterRules: {
+      deliveryBps: deliveryBps(setup.water),
+      seasonTicks: setup.water.rights?.seasonTicks ?? null,
+    },
     financeRules,
     applications: applications(setup),
     farmOffice:

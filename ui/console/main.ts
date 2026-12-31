@@ -85,7 +85,9 @@ async function follow() {
     const next = (await response.json()) as Snapshot
     if (!Number.isSafeInteger(next.tick) || !Array.isArray(next.plots))
       throw new Error("Invalid observation")
-    if (!connected) {
+    if (!connected || next.version !== s.version) {
+      dialog.close()
+      inspected = undefined
       s = next
       render()
       connected = true

@@ -18,7 +18,7 @@ npm run build:console
 node_modules/.bin/wrangler deploy --config site/wrangler.jsonc --dry-run
 umask 077
 printf 'RIVERBEND_TOKEN=%s\n' "$(openssl rand -hex 32)" > site/.dev.vars.local-test
-node_modules/.bin/wrangler dev --local --config site/wrangler.jsonc --port 8858 --env-file site/.dev.vars.local-test
+node_modules/.bin/wrangler dev --local --config site/wrangler.jsonc --port 8858 --env-file "$PWD/site/.dev.vars.local-test"
 # In another shell
 node --env-file=site/.dev.vars.local-test scripts/smoke-observer.ts
 ```
@@ -104,3 +104,7 @@ on visible browser time, independent of the simulation clock. Drag, zoom or
 select a shot to take control. Resume restarts the countdown. Hold and Next
 affect only the camera. Reduced-motion preferences start the director on hold.
 Console or Escape returns to the dashboard.
+
+### Ruleset changes
+
+Riverbend uses a separate Durable Object per ruleset. Deploying a new ruleset starts a new public demonstration from its warmup at tick 24. The URL stays the same. Retired objects stop scheduling alarms and retain their old data. There is no automatic conversion of the previous run. Archive any needed operator data before rollout. Older browser builds may need a refresh if they ignore a lower tick. Subsequent builds accept a new version even when its tick is lower.

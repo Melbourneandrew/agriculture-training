@@ -71,8 +71,12 @@ function plotOf(w: World, j: Job): Plot {
   return p
 }
 
+export function deliveryBps(config: World["initial"]["setup"]["water"]) {
+  return config.deliveryBps ?? 8500
+}
+
 function applyWater(w: World, j: Job, n: number) {
-  const applied = n * ((w.initial.setup.water.deliveryBps ?? 8500) / 10000)
+  const applied = n * (deliveryBps(w.initial.setup.water) / 10000)
   const retained = Math.min(applied, recipe(j.recipe).water - j.moisture)
   j.moisture += retained
   w.waterBudget.conveyanceLoss += n - applied
@@ -289,7 +293,7 @@ function inputs(before: World, after: World) {
   const base = (after.climate.rain + Number(!calendar(before).dry)) * supply + extra
   if (b.inflow !== base) return false
   const gross = b.irrigation + b.planting
-  const expected = gross * (1 - (config.deliveryBps ?? 8500) / 10000)
+  const expected = gross * (1 - deliveryBps(config) / 10000)
   return b.pulseOnPlots === pulse && close(expected, b.conveyanceLoss)
 }
 

@@ -179,3 +179,31 @@ await test("Only outside fills depress the next quote in proportion to realized 
   assert.deepEqual(observe(small, 0).indices, observe(large, 0).indices)
   assert.equal(step(small).pressure["farm/grain"], -500)
 })
+
+await test("An outage covers only milk the firm could afford to chill across all sites", () => {
+  const initial = setup().initial
+  function run(cashCents: number, outage: boolean) {
+    const depots = ["farm", "port"].map((site) => ({
+      site,
+      assets: [{ asset: "chiller", count: 1 }],
+      stock: [{ good: "milk", quantity: 10 }],
+      cooling: true,
+    }))
+    const spec = {
+      ...initial,
+      setup: {
+        ...initial.setup,
+        commerce: { coldChain: { ...coldChain, cover: { ...cover, site: "port" } } },
+        interventions: outage ? [{ type: "outage", tick: 0, duration: 1 }] : [],
+        firms: [{ cashCents, depots }],
+      },
+    }
+    return Effect.runSync(advance(materialize(Effect.runSync(decodeManifest(spec))), []))
+  }
+  assert.equal(run(65, false).firms[0]?.depots.port?.stock.length, 0)
+  assert.equal(run(65, true).coldCase, undefined)
+  assert.equal(run(130, false).firms[0]?.depots.port?.stock.length, 1)
+  const covered = run(130, true)
+  assert.equal(covered.coldCase?.cents, 850)
+  assert.equal(covered.firms[0]?.cash, 130)
+})

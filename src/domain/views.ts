@@ -1,10 +1,12 @@
+import { coverView } from "./cold-cover.ts"
+import { closureView } from "./commerce.ts"
 import { rightsView } from "./rights.ts"
 import { hailView } from "./hail.ts"
 import { observations } from "./plot-state.ts"
 import { quotes, publishedIndices } from "./pricing.ts"
 import { clearingView } from "./margin.ts"
 import { available } from "./fleet.ts"
-import { calendar } from "./weather.ts"
+import { calendar } from "./calendar.ts"
 import { at, firm, type World, type Event } from "./world.ts"
 export function visibleEvents(events: Event[], seat: number) {
   return structuredClone(events.filter((e) => e.seat === null || e.seat === seat))
@@ -53,6 +55,8 @@ export function observe(w: World, seat: number) {
     trucks: w.trucks.filter((t) => t.owner === seat).map(vehicle),
     water: w.water,
     ...rightsView(w, seat),
+    ...closureView(w),
+    ...coverView(w, seat),
     ...hailView(w),
     lastWeather: w.climate,
     indices: publishedIndices(w),

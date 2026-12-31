@@ -1,3 +1,4 @@
+import { inWindow } from "../core/schedule.ts"
 import { fleetRules } from "./fleet-rules.ts"
 import type { Trip, Truck } from "./fleet.ts"
 import type { World } from "./world.ts"
@@ -5,8 +6,7 @@ import type { World } from "./world.ts"
 type Lane = Pick<Trip, "from" | "to">
 export function closure(w: World, lane: Lane) {
   return w.initial.setup.commerce?.washouts?.find(
-    (c) =>
-      c.from === lane.from && c.to === lane.to && w.tick >= c.tick && w.tick < c.tick + c.closedTicks,
+    (c) => c.from === lane.from && c.to === lane.to && inWindow(w.tick, c.tick, c.closedTicks),
   )
 }
 

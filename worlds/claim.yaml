@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./world.schema.json
 # Synthetic shortfall after regional hail. Two identical, independently insured fields.
 version: 1
-ruleset: acreworld/0.7.0
+ruleset: acreworld/0.7.1
 seed: 82
 setup:
   office:

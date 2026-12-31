@@ -2,7 +2,7 @@
 
 [Claim](claim.yaml) gives each of two firms one field and 24,000 cents. The crop, the evidence about it and the money owed for a covered loss can all change independently. A broken radio cannot destroy grain. A warehouse full of grain cannot prove that its owner gave timely notice.
 
-This is a synthetic teaching case for `acreworld/0.7.0`. It has one cereal season and a fictional external insurer. It uses no real policies, payments, equipment or accounts. The [instrument and insurance study](../research/harvest-instruments.md) traces which parts come from operating practice and which are invented. The [earlier design](../architecture/farm-office.md) explores a larger set of institutions.
+This is a synthetic teaching case for `acreworld/0.7.1`. It has one cereal season and a fictional external insurer. It uses no real policies, payments, equipment or accounts. The [instrument and insurance study](../research/harvest-instruments.md) traces which parts come from operating practice and which are invented. The [earlier design](../architecture/farm-office.md) explores a larger set of institutions.
 
 ## Run it
 

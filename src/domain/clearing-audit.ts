@@ -1,3 +1,4 @@
+import { ticksPerDay } from "./calendar.ts"
 // Reconstruct each private account independently from the public price and signed fills.
 import type { Contract } from "./setup.ts"
 import type { Event, World } from "./world.ts"
@@ -50,7 +51,7 @@ function postings(l: Ledger, entries: Event[], w: World) {
   for (const [seat, units] of l.open.entries()) {
     if (net(w, l.c.id, seat) !== (final ? 0 : units)) return false
     const marks = entries.filter((e) => e.kind === "futureMark" && e.seat === seat)
-    const expected = units !== 0 && !(w.tick % 4)
+    const expected = units !== 0 && !(w.tick % ticksPerDay)
     if (marks.length !== Number(expected)) return false
     if (expected && !posted(marks[0], l, units, price, final)) return false
   }

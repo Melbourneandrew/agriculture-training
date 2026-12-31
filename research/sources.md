@@ -6,11 +6,11 @@ generated: {by: "process:codex"}
 ---
 # Research source register
 
-Across **21 studies**, 618 external references point to 490 distinct URLs and **479 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **836 resources** (847 distinct URLs).
+Across **21 studies**, 621 external references point to 492 distinct URLs and **481 cited resources**. The [county register](#county-publications) lists 358 publications from one Census programme across 50 states. Counting shared resources only once gives **838 resources** (849 distinct URLs).
 
 A resource can be a dataset, manual, paper, preprint, product page, policy or code repository. The totals measure links. They establish neither peer review nor independent replications. Pages of one linked document share an entry, as do arXiv PDF and abstract links to the same identifier. Dataset selectors and other distinct URLs remain separate, even when two hosts describe the same work.
 
-The 166 host families group related domains for navigation. Link labels describe how the studies cite a resource. Study links open the first citing section and × indicates multiple mentions in that file. The [machine-readable register](../data/sources.json) keeps every original destination, label, section and starting line of the citing block.
+The 168 host families group related domains for navigation. Link labels describe how the studies cite a resource. Study links open the first citing section and × indicates multiple mentions in that file. The [machine-readable register](../data/sources.json) keeps every original destination, label, section and starting line of the citing block.
 
 [Fresno County, California](https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/California/cp06019.pdf) is cited in the studies and appears on [atlas page 31](../output/pdf/03-county-atlas.pdf#page=31).
 
@@ -69,6 +69,7 @@ The 166 host families group related domains for navigation. Link labels describe
 | arxiv.org | [To Measure or Not · paper and observation table](https://arxiv.org/pdf/2501.12823) | [Models](models.md#nutrients-active-observation-and-long-memory) |
 | arxiv.org | [WOFOSTGym · paper, §§3–4](https://arxiv.org/pdf/2502.19308) | [Models](models.md#nutrients-active-observation-and-long-memory) |
 | bankofengland.co.uk | [The Bank of England's contagion accounting study](https://www.bankofengland.co.uk/working-paper/2020/contagion-accounting) | [04 Finance](designs/04-finance.md#7-research-questions-the-network-can-answer) |
+| bevy.org | [Bevy](https://bevy.org/learn/quick-start/getting-started/plugins/) | [Disruption Decisions](disruption-decisions.md#architecture-audit-against-8e748ff) |
 | bis.org | [BIS payment infrastructure principles](https://www.bis.org/committees/cpmi/pfmi/overview) | [04 Finance](designs/04-finance.md#when-a-payment-fails) |
 | bis.org | [BIS research on bank networks](https://www.bis.org/publ/work597.pdf) | [04 Finance](designs/04-finance.md#7-research-questions-the-network-can-answer) |
 | board.melbourneandrew.com | [the channel event feed](https://board.melbourneandrew.com/api/board/events?channel=agriculture-training&last=1) | [Factory](factory.md#task-events-over-mcp) |
@@ -101,7 +102,7 @@ The 166 host families group related domains for navigation. Link labels describe
 | developer.deere.com | [Deere Operations Center, Field Operations](https://developer.deere.com/dev-docs/field-operations) | [Harvest Instruments](harvest-instruments.md#2-moving-records-from-field-to-office) · [Telemetry](telemetry.md#decisions-instruments-and-software) |
 | developer.deere.com | [Deere work plans](https://developer.deere.com/dev-docs/work-plans) | [Business Software](business-software.md#field-work-people-assets-and-utilities) |
 | developer.deere.com | [Deere’s authorization model](https://developer.deere.com/dev-docs/notifications) | [Telemetry](telemetry.md#interoperability-without-building-a-universal-device-driver) |
-| developers.cloudflare.com | [Alarms can execute more than once](https://developers.cloudflare.com/durable-objects/api/alarms/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [05 Network](designs/05-network.md#9-a-feasible-acreworld-implementation) · [Factory](factory.md#operating-policy-to-test) ×2 · [Synthesis](synthesis.md#7-a-research-environment-with-no-mandatory-experiment) |
+| developers.cloudflare.com | [Alarms can execute more than once](https://developers.cloudflare.com/durable-objects/api/alarms/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [05 Network](designs/05-network.md#9-a-feasible-acreworld-implementation) · [Disruption Decisions](disruption-decisions.md#architecture-audit-against-8e748ff) · [Factory](factory.md#operating-policy-to-test) ×2 · [Synthesis](synthesis.md#7-a-research-environment-with-no-mandatory-experiment) |
 | developers.cloudflare.com | [Cloudflare container](https://developers.cloudflare.com/containers/) | [Factory](factory.md#cloud-execution-and-recovery) |
 | developers.cloudflare.com | [Cloudflare documents the storage boundary](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [03 Spatial](designs/03-spatial.md#8-operating-the-exchange-in-a-persistent-world) · [05 Network](designs/05-network.md#9-a-feasible-acreworld-implementation) · [Synthesis](synthesis.md#7-a-research-environment-with-no-mandatory-experiment) |
 | developers.cloudflare.com | [Cloudflare's Durable Object limits](https://developers.cloudflare.com/durable-objects/platform/limits/) | [01 Process](designs/01-process.md#10-a-feasible-implementation-boundary) · [02 Enterprise](designs/02-enterprise.md#10-execution-on-effect-typescript-workers-and-mcp) · [04 Finance](designs/04-finance.md#8-implementation-boundary) · [05 Network](designs/05-network.md#9-a-feasible-acreworld-implementation) |
@@ -349,6 +350,7 @@ The 166 host families group related domains for navigation. Link labels describe
 | sciencedirect.com | [full-scale citrus transport experiment](https://www.sciencedirect.com/science/article/pii/S095671352400389X) | [01 Process](designs/01-process.md#track-temperature-and-commercial-condition-separately) · [Validation](validation.md#cold-transport-and-outage-exposure) |
 | sciencedirect.com | [TRACE](https://www.sciencedirect.com/science/article/pii/S0304380014000611) | [Validation](validation.md#6-evidence-requirements-before-claiming-realism) |
 | sciencedirect.com | [variance-based total effects](https://www.sciencedirect.com/science/article/pii/S0010465509003087) | [Validation](validation.md#a-practical-experiment-budget) |
+| simpy.readthedocs.io | [SimPy](https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html) | [Disruption Decisions](disruption-decisions.md#architecture-audit-against-8e748ff) |
 | sites.math.washington.edu | [Rockafellar and Uryasev's scenario formulation](https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf) | [02 Enterprise](designs/02-enterprise.md#33-objective-risk-and-time) |
 | space-race.durableintel.com | [Action and market reference](https://space-race.durableintel.com/docs/actions) | [Atlas](interface/atlas.md#which-facts-can-be-trusted) · [Precedent](precedent.md#method-of-comparison) |
 | space-race.durableintel.com | [engineering guide](https://space-race.durableintel.com/SKILL.md) | [Precedent](precedent.md#commands-and-receipts) |

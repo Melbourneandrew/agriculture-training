@@ -81,3 +81,33 @@ await test("Plot receipts survive journal eviction and stay with the harvested p
   restored.importLog(sim.exportLog())
   assert.deepEqual(restored.snapshot().receipts[0], receipts)
 })
+
+await test("A frost receipt belongs to the bearing orchard and never a field sharing its slot", () => {
+  const world = materialize({
+    ...valley,
+    setup: {
+      ...valley.setup,
+      climate: { startDay: 100, episodes: [{ type: "frost", startTick: 0, durationTicks: 1 }] },
+      agronomy: { frostLossBps: 1000 },
+      firms: [
+        {
+          cashCents: 10000,
+          depots: [
+            {
+              site: "highland",
+              assets: [
+                { asset: "field", count: 1 },
+                { asset: "orchard", count: 1 },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  })
+  const shown = project(Effect.runSync(advance(world, [])), project(world))
+  const [field, orchard] = shown.receipts
+  assert.ok(field && orchard)
+  assert.equal(orchard.filter((e) => e.kind === "bloomFrost").length, 1)
+  assert.ok(!field.some((e) => e.kind === "bloomFrost"))
+})

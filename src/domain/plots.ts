@@ -1,4 +1,4 @@
-import { bloomExposure, cropExposure, fieldRetention } from "./plot-hazards.ts"
+import { cerealRetention, bloomExposure, cropExposure, fieldRetention } from "./plot-hazards.ts"
 import { draw } from "../core/kernel.ts"
 import { recipe, type Action } from "./catalog.ts"
 import { harvestOrchard, orchardFactor, progressOrchard } from "./orchard.ts"
@@ -95,13 +95,14 @@ export function feedCrop(w: World, j: Job, waiting: boolean) {
   if (!waiting) nutrition(p.soil, j, crop, w.tick)
 }
 
-export function harvest(w: World, j: Job, potential: number, retained = 1) {
+export function harvest(w: World, j: Job, potential: number) {
   const crop = cropName(j)
   if (!crop) return Math.floor(potential)
   const p = plotFor(w, j)
   if (!p) throw new Error("Missing harvest plot")
   const n = p.soil.cropNGrams / soilRules.crops[crop].demand
   const bearing = p.orchard ? orchardFactor(p.orchard) : 1
+  const retained = cerealRetention(w, j)
   const remaining = fieldRetention(w, p, j)
   const quantity = Math.floor(
     Math.min(potential, n * recipe(crop).yield) * bearing * retained * remaining,

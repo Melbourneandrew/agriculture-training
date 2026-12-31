@@ -1,3 +1,5 @@
+import type { World } from "./world.ts"
+import { yearTicks } from "./calendar.ts"
 import { Schema } from "effect"
 import { goods, site } from "./catalog.ts"
 import type { Setup } from "./setup.ts"
@@ -8,8 +10,10 @@ const washout = Schema.Struct({
   from: site,
   to: site,
   tick: range(1, 1_000_000),
-  closedTicks: range(1, 1460),
-  detour: Schema.optionalKey(Schema.Struct({ extraTicks: range(1, 1460), extraKm: range(1, 100000) })),
+  closedTicks: range(1, yearTicks),
+  detour: Schema.optionalKey(
+    Schema.Struct({ extraTicks: range(1, yearTicks), extraKm: range(1, 100000) }),
+  ),
 })
 const cover = Schema.Struct({
   seat: range(0, 11),
@@ -17,7 +21,7 @@ const cover = Schema.Struct({
   unitCents: range(1, 100000),
   deductibleCents: range(0, 100000000),
   limitCents: range(1, 100000000),
-  settlementTicks: range(1, 1460),
+  settlementTicks: range(1, yearTicks),
 })
 const storage = Schema.Struct({
   good: Schema.Literals(goods),
@@ -62,4 +66,13 @@ export function commerceIssue(setup: Setup): string | undefined {
   )
     return "Choose either per-unit or capacity-normalized pressure"
   return commerce.coldChain && checkCold(setup, commerce.coldChain)
+}
+
+// A washout is disclosed only once its opening interval has committed.
+export function closureView(w: World) {
+  const closures = (w.initial.setup.commerce?.washouts ?? []).flatMap((c) => {
+    const reopens = c.tick + c.closedTicks
+    return c.tick < w.tick && w.tick < reopens ? [{ from: c.from, to: c.to, reopens }] : []
+  })
+  return closures.length ? { closures } : {}
 }

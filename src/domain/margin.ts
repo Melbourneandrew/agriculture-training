@@ -1,9 +1,10 @@
+import { ticksPerDay } from "./calendar.ts"
 import { benchmark } from "./pricing.ts"
 import type { Contract } from "./setup.ts"
 import type { World } from "./world.ts"
 
 export function fixing(w: World, c: Contract, tick: number) {
-  const ref = benchmark(w, c.good, tick - (tick % 4))
+  const ref = benchmark(w, c.good, tick - (tick % ticksPerDay))
   return Math.max(c.floorCents, Math.min(ref, c.capCents))
 }
 
@@ -37,7 +38,7 @@ export function clearingView(w: World, seat: number) {
       return {
         ...c,
         markCents,
-        markTick: w.tick - (w.tick % 4),
+        markTick: w.tick - (w.tick % ticksPerDay),
         openInterest: openInterest(w, c.id),
         units,
         restrictedCents: hold(c, units, markCents),

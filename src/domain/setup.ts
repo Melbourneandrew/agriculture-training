@@ -1,3 +1,4 @@
+import { minutesPerTick, yearTicks, ticksPerDay } from "./calendar.ts"
 import { commerceSchema, commerceIssue } from "./commerce.ts"
 import { hailFronts, hailIssue } from "./hail.ts"
 import { rightsSchema, rightsIssue } from "./rights.ts"
@@ -25,7 +26,7 @@ const episode = Schema.Struct({
   type: Schema.Literals(["storm", "drySpell", "heatwave", "frost"]),
   startTick: range(0, 1_000_000),
   latestStartTick: Schema.optionalKey(range(0, 1_000_000)),
-  durationTicks: range(1, 1460),
+  durationTicks: range(1, yearTicks),
   chanceBps: risk,
 })
 export type Episode = typeof episode.Type
@@ -40,11 +41,11 @@ const climate = Schema.Struct({
   heatBps: risk,
   roadDelayBps: risk,
   outageBps: risk,
-  initialOutageTicks: Schema.optionalKey(range(0, 1460)),
+  initialOutageTicks: Schema.optionalKey(range(0, yearTicks)),
 })
 const finance = Schema.Struct({
   annualInterestBps: risk,
-  settlementTicks: Schema.optionalKey(range(1, 1460)),
+  settlementTicks: Schema.optionalKey(range(1, yearTicks)),
 })
 const vehicle = Schema.Struct({
   tankLitres: Schema.optionalKey(range(1, 10000)),
@@ -104,7 +105,7 @@ const startup = Schema.Struct({
 })
 const good = Schema.Literals(goods)
 const series = {
-  stepTicks: range(1, 1460),
+  stepTicks: range(1, yearTicks),
   cycleBps: Schema.Array(range(5000, 15000)).check(Schema.isBetweenLength(1, 366)),
 }
 const indexBase = { good, anchorCents: range(10, 2500) }
@@ -161,7 +162,7 @@ const lane = Schema.Struct({
   to: site,
   distanceKm: Schema.optionalKey(range(1, 100000)),
   payloadGrams: Schema.optionalKey(range(1, 1000000000)),
-  transitTicks: range(1, 1460),
+  transitTicks: range(1, yearTicks),
   capacity: range(1, 1000),
   baseCents: c,
   unitCents: range(0, 100000),
@@ -228,9 +229,19 @@ function episodeIssue(episodes: readonly Episode[] = []) {
   return undefined
 }
 
+function overlappingHail(s: Setup) {
+  if (!s.office) return
+  const minute = s.office.hailTick * minutesPerTick
+  const overlap = s.climate?.hailFronts?.some((f) =>
+    f.passages.some((p) => p.arrivalMinute <= minute && minute < p.clearMinute && p.lossBps > 0),
+  )
+  return overlap ? "A damaging local passage overlaps the office cereal hail shock" : undefined
+}
+
 function environmentalIssue(s: Setup, ids: string[]) {
   return (
     hailIssue(s.climate?.hailFronts, ids) ??
+    overlappingHail(s) ??
     rightsIssue(s.water.rights, s.firms.length) ??
     commerceIssue(s)
   )
@@ -259,7 +270,7 @@ function checkMarkets(s: Setup) {
   const contracts = s.futures ?? []
   for (const c of contracts) {
     if (!indices.includes(c.good)) return "A future requires an explicit index"
-    if (c.expiryTick % 4) return "Expiry must be a daily settlement boundary"
+    if (c.expiryTick % ticksPerDay) return "Expiry must be a daily settlement boundary"
     if (c.floorCents >= c.capCents) return "Invalid settlement range"
   }
   return (

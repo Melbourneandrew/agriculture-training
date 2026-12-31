@@ -1,3 +1,4 @@
+import { ticksPerDay } from "./calendar.ts"
 import { match, type Orders } from "./auction.ts"
 import { hold, fixing, net, openInterest } from "./margin.ts"
 import type { Action } from "./catalog.ts"
@@ -122,6 +123,6 @@ function mark(w: World, c: Contract, next: number) {
 
 export function markFutures(w: World) {
   const next = w.tick + 1
-  if (next % 4) return
+  if (next % ticksPerDay) return
   for (const c of w.initial.setup.futures ?? []) if (next <= c.expiryTick) mark(w, c, next)
 }

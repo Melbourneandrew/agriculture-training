@@ -238,3 +238,11 @@ An offer of 16 units against depth 10 fills 10 and leaves 6. The next bid
 is 165 cents against a 200-cent index. Pressure recovers from −1,000 to
 −500 basis points on the next idle tick. With depth 32 the same offer
 produces −500 basis points on impact.
+
+## Architecture audit against 8e748ff
+
+[Bevy](https://bevy.org/learn/quick-start/getting-started/plugins/) groups related behavior at application construction. [SimPy](https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html) makes processing order explicit when simulated event times coincide. The practical lesson for this fixed-step engine is to compose ordinary modules at build time and define tie breaks where order changes the result. The [Cloudflare alarm lifecycle](https://developers.cloudflare.com/durable-objects/api/alarms/) also requires considering a constructor invoked before a pending alarm. A retired ruleset must stop scheduling work without mutating the saved timeline.
+
+Two synthetic counterexamples informed the boundary. Three same-site impacts of 3, 5,000 and 5,000 basis points could produce a combined 7,500 or 7,501 basis points of damage depending on YAML order. Sorting by actual arrival and stable identifiers now yields the same 35 units from 140 potential units in the paired fixture. A two-site business with 65 cents can afford only one chiller. Modeling the second depot independently gave an erroneous 850-cent award. Reusing the same firm-wide capacity schedule removes that award. With 130 cents both units can run and the covered loss qualifies.
+
+For the local differential check, advance each of the ten example worlds for 460 intervals with empty plans except for the published opening actions in [the disruption example](../worlds/README.md). Compare all state at each boundary excluding the version and original manifest, allowing only the new asset identifiers on frost and wet harvest receipts. All 4,600 comparisons matched. The affected counterexamples require separate adversarial inputs. This checks reproducibility within those paths and says nothing about calibration.

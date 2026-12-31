@@ -1,16 +1,16 @@
 {
   "counts": {
     "studies": 21,
-    "mentions": 618,
-    "distinct_cited_urls": 490,
-    "cited_resources": 479,
-    "host_families": 166,
+    "mentions": 621,
+    "distinct_cited_urls": 492,
+    "cited_resources": 481,
+    "host_families": 168,
     "county_publications": 358,
     "county_states": 50,
     "county_programmes": 1,
     "overlapping_resources": 1,
-    "combined_distinct_urls": 847,
-    "combined_resources": 836
+    "combined_distinct_urls": 849,
+    "combined_resources": 838
   },
   "citations": [
     {
@@ -953,6 +953,23 @@
       ]
     },
     {
+      "title": "Bevy",
+      "url": "https://bevy.org/learn/quick-start/getting-started/plugins/",
+      "family": "bevy.org",
+      "resource_key": "https://bevy.org/learn/quick-start/getting-started/plugins/",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 244,
+          "heading": "Architecture audit against 8e748ff",
+          "anchor": "architecture-audit-against-8e748ff",
+          "label": "Bevy",
+          "url": "https://bevy.org/learn/quick-start/getting-started/plugins/",
+          "context": ""
+        }
+      ]
+    },
+    {
       "title": "BIS payment infrastructure principles",
       "url": "https://www.bis.org/committees/cpmi/pfmi/overview",
       "family": "bis.org",
@@ -1571,6 +1588,15 @@
           "heading": "9. A feasible Acreworld implementation",
           "anchor": "9-a-feasible-acreworld-implementation",
           "label": "at-least-once alarm execution",
+          "url": "https://developers.cloudflare.com/durable-objects/api/alarms/",
+          "context": ""
+        },
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 244,
+          "heading": "Architecture audit against 8e748ff",
+          "anchor": "architecture-audit-against-8e748ff",
+          "label": "Cloudflare alarm lifecycle",
           "url": "https://developers.cloudflare.com/durable-objects/api/alarms/",
           "context": ""
         },
@@ -6392,6 +6418,23 @@
           "anchor": "a-practical-experiment-budget",
           "label": "variance-based total effects",
           "url": "https://www.sciencedirect.com/science/article/pii/S0010465509003087",
+          "context": ""
+        }
+      ]
+    },
+    {
+      "title": "SimPy",
+      "url": "https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html",
+      "family": "simpy.readthedocs.io",
+      "resource_key": "https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html",
+      "occurrences": [
+        {
+          "file": "research/disruption-decisions.md",
+          "line": 244,
+          "heading": "Architecture audit against 8e748ff",
+          "anchor": "architecture-audit-against-8e748ff",
+          "label": "SimPy",
+          "url": "https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html",
           "context": ""
         }
       ]

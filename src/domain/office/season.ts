@@ -1,4 +1,3 @@
-import { recipe } from "../catalog.ts"
 import type { Job, World } from "../world.ts"
 import type { Office, Cover, Terms } from "./types.ts"
 import { issue } from "./records.ts"
@@ -19,15 +18,6 @@ export function planting(w: World, j: Job) {
     "Planter",
     `Cereal job ${String(j.id)} · ${j.site} / ${String(j.slot)}. Planted tick ${String(w.tick)}. Report by tick ${String(w.tick + 4)}.`,
   )
-}
-
-// Hail affects all cereal jobs spanning the event, including uninsured fields.
-export function damageFactor(w: World, j: Job) {
-  const t = w.initial.setup.office
-  if (!t || j.recipe !== "cereal") return 1
-  return j.due - recipe(j.recipe).ticks < t.hailTick && j.due > t.hailTick
-    ? (10000 - t.hailLossBps) / 10000
-    : 1
 }
 
 export function weigh(w: World, j: Job, kg: number) {

@@ -27,7 +27,7 @@ export function bloomExposure(w: World, p: Plot) {
   const expiry = bloomExpiry(day, quarter, w.tick, c.bloomStartDay ?? 100, c.bloomDays ?? 7)
   if (expiry === undefined) return
   p.frostExpires = expiry
-  w.events.push({ kind: "bloomFrost", seat: p.owner, site: p.site, slot: p.slot })
+  w.events.push({ kind: "bloomFrost", asset: p.asset, seat: p.owner, site: p.site, slot: p.slot })
 }
 
 export function cropExposure(w: World, j: Job) {
@@ -61,6 +61,7 @@ function traffic(w: World, p: Plot, j: Job) {
   if (loss) p.compactionBps = loss
   w.events.push({
     kind: "wetHarvest",
+    asset: p.asset,
     seat: p.owner,
     site: p.site,
     slot: p.slot,
@@ -75,4 +76,15 @@ export function fieldRetention(w: World, p: Plot, j: Job) {
   traffic(w, p, j)
   delete p.frostExpires
   return (1 - frost / 10000) * (1 - compaction / 10000) * (1 - (j.hailLossBps ?? 0) / 10000)
+}
+
+// The legacy cereal shock occurs at a boundary. A harvest delay does not
+// change the original growing interval used by this policy scenario.
+export function cerealRetention(w: World, j: Job) {
+  const t = w.initial.setup.office
+  if (!t || j.recipe !== "cereal") return 1
+  const due = j.due - (j.harvestDelay ?? 0)
+  return due - recipe(j.recipe).ticks < t.hailTick && due > t.hailTick
+    ? (10000 - t.hailLossBps) / 10000
+    : 1
 }

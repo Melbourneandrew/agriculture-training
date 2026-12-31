@@ -1,6 +1,6 @@
 // Synthetic perennial stand. One tick represents six hours. Mechanical service
 // does not affect tree age, stored reserves or the interval between harvests.
-const yearTicks = 1460
+import { yearTicks, daysPerYear, ticksPerDay } from "./calendar.ts"
 const pickingTicks = 36
 
 export const orchardRules = {
@@ -66,9 +66,9 @@ export function orchardFactor(o: Orchard): number {
 // Synthetic effective fruit loss is specified separately from flower mortality.
 // Injury expires at the next annual bloom even when the grower skips picking.
 export function bloomExpiry(day: number, quarter: number, tick: number, start: number, days: number) {
-  const elapsedDays = (day - start + 365) % 365
+  const elapsedDays = (day - start + daysPerYear) % daysPerYear
   if (elapsedDays >= days) return undefined
-  return tick + yearTicks - elapsedDays * 4 - quarter
+  return tick + yearTicks - elapsedDays * ticksPerDay - quarter
 }
 
 export function progressOrchard(o: Orchard, active: boolean, heat: boolean): void {

@@ -1,3 +1,4 @@
+import { yearTicks } from "./calendar.ts"
 import { filing } from "./office/types.ts"
 import { Schema } from "effect"
 
@@ -171,7 +172,7 @@ export const scenarioSchema = Schema.Array(
     Schema.Struct({
       tick: index(1_000_000_000),
       type: Schema.Literal("outage"),
-      duration: positive(1460),
+      duration: positive(yearTicks),
     }),
   ]),
 ).check(Schema.isMaxLength(24))
@@ -247,7 +248,7 @@ export const planSchema = Schema.Struct({
 })
 export type Action = typeof actionSchema.Type
 export type Plan = typeof planSchema.Type
-export const rulesVersion = "acreworld/0.7.0"
+export const rulesVersion = "acreworld/0.7.1"
 export const catalog = {
   rulesVersion,
   goods,
@@ -267,7 +268,7 @@ export const catalog = {
   credit:
     "See firm.creditLimitCents and catalog.finance. Interest accrues each tick on principal plus capitalized interest.",
   water:
-    "Cereal, pulse and orchard jobs inherit plot moisture. start.water is an optional initial withdrawal from zero to recipe capacity. Use inspect for a paid reading at the next boundary (25 cents). Irrigate up to 30 water units at 15 cents each, 85% delivery, subject to basin balance. Job IDs come from observe.",
+    "Cereal, pulse and orchard jobs inherit plot moisture. start.water is an optional initial withdrawal from zero to recipe capacity. Use inspect for a paid reading at the next boundary (25 cents). Irrigate up to 30 water units at 15 cents each, subject to basin balance and any withdrawal rights. See waterRules.deliveryBps for outdoor conveyance. Job IDs come from observe.",
   exchange:
     "One order per site and good. Limit in cents per unit. Outside bidder/seller has seat -1. Unfilled orders expire. Seller proceeds release after finance.settlementTicks. Lot remaining is quarter-ticks at ambient temperature.",
   examples: [

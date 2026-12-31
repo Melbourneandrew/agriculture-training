@@ -129,3 +129,27 @@ await test("Only infiltrated rain enters the root zone. Rights debit gross withd
   assert.equal(renewed.rights?.[0]?.remaining, 40)
   assert.equal(renewed.water, result.water)
 })
+
+await test("Overlapping fronts damage crops in published arrival order independent of YAML order", () => {
+  const front = (id: string, arrivalMinute: number, lossBps: number) => ({
+    id,
+    warnings: [{ issuedMinute: 0, expiresMinute: 700, sites: ["valley"] }],
+    passages: [{ site: "valley", arrivalMinute, clearMinute: 500, lossBps }],
+  })
+  const fronts = [front("z", 1, 3), front("a", 10, 5000), front("b", 10, 5000)]
+  const run = (hailFronts: typeof fronts) =>
+    step(
+      materialize({ ...base, setup: { ...setup, climate: { ...setup.climate, hailFronts } } }),
+      start(0),
+    )
+  const chronological = run(fronts)
+  const reordered = run(fronts.toReversed())
+  const observation = observe(chronological, 0)
+  assert.deepEqual(observe(reordered, 0), observation)
+  assert.deepEqual(
+    observation.hail?.active.map((e) => e.front),
+    ["z", "a", "b"],
+  )
+  for (const w of [chronological, reordered])
+    assert.equal(w.jobs.find((j) => j.owner === 0)?.hailLossBps, 7500)
+})

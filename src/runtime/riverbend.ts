@@ -21,6 +21,8 @@ type Row = { tick: number; data: string; due: number }
 const openingTick = 24
 
 export class Riverbend extends WorldStore {
+  #legacy = false
+
   constructor(ctx: DurableObjectState, env: Env & Site) {
     super(ctx, env)
     ctx.storage.sql.exec(
@@ -31,6 +33,13 @@ export class Riverbend extends WorldStore {
         .update(env.RIVERBEND_TOKEN || crypto.randomUUID())
         .digest("hex")
       const header = this.logHeader()
+      // A retired object can still wake on its last scheduled alarm. Preserve
+      // its credentials, snapshots and history without advancing the old world.
+      if (header.ok && header.version !== valley.ruleset) {
+        this.#legacy = true
+        await ctx.storage.deleteAlarm()
+        return
+      }
       if (!header.ok && !this.create(valley, [key]).ok)
         throw new Error("Riverbend initialization failed")
       ctx.storage.sql.exec("UPDATE credentials SET digest=? WHERE seat=0 AND digest<>?", key, key)
@@ -65,7 +74,7 @@ export class Riverbend extends WorldStore {
       this.ctx.storage.sql.exec("DELETE FROM frames WHERE tick=?", world.tick - 4097)
   }
   override async alarm() {
-    if (!interval) return
+    if (!interval || this.#legacy) return
     // Bound catch-up work. Repeated alarm delivery sees the committed deadline.
     const now = Date.now()
     let row = this.#row()
@@ -78,7 +87,7 @@ export class Riverbend extends WorldStore {
   }
   async observation() {
     const row = this.#row()
-    if (interval && (await this.ctx.storage.getAlarm()) === null)
+    if (!this.#legacy && interval && (await this.ctx.storage.getAlarm()) === null)
       await this.ctx.storage.setAlarm(row.due)
     return row.data
   }
@@ -87,7 +96,7 @@ export class Riverbend extends WorldStore {
 export default {
   async fetch(request: Request, env: Site) {
     const path = new URL(request.url).pathname
-    const world = env.WORLDS.getByName("riverbend-v1")
+    const world = env.WORLDS.getByName("riverbend-v1/" + valley.ruleset)
     if (path === "/api/observer") {
       if (request.method !== "GET") return new Response(null, { status: 405, headers: { allow: "GET" } })
       return new Response(await world.observation(), {

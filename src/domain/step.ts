@@ -15,7 +15,7 @@ import { validFleet } from "./fleet-audit.ts"
 import { verifyFinance } from "./finance.ts"
 import { validEquipment } from "./equipment.ts"
 import { draw, transition } from "../core/kernel.ts"
-import { weather } from "./weather.ts"
+import { openEnvironment } from "./environment.ts"
 import { at, firm, money, validate, type World } from "./world.ts"
 
 export class RuleError extends Schema.TaggedError<RuleError>()("RuleError", {
@@ -105,7 +105,7 @@ export const advance = transition<World, readonly Plan[], Plan[], RuleError>({
     w.events = []
     const revisions = w.offices.map((o) => o.documents.length)
     openInterval(w)
-    weather(w)
+    openEnvironment(w)
     const { intents, futures } = dispatch(w, plans)
     clear(w, intents)
     clearFutures(w, futures)

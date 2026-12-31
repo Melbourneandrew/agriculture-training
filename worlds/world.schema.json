@@ -11,7 +11,7 @@
     "ruleset": {
       "type": "string",
       "enum": [
-        "acreworld/0.7.0"
+        "acreworld/0.7.1"
       ]
     },
     "seed": {
